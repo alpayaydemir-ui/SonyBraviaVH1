@@ -1,1 +1,8 @@
 .DS_Store
+.venv/
+out/
+__pycache__/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+episodes/*/build/

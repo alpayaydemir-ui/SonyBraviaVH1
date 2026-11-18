@@ -26,7 +26,8 @@ Output layout (default ``out/<episode.id>/``)::
     build/                        dry narration, tts cache, music bed, layers,
                                   subs_en.ass (--captions only), video_silent.mp4
 
-``python -m omnifacts trends "<topic>"`` runs :mod:`omnifacts.trends`.
+``python -m omnifacts trends "<topic>"`` runs :mod:`omnifacts.trends`;
+``python -m omnifacts upload OUT_DIR`` runs :mod:`omnifacts.upload`.
 """
 
 from __future__ import annotations
@@ -799,6 +800,12 @@ def make_parser() -> argparse.ArgumentParser:
         help="YouTube research for a topic (python -m omnifacts trends --help)",
     )
     t.add_argument("args", nargs=argparse.REMAINDER)
+    u = sub.add_parser(
+        "upload", add_help=False,
+        help="upload a build folder with the YouTube Data API "
+        "(python -m omnifacts upload --help)",
+    )
+    u.add_argument("args", nargs=argparse.REMAINDER)
     return parser
 
 
@@ -808,6 +815,10 @@ def main(argv: Sequence[str] | None = None, *, steps: Steps | None = None) -> in
         from omnifacts import trends
 
         return trends.main(argv[1:])
+    if argv[:1] == ["upload"]:
+        from omnifacts import upload
+
+        return upload.main(argv[1:])
     args = make_parser().parse_args(argv)
     if args.command == "build":
         voices = dict(args.voice) if args.voice else None

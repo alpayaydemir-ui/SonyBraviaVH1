@@ -471,7 +471,7 @@ def _en_files(**extra: Any) -> UploadFiles:
 def test_upload_guide_english_only_auto_dubbing(en_episode: Episode) -> None:
     text = render_upload_guide(en_episode, _en_files())
     for name in ("omnifacts_test001_main.mp4", "metadata_en.txt", "translations_es.txt",
-                 "translations_tr.txt", "subs_en.srt", "thumbnail_en.png"):
+                 "subs_en.srt", "thumbnail_en.png"):
         assert f"`{name}`" in text, name
     order = ["Videoyu yükle", "Otomatik dublajı", "Dublajları yayınlamadan önce dinle",
              "Başlık ve açıklama çevirileri", "İngilizce altyazıyı yükle", "Küçük resim",
@@ -479,7 +479,10 @@ def test_upload_guide_english_only_auto_dubbing(en_episode: Episode) -> None:
     positions = [text.index(step) for step in order]
     assert positions == sorted(positions)
     assert "İspanyolca, Portekizce" in text
-    assert "Türkçe** listede yoksa" in text
+    # Turkish is not targeted on this channel: no TR translation step, TR dubbing off
+    assert "`translations_tr.txt` kullanılmaz" in text
+    assert "   - Türkçe: `translations_tr.txt`" not in text
+    assert "Türkçe kapalı kalsın" in text
     assert "20 saniye" in text
     assert "gömülü" in text  # burned-in captions mentioned
     assert "audio_en.m4a" not in text and "Yöntem B" not in text
@@ -503,3 +506,16 @@ def test_upload_guide_english_only_without_translations(en_episode: Episode) -> 
     text = render_upload_guide(en_episode, _en_files(translations={}, burned_captions=False))
     assert "çevirileri" not in text
     assert "gömülü" not in text
+
+
+def test_upload_guide_api_section(en_episode: Episode) -> None:
+    """UPLOAD.md explains ``python -m omnifacts upload`` and what stays manual."""
+    text = render_upload_guide(en_episode, _en_files(burned_captions=False))
+    api = text[text.index("## API ile yükleme"):]
+    assert text.index("Herkese açık") < text.index("## API ile yükleme")
+    for fragment in ("python -m omnifacts upload out/test001 --dry-run",
+                     "client_secret.json", "`omnifacts_test001_main.mp4`", "`subs_en.srt`",
+                     "`thumbnail_en.png`", "upload_result.json", "--force",
+                     "@OmniFacts_1907", "İspanyolca, Portekizce", "Türkçe kapalı kalsın",
+                     "gizli (private) kilitlenir", "--resume", "youtube.com/verify"):
+        assert fragment in api, fragment

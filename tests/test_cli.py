@@ -714,3 +714,30 @@ def test_trends_subcommand_is_forwarded(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setattr(trends, "main", fake_main)
     assert main(["trends", "deep sea creatures", "--queries", "5"]) == 7
     assert seen == [["deep sea creatures", "--queries", "5"]]
+
+
+def test_upload_subcommand_dry_run(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """``python -m omnifacts upload OUT_DIR --dry-run`` is routed to omnifacts.upload
+    and touches neither OAuth nor the network."""
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "omnifacts_t1_main.mp4").write_bytes(b"\0" * 10)
+    (out / "metadata_en.txt").write_text(
+        "=== TITLE ===\nA title\n\n=== DESCRIPTION ===\nText\n\n=== TAGS ===\na, b\n",
+        encoding="utf-8")
+    assert main(["upload", str(out), "--dry-run"]) == 0
+    text = capsys.readouterr().out
+    assert "DENEME MODU" in text and '"categoryId": "28"' in text
+    assert "upload" in cli.make_parser().format_help()
+
+
+def test_upload_resume_dry_run(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "omnifacts_t1_main.mp4").write_bytes(b"\0" * 10)
+    (out / "metadata_en.txt").write_text(
+        "=== TITLE ===\nA title\n\n=== DESCRIPTION ===\nText\n", encoding="utf-8")
+    (out / "upload_result.json").write_text(
+        json.dumps({"video_id": "v1", "thumbnail": "failed: x", "caption": "ok"}))
+    assert main(["upload", str(out), "--resume", "--dry-run"]) == 0
+    assert "Yeniden denenecek: thumbnail" in capsys.readouterr().out

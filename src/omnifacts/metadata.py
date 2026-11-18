@@ -483,7 +483,8 @@ def render_upload_guide(episode: Episode, files: UploadFiles) -> str:
 def _render_en_guide(episode: Episode, files: UploadFiles) -> str:
     ln = LANG_NAMES_TR
     meta = files.metadata.get("en", "metadata_en.txt")
-    trans = [lang for lang in LANGS if lang in files.translations]
+    # Turkish is not targeted on this channel (Turkish content lives on another channel)
+    trans = [lang for lang in AUTO_DUB_LANGS if lang in files.translations]
     out: list[str] = []
     w = out.append
 
@@ -491,8 +492,9 @@ def _render_en_guide(episode: Episode, files: UploadFiles) -> str:
     w("")
     w(f"Konu: {episode.topic}  ")
     w("Video yalnızca İngilizce seslendirmeli (tek ses izi). İspanyolca ve Portekizce "
-      "sesi YouTube'un **otomatik dublaj** (auto-dubbing) özelliği üretir. Yükleme elle "
-      "yapılır; dosya adları aşağıdaki gibidir.")
+      "sesi YouTube'un **otomatik dublaj** (auto-dubbing) özelliği üretir. Aşağıdaki "
+      "adımlar Studio'da elle yükleme içindir; video, metinler, küçük resim ve altyazı "
+      "API ile de gönderilebilir (en alttaki *API ile yükleme* bölümü).")
     w("")
     n = 0
 
@@ -513,11 +515,9 @@ def _render_en_guide(episode: Episode, files: UploadFiles) -> str:
          "altında, ör. *Yükleme varsayılanları* → *Gelişmiş ayarlar*; menü adları "
          "değişebilir). "
          f"Beklenen diller: **{', '.join(ln[lang] for lang in AUTO_DUB_LANGS)}**.")
-    w("   - **Türkçe** listede yoksa İngilizce kaynaktan Türkçe dublaj desteklenmiyor "
-      "demektir. Bu durumda Türk izleyici için `translations_tr.txt` başlık/açıklama "
-      "çevirisini ve İngilizce altyazının otomatik Türkçe çevirisini kullan; ayrı bir "
-      "Türkçe ses gerekiyorsa eski çok dilli mod (`--langs en,tr`) bir ses izi üretir "
-      "ve *Diller* → *Ses* → *Ekle* ile elle eklenir.")
+    w("   - **Türkçe kapalı kalsın:** Türkçe içerik ayrı kanalda; bu kanalda Türkçe dublaj "
+      "ve Türkçe başlık/açıklama çevirisi eklenmez (`translations_tr.txt` kullanılmaz). "
+      "Listede Türkçe dublaj görünürse kaldır.")
     step("**Dublajları yayınlamadan önce dinle.** *Diller* sayfasında her otomatik dublajın "
          "satırında *Önizle*'ye tıkla; sayılar, isimler (NASA, Dimorphos, Sagittarius A*) ve "
          "ton doğru mu kontrol et. Sorunlu olanı *Yayından kaldır* / *Sil* ile çıkar, "
@@ -546,7 +546,48 @@ def _render_en_guide(episode: Episode, files: UploadFiles) -> str:
     step("Her şeyi kontrol et (*Ayarlar* → *Ses parçası* menüsünde dublaj dilleri görünüyor "
          "mu?) ve videoyu **Herkese açık** yap.")
     w("")
+    out += _api_upload_section(episode, files)
     return "\n".join(out)
+
+
+def _api_upload_section(episode: Episode, files: UploadFiles) -> list[str]:
+    """``UPLOAD.md``: uploading this folder with ``python -m omnifacts upload``."""
+    folder = f"out/{episode.id}"
+    langs = ", ".join(LANG_NAMES_TR[lang] for lang in AUTO_DUB_LANGS)
+    return [
+        "## API ile yükleme",
+        "",
+        "Studio yerine YouTube Data API v3 ile (bir kez: `.venv/bin/pip install -e "
+        "'.[upload]'` ve Google Cloud'da *Desktop app* OAuth istemcisi → "
+        "`~/.config/omnifacts/client_secret.json`). Klasör yolunu kendi `--out` "
+        "değerinle değiştir:",
+        "",
+        "```bash",
+        f".venv/bin/python -m omnifacts upload {folder} --dry-run",
+        f".venv/bin/python -m omnifacts upload {folder}",
+        "```",
+        "",
+        f"- Gönderilenler: `{files.main_video}` (gizli; `--privacy`, `--publish-at`), "
+        f"`{files.metadata.get('en', 'metadata_en.txt')}` başlık/açıklama/etiketleri, "
+        "İspanyolca ve Portekizce başlık/açıklama (başka dil yok), "
+        f"`{files.thumbnail}`"
+        + (f", `{files.srt['en']}` (İngilizce altyazı)" if "en" in files.srt else "")
+        + ". Kategori Science & Technology, dil İngilizce, çocuklara özel değil, "
+        "yapay (AI) seslendirme beyanı açık.",
+        "- İlk çalıştırmada tarayıcı açılır: hesap seçiminde **OmniFacts** kanalını seç. "
+        "Bağlanılan kanal @OmniFacts_1907 değilse yükleme durur.",
+        "- Sonuç `upload_result.json` dosyasına yazılır; aynı klasör `--force` olmadan "
+        "tekrar yüklenmez. Bir yükleme ~2050 kota birimi (günlük 10000).",
+        "- Küçük resim ya da altyazı başarısız olursa `--resume` yalnızca o adımları "
+        "yeniden dener (video yeniden yüklenmez). Küçük resim HTTP 403 ile reddedilirse "
+        "kanalı https://www.youtube.com/verify adresinden telefonla doğrula.",
+        f"- **Elle kalan:** otomatik dublajı Studio'da aç ve dinle ({langs}; yukarıdaki "
+        "*Otomatik dublaj* adımları), **Türkçe kapalı kalsın**; bitiş ekranı.",
+        "- Google denetiminden geçmemiş Cloud projeleriyle yüklenen videolar YouTube "
+        "tarafından **gizli (private) kilitlenir**; herkese açık yayın için proje "
+        "denetimi gerekir.",
+        "",
+    ]
 
 
 def _render_multi_audio_guide(episode: Episode, files: UploadFiles) -> str:

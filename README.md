@@ -145,6 +145,66 @@ parçalar; atıf gerekiyorsa açıklamaya ekle).
 anahtar kelimeleri inceler (video indirmez); raporu `research/<konu>-<tarih>.md`
 olarak yazar. Aynı araç `python -m omnifacts.trends` olarak da çalışır.
 
+## API ile yükleme
+
+`build` çıktısı YouTube Data API v3 ile yüklenebilir (Studio'da elle yükleme adımları
+`UPLOAD.md` içinde).
+
+Bir kez kurulum:
+
+1. `.venv/bin/pip install -e '.[upload]'` (`google-api-python-client`,
+   `google-auth-oauthlib`, `google-auth-httplib2`).
+2. Google Cloud Console'da proje → *YouTube Data API v3*'ü etkinleştir → OAuth consent
+   screen (External; kanal sahibi hesabı *Test users*'a ekle) → *Credentials* → *OAuth
+   client ID* → **Desktop app** → JSON'u indir ve
+   `~/.config/omnifacts/client_secret.json` olarak kaydet (`chmod 600`). Dosya yoksa
+   komut bu adımları Türkçe olarak yazar.
+
+```bash
+.venv/bin/python -m omnifacts upload out/ep002 --dry-run   # ağ/OAuth yok: gövde + doğrulama
+.venv/bin/python -m omnifacts upload out/ep002             # gerçek yükleme (gizli)
+```
+
+- İlk çalıştırmada tarayıcı açılır; hesap seçiminde **OmniFacts** kanalını seç. Token
+  `~/.config/omnifacts/token.json` dosyasına yazılır (dizin 700, dosya 600), süresi
+  dolunca yenilenir. Secret ve token'lar hiçbir çıktıda yazılmaz.
+- Bağlanılan kanal `channels.list(mine=True)` ile gösterilir; @OmniFacts_1907 değilse
+  yükleme durur (`--expect-channel` ile değiştirilebilir).
+- Gönderilenler: video (resumable, ilerleme yüzdesi, ağ hatasında üstel geri
+  çekilmeyle yeniden deneme), `metadata_en.txt` başlık/açıklama/etiketleri (sınırlar:
+  başlık ≤ 100, açıklama ≤ 5000, etiketler toplam ≤ 500 karakter), kategori 28 (Science
+  & Technology), dil `en`, çocuklara özel değil, `containsSyntheticMedia` (AI
+  seslendirme), yalnızca **es** ve **pt** başlık/açıklama çevirileri
+  (`translations_*.txt`; TR gönderilmez), `thumbnail_en.png` (2 MB üstüyse JPEG'e
+  küçültülür), `subs_en.srt` (İngilizce altyazı, taslak değil).
+
+| Seçenek | Anlamı |
+|---|---|
+| `--dry-run` | Ağa ve OAuth'a dokunmadan gövdeyi, dosya boyutlarını, doğrulamayı yaz |
+| `--privacy private\|unlisted\|public` | Gizlilik (varsayılan **private**) |
+| `--publish-at 2026-11-20T18:00:00+03:00` | Zamanlanmış yayın (privacy private olur) |
+| `--client-secret YOL` | OAuth istemci dosyası (varsayılan `~/.config/omnifacts/client_secret.json`) |
+| `--token YOL` | Token önbelleği (varsayılan `~/.config/omnifacts/token.json`) |
+| `--expect-channel KANAL` | Beklenen kanal: `@handle`, kanal adı ya da id |
+| `--force` | `upload_result.json` olsa bile yeni bir video olarak yükle |
+| `--resume` | `upload_result.json` içindeki videonun yalnızca başarısız/eksik adımlarını (küçük resim, altyazı) yeniden dene; video yeniden yüklenmez (`--dry-run` ile ağsız önizleme) |
+
+Sonuç `OUT_DIR/upload_result.json` dosyasına yazılır (video id, URL, gizlilik, küçük
+resim ve altyazı durumu, zaman); aynı klasör `--force` olmadan tekrar yüklenmez.
+Küçük resim `HTTP 403` ile reddedilirse kanal telefonla doğrulanmamıştır:
+https://www.youtube.com/verify adresinden doğrula, sonra `--resume` çalıştır.
+
+Kota: günlük 10000 birim; bir yükleme ~1600 (küçük resim 50 + altyazı 400 ile ~2050),
+yani günde en fazla ~4 video. Kota dolarsa (`quotaExceeded`) komut bunu açıkça yazar.
+
+> **Yayın kilidi:** Google denetiminden (YouTube API Services audit) geçmemiş Cloud
+> projeleriyle yüklenen videolar YouTube tarafından **private** kilitlenir; herkese açık
+> yayın için projenin denetimden geçmesi gerekir.
+
+Elle kalan: Studio → *Diller* → **otomatik dublajı aç (İspanyolca ve Portekizce)** ve
+yayınlamadan önce dinle; **Türkçe kapalı kalsın** (Türkçe içerik ayrı kanalda). Bitiş
+ekranı da Studio'dan eklenir.
+
 ## Klasör yapısı
 
 ```

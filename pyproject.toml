@@ -18,6 +18,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "mypy"]
 clone = ["chatterbox-tts"]  # MIT, ~0.5B params, zero-shot voice cloning (heavy)
+upload = [  # python -m omnifacts upload (YouTube Data API v3)
+    "google-api-python-client>=2",
+    "google-auth-oauthlib>=1",
+    "google-auth-httplib2",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -25,6 +30,10 @@ where = ["src"]
 [tool.mypy]
 strict = true
 files = ["src"]
+
+[[tool.mypy.overrides]]  # the Google API client libraries ship no type information
+module = ["googleapiclient.*", "google_auth_oauthlib.*", "google.auth.*", "google.oauth2.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

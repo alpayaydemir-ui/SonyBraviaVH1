@@ -1,0 +1,337 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 101,
+    "ns": 6,
+    "title": "File:Dr_Dawn_Wright_with_Snoopy_shark_dive.jpg",
+    "index": -9,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Dr_Dawn_Wright_with_Snoopy_shark_dive.jpg/1920px-Dr_Dawn_Wright_with_Snoopy_shark_dive.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Dr_Dawn_Wright_with_Snoopy_shark_dive.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dr_Dawn_Wright_with_Snoopy_shark_dive.jpg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC0"
+       },
+       "Artist": {
+        "value": "Someone"
+       },
+       "ImageDescription": {
+        "value": ""
+       },
+       "Categories": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 102,
+    "ns": 6,
+    "title": "File:Shark_tank_visitors.jpg",
+    "index": -8,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shark_tank_visitors.jpg/1920px-Shark_tank_visitors.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Shark_tank_visitors.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shark_tank_visitors.jpg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC0"
+       },
+       "Artist": {
+        "value": "Someone"
+       },
+       "ImageDescription": {
+        "value": ""
+       },
+       "Categories": {
+        "value": "Aquarium visitors|People in Florida"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 103,
+    "ns": 6,
+    "title": "File:Greenland_shark_in_the_museum_diorama.jpg",
+    "index": -7,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Greenland_shark_in_the_museum_diorama.jpg/1920px-Greenland_shark_in_the_museum_diorama.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Greenland_shark_in_the_museum_diorama.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Greenland_shark_in_the_museum_diorama.jpg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC0"
+       },
+       "Artist": {
+        "value": "Someone"
+       },
+       "ImageDescription": {
+        "value": ""
+       },
+       "Categories": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 104,
+    "ns": 6,
+    "title": "File:Coral_reef_at_dusk.jpg",
+    "index": -6,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Coral_reef_at_dusk.jpg/1920px-Coral_reef_at_dusk.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Coral_reef_at_dusk.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Coral_reef_at_dusk.jpg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC0"
+       },
+       "Artist": {
+        "value": "Someone"
+       },
+       "ImageDescription": {
+        "value": "A reef, no fish named here"
+       },
+       "Categories": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1,
+    "ns": 6,
+    "title": "File:Shark_nc.jpg",
+    "index": 1,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shark_nc.jpg/1920px-Shark_nc.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Shark_nc.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shark_nc.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Shark nc"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-NC 4.0"
+       },
+       "Artist": {
+        "value": "Some One"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 2,
+    "ns": 6,
+    "title": "File:Shark_nolicense.jpg",
+    "index": 2,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shark_nolicense.jpg/1920px-Shark_nolicense.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Shark_nolicense.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shark_nolicense.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Shark nolicense"
+       },
+       "Artist": {
+        "value": "Some One"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 3,
+    "ns": 6,
+    "title": "File:Shark_gfdl.jpg",
+    "index": 3,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shark_gfdl.jpg/1920px-Shark_gfdl.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Shark_gfdl.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shark_gfdl.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Shark gfdl"
+       },
+       "LicenseShortName": {
+        "value": "GFDL"
+       },
+       "Artist": {
+        "value": "Some One"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 4,
+    "ns": 6,
+    "title": "File:Shark_map.jpg",
+    "index": 4,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shark_map.jpg/1920px-Shark_map.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Shark_map.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shark_map.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Shark map"
+       },
+       "LicenseShortName": {
+        "value": "CC0"
+       },
+       "Artist": {
+        "value": "Mapper"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 5,
+    "ns": 6,
+    "title": "File:Shark_small.jpg",
+    "index": 5,
+    "imageinfo": [
+     {
+      "width": 800,
+      "height": 600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shark_small.jpg/1920px-Shark_small.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Shark_small.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shark_small.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Shark small"
+       },
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "NOAA"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 6,
+    "ns": 6,
+    "title": "File:Shark_noauthor.jpg",
+    "index": 6,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Shark_noauthor.jpg/1920px-Shark_noauthor.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Shark_noauthor.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shark_noauthor.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Shark noauthor"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 7,
+    "ns": 6,
+    "title": "File:Greenland_shark_swimming.jpg",
+    "index": 7,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Greenland_shark_swimming.jpg/1920px-Greenland_shark_swimming.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Greenland_shark_swimming.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Greenland_shark_swimming.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Greenland shark swimming"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Diver\">Diver &amp; Friend</a>"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 8,
+    "ns": 6,
+    "title": "File:Greenland_shark_pd.jpg",
+    "index": 8,
+    "imageinfo": [
+     {
+      "width": 2400,
+      "height": 1600,
+      "mime": "image/jpeg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Greenland_shark_pd.jpg/1920px-Greenland_shark_pd.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Greenland_shark_pd.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Greenland_shark_pd.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Greenland shark pd"
+       },
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "NOAA Ocean Explorer"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

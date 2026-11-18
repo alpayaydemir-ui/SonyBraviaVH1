@@ -234,3 +234,36 @@ def test_edge_tts_smoke(tmp_path: Path) -> None:
     assert out.stat().st_size > 1000
     assert cues and cues[0][1] > cues[0][0]
     assert _probe(out) > 0.5
+
+
+def test_single_language(episode: Episode, tmp_path: Path) -> None:
+    synth = FakeSynth()
+    tracks = build_tracks(episode, tmp_path / "out", langs=["en"], synth=synth)
+    assert set(tracks.audio) == {"en"}
+    assert abs(_probe(tracks.audio["en"]) - tracks.total) <= 0.05
+    work = tmp_path / "out" / "tts"
+    for seg in episode.segments():
+        mp3 = next(work.glob(f"*-{tts.cache_key(seg.text['en'], tts.VOICES['en'])[:20]}.mp3"))
+        assert tracks.durations[seg.key] == pytest.approx(_probe(mp3) + tts.SEGMENT_GAP, abs=1e-3)
+
+
+def test_memory_capped_argv() -> None:
+    cmd = tts.memory_capped_argv(["python", "-m", "x"], "3G", "100M")
+    assert cmd[:3] == ["systemd-run", "--user", "--scope"]
+    assert "MemoryMax=3G" in cmd and "MemorySwapMax=100M" in cmd
+    assert cmd[-4:] == ["--", "python", "-m", "x"]
+
+
+def test_reexec_skipped_when_already_capped(monkeypatch: pytest.MonkeyPatch) -> None:
+    def no_exec(*args: object) -> None:
+        raise AssertionError("must not exec")
+
+    monkeypatch.setattr("os.execvp", no_exec)
+    monkeypatch.setenv("OMNIFACTS_MEMCAP", "3500M")
+    tts.reexec_with_memory_cap(["python"])
+    monkeypatch.delenv("OMNIFACTS_MEMCAP")
+    monkeypatch.setattr(tts, "cgroup_memory_max", lambda: 3_500_000_000)
+    tts.reexec_with_memory_cap(["python"])
+    monkeypatch.setattr(tts, "cgroup_memory_max", lambda: None)
+    monkeypatch.setattr("shutil.which", lambda name: None)
+    tts.reexec_with_memory_cap(["python"])  # no systemd-run: warn, keep going

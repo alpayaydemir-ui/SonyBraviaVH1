@@ -1,28 +1,45 @@
-"""YouTube metadata: per-language title/description/tags and the upload guide.
+"""YouTube metadata: title/description/tags, translations and the upload guide.
 
-``write_metadata`` writes ``metadata_<lang>.txt`` with TITLE, DESCRIPTION and
-TAGS sections. The description is the episode's own text plus, appended
+``write_metadata`` writes ``metadata_<lang>.txt`` (by default only
+``metadata_en.txt``) with TITLE, DESCRIPTION and TAGS sections;
+``write_translations`` writes ``translations_<lang>.txt`` (TITLE and
+DESCRIPTION only) for every language the episode has a translated title and
+description for, to paste into YouTube Studio as translations. The description is the episode's own text plus, appended
 automatically:
 
 * chapter timestamps computed from the narration durations (YouTube rules:
-  first chapter at 0:00, at least 3 chapters, each at least 10 seconds),
+  first chapter at 0:00, at least 3 chapters, each at least 10 seconds); the
+  cold-open ``hook`` is merged into the first chapter ("0:00 Intro"),
 * a numbered "Sources" list (skipped when every source URL is already in the
   episode description),
+* an "Image credits" list (title, author, licence, URL) when ``credits`` are
+  given (see ``assets.fetch_images``). If the description would exceed 5000
+  characters the list is shortened step by step (author/licence/URL, same
+  author+licence merged, public-domain links dropped, public-domain lines
+  dropped, CC links dropped) - CC BY / CC BY-SA authors and licences are always
+  kept. ``write_metadata`` also writes the complete list to
+  ``credits_<lang>.txt`` (to paste as a pinned comment),
 * hashtags (taken from the end of the episode description if present,
   otherwise generated from the tags) on the last line.
 
 ``write_upload_guide`` writes ``UPLOAD.md``, a Turkish step-by-step guide for
-the manual upload in YouTube Studio.
+the manual upload in YouTube Studio: by default the English-only flow with
+YouTube auto-dubbing, or the legacy flow with extra audio tracks when the
+build produced more than one audio language.
 """
 
 from __future__ import annotations
 
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from omnifacts.episode import DESCRIPTION_MAX, LANGS, Episode
+from omnifacts.assets import ImageAsset
+from omnifacts.episode import DESCRIPTION_MAX, LANGS, Episode, Localized
+
+DEFAULT_LANGS: tuple[str, ...] = ("en",)
+AUTO_DUB_LANGS: tuple[str, ...] = ("es", "pt")  # supported from English (Expressive Speech)
 
 CHAPTER_MIN_SECONDS = 10
 CHAPTER_MIN_COUNT = 3
@@ -43,20 +60,42 @@ LANG_NAMES_TR: dict[str, str] = {
 }
 
 _LABELS: dict[str, dict[str, str]] = {
-    "en": {"intro": "Intro", "outro": "Outro", "chapters": "Chapters", "sources": "Sources"},
+    "en": {
+        "intro": "Intro",
+        "outro": "Outro",
+        "chapters": "Chapters",
+        "sources": "Sources",
+        "credits": "Image credits",
+        "public_domain": "Public domain",
+        "credits_note": "Full image credits with links: see the pinned comment.",
+    },
     "es": {
         "intro": "Introducción",
         "outro": "Cierre",
         "chapters": "Capítulos",
         "sources": "Fuentes",
+        "credits": "Créditos de las imágenes",
+        "public_domain": "Dominio público",
+        "credits_note": "Créditos completos de las imágenes con enlaces: ver el comentario fijado.",
     },
     "pt": {
         "intro": "Introdução",
         "outro": "Encerramento",
         "chapters": "Capítulos",
         "sources": "Fontes",
+        "credits": "Créditos das imagens",
+        "public_domain": "Domínio público",
+        "credits_note": "Créditos completos das imagens com links: veja o comentário fixado.",
     },
-    "tr": {"intro": "Giriş", "outro": "Kapanış", "chapters": "Bölümler", "sources": "Kaynaklar"},
+    "tr": {
+        "intro": "Giriş",
+        "outro": "Kapanış",
+        "chapters": "Bölümler",
+        "sources": "Kaynaklar",
+        "credits": "Görsel kaynakları",
+        "public_domain": "Kamu malı",
+        "credits_note": "Bağlantılarıyla tüm görsel kaynakları: sabitlenmiş yoruma bakın.",
+    },
 }
 
 _HASHTAG_LINE = re.compile(r"^\s*(#[^\s#]+\s*)+$")
@@ -106,13 +145,16 @@ def compute_chapters(
     # (start, label) with exact float starts; the end is the next start / total.
     raw: list[tuple[float, str]] = []
     t = 0.0
-    for seg in segments:
+    for i, seg in enumerate(segments):
         if seg.kind == "item":
             assert seg.headline is not None and seg.rank is not None
-            label = f"#{seg.rank} {seg.headline[lang]}"
+            label = f"#{seg.rank} {_pick(seg.headline, lang)}"
+        elif seg.kind == "hook":
+            label = labels["intro"]  # the cold open starts the "Intro" chapter
         else:
             label = labels[seg.kind]
-        raw.append((t, label))
+        if not (seg.kind == "intro" and i > 0 and segments[i - 1].kind == "hook"):
+            raw.append((t, label))
         dur = float(durations[seg.key])
         if dur < 0:
             raise MetadataError(f"negative duration for segment {seg.key}: {dur}")
@@ -146,6 +188,11 @@ def compute_chapters(
     return [Chapter(s, n) for s, n in zip(starts, names, strict=True)]
 
 
+def _pick(loc: Localized, lang: str) -> str:
+    """``loc[lang]``, falling back to English for optional translations."""
+    return loc.get(lang, loc["en"])
+
+
 # --- description -----------------------------------------------------------
 
 
@@ -168,7 +215,7 @@ def make_hashtags(episode: Episode, lang: str) -> list[str]:
     if existing:
         return existing[:HASHTAG_MAX]
     result: list[str] = []
-    for tag in episode.tags[lang]:
+    for tag in episode.tags.get(lang, episode.tags["en"]):
         h = _hashtag(tag)
         if h and h.lower() not in {x.lower() for x in result}:
             result.append(h)
@@ -179,10 +226,128 @@ def make_hashtags(episode: Episode, lang: str) -> list[str]:
     return result
 
 
+def _yt_safe(text: str) -> str:
+    """YouTube rejects '<' and '>' in descriptions."""
+    return text.replace("<", "(").replace(">", ")").strip()
+
+
+def _unique_credits(credits: Sequence[ImageAsset]) -> list[ImageAsset]:
+    seen: set[str] = set()
+    out: list[ImageAsset] = []
+    for c in credits:
+        if c.source_url not in seen:
+            seen.add(c.source_url)
+            out.append(c)
+    return out
+
+
+def _is_public_domain(lic: str) -> bool:
+    return lic.strip().lower() in {"public domain", "cc0", "cc0 1.0", "pd"}
+
+
+# Shortening levels of the credits block, tried in order until the description fits.
+CREDIT_LEVELS: tuple[str, ...] = ("full", "compact", "grouped", "pd-authors", "attribution",
+                                  "attribution-short")
+
+
+def _grouped(credits: Sequence[ImageAsset]) -> list[tuple[str, str, list[str]]]:
+    """(author, licence, [urls]) with lines of the same author and licence merged,
+    in first-use order."""
+    groups: dict[tuple[str, str], list[str]] = {}
+    for c in credits:
+        groups.setdefault((c.author.strip(), c.license.strip()), []).append(c.source_url)
+    return [(a, lic, urls) for (a, lic), urls in groups.items()]
+
+
+def credits_section(credits: Sequence[ImageAsset], lang: str = "en", *,
+                    compact: bool = False, level: str | None = None) -> str:
+    """``Image credits:`` block (duplicates removed), shortened by ``level``:
+
+    * ``full`` - one line per image: title, author, licence, URL;
+    * ``compact`` - one line per image: author (licence): URL;
+    * ``grouped`` - same author + licence merged into one line with all URLs;
+    * ``pd-authors`` - CC lines grouped with URLs, public-domain authors on one
+      line without URLs;
+    * ``attribution`` - only the CC BY / CC BY-SA lines (author, licence, URLs);
+    * ``attribution-short`` - only CC author + licence, no URLs.
+
+    From ``pd-authors`` on, a note points to the full list (``credits_<lang>.txt``,
+    to paste as a pinned comment). CC authors and licences are kept at every level.
+    """
+    if level is None:
+        level = "compact" if compact else "full"
+    if level not in CREDIT_LEVELS:
+        raise ValueError(f"unknown credits level: {level!r}")
+    unique = _unique_credits(credits)
+    labels = _LABELS[lang]
+    lines: list[str] = []
+    if level == "full":
+        lines = [f"• {c.title} — {c.author} — {c.license} — {c.source_url}" for c in unique]
+    elif level == "compact":
+        lines = [f"• {c.author} ({c.license}): {c.source_url}" for c in unique]
+    else:
+        groups = _grouped(unique)
+        cc = [g for g in groups if not _is_public_domain(g[1])]
+        pd = [g for g in groups if _is_public_domain(g[1])]
+        if level == "grouped":
+            lines = [f"• {a} ({lic}): {', '.join(urls)}" for a, lic, urls in groups]
+        elif level == "attribution-short":
+            lines = [f"• {a} ({lic})" for a, lic, _ in cc]
+        else:
+            lines = [f"• {a} ({lic}): {', '.join(urls)}" for a, lic, urls in cc]
+        if level == "pd-authors" and pd:
+            names = ", ".join(dict.fromkeys(a for a, _, _ in pd))
+            lines.append(f"• {labels['public_domain']}: {names}")
+        if level != "grouped":  # something was left out
+            lines.append(labels["credits_note"])
+    return f"{labels['credits']}:\n" + "\n".join(_yt_safe(line) for line in lines)
+
+
+def full_credits_text(credits: Sequence[ImageAsset], lang: str = "en") -> str:
+    """The complete credits list (one line per image), for ``credits_<lang>.txt``."""
+    return credits_section(credits, lang, level="full") + "\n"
+
+
 def build_description(
-    episode: Episode, lang: str, durations: Mapping[str, float] | None = None
+    episode: Episode,
+    lang: str,
+    durations: Mapping[str, float] | None = None,
+    credits: Sequence[ImageAsset] | None = None,
 ) -> str:
-    """Full YouTube description for ``lang``; raises ``MetadataError`` if > 5000 chars."""
+    """Full YouTube description for ``lang``.
+
+    The image credits are shortened step by step (see ``credits_section``) until
+    the description fits in 5000 characters; chapters, sources and hashtags are
+    never shortened. Raises ``MetadataError`` if even the shortest form is too long.
+    """
+    if credits:
+        text = ""
+        for level in CREDIT_LEVELS:
+            block = credits_section(credits, lang, level=level)
+            text = _build_description(episode, lang, durations, block)
+            if len(text) <= DESCRIPTION_MAX:
+                break
+        return _check_description(text, lang)
+    return _check_description(_build_description(episode, lang, durations, None), lang)
+
+
+def _check_description(text: str, lang: str) -> str:
+    if "<" in text or ">" in text:
+        raise MetadataError(f"description.{lang}: '<' and '>' are not allowed by YouTube")
+    if len(text) > DESCRIPTION_MAX:
+        raise MetadataError(
+            f"description.{lang}: too long after adding chapters/sources/credits/hashtags "
+            f"({len(text)} > {DESCRIPTION_MAX} characters)"
+        )
+    return text
+
+
+def _build_description(
+    episode: Episode,
+    lang: str,
+    durations: Mapping[str, float] | None,
+    credits_block: str | None,
+) -> str:
     labels = _LABELS[lang]
     body, _ = _split_trailing_hashtags(episode.description[lang])
     parts = [body]
@@ -196,24 +361,21 @@ def build_description(
         lines = [f"{item.rank}. {item.source}" for item in episode.items]
         parts.append(f"{labels['sources']}:\n" + "\n".join(lines))
 
-    parts.append(" ".join(make_hashtags(episode, lang)))
-    text = "\n\n".join(parts)
+    if credits_block:
+        parts.append(credits_block)
 
-    if "<" in text or ">" in text:
-        raise MetadataError(f"description.{lang}: '<' and '>' are not allowed by YouTube")
-    if len(text) > DESCRIPTION_MAX:
-        raise MetadataError(
-            f"description.{lang}: too long after adding chapters/sources/hashtags "
-            f"({len(text)} > {DESCRIPTION_MAX} characters)"
-        )
-    return text
+    parts.append(" ".join(make_hashtags(episode, lang)))
+    return "\n\n".join(parts)
 
 
 def render_metadata(
-    episode: Episode, lang: str, durations: Mapping[str, float] | None = None
+    episode: Episode,
+    lang: str,
+    durations: Mapping[str, float] | None = None,
+    credits: Sequence[ImageAsset] | None = None,
 ) -> str:
-    description = build_description(episode, lang, durations)
-    tags = ", ".join(episode.tags[lang])
+    description = build_description(episode, lang, durations, credits)
+    tags = ", ".join(episode.tags.get(lang, episode.tags["en"]))
     return (
         f"=== TITLE ===\n{episode.title[lang]}\n\n"
         f"=== DESCRIPTION ===\n{description}\n\n"
@@ -221,18 +383,66 @@ def render_metadata(
     )
 
 
+def render_translation(
+    episode: Episode,
+    lang: str,
+    durations: Mapping[str, float] | None = None,
+    credits: Sequence[ImageAsset] | None = None,
+) -> str:
+    """TITLE + DESCRIPTION for a YouTube Studio translation (no tags: YouTube
+    does not translate them)."""
+    description = build_description(episode, lang, durations, credits)
+    return (
+        f"=== TITLE ===\n{episode.title[lang]}\n\n"
+        f"=== DESCRIPTION ===\n{description}\n"
+    )
+
+
+def write_translations(
+    episode: Episode,
+    out_dir: Path,
+    *,
+    durations: Mapping[str, float] | None = None,
+    credits: Sequence[ImageAsset] | None = None,
+) -> dict[str, Path]:
+    """Write ``translations_<lang>.txt`` for each of ``episode.translation_langs``.
+
+    Chapter labels use the item headline in that language when present,
+    otherwise the English one. Everything is validated before any file is written.
+    """
+    texts = {
+        lang: render_translation(episode, lang, durations, credits)
+        for lang in episode.translation_langs
+    }
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths: dict[str, Path] = {}
+    for lang, text in texts.items():
+        path = out_dir / f"translations_{lang}.txt"
+        path.write_text(text, encoding="utf-8")
+        paths[lang] = path
+    return paths
+
+
 def write_metadata(
     episode: Episode,
     out_dir: Path,
     *,
     durations: Mapping[str, float] | None = None,
-    langs: Sequence[str] = LANGS,
+    langs: Sequence[str] = DEFAULT_LANGS,
+    credits: Sequence[ImageAsset] | None = None,
 ) -> dict[str, Path]:
-    """Write ``metadata_<lang>.txt`` per language; chapters only when ``durations`` given.
+    """Write ``metadata_<lang>.txt`` per language (default: English only); chapters
+    only when ``durations`` given, an image credits list only when ``credits`` given.
+    Every language needs a title and description; tags fall back to English.
 
     Everything is validated before any file is written.
     """
-    texts = {lang: render_metadata(episode, lang, durations) for lang in langs}
+    missing = [lang for lang in langs
+               if lang not in episode.title or lang not in episode.description]
+    if missing:
+        raise MetadataError(f"no title/description for language(s): {', '.join(missing)}")
+    texts = {lang: render_metadata(episode, lang, durations, credits) for lang in langs}
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     paths: dict[str, Path] = {}
@@ -240,6 +450,9 @@ def write_metadata(
         path = out_dir / f"metadata_{lang}.txt"
         path.write_text(text, encoding="utf-8")
         paths[lang] = path
+        if credits:  # the complete list, for the pinned comment
+            (out_dir / f"credits_{lang}.txt").write_text(
+                full_credits_text(credits, lang), encoding="utf-8")
     return paths
 
 
@@ -256,9 +469,87 @@ class UploadFiles:
     audio: Mapping[str, str]  # lang -> audio_<lang>.m4a
     srt: Mapping[str, str]  # lang -> subs_<lang>.srt
     per_lang_video: Mapping[str, str]  # lang -> omnifacts_<id>_<lang>.mp4 (may be empty)
+    translations: Mapping[str, str] = field(default_factory=dict)  # lang -> translations_<lang>.txt
+    burned_captions: bool = False  # English captions are burned into the video
 
 
 def render_upload_guide(episode: Episode, files: UploadFiles) -> str:
+    """English-only guide (auto-dubbing) unless several audio languages were built."""
+    if len(files.audio) <= 1:
+        return _render_en_guide(episode, files)
+    return _render_multi_audio_guide(episode, files)
+
+
+def _render_en_guide(episode: Episode, files: UploadFiles) -> str:
+    ln = LANG_NAMES_TR
+    meta = files.metadata.get("en", "metadata_en.txt")
+    trans = [lang for lang in LANGS if lang in files.translations]
+    out: list[str] = []
+    w = out.append
+
+    w(f"# YouTube yükleme rehberi — {episode.id}")
+    w("")
+    w(f"Konu: {episode.topic}  ")
+    w("Video yalnızca İngilizce seslendirmeli (tek ses izi). İspanyolca ve Portekizce "
+      "sesi YouTube'un **otomatik dublaj** (auto-dubbing) özelliği üretir. Yükleme elle "
+      "yapılır; dosya adları aşağıdaki gibidir.")
+    w("")
+    n = 0
+
+    def step(text: str) -> None:
+        nonlocal n
+        n += 1
+        w(f"{n}. {text}")
+
+    step("**Videoyu yükle.** YouTube Studio → *Oluştur* → *Video yükle* → "
+         f"`{files.main_video}`. Yükleme bitene kadar **Gizli** bırak.")
+    step(f"**Başlık, açıklama, etiketler.** `{meta}` dosyasındaki *TITLE* metnini *Başlık*, "
+         "*DESCRIPTION* metnini *Açıklama* alanına yapıştır (bölüm zaman damgaları içinde "
+         "hazır). *Daha fazla göster* → *Etiketler* alanına *TAGS* satırını yapıştır.")
+    step("**Videonun dili.** *Daha fazla göster* → *Dil ve altyazılar* → *Video dili*: "
+         "**İngilizce**. Otomatik dublaj bu ayara göre çalışır.")
+    step("**Otomatik dublajı aç/kontrol et.** Studio → sol menü *Diller* (Languages) → "
+         "videoyu seç. *Otomatik dublaj* açık olmalı (kanal varsayılanı Studio *Ayarlar* "
+         "altında, ör. *Yükleme varsayılanları* → *Gelişmiş ayarlar*; menü adları "
+         "değişebilir). "
+         f"Beklenen diller: **{', '.join(ln[lang] for lang in AUTO_DUB_LANGS)}**.")
+    w("   - **Türkçe** listede yoksa İngilizce kaynaktan Türkçe dublaj desteklenmiyor "
+      "demektir. Bu durumda Türk izleyici için `translations_tr.txt` başlık/açıklama "
+      "çevirisini ve İngilizce altyazının otomatik Türkçe çevirisini kullan; ayrı bir "
+      "Türkçe ses gerekiyorsa eski çok dilli mod (`--langs en,tr`) bir ses izi üretir "
+      "ve *Diller* → *Ses* → *Ekle* ile elle eklenir.")
+    step("**Dublajları yayınlamadan önce dinle.** *Diller* sayfasında her otomatik dublajın "
+         "satırında *Önizle*'ye tıkla; sayılar, isimler (NASA, Dimorphos, Sagittarius A*) ve "
+         "ton doğru mu kontrol et. Sorunlu olanı *Yayından kaldır* / *Sil* ile çıkar, "
+         "uygunsa *Yayınla*.")
+    if trans:
+        step("**Başlık ve açıklama çevirileri.** *Diller* → *Dil ekle* (yoksa) → ilgili "
+             "satırda *Başlık ve açıklama* → *Ekle* → dosyadaki TITLE ve DESCRIPTION'ı "
+             "yapıştır:")
+        for lang in trans:
+            w(f"   - {ln[lang]}: `{files.translations[lang]}`")
+    if "en" in files.srt:
+        note = (" Not: bu videoda altyazı ayrıca gömülü (`--captions`); dublajlı dillerde "
+                "İngilizce yazı ekranda kalır."
+                if files.burned_captions else
+                " Videonun üstünde yazılı altyazı yok: bu dosya yüklenince izleyici altyazıyı "
+                "*CC* düğmesiyle açıp kapatabilir ve *Otomatik çevir* ile kendi diline "
+                "çevirebilir; dublajlı dillerde ekranda İngilizce yazı kalmaz.")
+        step("**İngilizce altyazıyı yükle.** YouTube Studio → sol menü *Altyazılar* "
+             "(Subtitles) → videoyu seç → *İngilizce* satırında *Altyazılar* sütunu → "
+             "*Ekle* → *Dosya yükle* → *Zamanlamalı* (With timing) → "
+             f"`{files.srt['en']}` → *Devam* → *Yayınla*.{note}")
+    step(f"**Küçük resim.** *Ayrıntılar* → *Küçük resim* → *Dosya yükle* → `{files.thumbnail}`.")
+    step("**Bitiş ekranı (end screen).** *Düzenleyici* → *Bitiş ekranı* → son **20 saniyeye** "
+         "*Abone ol* öğesi + *Video: En son yüklenen* veya *İzleyici için en uygun* ekle "
+         "(senaryo \"watch this next\" diyor). Video son 20 saniyede sade bırakıldı.")
+    step("Her şeyi kontrol et (*Ayarlar* → *Ses parçası* menüsünde dublaj dilleri görünüyor "
+         "mu?) ve videoyu **Herkese açık** yap.")
+    w("")
+    return "\n".join(out)
+
+
+def _render_multi_audio_guide(episode: Episode, files: UploadFiles) -> str:
     langs = [lang for lang in LANGS if lang in files.metadata]
     extra = [lang for lang in langs if lang != "en"]
     ln = LANG_NAMES_TR

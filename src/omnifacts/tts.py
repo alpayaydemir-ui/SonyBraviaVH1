@@ -13,19 +13,36 @@ import asyncio
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
+import sys
 import textwrap
 import wave
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
 
 from omnifacts.episode import LANGS, Episode
+from omnifacts.voices import (
+    Cue,
+    Synthesizer,
+    VoiceConfig,
+    edge_synthesize,
+    make_synthesizer,
+    resolve_voices,
+)
 
+__all__ = [
+    "Cue", "Synthesizer", "Tracks", "TTSError", "VoiceConfig", "VOICES",
+    "build_tracks", "cache_key", "edge_synthesize", "format_srt", "split_cues",
+    "split_text", "probe_duration", "memory_capped_argv", "reexec_with_memory_cap",
+]
+
+# legacy voice ids, passed to a custom ``synth`` given to build_tracks();
+# the default narrators live in omnifacts.voices.DEFAULT_VOICES
 VOICES: dict[str, str] = {
     "en": "en-US-AndrewNeural",
     "es": "es-MX-JorgeNeural",
@@ -33,8 +50,6 @@ VOICES: dict[str, str] = {
     "tr": "tr-TR-AhmetNeural",
 }
 SEGMENT_GAP: float = 0.6  # silence left after every segment (seconds)
-
-Cue = tuple[float, float, str]  # (start_sec, end_sec, text), relative to file start
 
 SAMPLE_RATE = 48_000
 CHANNELS = 2
@@ -52,36 +67,12 @@ class TTSError(RuntimeError):
     """Raised when synthesis or audio processing fails."""
 
 
-class Synthesizer(Protocol):
-    async def __call__(self, text: str, voice: str, out_mp3: Path) -> list[Cue]: ...
-
-
 @dataclass(frozen=True)
 class Tracks:
     durations: dict[str, float]  # segment key -> seconds, shared by all languages
     audio: dict[str, Path]  # lang -> out_dir/audio_{lang}.m4a
     srt: dict[str, Path]  # lang -> out_dir/subs_{lang}.srt
     total: float  # sum(durations.values())
-
-
-# --- default synthesizer (edge-tts) ----------------------------------------
-
-
-async def edge_synthesize(text: str, voice: str, out_mp3: Path) -> list[Cue]:
-    """Synthesize ``text`` with edge-tts; cues come from sentence boundaries."""
-    import edge_tts
-
-    communicate = edge_tts.Communicate(text, voice, boundary="SentenceBoundary")
-    submaker = edge_tts.SubMaker()
-    with out_mp3.open("wb") as fh:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                fh.write(chunk.get("data", b""))
-            else:
-                submaker.feed(chunk)
-    return [
-        (c.start.total_seconds(), c.end.total_seconds(), c.content) for c in submaker.cues
-    ]
 
 
 # --- public entry point ------------------------------------------------------
@@ -93,14 +84,32 @@ def build_tracks(
     *,
     langs: Sequence[str] = LANGS,
     synth: Synthesizer | None = None,
+    voices: Mapping[str, VoiceConfig] | None = None,
 ) -> Tracks:
-    """Synthesize all segments for ``langs`` and write audio + SRT per language."""
+    """Synthesize all segments for ``langs`` and write audio + SRT per language.
+
+    Narrators come from ``voices`` (merged over ``voices.DEFAULT_VOICES``).
+    A custom ``synth`` replaces the engine: it is called with the configured
+    voice id, or with the legacy ``VOICES`` id when ``voices`` is not given.
+    """
     langs = list(dict.fromkeys(langs))
     if not langs:
         raise ValueError("langs must not be empty")
-    unknown = [lang for lang in langs if lang not in VOICES]
-    if unknown:
-        raise ValueError(f"unsupported language(s): {', '.join(unknown)}")
+    if synth is not None and voices is None:
+        unknown = [lang for lang in langs if lang not in VOICES]
+        if unknown:
+            raise ValueError(f"unsupported language(s): {', '.join(unknown)}")
+        plan = {lang: _Voice(VOICES[lang], "", synth) for lang in langs}
+    else:
+        configs = resolve_voices(voices, langs)
+        plan = {
+            lang: _Voice(
+                cfg.voice,
+                cfg.cache_id(),
+                synth if synth is not None else make_synthesizer(cfg, lang),
+            )
+            for lang, cfg in configs.items()
+        }
     for tool in ("ffmpeg", "ffprobe"):
         if shutil.which(tool) is None:
             raise TTSError(f"{tool} not found on PATH")
@@ -109,11 +118,10 @@ def build_tracks(
     work = out_dir / "tts"
     work.mkdir(parents=True, exist_ok=True)
     segments = episode.segments()
-    synthesizer: Synthesizer = synth if synth is not None else edge_synthesize
 
     # 1. synthesize (cached) every segment x language
     jobs = [(seg.key, lang, seg.text[lang]) for seg in segments for lang in langs]
-    results = asyncio.run(_synthesize_all(jobs, work, synthesizer))
+    results = asyncio.run(_synthesize_all(jobs, work, plan))
     clips: dict[tuple[str, str], tuple[Path, list[Cue]]] = {
         (key, lang): res for (key, lang, _), res in zip(jobs, results, strict=True)
     }
@@ -165,26 +173,53 @@ def build_tracks(
 # --- synthesis with cache + retry -------------------------------------------
 
 
-def cache_key(text: str, voice: str) -> str:
-    return hashlib.sha256(f"{_CACHE_VERSION}\0{voice}\0{text}".encode()).hexdigest()
+@dataclass(frozen=True)
+class _Voice:
+    voice: str  # id passed to the synthesizer
+    engine_id: str  # VoiceConfig.cache_id(); "" for a legacy custom synth
+    synth: Synthesizer
+
+
+def cache_key(text: str, voice: str, engine_id: str = "") -> str:
+    """Hash of everything that determines a clip: text, voice and engine settings.
+
+    ``engine_id`` is :meth:`VoiceConfig.cache_id` (engine, voice, speed, ...).
+    """
+    extra = f"\0{engine_id}" if engine_id else ""
+    return hashlib.sha256(f"{_CACHE_VERSION}\0{voice}\0{text}{extra}".encode()).hexdigest()
+
+
+def _cache_stem(text: str, voice: str, engine_id: str = "") -> str:
+    prefix = f"{engine_id.split('|', 1)[0]}-" if engine_id else ""
+    safe = re.sub(r"[^A-Za-z0-9_.-]", "_", voice)
+    return f"{prefix}{safe}-{cache_key(text, voice, engine_id)[:20]}"
 
 
 async def _synthesize_all(
-    jobs: list[tuple[str, str, str]], work: Path, synth: Synthesizer
+    jobs: list[tuple[str, str, str]], work: Path, plan: Mapping[str, _Voice]
 ) -> list[tuple[Path, list[Cue]]]:
     sem = asyncio.Semaphore(CONCURRENCY)
 
     async def one(key: str, lang: str, text: str) -> tuple[Path, list[Cue]]:
+        v = plan[lang]
         async with sem:
-            return await _synthesize_cached(text, VOICES[lang], work, f"{key}/{lang}", synth)
+            return await _synthesize_cached(
+                text, v.voice, work, f"{key}/{lang}", v.synth, engine_id=v.engine_id
+            )
 
     return list(await asyncio.gather(*(one(*job) for job in jobs)))
 
 
 async def _synthesize_cached(
-    text: str, voice: str, work: Path, label: str, synth: Synthesizer
+    text: str,
+    voice: str,
+    work: Path,
+    label: str,
+    synth: Synthesizer,
+    *,
+    engine_id: str = "",
 ) -> tuple[Path, list[Cue]]:
-    stem = f"{voice}-{cache_key(text, voice)[:20]}"
+    stem = _cache_stem(text, voice, engine_id)
     mp3 = work / f"{stem}.mp3"
     meta = work / f"{stem}.json"
     if mp3.is_file() and mp3.stat().st_size > 0 and meta.is_file():
@@ -218,7 +253,10 @@ async def _synthesize_cached(
 
     tmp.replace(mp3)
     meta.write_text(
-        json.dumps({"voice": voice, "text": text, "cues": cues}, ensure_ascii=False),
+        json.dumps(
+            {"voice": voice, "engine": engine_id, "text": text, "cues": cues},
+            ensure_ascii=False,
+        ),
         encoding="utf-8",
     )
     return mp3, list(cues)
@@ -378,3 +416,95 @@ def _encode_loudnorm(wav: Path, out: Path, n_samples: int) -> None:
          "-c:a", "aac", "-b:a", AAC_BITRATE, "-movflags", "+faststart", str(tmp)]
     )
     tmp.replace(out)
+
+
+# --- memory cap + standalone runner ------------------------------------------------
+
+MEMORY_MAX = "3500M"  # cgroup cap for chatterbox (weights are mmap-ed, ~3.2 GB)
+MEMORY_SWAP_MAX = "500M"
+_MEMCAP_ENV = "OMNIFACTS_MEMCAP"
+
+
+def cgroup_memory_max() -> int | None:
+    """Memory limit (bytes) of this process's cgroup v2, or None if unlimited."""
+    try:
+        line = next(
+            ln for ln in Path("/proc/self/cgroup").read_text().splitlines()
+            if ln.startswith("0::")
+        )
+        value = (Path("/sys/fs/cgroup") / line[3:].lstrip("/") / "memory.max").read_text()
+    except (OSError, StopIteration):
+        return None
+    value = value.strip()
+    return None if value == "max" else int(value)
+
+
+def memory_capped_argv(
+    argv: Sequence[str], memory_max: str = MEMORY_MAX, swap_max: str = MEMORY_SWAP_MAX
+) -> list[str]:
+    """``argv`` wrapped in a transient systemd user scope with a memory cap.
+
+    The kernel then kills only this process (not the desktop) if chatterbox
+    outgrows ``memory_max``; no root needed.
+    """
+    return [
+        "systemd-run", "--user", "--scope", "--quiet", "--collect",
+        "-p", f"MemoryMax={memory_max}", "-p", f"MemorySwapMax={swap_max}",
+        "--", *argv,
+    ]
+
+
+def reexec_with_memory_cap(
+    argv: Sequence[str], memory_max: str = MEMORY_MAX, swap_max: str = MEMORY_SWAP_MAX
+) -> None:
+    """Re-run ``argv`` (a full command line) under :func:`memory_capped_argv`.
+
+    Does nothing if this process already runs capped (re-exec marker or a
+    cgroup ``memory.max``) or ``systemd-run`` is missing (then it only warns).
+    Otherwise it never returns: the process image is replaced.
+    """
+    if os.environ.get(_MEMCAP_ENV) or cgroup_memory_max() is not None:
+        return
+    if shutil.which("systemd-run") is None:
+        print("warning: systemd-run not found, running without a memory cap", file=sys.stderr)
+        return
+    os.environ[_MEMCAP_ENV] = memory_max
+    cmd = memory_capped_argv(argv, memory_max, swap_max)
+    os.execvp(cmd[0], cmd)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """``python -m omnifacts.tts EPISODE_DIR OUT_DIR``: narration only.
+
+    Runs itself in a memory-capped systemd scope unless ``--no-mem-cap``.
+    """
+    import argparse
+    import logging
+    import time
+
+    from omnifacts.episode import load_episode
+
+    parser = argparse.ArgumentParser(prog="python -m omnifacts.tts")
+    parser.add_argument("episode_dir", type=Path)
+    parser.add_argument("out_dir", type=Path)
+    parser.add_argument("--langs", default="en", help="comma-separated (default: en)")
+    parser.add_argument("--mem", default=MEMORY_MAX, help=f"memory cap (default {MEMORY_MAX})")
+    parser.add_argument("--no-mem-cap", action="store_true")
+    args = parser.parse_args(argv)
+    if not args.no_mem_cap:
+        reexec_with_memory_cap(
+            [sys.executable, "-m", "omnifacts.tts", *(sys.argv[1:] if argv is None else argv)],
+            args.mem,
+        )
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    t0 = time.monotonic()
+    langs = [x.strip() for x in args.langs.split(",") if x.strip()]
+    tracks = build_tracks(load_episode(args.episode_dir), args.out_dir, langs=langs)
+    print(f"{tracks.total:.1f} s of narration in {time.monotonic() - t0:.0f} s")
+    for lang, path in tracks.audio.items():
+        print(f"{lang}: {path}  {tracks.srt[lang]}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

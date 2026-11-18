@@ -80,6 +80,7 @@
       "OmniFacts"
     ]
   },
+  "intro_image": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001016",
   "intro": {
     "en": "Welcome to OmniFacts, where we share fascinating facts you didn't know! The ocean is the biggest and most mysterious place on our planet. Today, we're counting down ten mind-blowing ocean facts. Let's dive in!",
     "es": "¡Bienvenidos a OmniFacts, donde compartimos datos fascinantes que no conocías! El océano es el lugar más grande y misterioso de nuestro planeta. Hoy te presentamos diez datos sobre el océano que te van a volar la cabeza. ¡Vamos a sumergirnos!",
@@ -101,7 +102,8 @@
         "es": "Alrededor del 97 por ciento de toda el agua de la Tierra está en el océano. Todos los ríos, lagos, glaciares y nubes juntos apenas suman el pequeño tres por ciento restante. Además, el océano cubre más del 70 por ciento de la superficie del planeta. Por eso, desde el espacio, la Tierra parece una gran canica azul.",
         "pt": "Cerca de 97 por cento de toda a água da Terra está no oceano. Todos os rios, lagos, geleiras e nuvens juntos somam apenas os pequenos três por cento restantes. O oceano também cobre mais de 70 por cento da superfície do planeta. Por isso, vista do espaço, a Terra parece uma grande bola de gude azul.",
         "tr": "Dünyadaki tüm suyun yaklaşık yüzde 97'si okyanuslarda bulunuyor. Bütün nehirler, göller, buzullar ve bulutlar bir araya gelse bile geriye kalan küçücük yüzde üçü oluşturuyor. Okyanuslar ayrıca gezegenimizin yüzeyinin yüzde 70'inden fazlasını kaplıyor. Bu yüzden Dünya, uzaydan bakıldığında kocaman mavi bir bilye gibi görünüyor."
-      }
+      },
+      "image": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002131"
     },
     {
       "rank": 9,
@@ -117,7 +119,8 @@
         "es": "La luz del sol apenas penetra en las profundidades. Casi nunca hay luz significativa más allá de los 200 metros, e incluso en condiciones perfectas, solo se detecta hasta unos 1000 metros. Más abajo comienza la zona de medianoche, un mundo de oscuridad total donde muchas criaturas producen su propia luz.",
         "pt": "A luz do sol mal consegue chegar às profundezas. Quase nunca há luz significativa além dos 200 metros e, mesmo em condições perfeitas, ela só é detectada até cerca de 1.000 metros. Mais abaixo fica a zona da meia-noite, um mundo de escuridão total onde muitas criaturas produzem a própria luz.",
         "tr": "Güneş ışığı derinlere neredeyse hiç ulaşamaz. 200 metrenin ötesinde kayda değer bir ışık nadiren bulunur; en uygun koşullarda bile ışık ancak 1000 metre civarına kadar algılanabilir. Bunun altında gece yarısı bölgesi başlar: zifiri karanlık bir dünya. Oradaki pek çok canlı, kendi ışığını kendisi üretir."
-      }
+      },
+      "image": "https://commons.wikimedia.org/wiki/File:Oreosomatidae.jpg"
     },
     {
       "rank": 8,
@@ -133,7 +136,8 @@
         "es": "En el fondo del mar, las fuentes hidrotermales expulsan agua calentada por el magma a más de 370 grados Celsius. Eso es más caliente que el horno de tu cocina, ¡y aun así el agua no hierve! ¿Por qué? La enorme presión que hay a esas profundidades la mantiene en estado líquido.",
         "pt": "No fundo do mar, as fontes hidrotermais lançam água aquecida pelo magma a mais de 370 graus Celsius. Isso é mais quente que o forno da sua cozinha, mas mesmo assim a água não ferve! Por quê? A pressão esmagadora nessas profundezas a mantém em estado líquido.",
         "tr": "Okyanus tabanındaki hidrotermal bacalar, magmayla ısınan deniz suyunu 370 santigrat dereceyi aşan sıcaklıklarda dışarı püskürtür. Bu, mutfağınızdaki fırından bile daha sıcaktır; ama su yine de kaynamaz! Neden mi? O derinliklerdeki muazzam basınç, suyun sıvı halde kalmasını sağlar."
-      }
+      },
+      "image": "https://commons.wikimedia.org/wiki/File:Chimney-hires.jpg"
     },
     {
       "rank": 7,
@@ -149,7 +153,8 @@
         "es": "Cuando piensas en un volcán, seguramente imaginas una montaña humeante en tierra firme. Pero la mayor cantidad de volcanes de la Tierra se encuentra en el fondo del océano. Muchos están en los límites entre las placas tectónicas y entran en erupción en las profundidades, lejos de la vista humana.",
         "pt": "Quando você pensa em um vulcão, provavelmente imagina uma montanha soltando fumaça em terra firme. Mas a maior parte dos vulcões da Terra fica no fundo do oceano. Muitos deles estão nas bordas das placas tectônicas e entram em erupção nas profundezas, longe dos olhos humanos.",
         "tr": "Volkan deyince aklınıza muhtemelen karada duman tüten bir dağ gelir. Oysa Dünya'daki volkanların en büyük kısmı okyanus tabanında bulunur. Bunların birçoğu tektonik levhaların sınırlarında yer alır ve insan gözünden uzakta, derin sularda patlar."
-      }
+      },
+      "image": "https://commons.wikimedia.org/wiki/File:Hot_magma_blows_up_from_West_Mata.jpg"
     },
     {
       "rank": 6,
@@ -165,7 +170,8 @@
         "es": "La ballena azul no es solo el animal más grande que existe hoy. Es el animal más grande que se sabe que ha vivido en nuestro planeta, más grande que cualquier dinosaurio. Puede medir hasta unos 33 metros de largo y pesar hasta 150 toneladas. ¡Y este gigante se alimenta casi solo de diminuto kril!",
         "pt": "A baleia-azul não é apenas o maior animal vivo hoje. Ela é o maior animal de que se tem notícia em toda a história do nosso planeta, maior que qualquer dinossauro. Pode chegar a cerca de 33 metros de comprimento e pesar até 150 toneladas. E esse gigante se alimenta quase só de minúsculo krill!",
         "tr": "Mavi balina yalnızca bugün yaşayan en büyük hayvan değil; gezegenimizde yaşadığı bilinen en büyük hayvan. Hiçbir dinozor bu kadar büyük değildi. Mavi balinalar yaklaşık 33 metre uzunluğa ve 150 tona kadar ağırlığa ulaşabilir. Üstelik bu dev, neredeyse yalnızca kril denen minicik canlılarla beslenir!"
-      }
+      },
+      "image": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
     },
     {
       "rank": 5,
@@ -181,7 +187,8 @@
         "es": "En las aguas heladas del Ártico y del Atlántico Norte vive el tiburón de Groenlandia. Los científicos estiman que vive al menos 250 años, ¡y quizás más de 500! Se calculó que una hembra grande tenía entre 272 y 512 años. Es decir, algunos de estos tiburones nacieron antes de que la mayoría de los países de América fueran independientes.",
         "pt": "Nas águas geladas do Ártico e do Atlântico Norte vive o tubarão-da-groenlândia. Os cientistas estimam que ele vive pelo menos 250 anos, e talvez mais de 500! Uma grande fêmea teve a idade estimada entre 272 e 512 anos. Ou seja, alguns desses tubarões nasceram antes mesmo da independência do Brasil.",
         "tr": "Arktik'in ve Kuzey Atlantik'in buz gibi sularında Grönland köpek balığı yaşar. Bilim insanları bu canlının en az 250 yıl, belki de 500 yıldan fazla yaşadığını tahmin ediyor! İncelenen büyük bir dişinin 272 ile 512 yaş arasında olduğu hesaplandı. Yani bu köpek balıklarından bazıları, Amerika Birleşik Devletleri kurulmadan önce doğmuş."
-      }
+      },
+      "image": "https://commons.wikimedia.org/wiki/File:Expl9984_(14318817140).jpg"
     },
     {
       "rank": 4,
@@ -197,7 +204,8 @@
         "es": "La cascada más grande de la Tierra está oculta bajo el océano, en el estrecho de Dinamarca, entre Islandia y Groenlandia. Allí, el agua helada y densa se hunde bajo el agua más cálida y cae por un enorme desnivel del fondo marino, desde unos 600 metros hasta cerca de 3000 metros de profundidad. ¡Mueve unos tres millones y medio de metros cúbicos de agua por segundo!",
         "pt": "A maior cachoeira da Terra está escondida sob o oceano, no Estreito da Dinamarca, entre a Islândia e a Groenlândia. Ali, a água gelada e densa afunda sob a água mais quente e despenca por um enorme desnível no fundo do mar, de cerca de 600 metros até perto de 3.000 metros de profundidade. Ela movimenta cerca de três milhões e meio de metros cúbicos de água por segundo!",
         "tr": "Dünyanın en büyük şelalesi, İzlanda ile Grönland arasındaki Danimarka Boğazı'nın altında, okyanusun derinliklerinde gizlidir. Orada buz gibi soğuk ve yoğun su, daha ılık suyun altına çöker ve deniz tabanındaki devasa bir yardan yaklaşık 600 metreden 3000 metre derinliğe dökülür. Saniyede tahminen üç buçuk milyon metreküp su taşır!"
-      }
+      },
+      "image": "https://commons.wikimedia.org/wiki/File:Sea_Ice_in_Denmark_Strait_2.jpeg"
     },
     {
       "rank": 3,
@@ -213,7 +221,8 @@
         "es": "La cordillera más larga de la Tierra no son los Andes ni el Himalaya. Es la dorsal oceánica, que se extiende unos 65 mil kilómetros alrededor del planeta, como las costuras de una pelota de béisbol. Y cerca del 90 por ciento de ella está oculta bajo el océano.",
         "pt": "A cordilheira mais longa da Terra não são os Andes nem o Himalaia. É a dorsal meso-oceânica, que se estende por cerca de 65 mil quilômetros ao redor do planeta, como as costuras de uma bola de beisebol. E cerca de 90 por cento dela está escondida sob o oceano.",
         "tr": "Dünyanın en uzun sıradağı ne And Dağları ne de Himalayalardır. Bu unvan okyanus ortası sırtına aittir. Bir beyzbol topunun dikişleri gibi gezegeni saran bu sıradağ, yaklaşık 65 bin kilometre uzunluğundadır. Üstelik yaklaşık yüzde 90'ı okyanusun altında gizlidir."
-      }
+      },
+      "image": "https://commons.wikimedia.org/wiki/File:Earth_surface_NGDC_2000.jpg"
     },
     {
       "rank": 2,
@@ -229,7 +238,8 @@
         "es": "La parte más profunda del océano es el abismo Challenger, en el extremo sur de la fosa de las Marianas, en el Pacífico occidental. Tiene casi 11 kilómetros de profundidad. Si colocaras el monte Everest, la montaña más alta del mundo, en el fondo, ¡su cima quedaría a más de dos kilómetros bajo el agua!",
         "pt": "O ponto mais profundo do oceano é a Depressão Challenger, no extremo sul da Fossa das Marianas, no Pacífico Ocidental. Ela tem quase 11 quilômetros de profundidade. Se você colocasse o Monte Everest, a montanha mais alta do mundo, lá no fundo, o topo dele ainda ficaria a mais de dois quilômetros debaixo d'água!",
         "tr": "Okyanusun en derin noktası, Batı Pasifik'teki Mariana Çukuru'nun güney ucunda yer alan Challenger Derinliği'dir. Derinliği yaklaşık 11 kilometreyi bulur. Dünyanın en yüksek dağı Everest'i oraya yerleştirseniz, zirvesi yine de suyun iki kilometreden fazla altında kalırdı!"
-      }
+      },
+      "image": "https://images.nasa.gov/details/iss069e003192"
     },
     {
       "rank": 1,
@@ -245,7 +255,8 @@
         "es": "Las selvas tropicales se llevan mucha fama, pero los científicos estiman que cerca de la mitad del oxígeno producido en la Tierra viene del océano. La mayor parte la generan diminutos organismos del plancton. Una sola bacteria microscópica, Prochlorococcus, produce hasta el 20 por ciento del oxígeno de toda la biosfera. ¡Así que agradécele al océano una de cada dos respiraciones!",
         "pt": "As florestas tropicais levam a fama, mas os cientistas estimam que cerca de metade do oxigênio produzido na Terra vem do oceano. A maior parte é gerada por minúsculos organismos do plâncton. Uma única bactéria microscópica, a Prochlorococcus, produz até 20 por cento do oxigênio de toda a biosfera. Então, agradeça ao oceano por uma em cada duas respirações!",
         "tr": "Yağmur ormanları çok övülür, ama bilim insanları Dünya'da üretilen oksijenin yaklaşık yarısının okyanustan geldiğini tahmin ediyor. Bunun büyük kısmını suda sürüklenen minicik planktonlar üretir. Prochlorococcus adlı tek bir mikroskobik bakteri bile tüm biyosferdeki oksijenin yüzde 20'sine kadarını üretir. Yani aldığınız her iki nefesten biri için okyanusa teşekkür edebilirsiniz!"
-      }
+      },
+      "image": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001018"
     }
   ],
   "outro": {

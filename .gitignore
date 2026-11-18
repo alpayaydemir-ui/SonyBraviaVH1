@@ -6,3 +6,5 @@ __pycache__/
 .mypy_cache/
 .pytest_cache/
 episodes/*/build/
+assets/voice/
+samples/

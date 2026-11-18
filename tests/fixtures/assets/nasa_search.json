@@ -1,0 +1,163 @@
+{
+ "collection": {
+  "version": "1.1",
+  "items": [
+   {
+    "href": "https://images-assets.nasa.gov/image/copy1/collection.json",
+    "data": [
+     {
+      "nasa_id": "copy1",
+      "title": "Whale shark photo",
+      "description": "A whale shark near the reef. \u00a9 2019 Jane Diver",
+      "media_type": "image",
+      "center": "GSFC"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/copy1/copy1~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 1920,
+      "height": 1080
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/court1/collection.json",
+    "data": [
+     {
+      "nasa_id": "court1",
+      "title": "Whale breaching",
+      "description": "Humpback whale breaching, image courtesy of Ocean Photos Inc.",
+      "media_type": "image",
+      "center": "GSFC"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/court1/court1~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 1920,
+      "height": 1080
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/esa1/collection.json",
+    "data": [
+     {
+      "nasa_id": "esa1",
+      "title": "Whale nebula",
+      "description": "The Whale galaxy. Credit: JAXA",
+      "media_type": "image",
+      "center": "GSFC"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/esa1/esa1~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 1920,
+      "height": 1080
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/whoi1/collection.json",
+    "data": [
+     {
+      "nasa_id": "whoi1",
+      "title": "Whale vent survey",
+      "description": "Vent survey near whale fall.",
+      "media_type": "image",
+      "center": "GSFC",
+      "secondary_creator": "NOAA/C. German (WHOI)"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/whoi1/whoi1~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 1920,
+      "height": 1080
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/small1/collection.json",
+    "data": [
+     {
+      "nasa_id": "small1",
+      "title": "Whale from orbit",
+      "description": "Whale-shaped island seen from orbit.",
+      "media_type": "image",
+      "center": "GSFC"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/small1/small1~small.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 640,
+      "height": 360
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/tall1/collection.json",
+    "data": [
+     {
+      "nasa_id": "tall1",
+      "title": "Whale tail",
+      "description": "Tall whale photo.",
+      "media_type": "image",
+      "center": "GSFC"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/tall1/tall1~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 1440,
+      "height": 2560
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/image/ok1/collection.json",
+    "data": [
+     {
+      "nasa_id": "ok1",
+      "title": "Blue whale seen from the ISS",
+      "description": "Blue whale near the surface. <b>Follow us on <a href=\"http://twitter.com/x\">Twitter</a></b> Credit: NASA/JSC",
+      "media_type": "image",
+      "center": "GSFC",
+      "photographer": "Jane Astronaut"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/ok1/ok1~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 3000,
+      "height": 2000
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/ok1/ok1~large.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "width": 1920,
+      "height": 1280
+     }
+    ]
+   }
+  ]
+ }
+}

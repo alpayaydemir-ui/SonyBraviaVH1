@@ -1,1 +1,13 @@
 .DS_Store
+.venv/
+out/
+__pycache__/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+episodes/*/build/
+assets/voice/
+samples/
+# OAuth secrets (kept in ~/.config/omnifacts, never in the repo)
+client_secret*.json
+token*.json

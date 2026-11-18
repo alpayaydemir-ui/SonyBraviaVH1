@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnifacts"
+version = "0.1.0"
+description = "Pipeline for the OmniFacts YouTube channel: Top-10 fact videos with EN/ES/PT/TR voice-over"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "edge-tts>=7",
+    "Pillow>=10",
+    "kokoro>=0.9.4",  # Apache-2.0; pulls torch (CPU wheel: --extra-index-url https://download.pytorch.org/whl/cpu)
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "mypy"]
+clone = ["chatterbox-tts"]  # MIT, ~0.5B params, zero-shot voice cloning (heavy)
+upload = [  # python -m omnifacts upload (YouTube Data API v3)
+    "google-api-python-client>=2",
+    "google-auth-oauthlib>=1",
+    "google-auth-httplib2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]  # the Google API client libraries ship no type information
+module = ["googleapiclient.*", "google_auth_oauthlib.*", "google.auth.*", "google.oauth2.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "network: needs internet",
+    "slow: loads real TTS models (downloads, minutes on CPU)",
+]
+addopts = "-m 'not network and not slow'"

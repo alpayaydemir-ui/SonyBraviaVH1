@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -31,12 +32,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+ROOT_ENV = "OMNIFACTS_ROOT"  # checkout to build images from (overrides the search)
 APP_NAME = "omnifacts"
 VOLUME_NAME = "omnifacts-data"
 DEFAULT_CHANNEL = "omnifacts"
 DEFAULT_MAX_USD = 5.0
-LOCAL_REFERENCE = PROJECT_ROOT / "assets" / "voice" / "narrator_ref.wav"
+REFERENCE_REL = Path("assets") / "voice" / "narrator_ref.wav"  # relative to the project root
 
 # --- volume layout (paths inside the volume; mounted at DATA_MOUNT) ----------------
 DATA_MOUNT = "/data"
@@ -48,8 +49,8 @@ BUILD_FAILED = "build_failed.json"  # same format, status "failed"
 WORK_DIR = "build"  # intermediates (TTS sentence cache, layers); not fetched by default
 
 # --- image layout ------------------------------------------------------------------
-REMOTE_ROOT = "/app"  # PROJECT_ROOT inside the containers (voices/styles use parents[2])
-# local directory (relative to PROJECT_ROOT) -> remote directory; nothing else is added
+REMOTE_ROOT = "/app"  # project root inside the containers (voices/styles use parents[2])
+# local directory (relative to the project root) -> remote directory; nothing else is added
 IMAGE_DIRS: tuple[tuple[str, str], ...] = (
     ("src/omnifacts", f"{REMOTE_ROOT}/src/omnifacts"),
     ("assets/fonts", f"{REMOTE_ROOT}/assets/fonts"),
@@ -102,6 +103,50 @@ RENDER_RTF = 1.5  # CPU seconds per second of video (4 cores)
 RENDER_FIXED_S = 90.0  # image search/download, thumbnail, metadata
 
 _SAFE_NAME = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
+
+
+# --- project root --------------------------------------------------------------------
+
+
+class ProjectRootError(RuntimeError):
+    """The omnifacts checkout (pyproject.toml + assets/ + src/omnifacts/) was not found."""
+
+
+def is_project_root(path: Path) -> bool:
+    return ((path / "pyproject.toml").is_file() and (path / "assets").is_dir()
+            and (path / "src" / "omnifacts").is_dir())
+
+
+def find_project_root(
+    *, env: Mapping[str, str] | None = None, cwd: Path | None = None, here: Path | None = None,
+) -> Path:
+    """The checkout whose files go into the Modal image and whose reference voice
+    ``setup`` uploads.
+
+    Order: ``$OMNIFACTS_ROOT`` (must be a checkout), then the working directory and
+    its parents, then the source tree of this module (editable installs).  With a
+    regular ``pip install .`` the module lives in site-packages, which has no
+    ``assets/``, so the search from the working directory is what finds the repo.
+    """
+    env = os.environ if env is None else env
+    explicit = env.get(ROOT_ENV, "").strip()
+    if explicit:
+        root = Path(explicit).expanduser().resolve()
+        if not is_project_root(root):
+            raise ProjectRootError(
+                f"{ROOT_ENV}={explicit} is not an omnifacts checkout "
+                "(needs pyproject.toml, assets/ and src/omnifacts/)")
+        return root
+    start = (Path.cwd() if cwd is None else cwd).resolve()
+    for candidate in (start, *start.parents):
+        if is_project_root(candidate):
+            return candidate
+    fallback = (Path(__file__) if here is None else here).resolve().parents[2]
+    if is_project_root(fallback):
+        return fallback
+    raise ProjectRootError(
+        f"omnifacts checkout not found from {start} or {fallback}: run from the repository "
+        f"root or set {ROOT_ENV}=/path/to/checkout")
 
 
 # --- estimates ---------------------------------------------------------------------
@@ -239,11 +284,22 @@ def image_ignore(path: Path) -> bool:
     return path.suffix.lower() in _IMAGE_SKIP_SUFFIXES or path.name.startswith(".")
 
 
-def image_files(root: Path = PROJECT_ROOT) -> list[tuple[Path, str]]:
-    """(local file, remote path) for every file the image gets from the project."""
-    out: list[tuple[Path, str]] = []
+def image_dirs(root: Path | None = None) -> list[tuple[Path, str]]:
+    """(local directory, remote directory) the image adds (filtered by :func:`image_ignore`)."""
+    root = find_project_root() if root is None else root
+    out = []
     for local_dir, remote_dir in IMAGE_DIRS:
         base = root / local_dir
+        if not base.is_dir():
+            raise ProjectRootError(f"{base} is missing (project root {root})")
+        out.append((base, remote_dir))
+    return out
+
+
+def image_files(root: Path | None = None) -> list[tuple[Path, str]]:
+    """(local file, remote path) for every file the image gets from the project."""
+    out: list[tuple[Path, str]] = []
+    for base, remote_dir in image_dirs(root):
         for path in sorted(base.rglob("*")):
             rel = path.relative_to(base)
             if path.is_file() and not image_ignore(rel):
@@ -472,7 +528,7 @@ def print_results(jobs: Sequence[Job], results: Mapping[str, Mapping[str, Any]])
 
 
 def cmd_setup(args: argparse.Namespace, backend_factory: Callable[[], Backend]) -> int:
-    ref = Path(args.ref)
+    ref = Path(args.ref) if args.ref is not None else find_project_root() / REFERENCE_REL
     if not ref.is_file():
         print(f"error: reference voice not found: {ref}", file=sys.stderr)
         return 2
@@ -535,7 +591,7 @@ def make_parser() -> argparse.ArgumentParser:
         prog="omnifacts cloud", description="build episodes on Modal (docs/CLOUD.md)")
     sub = parser.add_subparsers(dest="command", required=True)
     s = sub.add_parser("setup", help="upload the reference voice to the Modal volume")
-    s.add_argument("--ref", type=Path, default=LOCAL_REFERENCE, help=argparse.SUPPRESS)
+    s.add_argument("--ref", type=Path, default=None, help=argparse.SUPPRESS)
     b = sub.add_parser("build", help="build a batch of episodes in parallel")
     b.add_argument("episode_dirs", nargs="+", type=Path, metavar="EP_DIR")
     b.add_argument("--style", default="auto", help="visual style or auto (default: auto)")
@@ -572,7 +628,7 @@ def main(argv: Sequence[str] | None = None, *, backend: Backend | None = None) -
 
     try:
         return _COMMANDS[args.command](args, factory)
-    except ValueError as exc:
+    except (ValueError, ProjectRootError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

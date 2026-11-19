@@ -185,8 +185,8 @@ Kurulum:
    yalnızca bir örnek:
 
 ```yaml
-- run: pip install 'modal>=1.0' && pip install --no-deps -e .  # yerel taraf: stdlib + modal
-- run: python -m omnifacts.cloud build episodes/ep010 episodes/ep011 --max-usd 5
+- run: pip install ".[upload,cloud]"   # Python 3.13: kokoro/torch atlanır
+- run: python -m omnifacts cloud build episodes/ep010 episodes/ep011 --max-usd 5  # repo kökünden
   env:
     MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
     MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -195,6 +195,25 @@ Kurulum:
 Yerel tarafın Chatterbox/torch kurmasına gerek yoktur. `build` yalnızca `episode.json`
 dosyasını doğrular ve Modal'ı çağırır. Referans ses Actions'a hiç gelmez, volume'da durur.
 Token'ları asla `echo` ile yazdırma ve log'a düşürme.
+
+### Proje kökü
+
+İmaja eklenecek dosyalar (`src/omnifacts/`, `assets/fonts/`) ve `setup`'ın yüklediği
+`assets/voice/narrator_ref.wav` proje kökünden alınır. Kök şu sırayla aranır:
+
+1. `OMNIFACTS_ROOT` ortam değişkeni (bir checkout olmalı: `pyproject.toml`, `assets/`,
+   `src/omnifacts/`),
+2. çalışma dizini ve üst dizinleri,
+3. modülün kendi kaynak ağacı (editable kurulum).
+
+Normal `pip install .` ile paket site-packages'a kurulur ve yanında `assets/` olmaz. Bu
+yüzden CI'da komutlar repo kökünden çalıştırılmalı ya da `OMNIFACTS_ROOT` verilmeli.
+Kök bulunamazsa komut açık bir hata ve çıkış kodu 2 ile durur. `assets/voice/` hangi
+kök bulunursa bulunsun imaja asla eklenmez.
+
+Modal imajı Python 3.12'dir. pyproject'teki `kokoro>=0.9.4; python_version < '3.13'`
+koşulu orada doğru çıkar, yani kokoro imaja kurulur. CI'daki 3.13 kurulumu kokoro'yu
+(ve torch'u) atlar, bu yerel taraf için gerekmez.
 
 ## Bilinen sınırlar
 

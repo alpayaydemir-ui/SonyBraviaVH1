@@ -110,7 +110,7 @@ def test_parse_build_options() -> None:
 
 def test_parse_other_commands() -> None:
     p = cloud.make_parser()
-    assert p.parse_args(["setup"]).ref == cloud.LOCAL_REFERENCE
+    assert p.parse_args(["setup"]).ref is None  # -> <project root>/assets/voice/narrator_ref.wav
     assert p.parse_args(["status"]).channel == "omnifacts"
     f = p.parse_args(["fetch", "ep002", "--out", "dl"])
     assert (f.episode, f.out, f.all) == ("ep002", Path("dl"), False)
@@ -284,7 +284,8 @@ class _FakeImage:
         return lambda *a, **k: self._chain(name, *a, **k)
 
 
-def _load_modal_app(monkeypatch: pytest.MonkeyPatch) -> tuple[types.ModuleType, list[Any]]:
+def _load_modal_app(monkeypatch: pytest.MonkeyPatch, *,
+                    is_local: bool = True) -> tuple[types.ModuleType, list[Any]]:
     """Import omnifacts.modal_app against a fake ``modal`` (no SDK, no network)."""
     images: list[_FakeImage] = []
     functions: list[dict[str, Any]] = []
@@ -312,6 +313,7 @@ def _load_modal_app(monkeypatch: pytest.MonkeyPatch) -> tuple[types.ModuleType, 
         def from_name(name: str, **kwargs: Any) -> Any:
             return types.SimpleNamespace(name=name)
 
+    fake.is_local = lambda: is_local  # type: ignore[attr-defined]
     fake.Image = Image  # type: ignore[attr-defined]
     fake.App = App  # type: ignore[attr-defined]
     fake.Volume = Volume  # type: ignore[attr-defined]
@@ -357,6 +359,24 @@ def test_modal_app_deps_match_pyproject(monkeypatch: pytest.MonkeyPatch) -> None
     assert names(mod.BASE_DEPS) == names(project["project"]["dependencies"])
     assert names(mod.CLONE_DEPS) == names(project["project"]["optional-dependencies"]["clone"])
     assert names(project["project"]["optional-dependencies"]["cloud"]) == {"modal"}
+
+
+def test_image_python_installs_every_pyproject_dependency(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """pyproject skips kokoro on Python >= 3.13 (CI); the 3.12 image must still get it."""
+    from packaging.requirements import Requirement
+
+    mod, _ = _load_modal_app(monkeypatch)
+    image_env = {"python_version": mod.PYTHON_VERSION, "python_full_version":
+                 f"{mod.PYTHON_VERSION}.0", "sys_platform": "linux",
+                 "platform_system": "Linux", "implementation_name": "cpython"}
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    wanted = {Requirement(r).name.lower() for r in project["project"]["dependencies"]
+              if Requirement(r).marker is None
+              or Requirement(r).marker.evaluate(image_env)}  # type: ignore[union-attr]
+    assert "kokoro" in wanted
+    assert wanted == {Requirement(r).name.lower() for r in mod.BASE_DEPS}
+    assert all(Requirement(r).marker is None for r in (*mod.BASE_DEPS, *mod.CLONE_DEPS))
 
 
 def test_keep_on_volume(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -465,3 +485,121 @@ def test_fetch_without_builds(missing_backend: cloud.ModalBackend, tmp_path: Pat
 def test_status_empty_volume_fake(capsys: pytest.CaptureFixture[str]) -> None:
     assert cloud.main(["status"], backend=FakeBackend()) == 0
     assert "Henüz build yok." in capsys.readouterr().out
+
+
+# --- project root discovery (non-editable installs: CI) ------------------------------
+
+
+def _make_checkout(path: Path, *, voice: bool = True) -> Path:
+    for rel in ("src/omnifacts/cli.py", "assets/fonts/orbitron/Orbitron.ttf"):
+        (path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (path / rel).write_bytes(b"x")
+    (path / "pyproject.toml").write_text("[project]\nname = 'omnifacts'\n", encoding="utf-8")
+    if voice:
+        (path / "assets/voice").mkdir(parents=True, exist_ok=True)
+        (path / "assets/voice/narrator_ref.wav").write_bytes(b"RIFF")
+    return path
+
+
+def _site_packages_file(tmp_path: Path) -> Path:
+    """Where cloud.py lives after ``pip install .``: no assets/ next to it."""
+    f = tmp_path / "venv/lib/python3.13/site-packages/omnifacts/cloud.py"
+    f.parent.mkdir(parents=True)
+    f.write_text("", encoding="utf-8")
+    return f
+
+
+def test_root_from_env(tmp_path: Path) -> None:
+    repo = _make_checkout(tmp_path / "repo")
+    root = cloud.find_project_root(env={cloud.ROOT_ENV: str(repo)}, cwd=tmp_path,
+                                   here=_site_packages_file(tmp_path))
+    assert root == repo.resolve()
+
+
+def test_root_env_must_be_a_checkout(tmp_path: Path) -> None:
+    _make_checkout(tmp_path / "repo")
+    with pytest.raises(cloud.ProjectRootError, match=cloud.ROOT_ENV):
+        cloud.find_project_root(env={cloud.ROOT_ENV: str(tmp_path)},
+                                cwd=tmp_path / "repo")
+
+
+def test_root_from_cwd_and_parents(tmp_path: Path) -> None:
+    repo = _make_checkout(tmp_path / "repo")
+    here = _site_packages_file(tmp_path)
+    assert cloud.find_project_root(env={}, cwd=repo, here=here) == repo.resolve()
+    sub = repo / "episodes" / "ep003"
+    sub.mkdir(parents=True)
+    assert cloud.find_project_root(env={}, cwd=sub, here=here) == repo.resolve()
+
+
+def test_root_falls_back_to_source_tree(tmp_path: Path) -> None:
+    repo = _make_checkout(tmp_path / "repo")
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    here = repo / "src" / "omnifacts" / "cloud.py"
+    assert cloud.find_project_root(env={}, cwd=elsewhere, here=here) == repo.resolve()
+
+
+def test_root_not_found_is_clear(tmp_path: Path) -> None:
+    with pytest.raises(cloud.ProjectRootError, match="repository root"):
+        cloud.find_project_root(env={}, cwd=tmp_path, here=_site_packages_file(tmp_path))
+
+
+def test_image_dirs_from_cwd_root_skip_voice(tmp_path: Path,
+                                             monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = _make_checkout(tmp_path / "repo")
+    monkeypatch.delenv(cloud.ROOT_ENV, raising=False)
+    monkeypatch.chdir(repo)
+    dirs = cloud.image_dirs()
+    assert [d.relative_to(repo.resolve()).as_posix() for d, _ in dirs] == \
+        ["src/omnifacts", "assets/fonts"]
+    remote = [r for _, r in cloud.image_files()]
+    assert remote == ["/app/src/omnifacts/cli.py", "/app/assets/fonts/orbitron/Orbitron.ttf"]
+    assert all("voice" not in r for r in remote)
+
+
+def test_image_dirs_missing_fonts(tmp_path: Path) -> None:
+    repo = _make_checkout(tmp_path / "repo")
+    (repo / "assets/fonts/orbitron/Orbitron.ttf").unlink()
+    (repo / "assets/fonts/orbitron").rmdir()
+    (repo / "assets/fonts").rmdir()
+    with pytest.raises(cloud.ProjectRootError, match="fonts"):
+        cloud.image_dirs(repo)
+
+
+def test_modal_app_uses_cwd_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = _make_checkout(tmp_path / "repo")
+    monkeypatch.delenv(cloud.ROOT_ENV, raising=False)
+    monkeypatch.chdir(repo)
+    mod, _ = _load_modal_app(monkeypatch)
+    added = [Path(args[0]) for name, (args, _) in mod.cpu_image.ops if name == "add_local_dir"]
+    assert added == [repo.resolve() / "src/omnifacts", repo.resolve() / "assets/fonts"]
+
+
+def test_modal_app_in_container_adds_nothing(monkeypatch: pytest.MonkeyPatch,
+                                             tmp_path: Path) -> None:
+    monkeypatch.chdir(tmp_path)  # no checkout here, like /root in a container
+
+    def boom(**_: Any) -> Path:
+        raise AssertionError("a container must not look for the project root")
+
+    monkeypatch.setattr(cloud, "find_project_root", boom)
+    mod, _ = _load_modal_app(monkeypatch, is_local=False)
+    for image in (mod.cpu_image, mod.gpu_image):
+        assert not [n for n, _ in image.ops if n.startswith("add_local")]
+
+
+def test_setup_default_reference_from_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                           capsys: pytest.CaptureFixture[str]) -> None:
+    repo = _make_checkout(tmp_path / "repo")
+    monkeypatch.setenv(cloud.ROOT_ENV, str(repo))
+    backend = FakeBackend()
+    assert cloud.main(["setup"], backend=backend) == 0
+    assert backend.files["voice/narrator_ref.wav"] == b"RIFF"
+
+
+def test_cli_reports_missing_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                  capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setenv(cloud.ROOT_ENV, str(tmp_path))
+    assert cloud.main(["setup"], backend=FakeBackend()) == 2
+    assert cloud.ROOT_ENV in capsys.readouterr().err

@@ -23,8 +23,8 @@ Volume ``omnifacts-data`` (mounted at ``/data``)::
     /builds/<channel>/<ep>/build/    intermediates, TTS sentence cache
 
 The image gets ``src/omnifacts`` and ``assets/fonts`` only
-(:data:`cloud.IMAGE_DIRS`, filtered by :func:`cloud.image_ignore`); the
-reference voice never goes into an image layer.
+(:data:`cloud.IMAGE_DIRS` under :func:`cloud.find_project_root`, filtered by
+:func:`cloud.image_ignore`); the reference voice never goes into an image layer.
 """
 
 from __future__ import annotations
@@ -62,11 +62,17 @@ ENV = {
 
 
 def _with_source(image: modal.Image) -> modal.Image:
-    """Add the project files (last layer, mounted at start: no rebuild on code edits)."""
-    for local_dir, remote_dir in cloud.IMAGE_DIRS:
-        image = image.add_local_dir(
-            cloud.PROJECT_ROOT / local_dir, remote_dir, ignore=cloud.image_ignore,
-        )
+    """Add the project files (last layer, mounted at start: no rebuild on code edits).
+
+    The local checkout comes from :func:`cloud.find_project_root` ($OMNIFACTS_ROOT,
+    else the working directory, else this file's tree): with a non-editable install
+    this module sits in site-packages, next to no ``assets/``.  Inside a container
+    the image is already built, so nothing is looked up there.
+    """
+    if not modal.is_local():
+        return image
+    for local_dir, remote_dir in cloud.image_dirs():
+        image = image.add_local_dir(local_dir, remote_dir, ignore=cloud.image_ignore)
     return image
 
 

@@ -28,7 +28,7 @@
 | Total | 5–8 min at 150 words/min (≈ 750–1,200 words) |
 | Headline | ≤ 45 characters, a claim, not a label ("Io Has Hundreds of Erupting Volcanoes") |
 | Title | ≤ 70 chars, number + strong adjective + topic; es/pt translations |
-| Visual change | every 6–10 s: the renderer cycles 4 images per item, so give a specific `image` hint |
+| Visual change | every 6–10 s: the renderer cycles 4 images per item, so give a specific `image` hint (URL or ≥ 3 words, scientific name for living things) |
 
 ## Item recipe (≈ 70–80 words)
 
@@ -40,11 +40,10 @@
 
 ## Image hints
 
-`image` is an English search phrase for the NASA / NOAA / Wikimedia fetcher
-(license allowlist), or a NASA details URL (`https://images.nasa.gov/details/<id>`).
-Use concrete nouns that exist in those archives: "Enceladus plumes",
-"giant tube worms hydrothermal vent", "Death Valley Furnace Creek". Avoid
-abstract phrases ("amazing fact"). Never use copyrighted media.
+See "Image hints: the rule" in `SKILL.md` (URL > scientific name + common name
++ context, 3–5 words, never one or two words) and sample them with
+`scripts/preview_images.py`. Never use copyrighted media: the fetcher only
+accepts NASA, NOAA and Commons files with PD / CC0 / CC BY / CC BY-SA licences.
 
 ## Description template (en; es/pt translated the same way)
 

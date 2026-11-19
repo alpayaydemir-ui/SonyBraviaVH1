@@ -37,7 +37,7 @@
   "intro": {
     "en": "This is OmniFacts, where every fact is backed by real science. Today: ten facts about your body that sound fake, but are true. Number ten."
   },
-  "intro_image": "human anatomy illustration",
+  "intro_image": "human skeleton anatomy",
   "items": [
     {
       "rank": 10,
@@ -53,7 +53,7 @@
         "en": "Next, something you'll never share, not even with an identical twin."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3864165/",
-      "image": "taste buds tongue microscope"
+      "image": "Margherita pizza slice cheese"
     },
     {
       "rank": 9,
@@ -69,7 +69,7 @@
         "en": "Now, two hard-working organs you probably never think about."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338710/",
-      "image": "fingerprint"
+      "image": "https://commons.wikimedia.org/wiki/File:Fingerprint_detail_on_male_finger_in_Třebíč,_Třebíč_District.jpg"
     },
     {
       "rank": 8,
@@ -85,7 +85,7 @@
         "en": "So how many cells does it take to build a human?"
       },
       "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
-      "image": "kidney anatomy"
+      "image": "human kidney anatomy nephron"
     },
     {
       "rank": 7,
@@ -101,7 +101,7 @@
         "en": "But you're not the only living thing inside your body."
       },
       "source": "https://www.smithsonianmag.com/smart-news/there-are-372-trillion-cells-in-your-body-4941473/",
-      "image": "human cells microscope"
+      "image": "human cells microscopy"
     },
     {
       "rank": 6,
@@ -117,7 +117,7 @@
         "en": "Next, a factory inside your bones that never takes a break."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
-      "image": "gut bacteria microscope"
+      "image": "Escherichia coli bacteria"
     },
     {
       "rank": 5,
@@ -133,7 +133,7 @@
         "en": "And all that blood needs one very busy pump."
       },
       "source": "https://medlineplus.gov/ency/anatomyvideos/000104.htm",
-      "image": "red blood cells"
+      "image": "red blood cells erythrocytes"
     },
     {
       "rank": 4,
@@ -165,7 +165,7 @@
         "en": "At number two, a sense that's far sharper than anyone believed."
       },
       "source": "https://www.scientificamerican.com/article/thinking-hard-calories/",
-      "image": "human brain scan"
+      "image": "human brain MRI scan"
     },
     {
       "rank": 2,
@@ -181,7 +181,7 @@
         "en": "And now number one, the sense that works at the smallest scale possible."
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4483192/",
-      "image": "human nose smell"
+      "image": "human nose olfactory system"
     },
     {
       "rank": 1,
@@ -194,7 +194,7 @@
         "en": "Light comes in tiny packets of energy called photons. A single photon is the weakest light signal there can be. So can a human eye notice just one? In 2016, scientists built a quantum light source that fires exactly one photon at a time. Volunteers sat in the dark and reported what they saw. They detected single photons hitting their eyes more often than chance would allow. Your eyes are, quite literally, quantum detectors."
       },
       "source": "https://www.nature.com/articles/ncomms12172",
-      "image": "human eye close up"
+      "image": "human eye iris"
     }
   ],
   "midroll_prompt": {

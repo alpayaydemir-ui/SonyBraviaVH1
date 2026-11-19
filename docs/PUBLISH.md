@@ -94,6 +94,23 @@ Yeni bölüm eklemek: `episodes/epNNN/episode.json` dosyasını commit edip push
 iş akışı kontrol eder, Modal'da üretir ve kuyruğa ekler. Elle: Actions → **Cloud build** →
 Run workflow → episodes: `ep003 ep004`.
 
+Build'ler Modal'da hazır ama kuyruğa eklenemediyse (ör. kuyruk commit'i düştüyse), yeniden
+build yapmadan yalnızca kuyruğa almak için **mode: `enqueue`** seç:
+
+```bash
+gh workflow run cloud-build.yml -f mode=enqueue -f episodes="ep003 ep004"
+```
+
+Zaten kuyrukta olan bölümler atlanır.
+
+Her iki modda da yalnızca Modal'daki `build_info.json` dosyası `status: ok` olan (yeni biçim,
+schema ≥ 2) build'ler kuyruğa alınır. `needs_review` (görsel eksik, render yapılmadı),
+bulunamayan, başarısız ya da eski biçimdeki build'ler atlanır; iş özetinde "Kuyruğa
+alınmayanlar" altında örneğin `inceleme gerekiyor: ep005 (eksik segmentler: hook 0/1)` yazar.
+Görselleri tamamlayıp yeniden build edince bölüm kuyruğa girer. Yerelde kontrolü atlamak için
+`schedule add EP --no-build-check` kullanılabilir. İş akışları yalnızca `publish/queue.json`'u commit eder;
+`pip install .`'in ürettiği `build/`, `*.egg-info` gibi artıklar commit'ten önce silinir.
+
 Kuyruğa bakmak (yerelde, `git pull` sonrası):
 
 ```bash

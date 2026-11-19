@@ -53,7 +53,7 @@
         "en": "Next, a famous emperor who wasn't who you think."
       },
       "source": "https://www.smithsonianmag.com/smart-news/the-ridiculous-reason-why-the-us-enacted-a-wartime-ban-on-sliced-bread-salesand-why-it-didnt-last-long-180985834/",
-      "image": "sliced bread 1940s"
+      "image": "sliced bread loaf"
     },
     {
       "rank": 9,
@@ -69,7 +69,7 @@
         "en": "Next, a costume that fooled the world about the Vikings."
       },
       "source": "https://www.nationalgeographic.com/history/article/napoleon-complex-height-discrimination-men-history",
-      "image": "Napoleon Bonaparte portrait"
+      "image": "https://commons.wikimedia.org/wiki/File:The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_National_Gallery_of_Art_-_A34961.jpg"
     },
     {
       "rank": 8,
@@ -85,7 +85,7 @@
         "en": "Next, a famous statue that wasn't always green."
       },
       "source": "https://www.nationalgeographic.com/history/article/facts-vs-fiction-how-the-real-vikings-compared-to-the-brutal-warriors-of-lore",
-      "image": "Viking helmet museum"
+      "image": "https://commons.wikimedia.org/wiki/File:Gjermundbu_helmet.JPG"
     },
     {
       "rank": 7,
@@ -101,7 +101,7 @@
         "en": "Next, the war that a country lost to birds."
       },
       "source": "https://www.nps.gov/articles/000/stli-liberty-island-650003.htm",
-      "image": "Statue of Liberty"
+      "image": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty,_NY.jpg"
     },
     {
       "rank": 6,
@@ -117,7 +117,7 @@
         "en": "And next, a secret room hidden behind a famous face."
       },
       "source": "https://www.nationalgeographic.com/history/article/australian-emu-war-history",
-      "image": "emu"
+      "image": "Dromaius novaehollandiae emu"
     },
     {
       "rank": 5,
@@ -133,7 +133,7 @@
         "en": "Next, the truth about who built the pyramids."
       },
       "source": "https://www.nps.gov/moru/learn/historyculture/hall-of-records.htm",
-      "image": "Mount Rushmore"
+      "image": "Mount Rushmore National Memorial"
     },
     {
       "rank": 4,
@@ -149,7 +149,7 @@
         "en": "And next, the secret of concrete that lasts two thousand years."
       },
       "source": "https://www.nationalgeographic.com/history/history-magazine/article/egypt-great-pyramids-giza-plateau",
-      "image": "Giza pyramids"
+      "image": "Giza pyramids Khafre Menkaure"
     },
     {
       "rank": 3,
@@ -181,7 +181,7 @@
         "en": "And number one will break your sense of time."
       },
       "source": "https://www.smithsonianmag.com/smart-news/guillotine-goes-on-display-in-marseille-where-the-execution-device-was-last-used-48-years-ago-180987505/",
-      "image": "Marseille"
+      "image": "guillotine French Revolution"
     },
     {
       "rank": 1,
@@ -194,7 +194,7 @@
         "en": "Woolly mammoths feel like Ice Age creatures, long gone before history began. But on Wrangel Island, in the Arctic Ocean, a small group survived for about 6,000 years after mammoths on the mainland died out. One mammoth tooth found there is about 4,300 years old. Meanwhile, in Egypt, the kings who built the great pyramids of Giza ruled from around 2575 to 2465 BC. That's more than 4,400 years ago. So the pyramids were already standing while mammoths still walked the Earth."
       },
       "source": "https://www.smithsonianmag.com/smart-news/last-wooly-mammoths-died-isolated-and-alone-180955208/",
-      "image": "woolly mammoth"
+      "image": "Mammuthus primigenius woolly mammoth"
     }
   ],
   "midroll_prompt": {

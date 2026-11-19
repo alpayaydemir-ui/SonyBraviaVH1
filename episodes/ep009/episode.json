@@ -35,7 +35,7 @@
   "intro": {
     "en": "This is OmniFacts, where every fact is backed by real science. Today: ten weird things that happen to astronauts in space. Number ten."
   },
-  "intro_image": "International Space Station astronaut",
+  "intro_image": "International Space Station Earth orbit",
   "items": [
     {
       "rank": 10,
@@ -51,7 +51,7 @@
         "en": "And space itself has a smell that surprises everyone."
       },
       "source": "https://www.nasa.gov/wp-content/uploads/2018/05/tasteinspace.pdf",
-      "image": "astronaut eating food space station"
+      "image": "astronauts share meal ISS"
     },
     {
       "rank": 9,
@@ -67,7 +67,7 @@
         "en": "Next, a day with sixteen sunrises."
       },
       "source": "https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2021/",
-      "image": "astronaut spacewalk"
+      "image": "spacewalk astronaut EVA"
     },
     {
       "rank": 8,
@@ -83,7 +83,7 @@
         "en": "With no real day or night, how do they stay strong?"
       },
       "source": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
-      "image": "ISS sunrise orbit"
+      "image": "International Space Station sunrise"
     },
     {
       "rank": 7,
@@ -99,7 +99,7 @@
         "en": "But even with all that exercise, their bodies still change shape."
       },
       "source": "https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/",
-      "image": "astronaut treadmill space station"
+      "image": "astronaut treadmill ISS exercise"
     },
     {
       "rank": 6,
@@ -115,7 +115,7 @@
         "en": "And when they wake up, they might be a little taller."
       },
       "source": "https://www.nasa.gov/reference/crew-systems/",
-      "image": "astronaut sleeping bag space station"
+      "image": "astronaut sleeping bag crew quarters"
     },
     {
       "rank": 5,
@@ -131,7 +131,7 @@
         "en": "Next, it's not just their spine that changes shape."
       },
       "source": "https://www.nasa.gov/image-article/spinal-ultrasound-investigation/",
-      "image": "astronaut spine ultrasound"
+      "image": "astronaut ultrasound ISS scan"
     },
     {
       "rank": 4,
@@ -147,7 +147,7 @@
         "en": "And their bones have an even bigger problem."
       },
       "source": "https://www.nasa.gov/missions/station/cardiovascular-health-in-microgravity/",
-      "image": "heart ultrasound space station"
+      "image": "ultrasound heart astronaut ISS"
     },
     {
       "rank": 3,
@@ -163,7 +163,7 @@
         "en": "At number two, the drink that makes most people squirm."
       },
       "source": "https://www.nasa.gov/humans-in-space/the-human-body-in-space/",
-      "image": "astronaut bone scan"
+      "image": "astronaut ARED exercise Expedition"
     },
     {
       "rank": 2,
@@ -179,7 +179,7 @@
         "en": "And now number one, something astronauts see with their eyes closed."
       },
       "source": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
-      "image": "space station water recovery system"
+      "image": "urine processor assembly ISS"
     },
     {
       "rank": 1,
@@ -192,7 +192,7 @@
         "en": "Imagine lying in your bunk, eyes closed, and seeing flashes of light that aren't there. Astronauts on the space station say it happens. They see dots, streaks or clouds of light. The cause is cosmic rays, high-energy particles from deep space. When one passes through the retina, it makes the light-sensing cells fire, and the brain sees a flash. Astronaut Don Pettit called them the flashing fairies."
       },
       "source": "https://www.nasa.gov/wp-content/uploads/2021/11/iss_astronauts_perceive_cosmic_rays.pdf",
-      "image": "cosmic rays astronaut"
+      "image": "Alpha Magnetic Spectrometer ISS"
     }
   ],
   "midroll_prompt": {

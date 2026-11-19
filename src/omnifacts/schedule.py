@@ -207,6 +207,9 @@ def mark_published(queue: Queue, now: datetime) -> list[Item]:
 # --- builds (omnifacts.cloud, package P18) ---------------------------------------------------------
 
 FetchBuild = Callable[[str, str, Path], Path]
+ReadBuildInfo = Callable[[str, str], "dict[str, Any] | None"]  # (channel, ep) -> build_info.json
+MIN_BUILD_SCHEMA = 2  # older builds (before needs_review / image gate) are never queued
+ADD_SKIPPED = 3  # exit code of ``add`` when the build is not ready (nothing queued)
 Connect = Callable[[str, Console], Any]  # (channel/profile, console) -> youtube service
 
 
@@ -229,6 +232,53 @@ def cloud_fetch(channel: str, episode: str, dest: Path) -> Path:
         raise ScheduleError(f"omnifacts.cloud fetch {episode} başarısız (çıkış kodu {code}); "
                             "build henüz hazır olmayabilir")
     return find_build_dir(dest)
+
+
+def cloud_build_info(channel: str, episode: str) -> dict[str, Any] | None:
+    """``/builds/<channel>/<episode>/build_info.json`` (or ``build_failed.json``) from the
+    Modal volume, ``None`` if there is no finished build."""
+    try:
+        cloud: Any = importlib.import_module("omnifacts.cloud")
+    except ImportError as exc:
+        raise ScheduleError(f"omnifacts.cloud yüklenemedi ({exc}); build durumu okunamıyor. "
+                            "pip install '.[cloud]'") from None
+    try:
+        backend = cloud.ModalBackend()
+    except SystemExit as exc:  # modal not installed
+        raise ScheduleError(f"Modal kullanılamıyor: {exc}") from None
+    base = f"{cloud.VOLUME_BUILDS}/{channel}/{episode}"
+    for name in (cloud.BUILD_INFO, cloud.BUILD_FAILED):
+        raw = backend.read_bytes(f"{base}/{name}")
+        if raw is not None:
+            info = json.loads(raw)
+            if not isinstance(info, dict):
+                raise ScheduleError(f"{base}/{name}: beklenmeyen içerik")
+            return info
+    return None
+
+
+def _missing_segments(missing: Any) -> str:
+    parts = []
+    for m in missing if isinstance(missing, list) else []:
+        if isinstance(m, dict):
+            parts.append(f"{m.get('segment', '?')} {m.get('have', '?')}/{m.get('need', '?')}")
+    return ", ".join(parts) or "bilinmiyor"
+
+
+def build_problem(episode: str, info: dict[str, Any] | None) -> str | None:
+    """Why this build must not be queued (Turkish), ``None`` when it is ready (``ok``)."""
+    if info is None:
+        return f"build bulunamadı: {episode} (Modal'da henüz üretilmemiş)"
+    schema = info.get("schema")
+    if not isinstance(schema, int) or schema < MIN_BUILD_SCHEMA:
+        return f"eski build: {episode} (schema {schema}); yeniden build edilmeli"
+    status = info.get("status")
+    if status == "needs_review":
+        return (f"inceleme gerekiyor: {episode} "
+                f"(eksik segmentler: {_missing_segments(info.get('missing_images'))})")
+    if status != "ok":
+        return f"build başarısız: {episode} (durum {status}: {info.get('error') or '-'})"
+    return None
 
 
 def find_build_dir(root: Path) -> Path:
@@ -272,9 +322,12 @@ class Context:
     sleep: Callable[[float], None] = time.sleep
     media_factory: upload.MediaFactory = upload.default_media
     episodes_dir: Path = EPISODES_DIR
+    build_info: ReadBuildInfo = cloud_build_info
 
 
-def cmd_add(ctx: Context, episode: str, channel: str) -> int:
+def cmd_add(ctx: Context, episode: str, channel: str, *, check_build: bool = True) -> int:
+    """Queue ``episode``; with ``check_build`` only when its Modal build is ``ok`` (schema
+    ≥ 2). A ``needs_review`` / missing / failed / old build is skipped: exit ``ADD_SKIPPED``."""
     upload.get_profile(channel)
     if not _EP_RE.match(episode):
         raise ScheduleError(f"geçersiz bölüm adı: {episode!r}")
@@ -282,6 +335,11 @@ def cmd_add(ctx: Context, episode: str, channel: str) -> int:
     if any(i.episode == episode and i.channel == channel for i in queue.items):
         ctx.console.info(f"{episode} ({channel}) zaten kuyrukta; değişiklik yok.")
         return 0
+    if check_build:
+        problem = build_problem(episode, ctx.build_info(channel, episode))
+        if problem is not None:
+            ctx.console.info(f"Atlandı — {problem}")
+            return ADD_SKIPPED
     now = ctx.now()
     item = Item(channel, episode, added_at=_iso(now),
                 title=episode_title(episode, ctx.episodes_dir))
@@ -550,6 +608,8 @@ def make_parser() -> argparse.ArgumentParser:
     a = sub.add_parser("add", help="bölümü kuyruğun sonuna ekle")
     a.add_argument("episode", metavar="EP")
     a.add_argument("--channel", choices=channels, default=DEFAULT_CHANNEL)
+    a.add_argument("--no-build-check", dest="check_build", action="store_false",
+                   help="Modal build durumunu (build_info.json status: ok) kontrol etme")
     sub.add_parser("list", help="kuyruğu göster")
     n = sub.add_parser("next-slot", help="sıradaki boş gün, 15:00 New York")
     n.add_argument("--channel", choices=channels, default=DEFAULT_CHANNEL)
@@ -577,7 +637,7 @@ def main(argv: Sequence[str] | None = None, *, context: Context | None = None) -
         ctx.queue_path = args.queue
     try:
         if args.cmd == "add":
-            return cmd_add(ctx, args.episode, args.channel)
+            return cmd_add(ctx, args.episode, args.channel, check_build=args.check_build)
         if args.cmd == "list":
             return cmd_list(ctx)
         if args.cmd == "next-slot":

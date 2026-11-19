@@ -48,6 +48,7 @@ olacak.
 - `--channel omnifacts` (volume'da `/builds/<kanal>/` klasörü)
 - `--max-usd 5`: tahmini toplam bu tutarı aşarsa **hiçbir şey başlatılmaz** (çıkış kodu 3)
 - `--dry-run`: planı ve maliyet tahminini yazar. Ağa dokunmaz, Modal gerekmez.
+- `--skip-preflight`: partiden önceki GPU ön kontrolünü atlar (aşağıya bak).
 - `--detach` (varsayılan) / `--no-detach`: detach açıkken bilgisayar kapansa da build'ler
   bulutta sürer. Sonucu `status` ve `fetch` ile alırsın. Yarıda durdurmak için:
   `.venv/bin/modal app stop omnifacts`
@@ -67,7 +68,8 @@ olacak.
 ```
 
 Çıkış kodları: `0` hepsi tamam, `1` en az bir bölüm başarısız, `2` hatalı argüman ya da
-bölüm, `3` bütçe aşımı nedeniyle başlatılmadı.
+bölüm, `3` bütçe aşımı nedeniyle başlatılmadı, `4` ön kontrol başarısız, hiçbir bölüm
+başlatılmadı.
 
 ## Nasıl çalışır
 
@@ -84,6 +86,24 @@ Her bölüm için `build_episode` (küçük bir yönetici fonksiyon) iki aşamay
 Partinin başında `prefetch_models` (CPU) model ağırlıklarını volume'a bir kez indirir.
 GPU'lar sonra çevrimdışı (`HF_HUB_OFFLINE=1`) yükler. Böylece 7 GPU aynı anda aynı 3 GB'ı
 indirmez. Referans ses volume'da yoksa parti GPU açılmadan durur.
+
+**Ön kontrol (`preflight`).** Ardından tek bir GPU konteyneri Chatterbox'ı yükler ve gerçek
+anlatıcı ayarlarıyla kısa bir cümle seslendirir. Bunu yaparken PerTh filigranının
+yüklendiğini de kontrol eder. Maliyeti tahminen 0,05 $'dır ve plandaki toplama dahildir.
+Başarısız olursa parti hiç başlamaz (çıkış kodu 4). Böylece bozuk bir imaj 7 bölüm boyunca
+GPU yakmaz. `--skip-preflight` ile atlanabilir.
+
+**Hızlı başarısızlık.** Model yüklenemezse (ImportError, TypeError gibi kalıcı bir kurulum
+hatası) bölüm yeniden denemeden, gerçek sebebi yazarak hemen durur. Hata saklanır, her
+segment modeli yeniden yüklemeye çalışmaz. Yalnızca ağ hataları (bağlantı, zaman aşımı,
+OSError) yeniden denenir.
+
+**Filigran (PerTh).** Chatterbox her çıktıya resemble-perth ile duyulmayan bir filigran
+basar. Bu açık kalır. perth, `pkg_resources` modülüne ihtiyaç duyar ve bu modül
+setuptools 81'de kaldırıldı. Yoksa perth sessizce `PerthImplicitWatermarker = None` yapar
+ve model `'NoneType' object is not callable` hatasıyla düşer. GPU imajı bu yüzden
+`setuptools<81` sabitler (`modal_app.PERTH_DEPS`). Yerelde de aynı durumda artık açık bir
+hata mesajı çıkar.
 
 Başarısız bir bölüm yeniden başlatılırsa önceki cümle önbelleği tekrar kullanılır. Bu
 durumda yalnızca eksik kısım sentezlenir.

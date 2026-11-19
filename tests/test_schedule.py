@@ -191,9 +191,40 @@ def test_add_rejects_bad_names(world: World) -> None:
     assert not world.queue_path.exists()
 
 
-def test_repo_queue_file_is_empty_and_valid() -> None:
+def test_repo_queue_file_is_valid() -> None:
+    """publish/queue.json is live data (the bot commits it): check the schema, not contents."""
+    import re
+    from dataclasses import fields as dc_fields
+
     path = Path(__file__).resolve().parents[1] / "publish" / "queue.json"
-    assert load_queue(path).items == []
+    raw = path.read_text(encoding="utf-8")
+    doc = json.loads(raw)
+    assert set(doc) == {"version", "items"} and doc["version"] == 1
+    assert isinstance(doc["items"], list)
+    names = {f.name for f in dc_fields(Item)}
+    for entry in doc["items"]:
+        assert isinstance(entry, dict) and set(entry) <= names, entry
+        assert {"channel", "episode", "status"} <= set(entry), entry
+    queue = load_queue(path)  # rejects unknown statuses
+    from omnifacts.upload import PROFILES
+    seen = set()
+    for item in queue.items:
+        assert item.channel in PROFILES
+        assert schedule._EP_RE.match(item.episode)
+        assert (item.channel, item.episode) not in seen, f"duplicate {item.episode}"
+        seen.add((item.channel, item.episode))
+        assert item.status in schedule.STATUSES
+        assert isinstance(item.attempts, int) and item.attempts >= 0
+        for stamp in (item.publish_at, item.added_at, item.uploaded_at):
+            assert stamp is None or re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", stamp)
+        assert item.video_id is None or re.fullmatch(r"[A-Za-z0-9_-]{11}", item.video_id)
+        if item.status == "scheduled":
+            assert item.video_id and item.publish_at
+    # no secrets / personal data
+    for needle in (r"refresh_token", r"client_secret", r"access_token", r"ya29\.",
+                   r"1//0", r"\bya29", r"MODAL_TOKEN", r"ak-[A-Za-z0-9]{8,}",
+                   r"as-[A-Za-z0-9]{8,}", r"[\w.+-]+@[\w-]+\.[\w.]+", r"/home/", r"\\Users\\"):
+        assert not re.search(needle, raw), f"queue.json matches {needle!r}"
 
 
 # --- run -----------------------------------------------------------------------------------------

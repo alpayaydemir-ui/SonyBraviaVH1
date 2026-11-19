@@ -166,6 +166,80 @@ class AssetError(RuntimeError):
     """A candidate image cannot be used (network, format, size)."""
 
 
+PROVIDER_NAMES: dict[str, str] = {"nasa": "NASA", "noaa": "NOAA",
+                                  "wikimedia": "Wikimedia Commons"}
+# Author fields that name nobody: never shown, never accepted as a CC attribution.
+_NO_AUTHOR = re.compile(
+    r"\bunknown(?:\s+author)?\b|\bnull\b|\bnone\b|\bnil\b|\bn/?a\b|\bundefined\b"
+    r"|\banonymous\b|\bunbekannt\b|\binconnu\b|\bdesconocido\b|\bown work\b"
+    r"|\bnot provided\b|\bno author\b|[-?_.:;,/|()\[\]]",
+    re.IGNORECASE,
+)
+
+
+NO_ATTRIBUTION = "atıf bilgisi yok (no author or institution for the CC attribution)"
+
+
+def clean_author(value: Any) -> str:
+    """Plain-text author/credit, or ``""`` when it names nobody (``None``,
+    ``"null"``, ``"Unknown author Unknown author"``, ``"Own work"``, HTML only ...)."""
+    if value is None:
+        return ""
+    text = _strip_html(str(value))
+    text = re.sub(r"^(?:photographer|photo|author|artist|by|credit|image)\s*:\s*", "", text,
+                  flags=re.IGNORECASE).strip()
+    if not _NO_AUTHOR.sub(" ", text).strip():
+        return ""
+    return re.sub(r"\s+", " ", text)
+
+
+# Hosting sites are not authors: their domain never stands for one.
+_HOSTING = frozenset("flickr wikimedia wikipedia archive youtube google github imgur "
+                     "smugmug pexels unsplash pixabay staticflickr".split())
+
+
+def _credit_org(credit_html: str, title: str, description: str) -> str:
+    """The institution behind a credit that only links to its image bank
+    (``image.ifremer.fr`` -> ``Ifremer``), when the title or description names it too."""
+    for host in re.findall(r'href="https?://([^/"]+)', credit_html):
+        parts = host.lower().split(".")
+        org = parts[-2] if len(parts) >= 2 else ""
+        if len(org) > 2 and org not in _HOSTING and \
+                re.search(rf"\b{re.escape(org)}\b", f"{title} {description}", re.IGNORECASE):
+            m = re.search(rf"\b{re.escape(org)}\b", f"{title} {description}", re.IGNORECASE)
+            return m.group(0) if m else org.capitalize()
+    return ""
+
+
+_DESC_AUTHOR = re.compile(
+    r"(?i:\bauthor|\bphotograph(?:er|ed by)|\bphoto(?: credit)?|\bimage credit|\bcredit"
+    r"|\bcourtesy of|©)\s*:?\s*([A-Z][^.;:\n<>()]{2,60})")
+
+
+def commons_author(meta: Mapping[str, Any], title: str) -> str:
+    """Attribution for a Commons file: ``Artist``, then ``Attribution``, ``Credit``
+    (unless it only repeats the file's title), an "Author:"/"Photo:" line of the
+    description, then the institution its credit links to (Ifremer). ``""`` when
+    nobody can be named."""
+    for key in ("Artist", "Attribution"):
+        author = clean_author(_meta_value(meta, key))
+        if author:
+            return author
+    credit_html = _meta_value(meta, "Credit")
+    credit = clean_author(credit_html)
+    description = _strip_html(_meta_value(meta, "ImageDescription"))
+    object_name = _strip_html(_meta_value(meta, "ObjectName"))
+    hosting_only = not set(re.findall(r"[a-z]+", credit.lower())) - _HOSTING - {"com", "www"}
+    if credit and not hosting_only \
+            and credit.lower() not in (title.lower(), object_name.lower()) \
+            and not title.lower().startswith(credit.lower()):
+        return credit
+    m = _DESC_AUTHOR.search(description)
+    if m and clean_author(m.group(1)):
+        return clean_author(m.group(1)).strip()
+    return _credit_org(credit_html, title, description)
+
+
 @dataclass(frozen=True)
 class ImageAsset:
     path: Path
@@ -177,12 +251,14 @@ class ImageAsset:
 
     @property
     def credit_line(self) -> str:
-        """Short on-screen credit: ``Image: NASA`` / ``Image: Author / CC BY 4.0``."""
+        """Short on-screen credit: ``Image: NASA`` / ``Image: Author / CC BY 4.0``;
+        a public-domain picture without an author: ``Image: Wikimedia Commons /
+        Public Domain``."""
         if self.provider == "nasa" and self.license == "Public Domain":
             return "Image: NASA"
         if self.provider == "noaa" and self.license == "Public Domain":
             return "Image: NOAA"
-        author = _shorten(self.author, 48)
+        author = _shorten(clean_author(self.author) or PROVIDER_NAMES[self.provider], 48)
         return f"Image: {author} / {self.license}"
 
 
@@ -1112,10 +1188,7 @@ def _commons_candidates(results: Any, run: _Run, *, landscape: bool) -> Iterator
         if lic is None:
             run.reject("wikimedia", title, src, reason)
             continue
-        author = _strip_html(str(meta.get("Artist", {}).get("value", "")))
-        if not author:
-            author = _strip_html(str(meta.get("Credit", {}).get("value", "")))
-        author = re.sub(r"^(photographer|author|artist|by)\s*:\s*", "", author, flags=re.I)
+        author = commons_author(meta, title)
         if lic == "Public Domain":
             # "PD-USGov-NASA" is often applied to joint NASA/ESA/STScI images.
             credit = " | ".join(_strip_html(_meta_value(meta, k)) for k in ("Artist", "Credit"))
@@ -1128,9 +1201,9 @@ def _commons_candidates(results: Any, run: _Run, *, landscape: bool) -> Iterator
                 lic, author = "CC BY 4.0", _with_partners(author, detail)
         if not author:
             if lic != "Public Domain" and lic != "CC0":
-                run.reject("wikimedia", title, src, "no author for the required attribution")
+                run.reject("wikimedia", title, src, NO_ATTRIBUTION)
                 continue
-            author = "Unknown author"
+            author = PROVIDER_NAMES["wikimedia"]  # "Image: Wikimedia Commons / Public Domain"
         width, height = info.get("width"), info.get("height")
         if not isinstance(width, int) or not isinstance(height, int) or width < MIN_WIDTH:
             run.reject("wikimedia", title, src, f"too small ({width} px)")
@@ -1825,7 +1898,12 @@ def _asset_from_cache(entry: Any, images_dir: Path) -> ImageAsset | None:
             return None
         if diagram_check(str(entry["title"])):  # picked before the diagram filter
             return None
-        return ImageAsset(path, str(entry["title"]), str(entry["author"]), str(entry["license"]),
+        author, lic = clean_author(entry["author"]), str(entry["license"])
+        if not author:
+            if lic.startswith("CC BY"):  # picked before the attribution check
+                return None
+            author = PROVIDER_NAMES[provider]
+        return ImageAsset(path, str(entry["title"]), author, lic,
                           str(entry["source_url"]), provider)
     except KeyError:
         return None

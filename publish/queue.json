@@ -1,4 +1,77 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "channel": "omnifacts",
+      "episode": "ep003",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "10 Bizarre Deep-Sea Creatures That Look Like Aliens",
+      "added_at": "2026-11-19T13:23:28Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep004",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "10 Strange Moons in Our Solar System That Sound Made Up",
+      "added_at": "2026-11-19T13:23:29Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep005",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "10 Human Body Facts That Sound Fake (But Are True)",
+      "added_at": "2026-11-19T13:23:30Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep006",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "10 Animal Superpowers That Sound Fake (But Are Real)",
+      "added_at": "2026-11-19T13:23:30Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep007",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "10 Weird History Facts They Didn't Teach You in School",
+      "added_at": "2026-11-19T13:23:31Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep008",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "10 Extreme Places on Earth That Seem Impossible",
+      "added_at": "2026-11-19T13:23:32Z",
+      "uploaded_at": null,
+      "attempts": 0
+    }
+  ]
 }

@@ -36,6 +36,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import os
 import random
 import re
 import subprocess
@@ -61,7 +62,11 @@ log = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # processed narrator clip (not in git); build it with prepare_reference()
-NARRATOR_REF = PROJECT_ROOT / "assets" / "voice" / "narrator_ref.wav"
+# (``$OMNIFACTS_NARRATOR_REF`` overrides it, e.g. the Modal volume copy)
+NARRATOR_REF = Path(
+    os.environ.get("OMNIFACTS_NARRATOR_REF")
+    or PROJECT_ROOT / "assets" / "voice" / "narrator_ref.wav"
+)
 # the raw recording it is made from
 NARRATOR_SOURCE = Path.home() / "Masaüstü" / "BelgeselSesi.wav"
 FALLBACK_HINT = "--voice en=edge:en-US-AndrewMultilingualNeural"
@@ -86,6 +91,14 @@ class Synthesizer(Protocol):
 
 class VoiceError(RuntimeError):
     """Raised for unusable voice configurations or failing engines."""
+
+
+class PermanentVoiceError(VoiceError):
+    """A failure that retrying cannot fix (broken install, missing file, bad model)."""
+
+
+class ModelLoadError(PermanentVoiceError):
+    """A local TTS model could not be loaded (the cause is chained)."""
 
 
 # --- phrasing: how a local engine cuts and re-joins the script ---------------------
@@ -278,7 +291,7 @@ def _make_kokoro(config: VoiceConfig, lang: str) -> Synthesizer:
     return KokoroSynth(lang, speed=config.speed)
 
 
-class MissingReferenceError(VoiceError):
+class MissingReferenceError(PermanentVoiceError):
     """The chatterbox reference clip does not exist."""
 
 
@@ -958,15 +971,59 @@ class KokoroSynth(SentenceSynth):
 # --- chatterbox -------------------------------------------------------------------
 
 _chatterbox_model: Any = None
+_chatterbox_error: ModelLoadError | None = None
 _chatterbox_init = threading.Lock()
+# errors while loading that may go away on a second try (downloads, flaky disks)
+TRANSIENT_LOAD_ERRORS: tuple[type[BaseException], ...] = (
+    ConnectionError, TimeoutError, OSError,
+)
+_RERAISED_LOAD_ERRORS: tuple[type[BaseException], ...] = (VoiceError, *TRANSIENT_LOAD_ERRORS)
 
 
 def _chatterbox() -> Any:
-    global _chatterbox_model
+    """The shared Chatterbox model.
+
+    A permanent load failure (ImportError, TypeError, ...: a broken install) becomes
+    :class:`ModelLoadError` and is remembered, so later calls fail at once instead of
+    loading the 3 GB model again for every segment.
+    """
+    global _chatterbox_model, _chatterbox_error
     with _chatterbox_init:
+        if _chatterbox_error is not None:
+            raise _chatterbox_error
         if _chatterbox_model is None:
-            _chatterbox_model = _load_chatterbox_lowmem()
+            _quiet_cangjie_warning()
+            try:
+                _chatterbox_model = _load_chatterbox_lowmem()
+            except ModelLoadError as exc:
+                _chatterbox_error = exc
+                raise
+            except _RERAISED_LOAD_ERRORS:
+                raise
+            except Exception as exc:  # noqa: BLE001 - classified as permanent
+                _chatterbox_error = ModelLoadError(
+                    f"loading Chatterbox failed: {type(exc).__name__}: {exc}")
+                raise _chatterbox_error from exc
         return _chatterbox_model
+
+
+_CANGJIE_LOGGER = "chatterbox.models.tokenizers.tokenizer"
+
+
+class _DropCangjie(logging.Filter):
+    """Drops chatterbox's "Could not load Cangjie mapping" warning (Chinese only)."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if "Cangjie mapping" not in record.getMessage():
+            return True
+        log.debug("chatterbox: Cangjie mapping not loaded (needed for Chinese only)")
+        return False
+
+
+def _quiet_cangjie_warning() -> None:
+    logger = logging.getLogger(_CANGJIE_LOGGER)
+    if not any(isinstance(f, _DropCangjie) for f in logger.filters):
+        logger.addFilter(_DropCangjie())
 
 
 _CHATTERBOX_REPO = "ResembleAI/chatterbox"
@@ -974,6 +1031,39 @@ _CHATTERBOX_FILES = [
     "ve.pt", "t3_mtl23ls_v2.safetensors", "s3gen.pt",
     "grapheme_mtl_merged_expanded_v1.json", "conds.pt", "Cangjie5_TC.json",
 ]
+
+
+def chatterbox_device() -> str:
+    """Torch device for Chatterbox: ``$OMNIFACTS_DEVICE`` (``cpu``, ``cuda``, ``auto``).
+
+    Default ``cpu`` (the local machine); the Modal GPU image sets ``cuda``.
+    """
+    want = os.environ.get("OMNIFACTS_DEVICE", "").strip().lower() or "cpu"
+    if want == "auto":
+        import torch
+
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    return want
+
+
+def check_watermarker() -> None:
+    """Chatterbox stamps its output with resemble-perth's PerTh watermark.  perth
+    hides a failed import (``PerthImplicitWatermarker = None``; it needs
+    ``pkg_resources``, gone in setuptools >= 81), and the model then dies with
+    "'NoneType' object is not callable".  Say what is wrong instead."""
+    try:
+        import perth  # type: ignore[import-not-found,import-untyped,unused-ignore]
+    except ImportError as exc:
+        raise ModelLoadError(f"resemble-perth is not installed ({exc})") from exc
+    if getattr(perth, "PerthImplicitWatermarker", None) is None:
+        cause = ""
+        try:
+            import perth.perth_net  # type: ignore[import-not-found,import-untyped,unused-ignore]  # noqa: F401,E501 - re-raises the hidden ImportError
+        except ImportError as exc:
+            cause = f": {exc}"
+        raise ModelLoadError(
+            f"perth.PerthImplicitWatermarker is unavailable{cause} "
+            "(resemble-perth needs pkg_resources: pip install 'setuptools<81')")
 
 
 def _load_chatterbox_lowmem() -> Any:  # pragma: no cover - needs the real model
@@ -998,8 +1088,11 @@ def _load_chatterbox_lowmem() -> Any:  # pragma: no cover - needs the real model
         from huggingface_hub import snapshot_download
         from safetensors.torch import load_file
     except ImportError as exc:
-        raise VoiceError("chatterbox is not installed: pip install 'omnifacts[clone]'") from exc
+        raise ModelLoadError(
+            f"chatterbox could not be imported ({type(exc).__name__}: {exc}); "
+            "pip install 'omnifacts[clone]'") from exc
 
+    check_watermarker()
     ckpt = Path(snapshot_download(repo_id=_CHATTERBOX_REPO, allow_patterns=_CHATTERBOX_FILES))
     cpu = torch.device("cpu")
 
@@ -1026,7 +1119,14 @@ def _load_chatterbox_lowmem() -> Any:  # pragma: no cover - needs the real model
     conds = None
     if (ckpt / "conds.pt").exists():
         conds = Conditionals.load(ckpt / "conds.pt", map_location=cpu).to("cpu")
-    return ChatterboxMultilingualTTS(t3, s3gen, ve, tokenizer, "cpu", conds=conds)
+    device = chatterbox_device()
+    if device != "cpu":  # loaded memory-mapped on the CPU first, then moved
+        ve.to(device)
+        t3.to(device)
+        s3gen.to(device)
+        if conds is not None:
+            conds = conds.to(device)
+    return ChatterboxMultilingualTTS(t3, s3gen, ve, tokenizer, device, conds=conds)
 
 
 _chatterbox_conds_key: tuple[str, int, int] | None = None

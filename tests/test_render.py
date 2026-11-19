@@ -404,6 +404,23 @@ def test_plan_shots_spreads_images_and_motions() -> None:
     assert {s.transition for row in shots for s in row[1:]} == {"fade"}
 
 
+@pytest.mark.parametrize("seconds", [10.5, 17.6, 25.0, 45.0, 90.0])
+def test_lone_image_gets_several_framings(seconds: float) -> None:
+    """An item with a single photo (the cloud image gate allows it with a warning)
+    still changes picture every <= 10 s: the photo is repeated with other Ken Burns
+    motions (zoom / pan), so a segment longer than SHOT_MAX shows >= 2 framings."""
+    plan = plan_frames(["intro", "item07", "item06"],
+                       {"intro": 8.0, "item07": seconds, "item06": 20.0})
+    shots = plan_shots(plan, {"intro": [Path("i.jpg")], "item07": [Path("osedax.jpg")],
+                              "item06": [Path("x.jpg")]})
+    row = shots[1]
+    assert len(row) >= 2 and {s.image for s in row} == {Path("osedax.jpg")}
+    assert len({s.motion for s in row}) >= 2
+    assert all(a.motion != b.motion for a, b in zip(row, row[1:]))
+    assert all(s.frames <= SHOT_MAX * FPS for s in row)
+    assert {s.transition for s in row[1:]} == {"fade"}
+
+
 def test_plan_shots_needs_a_background() -> None:
     plan = plan_frames(["a"], {"a": 1.0})
     with pytest.raises(ValueError, match="no background"):

@@ -46,6 +46,7 @@ log = logging.getLogger(__name__)
 Provider = Literal["nasa", "noaa", "wikimedia"]
 
 USER_AGENT = "OmniFacts-pipeline/0.1"
+DEFAULT_CONTACT = "https://alpayaydemir-ui.github.io/"  # User-Agent contact (never an e-mail)
 MIN_WIDTH = 1280  # cards are 1920 wide; below this the upscale looks soft
 MIN_ASPECT = 1.2  # searched images must be landscape (they are cropped to 16:9)
 MAX_STORED_WIDTH = 2560  # downscale huge originals before storing
@@ -165,6 +166,80 @@ class AssetError(RuntimeError):
     """A candidate image cannot be used (network, format, size)."""
 
 
+PROVIDER_NAMES: dict[str, str] = {"nasa": "NASA", "noaa": "NOAA",
+                                  "wikimedia": "Wikimedia Commons"}
+# Author fields that name nobody: never shown, never accepted as a CC attribution.
+_NO_AUTHOR = re.compile(
+    r"\bunknown(?:\s+author)?\b|\bnull\b|\bnone\b|\bnil\b|\bn/?a\b|\bundefined\b"
+    r"|\banonymous\b|\bunbekannt\b|\binconnu\b|\bdesconocido\b|\bown work\b"
+    r"|\bnot provided\b|\bno author\b|[-?_.:;,/|()\[\]]",
+    re.IGNORECASE,
+)
+
+
+NO_ATTRIBUTION = "atıf bilgisi yok (no author or institution for the CC attribution)"
+
+
+def clean_author(value: Any) -> str:
+    """Plain-text author/credit, or ``""`` when it names nobody (``None``,
+    ``"null"``, ``"Unknown author Unknown author"``, ``"Own work"``, HTML only ...)."""
+    if value is None:
+        return ""
+    text = _strip_html(str(value))
+    text = re.sub(r"^(?:photographer|photo|author|artist|by|credit|image)\s*:\s*", "", text,
+                  flags=re.IGNORECASE).strip()
+    if not _NO_AUTHOR.sub(" ", text).strip():
+        return ""
+    return re.sub(r"\s+", " ", text)
+
+
+# Hosting sites are not authors: their domain never stands for one.
+_HOSTING = frozenset("flickr wikimedia wikipedia archive youtube google github imgur "
+                     "smugmug pexels unsplash pixabay staticflickr".split())
+
+
+def _credit_org(credit_html: str, title: str, description: str) -> str:
+    """The institution behind a credit that only links to its image bank
+    (``image.ifremer.fr`` -> ``Ifremer``), when the title or description names it too."""
+    for host in re.findall(r'href="https?://([^/"]+)', credit_html):
+        parts = host.lower().split(".")
+        org = parts[-2] if len(parts) >= 2 else ""
+        if len(org) > 2 and org not in _HOSTING and \
+                re.search(rf"\b{re.escape(org)}\b", f"{title} {description}", re.IGNORECASE):
+            m = re.search(rf"\b{re.escape(org)}\b", f"{title} {description}", re.IGNORECASE)
+            return m.group(0) if m else org.capitalize()
+    return ""
+
+
+_DESC_AUTHOR = re.compile(
+    r"(?i:\bauthor|\bphotograph(?:er|ed by)|\bphoto(?: credit)?|\bimage credit|\bcredit"
+    r"|\bcourtesy of|©)\s*:?\s*([A-Z][^.;:\n<>()]{2,60})")
+
+
+def commons_author(meta: Mapping[str, Any], title: str) -> str:
+    """Attribution for a Commons file: ``Artist``, then ``Attribution``, ``Credit``
+    (unless it only repeats the file's title), an "Author:"/"Photo:" line of the
+    description, then the institution its credit links to (Ifremer). ``""`` when
+    nobody can be named."""
+    for key in ("Artist", "Attribution"):
+        author = clean_author(_meta_value(meta, key))
+        if author:
+            return author
+    credit_html = _meta_value(meta, "Credit")
+    credit = clean_author(credit_html)
+    description = _strip_html(_meta_value(meta, "ImageDescription"))
+    object_name = _strip_html(_meta_value(meta, "ObjectName"))
+    hosting_only = not set(re.findall(r"[a-z]+", credit.lower())) - _HOSTING - {"com", "www"}
+    if credit and not hosting_only \
+            and credit.lower() not in (title.lower(), object_name.lower()) \
+            and not title.lower().startswith(credit.lower()):
+        return credit
+    m = _DESC_AUTHOR.search(description)
+    if m and clean_author(m.group(1)):
+        return clean_author(m.group(1)).strip()
+    return _credit_org(credit_html, title, description)
+
+
 @dataclass(frozen=True)
 class ImageAsset:
     path: Path
@@ -176,12 +251,14 @@ class ImageAsset:
 
     @property
     def credit_line(self) -> str:
-        """Short on-screen credit: ``Image: NASA`` / ``Image: Author / CC BY 4.0``."""
+        """Short on-screen credit: ``Image: NASA`` / ``Image: Author / CC BY 4.0``;
+        a public-domain picture without an author: ``Image: Wikimedia Commons /
+        Public Domain``."""
         if self.provider == "nasa" and self.license == "Public Domain":
             return "Image: NASA"
         if self.provider == "noaa" and self.license == "Public Domain":
             return "Image: NOAA"
-        author = _shorten(self.author, 48)
+        author = _shorten(clean_author(self.author) or PROVIDER_NAMES[self.provider], 48)
         return f"Image: {author} / {self.license}"
 
 
@@ -229,34 +306,65 @@ class NetworkError(AssetError):
 
 
 _last_request: dict[str, float] = {}
+_blocked_until: dict[str, float] = {}  # host group -> monotonic time it may be asked again
 MIN_INTERVAL = 1.0  # seconds between requests to the same host (be polite)
 
 
+WIKIMEDIA_INTERVAL = 1.5  # seconds between any two Wikimedia requests (API and files)
+
+
+def _host_group(url: str) -> str:
+    """Throttle key: all Wikimedia hosts (API, uploads) share one."""
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return "wikimedia" if host.endswith(("wikimedia.org", "wikipedia.org")) else host
+
+
 def _throttle(url: str) -> None:
-    host = urllib.parse.urlparse(url).hostname or ""
-    wait = _last_request.get(host, 0.0) + MIN_INTERVAL - time.monotonic()
+    group = _host_group(url)
+    interval = WIKIMEDIA_INTERVAL if group == "wikimedia" else MIN_INTERVAL
+    wait = _last_request.get(group, 0.0) + interval - time.monotonic()
     if wait > 0:
         time.sleep(wait)
-    _last_request[host] = time.monotonic()
+    _last_request[group] = time.monotonic()
+
+
+def host_blocked(url_or_host: str) -> bool:
+    """The host answered with a repeated 429 and asked us to stay away. A pause of
+    ``upload.wikimedia.org`` (files) leaves the Commons search API usable."""
+    host = (urllib.parse.urlparse(url_or_host).hostname or "") if "://" in url_or_host \
+        else url_or_host
+    return _blocked_until.get(host.lower(), 0.0) > time.monotonic()
 
 
 RETRY_DELAYS = (2.0, 4.0, 8.0)  # back-off between attempts (429 / 5xx / connection)
-MAX_RETRY_AFTER = 30.0  # a longer Retry-After is not waited for: the request fails
+MAX_RETRY_AFTER = 120.0  # a Retry-After up to this is waited for (once per request)
 
 
 def user_agent() -> str:
-    """``USER_AGENT``, plus ``OMNIFACTS_CONTACT`` (a URL or e-mail) when set:
-    Wikimedia's User-Agent policy asks for contact details and answers anonymous
-    clients with HTTP 429 ("Retry-After: 600") on upload.wikimedia.org."""
-    contact = os.environ.get("OMNIFACTS_CONTACT", "").strip()
-    return f"{USER_AGENT} ({contact})" if contact else USER_AGENT
+    """``USER_AGENT`` plus a contact URL from ``OMNIFACTS_CONTACT`` (Wikimedia's
+    User-Agent policy asks for contact details and answers anonymous clients with
+    HTTP 429). E-mail addresses are not sent: a value with ``@`` is ignored."""
+    contact = os.environ.get("OMNIFACTS_CONTACT", DEFAULT_CONTACT).strip()
+    if "@" in contact:
+        log.warning("OMNIFACTS_CONTACT looks like an e-mail address; not sent")
+        contact = DEFAULT_CONTACT
+    return f"{USER_AGENT} (+{contact})" if contact else USER_AGENT
 
 
 def http_get(url: str, *, max_bytes: int = MAX_DOWNLOAD_BYTES) -> bytes:
-    """GET ``url`` with :func:`user_agent`; retries 429/5xx and connection errors
-    after ``RETRY_DELAYS`` (or a short ``Retry-After``, if longer)."""
+    """GET ``url`` with :func:`user_agent`.
+
+    429/5xx and connection errors are retried after ``RETRY_DELAYS``; a 429 with
+    ``Retry-After`` up to ``MAX_RETRY_AFTER`` is waited for once. If the host still
+    answers 429 (or asks for longer), it is blocked for the time it named: later
+    requests to it fail at once, so the search moves on to NASA instead of
+    queueing minutes per Commons file."""
+    group = (urllib.parse.urlparse(url).hostname or "").lower()  # paused per host
+    if host_blocked(group):
+        raise NetworkError(f"HTTP 429 earlier from {group}: not asked again yet for {url}")
     req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
     attempts = len(RETRY_DELAYS) + 1
+    waited_retry_after = False
     for attempt in range(attempts):
         _throttle(url)
         try:
@@ -266,14 +374,19 @@ def http_get(url: str, *, max_bytes: int = MAX_DOWNLOAD_BYTES) -> bytes:
                 raise AssetError(f"larger than {max_bytes} bytes")
             return data
         except urllib.error.HTTPError as exc:
-            if exc.code in (429, 500, 502, 503, 504) and attempt < attempts - 1:
-                retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
-                wait = float(retry_after) if retry_after.isdigit() else 0.0
-                if wait > MAX_RETRY_AFTER:
-                    hint = "" if os.environ.get("OMNIFACTS_CONTACT") else \
+            retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+            wait = float(retry_after) if retry_after.isdigit() else 0.0
+            if exc.code == 429 and wait > 0:
+                if wait > MAX_RETRY_AFTER or waited_retry_after or attempt == attempts - 1:
+                    _blocked_until[group] = time.monotonic() + wait
+                    hint = "" if user_agent() != USER_AGENT else \
                         " (set OMNIFACTS_CONTACT for the Wikimedia User-Agent policy)"
-                    raise NetworkError(f"HTTP {exc.code} for {url}: Retry-After "
-                                       f"{retry_after} s{hint}") from exc
+                    raise NetworkError(f"HTTP 429 for {url}: Retry-After {retry_after} s; "
+                                       f"{group} paused{hint}") from exc
+                waited_retry_after = True
+                time.sleep(wait)
+                continue
+            if exc.code in (429, 500, 502, 503, 504) and attempt < attempts - 1:
                 time.sleep(max(wait, RETRY_DELAYS[attempt]))
                 continue
             raise NetworkError(f"HTTP {exc.code} for {url}") from exc
@@ -602,6 +715,167 @@ def hardware_check(intent: str, title: str, description: str = "") -> str:
     return ""
 
 
+# Not a picture of the subject at all: food, games, art and entertainment. Checked in
+# titles and categories ("Edvard Munch - Vampire" is in "Paintings by Edvard Munch").
+_OFF_TOPIC = re.compile(
+    r"\b(?:dish(?:es)?|soups?|recipes?|cuisine|restaurants?|foods?|tartare|dumplings?|sushi"
+    r"|sashimi|noodles?|markets?|cooking|cooked|fried|grilled|menu|seafood|takoyaki"
+    r"|as food|fish balls?|octopus balls?"
+    r"|gameplay|video ?games?|screenshots?|game screen|playstation|xbox|nintendo"
+    r"|(?<!artist's )(?<!artist’s )paintings?|poster|theme parks?|amusement parks?"
+    r"|roller ?coasters?|rides?|films?|movies?|logos?|toys?|plush|figurines?|cosplay"
+    r"|costumes?|album covers?|cartoons?|comics?|tattoos?|murals?|sculptures?|statues?"
+    r"|emblems?|mascots?|merchandise|t-shirts?)\b",
+    re.IGNORECASE,
+)
+
+
+def off_topic_check(title: str, categories: Sequence[str] = ()) -> str:
+    """Empty string, or why the image is food, a game, artwork or entertainment."""
+    for where, text in (("title", title), ("categories", " | ".join(categories))):
+        m = _OFF_TOPIC.search(text)
+        if m:
+            return f"off-topic (food/game/art; {where}: {m.group(0)!r})"
+    return ""
+
+
+# Animals and other organisms: a request naming one needs the organism's name on the
+# picture's page ("vampire squid", not every "Vampire ..." file).
+_ORGANISMS = frozenset("""
+fish anglerfish monkfish snailfish barreleye squid octopus octopuses cuttlefish nautilus isopod
+isopods worm worms jellyfish shark sharks whale whales dolphin dolphins seal seals crab crabs
+shrimp lobster krill eel eels coral corals sponge sponges starfish urchin cucumber ray rays
+turtle turtles siphonophore ctenophore amphipod copepod tardigrade bird birds frog frogs
+snake snakes lizard spider spiders insect insects beetle ant ants bee bees butterfly moth
+bacteria microbe microbes plankton algae mollusc mollusk clam clams snail snails
+""".split())
+_MODIFIERS = frozenset("""
+deep sea ocean marine bioluminescent glowing giant baby small tiny large huge rare strange
+weird bizarre alien wild live living dead young female male eggs egg hydrothermal vent
+""".split())
+
+
+def organism_names(intent: str) -> tuple[list[str], list[str]]:
+    """``(common names, scientific names)`` an organism request needs on the page.
+
+    ``"vampire squid"`` -> ``(["vampire squid"], [])``; ``"giant isopod Bathynomus"``
+    -> ``(["isopod"], ["bathynomus"])``; no organism word -> ``([], [])``. The common
+    name is the organism word plus the word before it unless that is a generic
+    modifier ("bioluminescent jellyfish" -> "jellyfish"); capitalised words of the
+    request are taken as genus/species names."""
+    raw = re.findall(r"[A-Za-z][A-Za-z\-]*", intent.replace('"', " "))
+    words = [w.lower() for w in raw]
+    common: list[str] = []
+    for i, w in enumerate(words):
+        if w not in _ORGANISMS:
+            continue
+        prev = words[i - 1] if i > 0 else ""
+        if prev and prev not in _MODIFIERS and prev not in _STOPWORDS \
+                and prev not in _ORGANISMS:
+            common.append(f"{prev} {w}")
+        else:
+            common.append(w)
+    if not common:
+        return [], []
+    scientific = [w.lower() for w in raw[1:] if w[0].isupper() and w.lower() not in _ORGANISMS]
+    if raw and raw[0][0].isupper() and words[0] not in _ORGANISMS and words[0] not in _MODIFIERS:
+        scientific.insert(0, words[0])  # "Graneledone octopus eggs"
+    return common, scientific
+
+
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+_TAXON_DESC = re.compile(
+    r"\b(?:species|genus|family|order|class|suborder|subfamily|superfamily|phylum|taxon"
+    r"|common name)\b", re.IGNORECASE)
+_taxon_cache: dict[str, tuple[str, ...]] = {}
+
+
+def taxon_names(common_name: str) -> tuple[str, ...]:
+    """Scientific names (Wikidata P225) for ``common_name`` - ``"vampire squid"`` ->
+    ``("Vampyroteuthis infernalis",)``; empty when unknown or offline. Cached."""
+    key = common_name.lower().strip()
+    if key in _taxon_cache:
+        return _taxon_cache[key]
+    names: list[str] = []
+    try:
+        found = _get_json(f"{WIKIDATA_API}?" + urllib.parse.urlencode({
+            "action": "wbsearchentities", "search": key, "language": "en", "type": "item",
+            "limit": "3", "format": "json"}))
+        ids = [str(e["id"]) for e in found.get("search", [])
+               if _TAXON_DESC.search(str(e.get("description", "")))
+               and key in (str(e.get("label", "")).lower(),
+                           str(e.get("match", {}).get("text", "")).lower())][:3]
+        if ids:
+            data = _get_json(f"{WIKIDATA_API}?" + urllib.parse.urlencode({
+                "action": "wbgetentities", "ids": "|".join(ids), "props": "claims",
+                "format": "json"}))
+            for ent in data.get("entities", {}).values():
+                for claim in ent.get("claims", {}).get("P225", []):
+                    value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
+                    if isinstance(value, str) and value not in names:
+                        names.append(value)
+    except (AssetError, AttributeError, KeyError, TypeError) as exc:
+        log.info("no taxon names for %r: %s", key, exc)
+    singular = " ".join(_stem(w) for w in key.split())
+    if not names and singular != key:  # "tube worms" -> "tube worm"
+        names = list(taxon_names(singular))
+    _taxon_cache[key] = tuple(names)
+    return _taxon_cache[key]
+
+
+_NOT_IN_NAMES = frozenset("deep sea ocean marine bioluminescent glowing hydrothermal vent".split())
+
+
+def _taxon_lookups(intent: str, common: Sequence[str]) -> list[str]:
+    """Common names to look up: each one, and with up to two words before it
+    ("giant tube worms" -> Riftia pachyptila, "giant isopod" -> Bathynomus)."""
+    words = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z\-]*", intent.replace('"', " "))]
+    out = list(common)
+    for i, w in enumerate(words):
+        if w in _ORGANISMS:
+            phrase = " ".join(x for x in words[max(0, i - 2):i + 1]
+                              if x not in _NOT_IN_NAMES and x not in _STOPWORDS)
+            if phrase and phrase not in out:
+                out.append(phrase)
+    return out
+
+
+def organism_check(intent: str, title: str, description: str = "",
+                   categories: Sequence[str] = ()) -> str:
+    """Empty string, or why the picture does not name the organism of ``intent``:
+    its full common name, a capitalised genus/species word of the request, or a
+    scientific name from Wikidata (:func:`taxon_names`), in title, description or
+    categories."""
+    common, scientific = organism_names(intent)
+    if not common:
+        return ""
+    if scientific_name_in(intent, title, description, categories):
+        return ""
+    text = " | ".join((title, description, *categories))
+    if any(_phrase_in(c, text) for c in common):
+        return ""
+    names = common + scientific + [t for n in _taxon_lookups(intent, common)
+                                   for t in taxon_names(n)]
+    return f"organism not named ({' / '.join(names)})"
+
+
+def scientific_name_in(intent: str, title: str, description: str = "",
+                       categories: Sequence[str] = ()) -> str:
+    """The scientific name of the organism of ``intent`` found on the picture's page
+    (capitalised request words, or Wikidata taxon names and their genus), or ``""``."""
+    common, scientific = organism_names(intent)
+    if not common:
+        return ""
+    for name in _taxon_lookups(intent, common):
+        for taxon in taxon_names(name):
+            scientific += [taxon.lower(), taxon.split()[0].lower()]
+    text = " | ".join((title, description, *categories))
+    for n in scientific:
+        if len(n) > 3 and re.search(rf"\b{re.escape(n)}", text, re.IGNORECASE):
+            return n
+    return ""
+
+
 def _words_in(text: str) -> set[str]:
     return {_stem(w) for w in re.findall(r"[a-z0-9]+", text.lower())}
 
@@ -914,10 +1188,7 @@ def _commons_candidates(results: Any, run: _Run, *, landscape: bool) -> Iterator
         if lic is None:
             run.reject("wikimedia", title, src, reason)
             continue
-        author = _strip_html(str(meta.get("Artist", {}).get("value", "")))
-        if not author:
-            author = _strip_html(str(meta.get("Credit", {}).get("value", "")))
-        author = re.sub(r"^(photographer|author|artist|by)\s*:\s*", "", author, flags=re.I)
+        author = commons_author(meta, title)
         if lic == "Public Domain":
             # "PD-USGov-NASA" is often applied to joint NASA/ESA/STScI images.
             credit = " | ".join(_strip_html(_meta_value(meta, k)) for k in ("Artist", "Credit"))
@@ -930,9 +1201,9 @@ def _commons_candidates(results: Any, run: _Run, *, landscape: bool) -> Iterator
                 lic, author = "CC BY 4.0", _with_partners(author, detail)
         if not author:
             if lic != "Public Domain" and lic != "CC0":
-                run.reject("wikimedia", title, src, "no author for the required attribution")
+                run.reject("wikimedia", title, src, NO_ATTRIBUTION)
                 continue
-            author = "Unknown author"
+            author = PROVIDER_NAMES["wikimedia"]  # "Image: Wikimedia Commons / Public Domain"
         width, height = info.get("width"), info.get("height")
         if not isinstance(width, int) or not isinstance(height, int) or width < MIN_WIDTH:
             run.reject("wikimedia", title, src, f"too small ({width} px)")
@@ -940,12 +1211,32 @@ def _commons_candidates(results: Any, run: _Run, *, landscape: bool) -> Iterator
         if landscape and width / max(height, 1) < MIN_ASPECT:
             run.reject("wikimedia", title, src, f"not landscape ({width}x{height})")
             continue
-        url = str(info.get("thumburl") or info.get("url"))
+        url = commons_download_url(info)
         description = _strip_html(_meta_value(meta, "ImageDescription"))[:2000]
         categories = tuple(c.strip() for c in _meta_value(meta, "Categories").split("|")
                            if c.strip())
         yield Candidate(url, title, _shorten(author, 120), lic, src, "wikimedia", width, height,
                         description, categories)
+
+
+THUMB_WIDTHS = (1920, 1280)  # Wikimedia's standard thumbnail steps (others: HTTP 400)
+
+
+def commons_download_url(info: Mapping[str, Any]) -> str:
+    """A standard-size thumbnail instead of the original file where possible
+    (served from the thumbnail cache, lighter on the rate limit): the API's
+    1920 px ``thumburl``, or a 1280 px thumbnail of a 1281-1920 px JPEG/PNG."""
+    thumb = str(info.get("thumburl") or "")
+    original = str(info.get("url") or thumb)
+    if "/thumb/" in thumb:
+        return thumb
+    width = info.get("width")
+    m = re.match(r"(https://upload\.wikimedia\.org/wikipedia/commons)/(\w/\w\w)/([^/?]+)(?:\?|$)",
+                 original)
+    if m and isinstance(width, int) and width > THUMB_WIDTHS[1] \
+            and info.get("mime") in ("image/jpeg", "image/png"):
+        return f"{m.group(1)}/thumb/{m.group(2)}/{m.group(3)}/{THUMB_WIDTHS[1]}px-{m.group(3)}"
+    return thumb or original
 
 
 def commons_search(query: str, run: _Run, *, page: int = 1) -> Iterator[Candidate]:
@@ -1502,20 +1793,29 @@ def _collect(search: SearchFn, query: str, run: _Run, limit: int) -> list[Candid
 
 
 def rank_candidates(cands: Sequence[Candidate], intent: str, run: _Run,
-                    threshold: float = MIN_RELEVANCE) -> list[Candidate]:
+                    threshold: float = MIN_RELEVANCE, *, subject: str = "") -> list[Candidate]:
     """Drop photos of people (recorded as rejected) and candidates below
     ``threshold``; the rest sorted by relevance (earlier = preferred on ties).
     At ``MIN_AUTO_RELEVANCE`` the keywords must also be close together."""
     scored: list[tuple[float, int, Candidate]] = []
     for i, cand in enumerate(cands):
         reason = people_check(cand.title, cand.description, cand.categories) \
-            or diagram_check(cand.title, cand.description)
+            or diagram_check(cand.title, cand.description) \
+            or off_topic_check(cand.title, cand.categories) \
+            or organism_check(intent, cand.title, cand.description, cand.categories) \
+            or (organism_check(subject, cand.title, cand.description, cand.categories)
+                if subject and subject != intent else "")
         if reason:
             run.reject(cand.provider, cand.title, cand.source_url, reason)
             continue
         score = relevance_score(intent, cand.title, cand.description, cand.categories)
-        if threshold >= MIN_AUTO_RELEVANCE and not keywords_close(intent, cand.title,
-                                                                  cand.categories):
+        if scientific_name_in(intent, cand.title, cand.description, cand.categories) \
+                or (subject and subject != intent
+                    and scientific_name_in(subject, cand.title, cand.description,
+                                           cand.categories)):
+            score = max(score, 1.0)  # "Vampyroteuthis infernalis" is a "vampire squid"
+        elif threshold >= MIN_AUTO_RELEVANCE and not keywords_close(intent, cand.title,
+                                                                    cand.categories):
             continue
         if score >= threshold:
             scored.append((score, i, cand))
@@ -1598,7 +1898,12 @@ def _asset_from_cache(entry: Any, images_dir: Path) -> ImageAsset | None:
             return None
         if diagram_check(str(entry["title"])):  # picked before the diagram filter
             return None
-        return ImageAsset(path, str(entry["title"]), str(entry["author"]), str(entry["license"]),
+        author, lic = clean_author(entry["author"]), str(entry["license"])
+        if not author:
+            if lic.startswith("CC BY"):  # picked before the attribution check
+                return None
+            author = PROVIDER_NAMES[provider]
+        return ImageAsset(path, str(entry["title"]), author, lic,
                           str(entry["source_url"]), provider)
     except KeyError:
         return None
@@ -1835,6 +2140,12 @@ def find_images(request: str, queries: Sequence[str], run: _Run, dest_for: Calla
         found += _download_many(given, run, dest_for, 1, seen, titles)
         request = ""
     tried: set[tuple[str, str]] = set()
+    # The segment's subject: the request, or the file name of an author's URL. Its
+    # organism must be named by every extra picture ('"her eggs"' -> hens).
+    subject = original
+    if is_url(original):
+        subject = _clean_file_title(urllib.parse.unquote(
+            urllib.parse.urlparse(original).path.rsplit("/", 1)[-1]))
 
     def search_round(plan: Sequence[tuple[str, str, float]],
                      engines: Sequence[SearchFn], *, anchored: bool = True) -> None:
@@ -1847,7 +2158,11 @@ def find_images(request: str, queries: Sequence[str], run: _Run, dest_for: Calla
             cands: list[Candidate] = []
             for search in engines:
                 cands += _collect(search, query, run, TOP_CANDIDATES)
-            ranked = rank_candidates(cands, intent, run, threshold)
+            if (host_blocked("commons.wikimedia.org") or host_blocked("upload.wikimedia.org")) \
+                    and nasa_search in engines:
+                # Commons is rate-limited: take more from NASA instead
+                cands += _collect(nasa_search_more, query, run, TOP_CANDIDATES)
+            ranked = rank_candidates(cands, intent, run, threshold, subject=subject)
             found.extend(_download_many(ranked, run, lambda i: dest_for(len(found) + i),
                                         limit - len(found), seen, titles))
 

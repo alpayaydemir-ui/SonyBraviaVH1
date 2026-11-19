@@ -1,0 +1,211 @@
+{
+  "id": "ep003",
+  "topic": "10 Bizarre Creatures of the Deep Sea",
+  "title": {
+    "en": "10 Bizarre Deep-Sea Creatures That Look Like Aliens",
+    "es": "10 criaturas extrañas del mar profundo que parecen alienígenas",
+    "pt": "10 criaturas bizarras do fundo do mar que parecem alienígenas"
+  },
+  "description": {
+    "en": "A fish with a see-through head. Worms with no mouth that eat whale bones. An octopus that guarded her eggs for four and a half years. Here are 10 bizarre creatures of the deep sea, every fact backed by NOAA, MBARI, WHOI and peer-reviewed science.\n\n👇 Which creature creeped you out the most? Tell us in the comments!\n\n📚 Sources:\n10. https://www.whoi.edu/ocean-learning-hub/ocean-facts/anglerfish/\n9. https://www.mbari.org/animal/vampire-squid/\n8. https://oceanexplorer.noaa.gov/facts/isopod.html\n7. https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/\n6. https://www.mbari.org/project/osedax-studies/\n5. https://www.boem.gov/newsroom/ocean-science-news/tube-worms\n4. https://www.nationalgeographic.com/science/article/octopus-cares-for-her-eggs-for-53-months-then-dies\n3. https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html\n2. https://www.nature.com/articles/srep45750\n1. https://oceanexplorer.noaa.gov/facts/explored.html\n\n🔔 Subscribe for a new countdown of facts you didn't know: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#DeepSea #OceanFacts #OmniFacts",
+    "es": "Un pez con la cabeza transparente. Gusanos sin boca que se comen huesos de ballena. Una pulpo que cuidó sus huevos durante cuatro años y medio. Estas son 10 criaturas extrañas del mar profundo, con datos respaldados por NOAA, MBARI, WHOI y ciencia revisada por pares.\n\n👇 ¿Qué criatura te dio más escalofríos? ¡Cuéntanos en los comentarios!\n\n📚 Fuentes:\n10. https://www.whoi.edu/ocean-learning-hub/ocean-facts/anglerfish/\n9. https://www.mbari.org/animal/vampire-squid/\n8. https://oceanexplorer.noaa.gov/facts/isopod.html\n7. https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/\n6. https://www.mbari.org/project/osedax-studies/\n5. https://www.boem.gov/newsroom/ocean-science-news/tube-worms\n4. https://www.nationalgeographic.com/science/article/octopus-cares-for-her-eggs-for-53-months-then-dies\n3. https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html\n2. https://www.nature.com/articles/srep45750\n1. https://oceanexplorer.noaa.gov/facts/explored.html\n\n🔔 Suscríbete para más cuentas regresivas de datos que no conocías: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#MarProfundo #DatosDelOcéano #OmniFacts",
+    "pt": "Um peixe com a cabeça transparente. Vermes sem boca que comem ossos de baleia. Uma polvo que cuidou dos ovos por quatro anos e meio. Aqui estão 10 criaturas bizarras do fundo do mar, com fatos respaldados por NOAA, MBARI, WHOI e ciência revisada por pares.\n\n👇 Qual criatura te deu mais arrepios? Conta pra gente nos comentários!\n\n📚 Fontes:\n10. https://www.whoi.edu/ocean-learning-hub/ocean-facts/anglerfish/\n9. https://www.mbari.org/animal/vampire-squid/\n8. https://oceanexplorer.noaa.gov/facts/isopod.html\n7. https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/\n6. https://www.mbari.org/project/osedax-studies/\n5. https://www.boem.gov/newsroom/ocean-science-news/tube-worms\n4. https://www.nationalgeographic.com/science/article/octopus-cares-for-her-eggs-for-53-months-then-dies\n3. https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html\n2. https://www.nature.com/articles/srep45750\n1. https://oceanexplorer.noaa.gov/facts/explored.html\n\n🔔 Inscreva-se para mais contagens regressivas de fatos que você não sabia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#FundoDoMar #FatosDoOceano #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "deep sea creatures",
+      "deep sea",
+      "bizarre sea creatures",
+      "ocean facts",
+      "deep sea facts",
+      "anglerfish",
+      "vampire squid",
+      "barreleye fish",
+      "zombie worms",
+      "giant tube worms",
+      "giant isopod",
+      "snailfish",
+      "bioluminescence",
+      "MBARI",
+      "NOAA",
+      "ocean exploration",
+      "did you know",
+      "OmniFacts"
+    ]
+  },
+  "hook": {
+    "en": "A fish with a see-through head. Worms with no mouth that eat whale bones. And number one is the strangest fact about the deep."
+  },
+  "intro": {
+    "en": "This is OmniFacts, where every fact is backed by real science. Today: ten bizarre creatures of the deep sea. Number ten."
+  },
+  "intro_image": "Okeanos Explorer deep-sea ROV",
+  "items": [
+    {
+      "rank": 10,
+      "headline": {
+        "en": "The Fish That Fuses With Its Mate",
+        "es": "El pez que se fusiona con su pareja",
+        "pt": "O peixe que se funde com o parceiro"
+      },
+      "text": {
+        "en": "Deep in the dark, a tiny blue-green light dangles in the water. Swim closer, and it's the last thing you'll ever see. It's the lure of a female anglerfish, and it glows thanks to bacteria living inside it. Her stomach stretches, so she can swallow prey twice her size. The males are only about a tenth of her size. With a single bite, a male attaches to a female for good. He fuses with her skin and bloodstream, and loses his own eyes and organs."
+      },
+      "teaser": {
+        "en": "But the next creature's name is the scariest thing about it."
+      },
+      "source": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/anglerfish/",
+      "image": "Melanocetus johnsonii humpback anglerfish"
+    },
+    {
+      "rank": 9,
+      "headline": {
+        "en": "A 'Vampire' That Eats Ocean Snow",
+        "es": "Un 'vampiro' que come nieve marina",
+        "pt": "Um 'vampiro' que come neve marinha"
+      },
+      "text": {
+        "en": "Its scientific name sounds like a horror movie: Vampyroteuthis infernalis, the vampire squid. But it's neither a vampire nor a squid. It's the last survivor of an ancient group of cephalopods. It lives 600 to 900 meters down, where the water has very little oxygen. And it doesn't hunt. It eats marine snow, a drizzle of dead plankton, poop and mucus sinking from above. When it feels threatened, it flips its webbed cloak inside out to confuse predators."
+      },
+      "teaser": {
+        "en": "Next, a bug you'd never want to find under a rock."
+      },
+      "source": "https://www.mbari.org/animal/vampire-squid/",
+      "image": "Vampyroteuthis infernalis vampire squid"
+    },
+    {
+      "rank": 8,
+      "headline": {
+        "en": "A Pill Bug Almost a Foot Long",
+        "es": "Una cochinilla de casi 30 centímetros",
+        "pt": "Um tatuzinho de quase 30 centímetros"
+      },
+      "text": {
+        "en": "You know those little pill bugs that roll into a ball under rocks? Meet their giant cousin. On the very first dive of a 2017 NOAA expedition in the Gulf of Mexico, cameras spotted a giant deep-sea isopod, Bathynomus giganteus. This one measured nearly 30 centimeters. That's almost a foot long. NOAA calls them giant underwater pill bugs. They're usually seen resting on the seafloor, so watching this one swim in and land was a rare treat for the team."
+      },
+      "teaser": {
+        "en": "And the next fish can see right through its own head."
+      },
+      "source": "https://oceanexplorer.noaa.gov/facts/isopod.html",
+      "image": "Bathynomus giganteus giant isopod"
+    },
+    {
+      "rank": 7,
+      "headline": {
+        "en": "The Fish With a See-Through Head",
+        "es": "El pez con la cabeza transparente",
+        "pt": "O peixe com a cabeça transparente"
+      },
+      "text": {
+        "en": "Meet the barreleye fish. The top of its head is transparent. Inside a clear, fluid-filled shield, you can see its eyes: two tubes with green lenses. Scientists first described this fish in 1939, but the fragile shield was usually destroyed when fish were hauled up in nets. In 2009, researchers at MBARI showed that the eyes can rotate inside that dome. They point straight up to hunt for food, then swing forward as the fish swims up to grab it."
+      },
+      "teaser": {
+        "en": "Next, a worm with no mouth and a very strange menu."
+      },
+      "source": "https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/",
+      "image": "https://commons.wikimedia.org/wiki/File:Barreleye-fish_GoK.jpg"
+    },
+    {
+      "rank": 6,
+      "headline": {
+        "en": "Zombie Worms That Eat Whale Bones",
+        "es": "Gusanos zombi que comen huesos de ballena",
+        "pt": "Vermes zumbis que comem ossos de baleia"
+      },
+      "text": {
+        "en": "When a whale dies, its body sinks to the seafloor. Then the zombie worms arrive. They're called Osedax, and they have no mouth and no gut. Instead, they grow roots into the bone that digest it, and bacteria living in those roots seem to help with nutrition. They can make a whale skeleton vanish in as little as a decade. Scientists have found 32 species since 2004. And some females carry a harem of more than 600 tiny males."
+      },
+      "teaser": {
+        "en": "And they're not the only deep-sea worms that live without a mouth."
+      },
+      "source": "https://www.mbari.org/project/osedax-studies/",
+      "image": "https://commons.wikimedia.org/wiki/File:Osedax_Japonicus,_at_Enoshima_Aquarium.jpg"
+    },
+    {
+      "rank": 5,
+      "headline": {
+        "en": "Giant Worms With No Mouth or Stomach",
+        "es": "Gusanos gigantes sin boca ni estómago",
+        "pt": "Vermes gigantes sem boca nem estômago"
+      },
+      "text": {
+        "en": "Around hydrothermal vents and cold seeps, thousands of meters down, tubeworms grow in thick bushes. They have no mouth, no stomach, no intestines and no eyes. So how do they eat? Bacteria do it for them. The bacteria live inside an organ called the trophosome and turn chemicals like hydrogen sulfide into energy. That's chemosynthesis, life without sunlight. The worms simply absorb the sugars the bacteria make. And some grow over eight feet long. That's more than two meters."
+      },
+      "teaser": {
+        "en": "Next, a mother whose patience broke every record."
+      },
+      "source": "https://www.boem.gov/newsroom/ocean-science-news/tube-worms",
+      "image": "Riftia pachyptila giant tube worm"
+    },
+    {
+      "rank": 4,
+      "headline": {
+        "en": "An Octopus Guarded Her Eggs 4.5 Years",
+        "es": "Una pulpo cuidó sus huevos 4,5 años",
+        "pt": "Uma polvo cuidou dos ovos por 4,5 anos"
+      },
+      "text": {
+        "en": "In April 2007, scientists sent a robot sub deep into Monterey Canyon, off California. On a rock wall, they found an octopus guarding her eggs. They kept coming back. For four and a half years, she was still there, arms curled over her eggs. She seemed to never leave, and the team found no evidence that she ate. By the time the eggs hatched, she'd been brooding for 53 months. That's the longest brooding period known for any animal on Earth."
+      },
+      "teaser": {
+        "en": "But how deep can a fish actually survive?"
+      },
+      "source": "https://www.nationalgeographic.com/science/article/octopus-cares-for-her-eggs-for-53-months-then-dies",
+      "image": "Graneledone boreopacifica octopus"
+    },
+    {
+      "rank": 3,
+      "headline": {
+        "en": "A Fish Filmed 8,336 Meters Down",
+        "es": "Un pez filmado a 8336 metros",
+        "pt": "Um peixe filmado a 8.336 metros"
+      },
+      "text": {
+        "en": "Scientists from Japan and Australia lowered baited cameras into the Izu-Ogasawara Trench, south of Japan. More than eight kilometers down, a tiny snailfish swam toward the bait. Its depth? 8,336 meters. That's the deepest any fish has ever been filmed, 158 meters deeper than the team's previous record from 2017. The same expedition also caught the first fish ever collected below 8,000 meters. And this record holder was an extremely small juvenile."
+      },
+      "teaser": {
+        "en": "And at number two, the deep sea's favorite trick: making its own light."
+      },
+      "source": "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html",
+      "image": "https://commons.wikimedia.org/wiki/File:Pseudoliparis_amblystomopsis_2.jpg"
+    },
+    {
+      "rank": 2,
+      "headline": {
+        "en": "Three in Four Deep-Sea Animals Glow",
+        "es": "Tres de cada cuatro animales marinos brillan",
+        "pt": "Três em cada quatro animais marinhos brilham"
+      },
+      "text": {
+        "en": "In the deep, most light doesn't come from the Sun. It comes from animals. MBARI researchers went through 17 years of robot sub videos off California, from the surface down to 3,900 meters. More than 350,000 observations. The result? 76 percent of the animals they saw can make their own light. In the open ocean, glowing is the rule, not the exception. And among jellies and their relatives, more than 97 percent can light up."
+      },
+      "teaser": {
+        "en": "And now number one, the reason the deep sea still holds so many secrets."
+      },
+      "source": "https://www.nature.com/articles/srep45750",
+      "image": "bioluminescent ctenophore comb jelly"
+    },
+    {
+      "rank": 1,
+      "headline": {
+        "en": "We've Seen 0.001% of the Deep Seafloor",
+        "es": "Hemos visto el 0,001% del fondo profundo",
+        "pt": "Vimos só 0,001% do fundo do mar profundo"
+      },
+      "text": {
+        "en": "The ocean covers about 70 percent of our planet, and more than 90 percent of it is deep ocean, below 200 meters. So how much of the deep seafloor have humans actually seen? Less than 0.001 percent. That's an area about the size of Rhode Island. Even our maps are patchy. As of April 2026, only 28.7 percent of the seafloor had been mapped in high resolution. Every creature in this video comes from a world we've barely glimpsed."
+      },
+      "source": "https://oceanexplorer.noaa.gov/facts/explored.html",
+      "image": "Okeanos Explorer Deep Discoverer ROV"
+    }
+  ],
+  "midroll_prompt": {
+    "after_rank": 5,
+    "text": {
+      "en": "Which one creeped you out the most so far? Tell me in the comments."
+    }
+  },
+  "outro": {
+    "en": "So remember: three out of four deep-sea animals make their own light, and we've barely seen their home. If that gave you chills, subscribe to OmniFacts. And don't go anywhere, watch this next."
+  }
+}

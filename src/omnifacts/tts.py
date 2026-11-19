@@ -28,6 +28,7 @@ from pathlib import Path
 from omnifacts.episode import LANGS, Episode
 from omnifacts.voices import (
     Cue,
+    PermanentVoiceError,
     Synthesizer,
     VoiceConfig,
     edge_synthesize,
@@ -172,6 +173,18 @@ def build_tracks(
 
 # --- synthesis with cache + retry -------------------------------------------
 
+# exception types that no retry can fix (a programming or installation error)
+PERMANENT_ERRORS: tuple[type[BaseException], ...] = (
+    PermanentVoiceError, ImportError, TypeError, AttributeError, NameError,
+    NotImplementedError,
+)
+
+
+def is_permanent(exc: BaseException) -> bool:
+    """True if retrying ``exc`` is pointless (only network-ish failures are retried)."""
+    return isinstance(exc, PERMANENT_ERRORS)
+
+
 
 @dataclass(frozen=True)
 class _Voice:
@@ -241,6 +254,11 @@ async def _synthesize_cached(
         except Exception as exc:  # network errors, service hiccups, ...
             last = exc
             tmp.unlink(missing_ok=True)
+            if is_permanent(exc):  # retrying a broken install only wastes time
+                raise TTSError(
+                    f"speech synthesis failed for {label} (voice {voice}): "
+                    f"{type(exc).__name__}: {exc}"
+                ) from exc
             if attempt < RETRIES:
                 await asyncio.sleep(delay)
                 delay *= 2

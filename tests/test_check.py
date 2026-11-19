@@ -1,0 +1,203 @@
+"""Tests for the editorial episode checker (omnifacts.check)."""
+
+from __future__ import annotations
+
+import copy
+import json
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from omnifacts import check
+from omnifacts.check import check_episode, domain_allowed, main
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+EP002 = REPO_ROOT / "episodes" / "ep002"
+
+
+def _ep002() -> dict[str, Any]:
+    """ep002 as a passing fixture. Its "neutron star" hint predates the
+    3-word image-hint rule, so the copy gets a longer one."""
+    data: dict[str, Any] = json.loads((EP002 / "episode.json").read_text(encoding="utf-8"))
+    for item in data["items"]:
+        if item.get("image") == "neutron star":
+            item["image"] = "neutron star artist concept"
+    return data
+
+
+@pytest.fixture
+def write_ep(tmp_path: Path) -> Callable[[dict[str, Any], str], Path]:
+    """Write an episode dict to tmp_path/episodes/<name>/episode.json."""
+
+    def _write(data: dict[str, Any], name: str = "ep900") -> Path:
+        folder = tmp_path / "episodes" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "episode.json").write_text(json.dumps(data), encoding="utf-8")
+        return folder
+
+    return _write
+
+
+def _statuses(folder: Path) -> dict[str, str]:
+    _, results = check_episode(folder)
+    return {r.message: r.status for r in results}
+
+
+def _failed(folder: Path) -> list[str]:
+    _, results = check_episode(folder)
+    return [r.message for r in results if r.status == "fail"]
+
+
+def test_ep002_passes(write_ep: Callable[..., Path], capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([str(write_ep(_ep002()))]) == 0
+    out = capsys.readouterr().out
+    assert "✗" not in out and "GEÇTİ" in out
+
+
+def test_real_ep002_only_fails_on_its_short_image_hint() -> None:
+    assert [f for f in _failed(EP002)] == ["Zayıf görsel ipucu: #6 (çok kısa (2 kelime))"]
+
+
+@pytest.mark.parametrize("url, ok", [
+    ("https://science.nasa.gov/sun/facts/", True),
+    ("https://oceanservice.noaa.gov/facts/x.html", True),
+    ("https://www.britannica.com/animal/octopus", True),
+    ("https://www.nature.com/articles/abc", True),
+    ("https://www.si.edu/stories/x", True),
+    ("https://ocean.si.edu/ocean-life/x", True),
+    ("https://www.nps.gov/yell/", True),
+    ("https://news.harvard.edu/x", True),
+    ("https://www.nhm.ac.uk/discover/x.html", True),
+    ("https://en.wikipedia.org/wiki/Octopus", False),
+    ("https://example.com/facts", False),
+    ("https://fakenasa.gov.example.com/", False),
+    ("https://notnasa.gov.evil.com/", False),
+])
+def test_domain_allowed(url: str, ok: bool) -> None:
+    assert domain_allowed(url) is ok
+
+
+def _break(mutate: Callable[[dict[str, Any]], None]) -> dict[str, Any]:
+    data = copy.deepcopy(_ep002())
+    mutate(data)
+    return data
+
+
+def _item(data: dict[str, Any], rank: int) -> dict[str, Any]:
+    return next(i for i in data["items"] if i["rank"] == rank)
+
+
+BROKEN: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
+    ("no hook", lambda d: d.pop("hook"), "Hook yok"),
+    ("long intro", lambda d: d["intro"].update(en="word " * 40), "Intro çok uzun"),
+    ("welcome", lambda d: d["intro"].update(en="Welcome back to OmniFacts. Number ten."),
+     "Welcome"),
+    ("order", lambda d: d["items"].reverse(), "sırası"),
+    ("headline", lambda d: _item(d, 4)["headline"].update(en="X" * 50), "Uzun başlık"),
+    ("teaser", lambda d: _item(d, 7).pop("teaser"), "Teaser eksik: #7"),
+    ("midroll missing", lambda d: d.pop("midroll_prompt"), "Midroll yorum"),
+    ("midroll rank", lambda d: d["midroll_prompt"].update(after_rank=3), "Midroll #3"),
+    ("outro", lambda d: d["outro"].update(en="word " * 60), "Outro çok uzun"),
+    ("short item", lambda d: _item(d, 2)["text"].update(en="Too short."), "#2 (2)"),
+    ("long item", lambda d: _item(d, 2)["text"].update(en="word " * 120), "#2 (120)"),
+    ("http", lambda d: _item(d, 3).update(source="http://www.nasa.gov/x"), "https olmayan"),
+    ("wikipedia", lambda d: _item(d, 3).update(source="https://en.wikipedia.org/wiki/DART"),
+     "İzin listesi dışında"),
+    ("image", lambda d: _item(d, 6).pop("image"), "Görsel ipucu eksik: #6"),
+    ("one-word image", lambda d: _item(d, 9).update(image="anglerfish"),
+     "Zayıf görsel ipucu: #9 (çok kısa (1 kelime))"),
+    ("two-word intro image", lambda d: d.update(intro_image="vampire squid"),
+     "Zayıf görsel ipucu: intro"),
+    ("foreign image url", lambda d: _item(d, 9).update(image="https://example.com/a.jpg"),
+     "desteklenmeyen URL (example.com)"),
+    ("title", lambda d: d["title"].update(en="T" * 80), "YouTube başlığı 80"),
+    ("es missing", lambda d: d["title"].pop("es"), "Çeviri eksik: title.es"),
+    ("pt missing", lambda d: d["description"].pop("pt"), "description.pt"),
+]
+
+
+@pytest.mark.parametrize("name, mutate, expected", BROKEN, ids=[b[0] for b in BROKEN])
+def test_broken_examples_fail(write_ep: Callable[..., Path], name: str,
+                              mutate: Callable[[dict[str, Any]], None], expected: str) -> None:
+    folder = write_ep(_break(mutate))
+    fails = _failed(folder)
+    assert any(expected in f for f in fails), fails
+    assert main([str(folder)]) == 1
+
+
+def test_total_too_short(write_ep: Callable[..., Path], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(check, "TOTAL_MIN_MINUTES", 7.0)
+    assert any("Toplam süre" in f for f in _failed(write_ep(_ep002())))
+
+
+def test_schema_error_fails(write_ep: Callable[..., Path],
+                            capsys: pytest.CaptureFixture[str]) -> None:
+    folder = write_ep(_break(lambda d: d.pop("items")))
+    assert main([str(folder)]) == 1
+    assert "Şema hatası" in capsys.readouterr().out
+
+
+def test_repeat_topic_and_headline(write_ep: Callable[..., Path]) -> None:
+    write_ep(_ep002(), "ep002")
+    other = _break(lambda d: d.update(id="ep900"))
+    folder = write_ep(other, "ep900")
+    fails = _failed(folder)
+    assert any("Konu/başlık daha önce" in f for f in fails)
+    assert any("Aynı bilgi başlığı" in f for f in fails)
+
+
+def test_repeat_source_is_only_a_warning(write_ep: Callable[..., Path]) -> None:
+    write_ep(_ep002(), "ep002")
+
+    def fresh(d: dict[str, Any]) -> None:
+        d.update(id="ep900", topic="Something else")
+        d["title"]["en"] = "A different title"
+        for it in d["items"]:
+            it["headline"]["en"] = f"New headline {it['rank']}"
+
+    folder = write_ep(_break(fresh), "ep900")
+    _, results = check_episode(folder)
+    assert not [r for r in results if r.status == "fail"]
+    assert any(r.status == "warn" and "Aynı kaynak" in r.message for r in results)
+
+
+def test_one_bad_dir_fails_the_run(tmp_path: Path) -> None:
+    good = tmp_path / "a" / "ep901"
+    bad = tmp_path / "b" / "ep902"
+    for folder, data in ((good, _ep002()), (bad, _break(lambda d: d.pop("hook")))):
+        folder.mkdir(parents=True)
+        (folder / "episode.json").write_text(json.dumps(data), encoding="utf-8")
+    assert main([str(good)]) == 0
+    assert main([str(good), str(bad)]) == 1
+
+
+@pytest.mark.parametrize("hint, problem", [
+    ("https://images.nasa.gov/details/PIA22556", ""),
+    ("https://commons.wikimedia.org/wiki/File:Vampyroteuthis_infernalis.jpg", ""),
+    ("https://oceanexplorer.noaa.gov/facts/isopod.html", ""),
+    ("Vampyroteuthis infernalis vampire squid", ""),
+    ("vampire squid", "çok kısa (2 kelime)"),
+    ("https://www.flickr.com/photos/x", "desteklenmeyen URL (www.flickr.com)"),
+    (None, "yok"),
+])
+def test_image_hint_problem(hint: str | None, problem: str) -> None:
+    assert check.image_hint_problem(hint) == problem
+
+
+def test_living_topic_warns_without_scientific_name(write_ep: Callable[..., Path]) -> None:
+    def creatures(d: dict[str, Any]) -> None:
+        d["topic"] = "10 Bizarre Creatures of the Deep Sea"
+        _item(d, 9)["image"] = "Vampyroteuthis infernalis vampire squid"
+
+    _, results = check_episode(write_ep(_break(creatures)))
+    warn = [r.message for r in results if r.status == "warn" and "Bilimsel ad" in r.message]
+    listed = warn[0].split(": ", 1)[1].split(", ") if warn else []
+    assert "#8" in listed and "#9" not in listed  # "spacesuit test chamber" vs a binomial
+    assert not [r for r in results if r.status == "fail"]
+
+
+def test_space_topic_needs_no_scientific_name(write_ep: Callable[..., Path]) -> None:
+    _, results = check_episode(write_ep(_ep002()))
+    assert not any("Bilimsel ad" in r.message for r in results)

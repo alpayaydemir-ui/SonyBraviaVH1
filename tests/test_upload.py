@@ -122,6 +122,10 @@ class FakeYouTube:
         self.video_id = video_id
         self.errors = errors or {}
         self.calls: list[tuple[str, dict[str, Any]]] = []
+        self.video_status: dict[str, Any] = {  # videos.list(part=status) answer
+            "privacyStatus": "private", "publishAt": "2026-11-19T20:00:00Z",
+            "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+            "license": "youtube", "embeddable": True, "uploadStatus": "uploaded"}
 
     def request(self, name: str, method: str, kwargs: dict[str, Any]) -> Any:
         key = f"{name}.{method}"
@@ -136,6 +140,11 @@ class FakeYouTube:
             return FakeRequest({"items": []}, errors)
         if key == "captions.insert":
             return FakeRequest({"id": "cap1"}, errors)
+        if key == "videos.list":
+            return FakeRequest({"items": [{"id": kwargs.get("id"),
+                                           "status": dict(self.video_status)}]}, errors)
+        if key == "videos.update":
+            return FakeRequest(kwargs.get("body"), errors)
         raise AssertionError(f"unexpected call {key}")
 
     def __getattr__(self, name: str) -> Callable[[], _Resource]:
@@ -768,3 +777,169 @@ def test_resume_dry_run_is_offline(out_dir: Path) -> None:
 def test_resume_and_force_are_exclusive(out_dir: Path) -> None:
     with pytest.raises(SystemExit):
         main([str(out_dir), "--resume", "--force"], connect_fn=no_connect, console=quiet())
+
+
+# --- profiles and CI credentials (environment) ---------------------------------------------------
+
+
+@pytest.fixture
+def config_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """``~/.config/omnifacts`` → a temporary folder; no CI / token variables."""
+    cfg = tmp_path / "cfg"
+    monkeypatch.setattr(upload, "CONFIG_DIR", cfg)
+    monkeypatch.setattr(upload, "DEFAULT_TOKEN", cfg / "token.json")
+    monkeypatch.setattr(upload, "DEFAULT_CLIENT_SECRET", cfg / "client_secret.json")
+    for name in ("CI", "YT_TOKEN_JSON_OMNIFACTS", "YT_CLIENT_SECRET_JSON"):
+        monkeypatch.delenv(name, raising=False)
+    return cfg
+
+
+def env_token_json() -> str:
+    return json.dumps({"token": FAKE_ACCESS_TOKEN, "refresh_token": FAKE_REFRESH_TOKEN,
+                       "client_id": "1234-fake.apps.googleusercontent.com",
+                       "client_secret": FAKE_CLIENT_SECRET,
+                       "scopes": list(upload.SCOPES)})
+
+
+def test_default_profile_and_token_path(config_dir: Path) -> None:
+    profile = upload.get_profile("omnifacts")
+    assert profile.expect_channel == "@OmniFacts_1907"
+    assert profile.token_env == "YT_TOKEN_JSON_OMNIFACTS"
+    auth = upload.resolve_auth(profile, env={})
+    assert auth.token == config_dir / "token-omnifacts.json"
+    assert auth.client_secret == config_dir / "client_secret.json"
+    assert auth.interactive and auth.token_json is None
+
+
+def test_legacy_token_json_counts_as_omnifacts(config_dir: Path) -> None:
+    config_dir.mkdir()
+    (config_dir / "token.json").write_text("{}")
+    profile = upload.get_profile("omnifacts")
+    assert upload.resolve_auth(profile, env={}).token == config_dir / "token.json"
+    (config_dir / "token-omnifacts.json").write_text("{}")  # the new name wins
+    assert upload.resolve_auth(profile, env={}).token == config_dir / "token-omnifacts.json"
+
+
+def test_other_profile_has_its_own_token_and_channel(config_dir: Path,
+                                                     monkeypatch: pytest.MonkeyPatch,
+                                                     out_dir: Path) -> None:
+    other = upload.Profile("kids-tr", "@KidsTR")
+    monkeypatch.setitem(upload.PROFILES, "kids-tr", other)
+    assert other.token_env == "YT_TOKEN_JSON_KIDS_TR"
+    (config_dir).mkdir()
+    (config_dir / "token.json").write_text("{}")  # legacy file is omnifacts-only
+    assert upload.resolve_auth(other, env={}).token == config_dir / "token-kids-tr.json"
+    seen: list[Path] = []
+
+    def connect(client_secret: Path, token: Path, c: Console) -> Any:
+        seen.append(token)
+        return FakeYouTube()  # @omnifacts_1907, not @KidsTR
+
+    console = quiet()
+    code = main([str(out_dir), "--profile", "kids-tr"], connect_fn=connect,
+                media_factory=fake_media, sleep=lambda s: None, console=console)
+    assert code == 1 and "beklenen @KidsTR" in output(console)
+    assert seen == [config_dir / "token-kids-tr.json"]
+
+
+def test_unknown_profile_is_rejected(out_dir: Path) -> None:
+    with pytest.raises(SystemExit):
+        main([str(out_dir), "--profile", "nope", "--dry-run"], connect_fn=no_connect,
+             console=quiet())
+
+
+def test_env_token_is_used_and_never_printed(config_dir: Path) -> None:
+    auth = upload.resolve_auth(upload.get_profile("omnifacts"), env={
+        "YT_TOKEN_JSON_OMNIFACTS": env_token_json(),
+        "YT_CLIENT_SECRET_JSON": json.dumps({"installed": {"client_secret": FAKE_CLIENT_SECRET,
+                                                           "client_id": "x"}}),
+        "CI": "true"})
+    assert not auth.interactive
+    assert FAKE_REFRESH_TOKEN not in repr(auth) and FAKE_CLIENT_SECRET not in repr(auth)
+    console = quiet()
+    loaded: list[dict[str, Any]] = []
+
+    def load_info(info: Any) -> FakeCreds:
+        loaded.append(dict(info))
+        return FakeCreds(valid=False, expired=True)
+
+    refreshed: list[Any] = []
+    creds = upload.get_env_credentials(auth, console, load_info=load_info,
+                                       refresh=refreshed.append)
+    assert refreshed == [creds]  # refreshed in memory
+    assert loaded[0]["refresh_token"] == FAKE_REFRESH_TOKEN
+    assert not config_dir.exists()  # nothing written to disk in CI
+    console.info(f"debug {auth.token_json} {auth.client_secret_json} {auth.source}")
+    console.error(f"refresh failed: {FAKE_REFRESH_TOKEN} {FAKE_ACCESS_TOKEN}")
+    text = output(console)
+    for secret in SECRETS:
+        assert secret not in text
+    assert "ortam değişkeni YT_TOKEN_JSON_OMNIFACTS" in text
+
+
+def test_env_token_refresh_failure_is_clear_and_redacted(config_dir: Path) -> None:
+    auth = upload.resolve_auth(upload.get_profile("omnifacts"),
+                               env={"YT_TOKEN_JSON_OMNIFACTS": env_token_json()})
+
+    def refresh(creds: Any) -> None:
+        raise RuntimeError(f"invalid_grant for {FAKE_REFRESH_TOKEN}")
+
+    with pytest.raises(upload.UploadError) as info:
+        upload.get_env_credentials(auth, quiet(),
+                                   load_info=lambda i: FakeCreds(valid=False, expired=True),
+                                   refresh=refresh)
+    message = str(info.value)
+    assert "In production" in message and "gh secret set YT_TOKEN_JSON_OMNIFACTS" in message
+    assert FAKE_REFRESH_TOKEN not in message
+
+
+def test_env_token_bad_json(config_dir: Path) -> None:
+    auth = upload.resolve_auth(upload.get_profile("omnifacts"),
+                               env={"YT_TOKEN_JSON_OMNIFACTS": f"not json {FAKE_REFRESH_TOKEN}"})
+    with pytest.raises(upload.UploadError) as info:
+        upload.get_env_credentials(auth, quiet(), load_info=lambda i: FakeCreds())
+    assert FAKE_REFRESH_TOKEN not in str(info.value)
+
+
+def test_ci_without_token_does_not_open_browser(config_dir: Path) -> None:
+    secret = write_client_secret(config_dir / "client_secret.json")
+    auth = upload.resolve_auth(upload.get_profile("omnifacts"), env={"CI": "true"})
+    assert not auth.interactive and auth.client_secret == secret
+    with pytest.raises(upload.UploadError, match="tarayıcı açılamaz"):
+        get_credentials(secret, auth.token, quiet(), interactive=False,
+                        no_browser_hint=upload.no_browser_message(auth),
+                        run_flow=lambda p: pytest.fail("no browser in CI"))
+
+
+def test_main_with_env_token_never_prints_it(config_dir: Path, out_dir: Path,
+                                             monkeypatch: pytest.MonkeyPatch) -> None:
+    """The real connector path (``connect_auth``) with the token from the environment;
+    the Google libraries are replaced, an API error quotes the token."""
+    monkeypatch.setenv("YT_TOKEN_JSON_OMNIFACTS", env_token_json())
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.setattr(upload, "_require_google", lambda: None)
+    monkeypatch.setattr(upload, "_load_token_info", lambda info: FakeCreds())
+    yt = FakeYouTube(errors={"videos.insert": [
+        FakeHttpError(400, "invalid", f"bad {FAKE_REFRESH_TOKEN} {FAKE_ACCESS_TOKEN}")]})
+    monkeypatch.setattr(upload, "build_youtube", lambda creds: yt)
+    console = quiet()
+    code = main([str(out_dir), "--dry-run"], media_factory=fake_media, console=console)
+    assert code == 0 and "ortam değişkeni YT_TOKEN_JSON_OMNIFACTS" in output(console)
+    code = main([str(out_dir)], media_factory=fake_media, sleep=lambda s: None,
+                console=console)
+    assert code == 1
+    text = output(console)
+    for secret in SECRETS:
+        assert secret not in text
+    assert not config_dir.exists()
+
+
+def test_set_publish_at_keeps_status_fields() -> None:
+    yt = FakeYouTube()
+    when = datetime(2026, 11, 25, 15, 0, tzinfo=timezone(timedelta(hours=-5)))
+    body = upload.set_publish_at(yt, "vid1", when, quiet(), sleep=lambda s: None)
+    assert body == {"privacyStatus": "private", "embeddable": True, "license": "youtube",
+                    "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+                    "publishAt": "2026-11-25T20:00:00Z"}
+    assert yt.kwargs("videos.update")["part"] == "status"
+    assert yt.kwargs("videos.list") == {"part": "status", "id": "vid1"}

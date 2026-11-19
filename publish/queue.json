@@ -4,14 +4,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep003",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-11-20T20:00:00Z",
+      "video_id": "3NRl49HZTGQ",
+      "notes": "2026-11-19 zamanlandı",
       "title": "10 Bizarre Deep-Sea Creatures That Look Like Aliens",
       "added_at": "2026-11-19T13:23:28Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-11-19T14:43:08Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",

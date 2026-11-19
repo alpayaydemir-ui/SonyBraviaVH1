@@ -1,0 +1,209 @@
+{
+  "id": "ep005",
+  "topic": "10 Amazing Facts About the Human Body",
+  "title": {
+    "en": "10 Human Body Facts That Sound Fake (But Are True)",
+    "es": "10 datos del cuerpo humano que parecen falsos (pero son ciertos)",
+    "pt": "10 fatos do corpo humano que parecem falsos (mas são verdade)"
+  },
+  "description": {
+    "en": "Blood vessels that could wrap around Earth twice. Two million new red blood cells every second. Eyes that can detect a single photon. Here are 10 human body facts that sound fake but are true, backed by NIH, Nature and other trusted sources.\n\n👇 Which fact surprised you most? Tell us in the comments!\n\n📚 Sources:\n10. https://pmc.ncbi.nlm.nih.gov/articles/PMC3864165/\n9. https://pmc.ncbi.nlm.nih.gov/articles/PMC3338710/\n8. https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work\n7. https://www.smithsonianmag.com/smart-news/there-are-372-trillion-cells-in-your-body-4941473/\n6. https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/\n5. https://medlineplus.gov/ency/anatomyvideos/000104.htm\n4. https://health.clevelandclinic.org/23-amazing-facts-about-your-heart-infographic\n3. https://www.scientificamerican.com/article/thinking-hard-calories/\n2. https://pmc.ncbi.nlm.nih.gov/articles/PMC4483192/\n1. https://www.nature.com/articles/ncomms12172\n\n🔔 Subscribe for a new countdown of facts you didn't know: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#HumanBody #ScienceFacts #OmniFacts",
+    "es": "Vasos sanguíneos que podrían dar dos vueltas a la Tierra. Dos millones de glóbulos rojos nuevos cada segundo. Ojos capaces de detectar un solo fotón. Estos son 10 datos del cuerpo humano que parecen falsos pero son ciertos, respaldados por los NIH, Nature y otras fuentes confiables.\n\n👇 ¿Qué dato te sorprendió más? ¡Cuéntanos en los comentarios!\n\n📚 Fuentes:\n10. https://pmc.ncbi.nlm.nih.gov/articles/PMC3864165/\n9. https://pmc.ncbi.nlm.nih.gov/articles/PMC3338710/\n8. https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work\n7. https://www.smithsonianmag.com/smart-news/there-are-372-trillion-cells-in-your-body-4941473/\n6. https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/\n5. https://medlineplus.gov/ency/anatomyvideos/000104.htm\n4. https://health.clevelandclinic.org/23-amazing-facts-about-your-heart-infographic\n3. https://www.scientificamerican.com/article/thinking-hard-calories/\n2. https://pmc.ncbi.nlm.nih.gov/articles/PMC4483192/\n1. https://www.nature.com/articles/ncomms12172\n\n🔔 Suscríbete para más cuentas regresivas de datos que no conocías: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#CuerpoHumano #DatosCientíficos #OmniFacts",
+    "pt": "Vasos sanguíneos que dariam duas voltas na Terra. Dois milhões de glóbulos vermelhos novos por segundo. Olhos que detectam um único fóton. Aqui estão 10 fatos do corpo humano que parecem falsos, mas são verdade, com respaldo dos NIH, da Nature e de outras fontes confiáveis.\n\n👇 Qual fato mais te surpreendeu? Conta pra gente nos comentários!\n\n📚 Fontes:\n10. https://pmc.ncbi.nlm.nih.gov/articles/PMC3864165/\n9. https://pmc.ncbi.nlm.nih.gov/articles/PMC3338710/\n8. https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work\n7. https://www.smithsonianmag.com/smart-news/there-are-372-trillion-cells-in-your-body-4941473/\n6. https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/\n5. https://medlineplus.gov/ency/anatomyvideos/000104.htm\n4. https://health.clevelandclinic.org/23-amazing-facts-about-your-heart-infographic\n3. https://www.scientificamerican.com/article/thinking-hard-calories/\n2. https://pmc.ncbi.nlm.nih.gov/articles/PMC4483192/\n1. https://www.nature.com/articles/ncomms12172\n\n🔔 Inscreva-se para mais contagens regressivas de fatos que você não sabia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#CorpoHumano #FatosCientíficos #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "human body facts",
+      "human body",
+      "body facts",
+      "facts that sound fake",
+      "science facts",
+      "biology",
+      "anatomy",
+      "brain facts",
+      "heart facts",
+      "blood vessels",
+      "red blood cells",
+      "sense of smell",
+      "microbiome",
+      "fingerprints",
+      "did you know",
+      "OmniFacts"
+    ]
+  },
+  "hook": {
+    "en": "Your blood vessels could wrap around Earth twice. You make two million red blood cells every second. And number one sounds impossible."
+  },
+  "intro": {
+    "en": "This is OmniFacts, where every fact is backed by real science. Today: ten facts about your body that sound fake, but are true. Number ten."
+  },
+  "intro_image": "human anatomy illustration",
+  "items": [
+    {
+      "rank": 10,
+      "headline": {
+        "en": "Your Taste Cells Last Under Two Weeks",
+        "es": "Tus células del gusto duran menos de dos semanas",
+        "pt": "Suas células do paladar duram menos de duas semanas"
+      },
+      "text": {
+        "en": "Burned your tongue on hot pizza? Don't worry, help is already on the way. The cells in your taste buds don't last long. Like the cells that line many surfaces of your body, they're replaced constantly. Scientists estimate that an average taste cell lives only about 8 to 12 days, though a few survive much longer. So most of the taste cells you're using today won't be the ones tasting your dinner two weeks from now."
+      },
+      "teaser": {
+        "en": "Next, something you'll never share, not even with an identical twin."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3864165/",
+      "image": "taste buds tongue microscope"
+    },
+    {
+      "rank": 9,
+      "headline": {
+        "en": "Identical Twins Have Different Fingerprints",
+        "es": "Los gemelos idénticos tienen huellas distintas",
+        "pt": "Gêmeos idênticos têm digitais diferentes"
+      },
+      "text": {
+        "en": "Identical twins come from the same fertilized egg, so they share nearly the same DNA. Same face, same eyes, same smile. But not the same fingerprints. Researchers studied 83 pairs of identical twins, collecting almost 4,000 fingerprint images. The twins' prints can look very similar. But a modern automatic fingerprint system could still tell the twins apart, without a big drop in accuracy. Your fingerprints are yours alone, even if your DNA isn't."
+      },
+      "teaser": {
+        "en": "Now, two hard-working organs you probably never think about."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338710/",
+      "image": "fingerprint"
+    },
+    {
+      "rank": 8,
+      "headline": {
+        "en": "Your Kidneys Filter 150 Quarts a Day",
+        "es": "Tus riñones filtran 140 litros al día",
+        "pt": "Seus rins filtram 140 litros por dia"
+      },
+      "text": {
+        "en": "Your two kidneys are filtering machines. Each one contains about a million tiny filters called nephrons. Every minute, your kidneys clean about half a cup of blood, pulling out waste and extra water. In a single day, that adds up to about 150 quarts, roughly 140 liters. Yet only one to two quarts become urine. Almost all of that water, plus the minerals and nutrients you need, goes right back into your blood."
+      },
+      "teaser": {
+        "en": "So how many cells does it take to build a human?"
+      },
+      "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+      "image": "kidney anatomy"
+    },
+    {
+      "rank": 7,
+      "headline": {
+        "en": "You're Made of 37 Trillion Cells",
+        "es": "Estás hecho de 37 billones de células",
+        "pt": "Você é feito de 37 trilhões de células"
+      },
+      "text": {
+        "en": "How many cells make up you? You can't count them one by one. Estimate by volume, and you get about 15 trillion. Estimate by weight, and it's about 70 trillion. So researchers broke the body down organ by organ and cell type by cell type, from your intestines to your knees. Their final count? About 37.2 trillion cells. That's thousands of times more cells than there are people on Earth."
+      },
+      "teaser": {
+        "en": "But you're not the only living thing inside your body."
+      },
+      "source": "https://www.smithsonianmag.com/smart-news/there-are-372-trillion-cells-in-your-body-4941473/",
+      "image": "human cells microscope"
+    },
+    {
+      "rank": 6,
+      "headline": {
+        "en": "Your Bacteria Don't Outnumber You 10 to 1",
+        "es": "Tus bacterias no te superan 10 a 1",
+        "pt": "Suas bactérias não te superam 10 a 1"
+      },
+      "text": {
+        "en": "You've probably heard that the bacteria in your body outnumber your own cells ten to one. That claim was repeated for decades. But in 2016, scientists redid the math. For a typical 70-kilogram man, they estimated about 38 trillion bacteria, mostly living in the colon. That's about the same as the number of human cells. So it's closer to one to one. And all those bacteria together weigh only about 0.2 kilograms."
+      },
+      "teaser": {
+        "en": "Next, a factory inside your bones that never takes a break."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+      "image": "gut bacteria microscope"
+    },
+    {
+      "rank": 5,
+      "headline": {
+        "en": "You Make 2 Million Blood Cells a Second",
+        "es": "Fabricas 2 millones de glóbulos por segundo",
+        "pt": "Você produz 2 milhões de glóbulos por segundo"
+      },
+      "text": {
+        "en": "Right now, deep inside your bones, a factory is running at full speed. Your red bone marrow is making red blood cells. Their job is to carry oxygen to your tissues and take carbon dioxide back to your lungs. How fast does your body make them? About two million every second. That's well over a hundred million every minute you spend watching this video. You're constantly rebuilding yourself."
+      },
+      "teaser": {
+        "en": "And all that blood needs one very busy pump."
+      },
+      "source": "https://medlineplus.gov/ency/anatomyvideos/000104.htm",
+      "image": "red blood cells"
+    },
+    {
+      "rank": 4,
+      "headline": {
+        "en": "Your Blood Vessels Could Circle Earth Twice",
+        "es": "Tus vasos sanguíneos darían dos vueltas a la Tierra",
+        "pt": "Seus vasos sanguíneos dariam duas voltas na Terra"
+      },
+      "text": {
+        "en": "Your heart beats about 100,000 times a day, and more than 2.6 billion times in an average lifetime. Every minute, it pumps nearly 5.7 liters of blood. At that rate, it could fill an Olympic-sized swimming pool in less than a year. And it pushes that blood through about 60,000 miles of blood vessels. That's 96,000 kilometers, enough to wrap around Earth more than twice."
+      },
+      "teaser": {
+        "en": "But your hungriest organ isn't your heart."
+      },
+      "source": "https://health.clevelandclinic.org/23-amazing-facts-about-your-heart-infographic",
+      "image": "human heart anatomy"
+    },
+    {
+      "rank": 3,
+      "headline": {
+        "en": "Your Brain Uses 20% of Your Energy",
+        "es": "Tu cerebro usa el 20% de tu energía",
+        "pt": "Seu cérebro usa 20% da sua energia"
+      },
+      "text": {
+        "en": "Your brain weighs about 1.4 kilograms. That's only about 2 percent of your body weight. But it demands about 20 percent of the energy your body burns at rest. Even when you're doing nothing at all, lying on the couch, your brain is using a fifth of your energy. In power terms, that's around 12 watts. A fifth of the power of an old 60-watt light bulb, running the most complex thing we know."
+      },
+      "teaser": {
+        "en": "At number two, a sense that's far sharper than anyone believed."
+      },
+      "source": "https://www.scientificamerican.com/article/thinking-hard-calories/",
+      "image": "human brain scan"
+    },
+    {
+      "rank": 2,
+      "headline": {
+        "en": "Your Nose Can Tell a Trillion Smells Apart",
+        "es": "Tu nariz distingue un billón de olores",
+        "pt": "Seu nariz distingue um trilhão de cheiros"
+      },
+      "text": {
+        "en": "For decades, books claimed that humans can tell apart about 10,000 smells. But nobody had ever really tested it. In 2014, researchers did. Volunteers sniffed carefully designed mixtures of odor molecules and tried to pick out the one that smelled different. From the results, the team calculated that humans can discriminate at least one trillion smells. And they think the real number is probably much higher."
+      },
+      "teaser": {
+        "en": "And now number one, the sense that works at the smallest scale possible."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4483192/",
+      "image": "human nose smell"
+    },
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Your Eyes Can Detect a Single Photon",
+        "es": "Tus ojos pueden detectar un solo fotón",
+        "pt": "Seus olhos podem detectar um único fóton"
+      },
+      "text": {
+        "en": "Light comes in tiny packets of energy called photons. A single photon is the weakest light signal there can be. So can a human eye notice just one? In 2016, scientists built a quantum light source that fires exactly one photon at a time. Volunteers sat in the dark and reported what they saw. They detected single photons hitting their eyes more often than chance would allow. Your eyes are, quite literally, quantum detectors."
+      },
+      "source": "https://www.nature.com/articles/ncomms12172",
+      "image": "human eye close up"
+    }
+  ],
+  "midroll_prompt": {
+    "after_rank": 5,
+    "text": {
+      "en": "Which one surprised you most so far? Tell me in the comments."
+    }
+  },
+  "outro": {
+    "en": "So remember: you're a 37-trillion-cell machine with eyes that can catch a single photon. If that amazed you, subscribe to OmniFacts. And don't go anywhere, watch this next."
+  }
+}

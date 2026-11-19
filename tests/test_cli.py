@@ -741,3 +741,59 @@ def test_upload_resume_dry_run(tmp_path: Path, capsys: pytest.CaptureFixture[str
         json.dumps({"video_id": "v1", "thumbnail": "failed: x", "caption": "ok"}))
     assert main(["upload", str(out), "--resume", "--dry-run"]) == 0
     assert "Yeniden denenecek: thumbnail" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name", ["schedule", "cloud", "check"])
+def test_new_subcommands_are_forwarded(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    import types
+
+    seen: list[list[str]] = []
+
+    def fake_main(argv: list[str]) -> int:
+        seen.append(list(argv))
+        return 5
+
+    monkeypatch.setitem(sys.modules, f"omnifacts.{name}", types.SimpleNamespace(main=fake_main))
+    assert main([name, "x", "--flag"]) == 5
+    assert seen == [["x", "--flag"]]
+    assert name in cli.make_parser().format_help()
+
+
+def test_missing_module_gives_clear_error(monkeypatch: pytest.MonkeyPatch,
+                                          capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setitem(sys.modules, "omnifacts.cloud", None)  # import → ModuleNotFoundError
+    assert main(["cloud", "fetch", "ep003"]) == 2
+    err = capsys.readouterr().err
+    assert "'cloud' komutu kullanılamıyor" in err and "Traceback" not in err
+    assert "pip install -e '.[cloud]'" in err
+
+
+def test_broken_dependency_gives_clear_error(monkeypatch: pytest.MonkeyPatch,
+                                             capsys: pytest.CaptureFixture[str]) -> None:
+    import importlib
+
+    real = importlib.import_module
+
+    def fake_import(name: str, package: str | None = None) -> Any:
+        if name == "omnifacts.check":
+            raise ModuleNotFoundError("No module named 'modal'", name="modal")
+        return real(name, package)
+
+    monkeypatch.setattr(cli.importlib, "import_module", fake_import)
+    assert main(["check", "episodes/ep003"]) == 2
+    err = capsys.readouterr().err
+    assert "omnifacts.check yüklenemedi" in err and "modal" in err
+
+
+def test_module_without_main(monkeypatch: pytest.MonkeyPatch,
+                             capsys: pytest.CaptureFixture[str]) -> None:
+    import types
+
+    monkeypatch.setitem(sys.modules, "omnifacts.schedule", types.SimpleNamespace())
+    assert main(["schedule", "list"]) == 2
+    assert "omnifacts.schedule.main yok" in capsys.readouterr().err
+
+
+def test_schedule_preview_via_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["schedule", "--queue", str(tmp_path / "q.json"), "preview"]) == 0
+    assert "OmniFacts yayın takvimi" in capsys.readouterr().out

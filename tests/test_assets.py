@@ -1426,3 +1426,92 @@ def test_guessed_query_extras_must_name_the_segments_organism() -> None:
                                     subject="Graneledone boreopacifica octopus")
     assert [c.title for c in ranked] == [octopus.title]
     assert run.rejected[0].reason.startswith("organism not named")
+
+
+# --- attribution: no "null" authors; CC without attribution is rejected -----------------------
+
+IFREMER_META = {  # File:Vers géants (Riftia Pachyptila) dans leur habitat (Ifremer 00569-68102)
+    "Artist": {"value": "null"},
+    "Credit": {"value": '<a rel="nofollow" class="external text" '
+                        'href="https://image.ifremer.fr/data/00569/68102">'
+                        "Vers géants (Riftia Pachyptila) dans leur habitat</a>"},
+    "AttributionRequired": {"value": "true"},
+    "LicenseShortName": {"value": "CC BY 4.0"},
+    "ImageDescription": {"value": "Giant worms <em>Riftia Pachyptila</em> photographed by the "
+                                  "ROV Victor 6000 in their habitat."},
+}
+IFREMER_TITLE = "Vers géants (Riftia Pachyptila) dans leur habitat (Ifremer 00569-68102)"
+
+
+@pytest.mark.parametrize("value", [None, "", "null", "None", "Unknown",
+                                   "Unknown author Unknown author", "<span>Unknown author</span>",
+                                   "Own work", "n/a", " - "])
+def test_clean_author_names_nobody(value: Any) -> None:
+    assert assets.clean_author(value) == ""
+
+
+def test_clean_author_keeps_real_names() -> None:
+    assert assets.clean_author('<a href="//x">Ernst Haeckel</a>') == "Ernst Haeckel"
+    assert assets.clean_author("Photographer: NASA/JPL-Caltech") == "NASA/JPL-Caltech"
+
+
+def test_commons_author_fallbacks() -> None:
+    # "null" artist, credit only links the title: the institution it links to
+    assert assets.commons_author(IFREMER_META, IFREMER_TITLE) == "Ifremer"
+    # Credit names someone
+    assert assets.commons_author({"Artist": {"value": "null"},
+                                  "Credit": {"value": "<b>MBARI / Bruce Robison</b>"}},
+                                 "Vampire squid") == "MBARI / Bruce Robison"
+    # Attribution field
+    assert assets.commons_author({"Attribution": {"value": "Jane Doe, CC BY 4.0"}},
+                                 "X") == "Jane Doe, CC BY 4.0"
+    # an "Author:" line of the description
+    assert assets.commons_author({"ImageDescription": {"value": "Squid. Author: Kim Lee."}},
+                                 "Y") == "Kim Lee"
+    # nothing at all; a link to Flickr is no author
+    assert assets.commons_author({"Artist": {"value": "Unknown author"},
+                                  "Credit": {"value": '<a href="https://www.flickr.com/p/1">'
+                                                      "Flickr</a>"}}, "Z") == ""
+
+
+def _commons_one(title: str, meta: dict[str, Any]) -> dict[str, Any]:
+    return {"query": {"pages": [{"index": 1, "title": f"File:{title}.jpg", "imageinfo": [{
+        "descriptionurl": f"https://commons.wikimedia.org/wiki/File:{title}.jpg",
+        "url": f"https://upload.wikimedia.org/wikipedia/commons/a/ab/{title}.jpg",
+        "mime": "image/jpeg", "width": 2400, "height": 1600, "extmetadata": meta}]}]}}
+
+
+def test_cc_by_without_attribution_rejected_and_ifremer_credited() -> None:
+    run = assets._Run("item05")
+    [cand] = assets._commons_candidates(_commons_one(IFREMER_TITLE, IFREMER_META), run,
+                                        landscape=True)
+    assert cand.author == "Ifremer" and cand.license == "CC BY 4.0"
+
+    nobody = {**IFREMER_META, "Credit": {"value": "null"}, "ImageDescription": {"value": ""}}
+    assert list(assets._commons_candidates(_commons_one("Riftia tubes", nobody), run,
+                                           landscape=True)) == []
+    assert run.rejected[-1].reason.startswith("atıf bilgisi yok")
+
+
+def test_public_domain_without_author_credits_the_provider(tmp_path: Path) -> None:
+    run = assets._Run("item07")
+    meta = {"Artist": {"value": "Unknown author Unknown author"},
+            "LicenseShortName": {"value": "Public domain"}}
+    [cand] = assets._commons_candidates(_commons_one("Barreleye-fish GoK", meta), run,
+                                        landscape=True)
+    assert cand.author == "Wikimedia Commons"
+    asset = ImageAsset(tmp_path / "a.jpg", cand.title, cand.author, cand.license,
+                       cand.source_url, "wikimedia")
+    assert asset.credit_line == "Image: Wikimedia Commons / Public Domain"
+    old = ImageAsset(tmp_path / "a.jpg", "t", "null", "CC0", "u", "wikimedia")
+    assert old.credit_line == "Image: Wikimedia Commons / CC0"
+
+
+def test_cached_cc_image_without_author_is_fetched_again(tmp_path: Path) -> None:
+    (tmp_path / "item05-0.jpg").write_bytes(b"x")
+    entry = {"file": "item05-0.jpg", "title": IFREMER_TITLE, "author": "null",
+             "license": "CC BY 4.0", "source_url": "https://c/x", "provider": "wikimedia"}
+    assert assets._asset_from_cache(entry, tmp_path) is None
+    pd = assets._asset_from_cache({**entry, "license": "Public Domain",
+                                   "author": "Unknown author Unknown author"}, tmp_path)
+    assert pd is not None and pd.author == "Wikimedia Commons"

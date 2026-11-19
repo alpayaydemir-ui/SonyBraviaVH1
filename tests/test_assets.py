@@ -29,6 +29,8 @@ from omnifacts.episode import Episode, load_episode
 
 from conftest import EP001_DIR
 
+REAL_TAXON_NAMES = assets.taxon_names
+
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "assets"
 
 
@@ -69,6 +71,15 @@ def episode(episode_dict: dict[str, Any], write_episode: Callable[[Any], Path]) 
         item["headline"]["en"] = "The Biggest Whale Ever" if item["rank"] == 10 else \
             f"Greenland Shark Fact {item['rank']}"
     return load_episode(write_episode(episode_dict))
+
+
+@pytest.fixture(autouse=True)
+def _fresh_network_state(monkeypatch: pytest.MonkeyPatch) -> None:
+    """No rate-limit pauses, taxon lookups or contact from other tests/the shell."""
+    monkeypatch.setattr(assets, "_blocked_until", {})
+    monkeypatch.setattr(assets, "_taxon_cache", {})
+    monkeypatch.setattr(assets, "taxon_names", lambda name: ())  # no Wikidata in tests
+    monkeypatch.delenv("OMNIFACTS_CONTACT", raising=False)
 
 
 @pytest.fixture
@@ -1208,6 +1219,7 @@ def test_http_get_long_retry_after_fails_fast(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr(assets.time, "sleep", sleeps.append)
     monkeypatch.setattr(assets, "_throttle", lambda url: None)
     monkeypatch.delenv("OMNIFACTS_CONTACT", raising=False)
+    monkeypatch.setattr(assets, "DEFAULT_CONTACT", "")  # no contact: the hint is shown
 
     def urlopen(req: Any, timeout: float = 0) -> Any:
         assert req.get_header("User-agent") == assets.USER_AGENT
@@ -1221,9 +1233,13 @@ def test_http_get_long_retry_after_fails_fast(monkeypatch: pytest.MonkeyPatch) -
 
 def test_user_agent_contact(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("OMNIFACTS_CONTACT", raising=False)
-    assert assets.user_agent() == assets.USER_AGENT
+    assert assets.user_agent() == \
+        "OmniFacts-pipeline/0.1 (+https://alpayaydemir-ui.github.io/)"  # the default contact
+    assert "@" not in assets.user_agent()
     monkeypatch.setenv("OMNIFACTS_CONTACT", "https://example.org/bot")
-    assert assets.user_agent() == f"{assets.USER_AGENT} (https://example.org/bot)"
+    assert assets.user_agent() == f"{assets.USER_AGENT} (+https://example.org/bot)"
+    monkeypatch.setenv("OMNIFACTS_CONTACT", "someone@example.org")  # never an e-mail
+    assert "@" not in assets.user_agent()
 
 
 def test_sideways_label_rejected() -> None:
@@ -1240,3 +1256,173 @@ def test_sideways_label_rejected() -> None:
     for i in range(10):
         draw.rectangle((400, 300 + i * 9, 410 + i % 3, 303 + i * 9), fill=(250, 250, 250))
     assert assets.text_check(np.asarray(slats.convert("L"), dtype=np.float32)) == ""
+
+
+# --- off-topic pictures, organisms, Wikimedia rate limits (ep003) ----------------------------
+
+
+def _cand(title: str, description: str = "", categories: tuple[str, ...] = (),
+          provider: str = "wikimedia") -> assets.Candidate:
+    return assets.Candidate(f"https://dl/{title}", title, "A", "CC BY 4.0", f"https://p/{title}",
+                            provider, 1920, 1080, description, categories)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("title", "categories", "fragment"),
+    [("Tartare and monkfish (15800456)", (), "Tartare"),
+     ("Noodles soup with fish eggs and fish dumplings with egg noodle soup", (), "Noodles"),
+     ("Octopus Balls and Fish Dumplings with egg noodle soup", (), "Octopus Balls"),
+     ("Endeavor Deep Sea — Gameplay 3 out of 4", (), "Gameplay"),
+     ("Edvard Munch - Vampire (1893), Munchmuseet", ("Paintings by Edvard Munch",), "Paintings"),
+     ("Vampire ride at Chessington", (), "ride"),
+     ("Squid at the fish market", (), "market")],
+)
+def test_food_games_and_art_rejected(title: str, categories: tuple[str, ...],
+                                     fragment: str) -> None:
+    assert fragment in assets.off_topic_check(title, categories)
+    run = assets._Run("intro")
+    assert assets.rank_candidates([_cand(title, categories=categories)], "anglerfish squid",
+                                  run, 0.0) == []
+    assert run.rejected[0].reason.startswith(("off-topic (food/game/art", "organism"))
+
+
+@pytest.mark.parametrize("title", ["Giant Pacific Octopus (Octopus dofleini)",
+                                   "Artist's painting of a hot Jupiter",
+                                   "International Space Station over the Pacific"])
+def test_real_subjects_not_off_topic(title: str) -> None:
+    assert assets.off_topic_check(title) == ""
+
+
+def test_organism_names() -> None:
+    assert assets.organism_names("vampire squid") == (["vampire squid"], [])
+    assert assets.organism_names("giant isopod Bathynomus") == (["isopod"], ["bathynomus"])
+    assert assets.organism_names("bioluminescent jellyfish") == (["jellyfish"], [])
+    assert assets.organism_names("Graneledone octopus eggs") == (["graneledone octopus"],
+                                                                 ["graneledone"])
+    assert assets.organism_names("Okeanos Explorer ROV deep sea") == ([], [])
+    assert assets.organism_names("Hubble deep field galaxies") == ([], [])
+
+
+def test_organism_must_be_named(monkeypatch: pytest.MonkeyPatch) -> None:
+    taxa = {"vampire squid": ("Vampyroteuthis infernalis",)}
+    monkeypatch.setattr(assets, "taxon_names", lambda name: taxa.get(name, ()))
+    for title in ("Vampire Chessington", "Vampire WB", "Vampire Station"):
+        assert assets.organism_check("vampire squid", title).startswith("organism not named")
+    assert assets.organism_check("vampire squid", "Vampire squid at 900 m") == ""
+    assert assets.organism_check("vampire squid", "Vampyroteuthis infernalis 2") == ""
+    assert assets.organism_check("vampire squid", "Deep-sea cephalopod",
+                                 categories=("Vampyroteuthis infernalis",)) == ""
+    assert assets.organism_check("giant isopod Bathynomus", "Bathynomus doederleini") == ""
+    assert assets.organism_check("Hubble deep field galaxies", "Anything") == ""  # no organism
+    run = assets._Run("item09")
+    ranked = assets.rank_candidates(
+        [_cand("Vampire Chessington"), _cand("Vampyroteuthis infernalis"),
+         _cand("Vampire squid at 900 m")], "vampire squid", run, assets.MIN_AUTO_RELEVANCE)
+    # the scientific name counts as the full name (also for relevance)
+    assert sorted(c.title for c in ranked) == ["Vampire squid at 900 m",
+                                               "Vampyroteuthis infernalis"]
+    assert [(r.title, r.reason[:18]) for r in run.rejected] == [
+        ("Vampire Chessington", "organism not named")]
+
+
+def test_taxon_names_from_wikidata(monkeypatch: pytest.MonkeyPatch) -> None:
+    search = {"search": [
+        {"id": "Q2509902", "label": "Vampire squid", "description": "species of mollusc"},
+        {"id": "Q1", "label": "Vampire Squid Media", "description": ""},
+        {"id": "Q2", "label": "Sabertooth blenny", "description": "species of fish",
+         "match": {"text": "tube worm blenny"}}]}
+    claims = {"entities": {"Q2509902": {"claims": {"P225": [
+        {"mainsnak": {"datavalue": {"value": "Vampyroteuthis infernalis"}}}]}}}}
+    http = FakeHTTP({"wbsearchentities": json.dumps(search).encode(),
+                     "wbgetentities": json.dumps(claims).encode()})
+    monkeypatch.setattr(assets, "http_get", http)
+    assert REAL_TAXON_NAMES("vampire squid") == ("Vampyroteuthis infernalis",)
+    assert "ids=Q2509902&" in http.calls[1]  # only the exact name, not Q1/Q2
+    REAL_TAXON_NAMES("vampire squid")
+    assert len(http.calls) == 2  # cached
+    monkeypatch.setattr(assets, "http_get", FakeHTTP({}))  # offline: no names, no error
+    assert REAL_TAXON_NAMES("tube worms") == ()
+
+
+def test_http_get_waits_for_retry_after_then_pauses_host(monkeypatch: pytest.MonkeyPatch) -> None:
+    sleeps: list[float] = []
+    monkeypatch.setattr(assets.time, "sleep", sleeps.append)
+    monkeypatch.setattr(assets, "_throttle", lambda url: None)
+    calls: list[str] = []
+    outcomes: list[Any] = [_http_error(429, "120"), _Resp(b"ok")]
+
+    def urlopen(req: Any, timeout: float = 0) -> Any:
+        calls.append(req.full_url)
+        out = outcomes.pop(0)
+        if isinstance(out, Exception):
+            raise out
+        return out
+
+    monkeypatch.setattr(assets.urllib.request, "urlopen", urlopen)
+    url = "https://upload.wikimedia.org/a.jpg"
+    assert assets.http_get(url) == b"ok"
+    assert sleeps == [120.0]  # Retry-After honoured (mocked: no real wait)
+
+    sleeps.clear()
+    outcomes[:] = [_http_error(429, "120"), _http_error(429, "120")]
+    with pytest.raises(assets.NetworkError, match="upload.wikimedia.org paused"):
+        assets.http_get(url)
+    assert sleeps == [120.0]  # waited once, then the host is paused
+    assert assets.host_blocked("upload.wikimedia.org")
+    n = len(calls)
+    with pytest.raises(assets.NetworkError, match="not asked again"):
+        assets.http_get("https://upload.wikimedia.org/b.jpg")
+    assert len(calls) == n  # no request sent
+    assert not assets.host_blocked("commons.wikimedia.org")  # the search API still works
+    assert assets.http_get.__name__ == "http_get"
+
+
+def test_user_agent_has_contact_url_never_email(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(assets, "DEFAULT_CONTACT", "https://example.github.io/")
+    ua = assets.user_agent()
+    assert ua == f"{assets.USER_AGENT} (+https://example.github.io/)" and "@" not in ua
+    monkeypatch.setenv("OMNIFACTS_CONTACT", "https://example.org/bot")
+    assert assets.user_agent().endswith("(+https://example.org/bot)")
+    monkeypatch.setenv("OMNIFACTS_CONTACT", "me@example.org")
+    assert assets.user_agent() == f"{assets.USER_AGENT} (+https://example.github.io/)"
+
+
+def test_commons_download_url_prefers_standard_thumbnails() -> None:
+    base = "https://upload.wikimedia.org/wikipedia/commons/e/e9/Debris.jpg"
+    thumb = "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Debris.jpg/1920px-Debris.jpg"
+    assert assets.commons_download_url({"url": base, "thumburl": thumb, "width": 4000,
+                                        "mime": "image/jpeg"}) == thumb
+    assert assets.commons_download_url({"url": base, "thumburl": base, "width": 1534,
+                                        "mime": "image/jpeg"}) == \
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Debris.jpg/1280px-Debris.jpg"
+    assert assets.commons_download_url({  # the API adds tracking parameters
+        "url": base + "?utm_source=commons.wikimedia.org", "width": 1600,
+        "mime": "image/jpeg"}).endswith("/thumb/e/e9/Debris.jpg/1280px-Debris.jpg")
+    assert assets.commons_download_url({"url": base, "thumburl": base, "width": 1280,
+                                        "mime": "image/jpeg"}) == base  # already 1280
+    tiff = base.replace(".jpg", ".tiff")
+    assert assets.commons_download_url({"url": tiff, "width": 1600,
+                                        "mime": "image/tiff"}) == tiff
+
+
+def test_more_nasa_when_commons_is_paused(
+    episode: Episode, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_sleep: None
+) -> None:
+    http = _set_routes()
+    monkeypatch.setattr(assets, "http_get", http)
+    monkeypatch.setitem(assets._blocked_until, "upload.wikimedia.org",
+                        assets.time.monotonic() + 600)
+    assets.fetch_image_sets(_with_image(episode, 10, "whale"), tmp_path, per_segment=4)
+    nasa = [c for c in http.calls if "images-api.nasa.gov/search" in c]
+    assert any("page=2" in c for c in nasa)
+
+
+def test_guessed_query_extras_must_name_the_segments_organism() -> None:
+    """'"her eggs"' (a guessed query for a brooding octopus) found hens."""
+    hens = _cand("A hen acting as a natural brooder of her eggs 14")
+    octopus = _cand("Graneledone boreopacifica brooding her eggs")
+    run = assets._Run("item04")
+    ranked = assets.rank_candidates([hens, octopus], '"her eggs"', run, 1.0,
+                                    subject="Graneledone boreopacifica octopus")
+    assert [c.title for c in ranked] == [octopus.title]
+    assert run.rejected[0].reason.startswith("organism not named")

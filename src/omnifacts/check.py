@@ -54,6 +54,17 @@ ALLOWED_DOMAINS: tuple[str, ...] = (
 ALLOWED_SUFFIXES: tuple[str, ...] = (".gov", ".edu", ".gov.uk", ".ac.uk", ".mil")
 REJECTED_DOMAINS: tuple[str, ...] = ("wikipedia.org", "wikimedia.org", "fandom.com")
 
+IMAGE_HINT_MIN_WORDS = 3
+IMAGE_URL_HOSTS: tuple[str, ...] = (
+    "images.nasa.gov", "images-assets.nasa.gov", "wikimedia.org", "wikipedia.org", "noaa.gov",
+)
+LIVING_TOPIC_WORDS: tuple[str, ...] = (
+    "animal", "creature", "species", "wildlife", "fish", "bird", "insect", "reptile",
+    "mammal", "marine life", "sea life", "ocean life", "dinosaur", "plant", "fungi",
+)
+# "Genus species" (capitalised genus, lower-case epithet)
+_BINOMIAL = re.compile(r"\b[A-Z][a-z]{2,} [a-z]{3,}\b")
+
 Status = Literal["ok", "warn", "fail"]
 _MARK: dict[Status, str] = {"ok": "✓", "warn": "⚠", "fail": "✗"}
 
@@ -209,12 +220,58 @@ def check_sources(ep: Episode) -> list[Result]:
     return out
 
 
-def check_images(ep: Episode) -> Result:
-    missing = [f"#{it.rank}" for it in ep.items if not it.image]
+def image_hint_problem(hint: str | None) -> str:
+    """Why an ``image`` hint is too weak for the fetcher ("" = fine).
+
+    A URL must point at NASA images, Wikimedia Commons or NOAA (the only
+    hosts the fetcher accepts); a text hint needs at least
+    ``IMAGE_HINT_MIN_WORDS`` words, because one- or two-word hints match
+    unrelated pictures ("anglerfish" -> a monkfish dish, "vampire squid" -> a
+    painting called "Vampire").
+    """
+    if not hint or not hint.strip():
+        return "yok"
+    parsed = urlparse(hint.strip())
+    if parsed.scheme in ("http", "https") and parsed.netloc:
+        host = (parsed.hostname or "").lower()
+        if not any(host == h or host.endswith("." + h) for h in IMAGE_URL_HOSTS):
+            return f"desteklenmeyen URL ({host})"
+        return ""
+    if words(hint) < IMAGE_HINT_MIN_WORDS:
+        return f"çok kısa ({words(hint)} kelime)"
+    return ""
+
+
+def is_living_topic(topic: str) -> bool:
+    text = f" {topic.lower()} "
+    return any(k in text for k in LIVING_TOPIC_WORDS)
+
+
+def check_images(ep: Episode) -> list[Result]:
+    hints = [("intro", ep.intro_image)] + [(f"#{it.rank}", it.image) for it in ep.items]
+    item_hints = hints[1:]
+    missing = [k for k, h in item_hints if not h]
+    weak = [f"{k} ({p})" for k, h in hints if h and (p := image_hint_problem(h))]
+    out: list[Result] = []
     if missing:
-        return Result("fail", f"Görsel ipucu eksik: {', '.join(missing)}",
-                      "'image' alanına NASA details URL'si ya da İngilizce arama ifadesi yaz")
-    return Result("ok", "Her item'da görsel ipucu var")
+        out.append(Result("fail", f"Görsel ipucu eksik: {', '.join(missing)}",
+                          "'image' alanına NASA/Commons/NOAA URL'si ya da bilimsel ad + "
+                          "ortak ad + bağlam yaz"))
+    elif weak:
+        out.append(Result("fail", f"Zayıf görsel ipucu: {', '.join(weak)}",
+                          "NASA images / Commons / NOAA URL'si ver ya da en az "
+                          f"{IMAGE_HINT_MIN_WORDS} kelime yaz (bilimsel ad + ortak ad + bağlam)"))
+    else:
+        out.append(Result("ok", "Görsel ipuçları URL ya da en az "
+                                f"{IMAGE_HINT_MIN_WORDS} kelime"))
+    if is_living_topic(ep.topic):
+        no_name = [k for k, h in item_hints
+                   if h and not urlparse(h).netloc and not _BINOMIAL.search(h)]
+        if no_name:
+            out.append(Result("warn", f"Bilimsel ad yok: {', '.join(no_name)}",
+                              "canlılar için 'Vampyroteuthis infernalis vampire squid' gibi "
+                              "bilimsel ad + ortak ad yaz"))
+    return out
 
 
 def check_titles(ep: Episode) -> list[Result]:
@@ -309,7 +366,7 @@ def check_episode(ep_dir: Path) -> tuple[str, list[Result]]:
                check_hook(ep), check_intro(ep), check_rank_order(raw.get("items")),
                check_headlines(ep), check_teasers(ep), check_midroll(ep), check_outro(ep),
                check_item_lengths(ep), check_total(ep), *check_sources(ep),
-               check_images(ep), *check_titles(ep), *check_repeats(ep)]
+               *check_images(ep), *check_titles(ep), *check_repeats(ep)]
     return f"{ep.id} — {ep.title['en']}", results
 
 

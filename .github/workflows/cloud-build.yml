@@ -1,5 +1,8 @@
 # Cloud build (docs/PUBLISH.md, docs/CLOUD.md): new episodes → check → Modal build → queue.
 # Runs when episodes/** changes on a push, or by hand with a list of episodes.
+# mode=enqueue (by hand only) skips check + Modal build and only queues episodes
+# whose builds already exist on Modal (e.g. after a failed queue commit).
+# Either way only builds with build_info.json status "ok" are queued.
 name: Cloud build
 
 on:
@@ -12,6 +15,11 @@ on:
         description: "Bölümler, boşlukla ayrılmış (ör. ep003 ep004). Boş: bu commit'te değişenler"
         type: string
         required: false
+      mode:
+        description: "build = kontrol + Modal build + kuyruğa ekle; enqueue = build yapmadan, var olan build'leri kuyruğa ekle"
+        type: choice
+        options: [build, enqueue]
+        default: build
 
 permissions:
   contents: read
@@ -26,6 +34,8 @@ jobs:
     timeout-minutes: 240
     permissions:
       contents: write   # commit publish/queue.json
+    env:
+      MODE: ${{ inputs.mode || 'build' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,14 +74,20 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
+      # Non-editable installs build in-tree (build/, *.egg-info); .gitignore covers
+      # them and "Commit queue" commits publish/queue.json only.
       - name: Install
-        if: steps.eps.outputs.list != ''
+        if: steps.eps.outputs.list != '' && env.MODE == 'build'
         run: |
           python -m pip install --upgrade pip
           pip install ".[upload,cloud]"
 
+      - name: Install (enqueue only)
+        if: steps.eps.outputs.list != '' && env.MODE == 'enqueue'
+        run: pip install ".[cloud]"   # modal: reads build_info.json from the volume
+
       - name: Check episodes
-        if: steps.eps.outputs.list != ''
+        if: steps.eps.outputs.list != '' && env.MODE == 'build'
         env:
           EPS: ${{ steps.eps.outputs.list }}
         run: |
@@ -79,37 +95,65 @@ jobs:
           python -m omnifacts check "${dirs[@]}"
 
       - name: Build on Modal
-        if: steps.eps.outputs.list != ''
+        if: steps.eps.outputs.list != '' && env.MODE == 'build'
         env:
           EPS: ${{ steps.eps.outputs.list }}
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           dirs=(); for ep in $EPS; do dirs+=("episodes/$ep"); done
-          python -m omnifacts cloud build "${dirs[@]}"
+          rc=0; python -m omnifacts cloud build "${dirs[@]}" || rc=$?
+          if [ "$rc" = 5 ]; then   # some builds are needs_review: the others are still queued
+            echo "::warning::bazı bölümler inceleme gerektiriyor (görsel eksik); kuyruğa alınmayacaklar"
+          elif [ "$rc" != 0 ]; then exit "$rc"; fi
 
       - name: Add to queue
         if: steps.eps.outputs.list != ''
         env:
           EPS: ${{ steps.eps.outputs.list }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
-          for ep in $EPS; do python -m omnifacts schedule add "$ep"; done
+          # Only builds with build_info.json status "ok" (schema ≥ 2) are queued;
+          # needs_review / missing / failed / old builds are skipped (exit 3) and listed.
+          skipped=""
+          for ep in $EPS; do
+            rc=0; out=$(python -m omnifacts.schedule add "$ep" 2>&1) || rc=$?
+            echo "$out"
+            if [ "$rc" = 3 ]; then
+              skipped="$skipped"$'\n'"- ${out#Atlandı — }"
+              echo "::warning::${out}"
+            elif [ "$rc" != 0 ]; then exit "$rc"; fi
+          done
+          if [ -n "$skipped" ]; then
+            printf '### Kuyruğa alınmayanlar\n%s\n\n' "$skipped" >> "$GITHUB_STEP_SUMMARY"
+          fi
           python -m omnifacts.schedule preview --markdown >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit queue
         if: steps.eps.outputs.list != ''
         env:
-          EPS: ${{ steps.eps.outputs.list }}
+          COMMIT_MSG: "publish: queue ${{ steps.eps.outputs.list }}"
         run: |
+          # Commits publish/queue.json only. Everything else the job left in the tree
+          # (pip build/, *.egg-info, caches …) is discarded so pull --rebase can run.
           if git diff --quiet -- publish/queue.json; then
             echo "queue.json değişmedi"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add publish/queue.json
-          git commit -m "publish: queue $EPS"
+          git add -- publish/queue.json
+          git commit --quiet -m "$COMMIT_MSG" -- publish/queue.json
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Commit dışı bırakılan dosyalar:"; git status --porcelain
+          fi
+          git reset --quiet --hard HEAD
+          git clean -fdq
           for i in 1 2 3; do
-            git pull --rebase --quiet && git push && exit 0
+            if git pull --rebase --quiet && git push --quiet; then
+              echo "queue.json push edildi ($(git rev-parse --short HEAD))"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
             sleep 5
           done
           echo "::error::queue.json push edilemedi"; exit 1

@@ -29,6 +29,7 @@ The image gets ``src/omnifacts`` and ``assets/fonts`` only
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import time
@@ -58,6 +59,7 @@ APT_PACKAGES: tuple[str, ...] = (
 )
 
 DATA = cloud.DATA_MOUNT
+IMAGES_DIRNAME = "images"  # assets.IMAGES_DIRNAME (kept here: no omnifacts.assets import locally)
 ENV = {
     "PYTHONPATH": f"{cloud.REMOTE_ROOT}/src",
     "PYTHONUNBUFFERED": "1",
@@ -100,6 +102,36 @@ def _ep_out(channel: str, episode_id: str) -> Path:
         / cloud.safe_name(episode_id, "episode id")
 
 
+def _ep_images(channel: str, episode_id: str) -> Path:
+    """Volume copy of the episode's ``images/`` folder (cache + gate.json)."""
+    return Path(f"{DATA}{cloud.VOLUME_IMAGES}") / cloud.safe_name(channel, "channel") \
+        / cloud.safe_name(episode_id, "episode id")
+
+
+def narration_fingerprint(episode: Any) -> str:
+    """Everything the narration depends on: segment texts, languages and the
+    narrator settings (incl. a hash of the reference clip, see VoiceConfig.cache_id)."""
+    from omnifacts import cli, voices
+
+    cfg = voices.resolve_voices(None, cli.DEFAULT_LANGS)
+    data = {
+        "langs": list(cli.DEFAULT_LANGS),
+        "voices": {lang: c.cache_id() for lang, c in cfg.items()},
+        "segments": [[seg.key, {lang: seg.text.get(lang, "") for lang in cli.DEFAULT_LANGS}]
+                     for seg in episode.segments()],
+    }
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def _cached_narration(out_vol: Path, fingerprint: str) -> dict[str, Any] | None:
+    """The narration mark of an earlier complete TTS run with the same inputs."""
+    try:
+        mark = json.loads((out_vol / cloud.WORK_DIR / cloud.NARRATION_MARK).read_text())
+    except (OSError, ValueError):
+        return None
+    return mark if isinstance(mark, dict) and mark.get("fingerprint") == fingerprint else None
+
+
 def _write_episode(episode_json_text: str, episode_id: str) -> Path:
     data = json.loads(episode_json_text)
     if data.get("id") != episode_id:
@@ -124,6 +156,61 @@ def _copy_tree(src: Path, dst: Path, keep: Any = None) -> None:
             target = dst / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, target)
+
+
+@app.function(image=cpu_image, volumes=VOLUMES, cpu=cloud.IMAGES_RESOURCES.cpu,
+              memory=cloud.IMAGES_RESOURCES.memory_mib, timeout=cloud.IMAGES_TIMEOUT_S,
+              scaledown_window=SCALEDOWN_S, max_containers=1)
+def fetch_images(channel: str, episodes: list[tuple[str, str]]) -> dict[str, dict[str, Any]]:
+    """Images of every episode of a batch, strictly one episode after another.
+
+    Seven parallel builds hitting Wikimedia at once got HTTP 429, so the search and
+    downloads live here, in one container.  Each episode's ``images/`` folder is
+    kept on the volume (``/images/<channel>/<ep>/``) and is the cache of the next
+    run (``assets.fetch_image_sets`` reuses it).  The image gate
+    (:func:`cloud.image_gate`) is stored as ``gate.json`` next to it; the render
+    later reads exactly these images offline.
+    """
+    from omnifacts import cli
+    from omnifacts.assets import fetch_image_sets
+    from omnifacts.episode import load_episode
+
+    volume.reload()
+    gates: dict[str, dict[str, Any]] = {}
+    for episode_id, episode_json_text in episodes:
+        t0 = time.monotonic()
+        vol_images = _ep_images(channel, episode_id)
+        gate: dict[str, Any]
+        try:
+            ep_dir = _write_episode(episode_json_text, episode_id)
+            episode = load_episode(ep_dir)
+            out = Path("/tmp/omnifacts/images") / episode_id
+            shutil.rmtree(out, ignore_errors=True)
+            if vol_images.is_dir():
+                _copy_tree(vol_images, out / IMAGES_DIRNAME)
+            found = fetch_image_sets(episode, out, per_segment=cli.IMAGES_PER_SEGMENT)
+            counts = {key: len(found.get(key, [])) for key in
+                      (seg.key for seg in episode.segments() if seg.kind != "outro")
+                      if key != "hook"}
+            missing = cloud.image_gate(counts, list(counts), has_hook=episode.hook is not None)
+            gate = {"counts": counts, "missing": missing,
+                    "warnings": cloud.image_warnings(counts, list(counts)), "error": None}
+            _copy_tree(out / IMAGES_DIRNAME, vol_images,
+                       keep=lambda rel: rel.name != cloud.GATE_FILE)
+        except Exception as exc:  # noqa: BLE001 - this episode needs review, others go on
+            gate = {"counts": {}, "missing": [], "warnings": [],
+                    "error": f"{type(exc).__name__}: {exc}"[:500]}
+        gate["seconds"] = round(time.monotonic() - t0, 1)
+        gate["checked_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+        vol_images.mkdir(parents=True, exist_ok=True)
+        (vol_images / cloud.GATE_FILE).write_text(json.dumps(gate, indent=2) + "\n",
+                                                  encoding="utf-8")
+        volume.commit()
+        gates[episode_id] = gate
+        print(f"{episode_id}: {sum(gate['counts'].values())} image(s)"
+              + (f", needs review: {cloud.missing_text(gate['missing'])}" if gate["missing"]
+                 else "") + (f", error: {gate['error']}" if gate["error"] else ""), flush=True)
+    return gates
 
 
 @app.function(image=cpu_image, volumes=VOLUMES, cpu=1.0, memory=1024, timeout=1800,
@@ -190,8 +277,12 @@ def synthesize_narration(channel: str, episode_json_text: str, episode_id: str) 
     work = Path("/tmp/omnifacts/out") / episode_id / cloud.WORK_DIR
     if (out_vol / cloud.WORK_DIR).is_dir():  # resume: reuse an earlier sentence cache
         _copy_tree(out_vol / cloud.WORK_DIR, work)
-    tracks = tts.build_tracks(load_episode(ep_dir), work, langs=cli.DEFAULT_LANGS)
+    episode = load_episode(ep_dir)
+    tracks = tts.build_tracks(episode, work, langs=cli.DEFAULT_LANGS)
     shutil.copy2(ep_dir / "episode.json", work / "episode.json")
+    (work / cloud.NARRATION_MARK).write_text(json.dumps({  # lets a rebuild skip the GPU
+        "fingerprint": narration_fingerprint(episode), "narration_s": float(tracks.total),
+    }), encoding="utf-8")
     _copy_tree(work, out_vol / cloud.WORK_DIR)
     volume.commit()
     return {
@@ -207,9 +298,17 @@ def synthesize_narration(channel: str, episode_json_text: str, episode_id: str) 
 def render_episode(
     channel: str, episode_json_text: str, style: str, episode_id: str
 ) -> dict[str, Any]:
-    """Stage 2 (CPU): ``omnifacts build`` with the cached narration."""
+    """Stage 2 (CPU): ``omnifacts build`` with the cached narration and the images
+    :func:`fetch_images` stored (read offline: no image host is contacted here)."""
     t0 = time.monotonic()
+    import dataclasses
+
     from omnifacts import cli
+    from omnifacts.assets import ImageAsset, fetch_image_sets
+
+    def offline_sets(episode: Any, out_dir: Path, *,
+                     per_segment: int = cli.IMAGES_PER_SEGMENT) -> dict[str, list[ImageAsset]]:
+        return fetch_image_sets(episode, out_dir, per_segment=per_segment, offline=True)
 
     volume.reload()
     ep_dir = _write_episode(episode_json_text, episode_id)
@@ -218,7 +317,11 @@ def render_episode(
     _copy_tree(out_vol, out)
     for name in (cloud.BUILD_INFO, cloud.BUILD_FAILED):
         (out / name).unlink(missing_ok=True)
-    result = cli.build(ep_dir, out=out, style=None if style == "auto" else style)
+    shutil.rmtree(out / IMAGES_DIRNAME, ignore_errors=True)
+    _copy_tree(_ep_images(channel, episode_id), out / IMAGES_DIRNAME,
+               keep=lambda rel: rel.name != cloud.GATE_FILE)
+    steps = dataclasses.replace(cli.default_steps(), fetch_image_sets=offline_sets)
+    result = cli.build(ep_dir, out=out, style=None if style == "auto" else style, steps=steps)
     _copy_tree(out, out_vol, keep=_keep_on_volume)
     volume.commit()
     outputs = sorted(p.relative_to(out).as_posix() for p in out.rglob("*")
@@ -233,28 +336,62 @@ def render_episode(
 def build_episode(
     channel: str, episode_json_text: str, style: str, episode_id: str
 ) -> dict[str, Any]:
-    """One episode: GPU narration, then CPU render; writes ``build_info.json``
-    (or ``build_failed.json``) and returns the same document."""
+    """One episode after :func:`fetch_images`: the image gate, GPU narration (skipped
+    when the volume already holds it for the same text and narrator), CPU render.
+
+    Writes ``build_info.json`` (status ``ok``, or ``needs_review`` when the gate
+    failed: nothing rendered, no GPU) or ``build_failed.json`` and returns it."""
+    from omnifacts.episode import load_episode
+
     started = datetime.now(UTC)
     tts_info: dict[str, Any] = {}
     render_info: dict[str, Any] = {}
     error: str | None = None
+    status = "ok"
+    cached = False
+    volume.reload()
+    out_vol = _ep_out(channel, episode_id)
     try:
-        tts_info = synthesize_narration.remote(channel, episode_json_text, episode_id)
-        render_info = render_episode.remote(channel, episode_json_text, style, episode_id)
-    except Exception as exc:  # noqa: BLE001 - reported in build_failed.json
-        error = f"{type(exc).__name__}: {exc}"[:2000]
+        gate = json.loads((_ep_images(channel, episode_id) / cloud.GATE_FILE).read_text())
+    except (OSError, ValueError):
+        gate = {"counts": {}, "missing": [], "error": "no image check (gate.json) found"}
+    missing = list(gate.get("missing") or [])
+    if gate.get("error") and not missing:
+        missing = [{"segment": "images", "have": 0, "need": 1, "error": gate["error"]}]
+    if missing:
+        status = "needs_review"
+    else:
+        try:
+            episode = load_episode(_write_episode(episode_json_text, episode_id))
+            mark = _cached_narration(out_vol, narration_fingerprint(episode))
+            if mark is not None:
+                cached = True
+                tts_info = {"narration_s": mark.get("narration_s"), "gpu": "none (cached)"}
+                try:
+                    render_info = render_episode.remote(channel, episode_json_text, style,
+                                                        episode_id)
+                except Exception:  # noqa: BLE001 - cache incomplete after all: use the GPU
+                    cached = False
+            if not render_info:
+                tts_info = synthesize_narration.remote(channel, episode_json_text, episode_id)
+                render_info = render_episode.remote(channel, episode_json_text, style,
+                                                    episode_id)
+        except Exception as exc:  # noqa: BLE001 - reported in build_failed.json
+            error = f"{type(exc).__name__}: {exc}"[:2000]
+            status = "failed"
     info = cloud.make_build_info(
-        channel=channel, episode=episode_id, status="failed" if error else "ok",
+        channel=channel, episode=episode_id, status=status,
         style=style, started_at=started, finished_at=datetime.now(UTC),
         gpu=tts_info.get("gpu"), narration_s=tts_info.get("narration_s"),
         gpu_seconds=float(tts_info.get("seconds", 0.0)),
         cpu_seconds=float(render_info.get("seconds", 0.0)),
-        outputs=render_info.get("outputs", ()), warnings=render_info.get("warnings", ()),
-        error=error,
+        outputs=render_info.get("outputs", ()),
+        warnings=[*(gate.get("warnings") or ()), *render_info.get("warnings", ())],
+        error=error, images_seconds=float(gate.get("seconds", 0.0)),
+        narration_cached=cached, image_counts=gate.get("counts") or {},
+        missing_images=missing,
     )
     volume.reload()
-    out_vol = _ep_out(channel, episode_id)
     out_vol.mkdir(parents=True, exist_ok=True)
     name, stale = (cloud.BUILD_FAILED, cloud.BUILD_INFO) if error else \
         (cloud.BUILD_INFO, cloud.BUILD_FAILED)

@@ -37,7 +37,7 @@
   "intro": {
     "en": "This is OmniFacts, where every fact is backed by real science. Today: ten extreme places on Earth. Number ten."
   },
-  "intro_image": "Earth from space Blue Marble",
+  "intro_image": "Blue Marble Earth NASA",
   "items": [
     {
       "rank": 10,
@@ -53,7 +53,7 @@
         "en": "Next, a lake so old and deep it's in a class of its own."
       },
       "source": "https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
-      "image": "Yellowstone Grand Prismatic Spring"
+      "image": "Grand Prismatic Spring Yellowstone"
     },
     {
       "rank": 9,
@@ -69,7 +69,7 @@
         "en": "But most of Earth's fresh water isn't in any lake at all."
       },
       "source": "https://whc.unesco.org/en/list/754/",
-      "image": "Lake Baikal"
+      "image": "Lake Baikal Siberia ice"
     },
     {
       "rank": 8,
@@ -85,7 +85,7 @@
         "en": "Next, a lake that lights up the night sky."
       },
       "source": "https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water",
-      "image": "glacier ice sheet"
+      "image": "Antarctic ice sheet glacier"
     },
     {
       "rank": 7,
@@ -101,7 +101,7 @@
         "en": "Now, the loneliest spot on the planet."
       },
       "source": "https://www.nasa.gov/missions/trmm/earths-new-lightning-capital-revealed/",
-      "image": "Lake Maracaibo lightning"
+      "image": "Catatumbo lightning Lake Maracaibo"
     },
     {
       "rank": 6,
@@ -117,7 +117,7 @@
         "en": "And next, a mountain taller than Everest that hardly anyone knows."
       },
       "source": "https://oceanservice.noaa.gov/facts/nemo.html",
-      "image": "South Pacific Ocean satellite"
+      "image": "Ducie Island Pitcairn Islands"
     },
     {
       "rank": 5,
@@ -133,7 +133,7 @@
         "en": "But there's a third way to measure the highest peak."
       },
       "source": "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes",
-      "image": "Mauna Kea summit"
+      "image": "Mauna Kea summit Hawaii"
     },
     {
       "rank": 4,
@@ -149,7 +149,7 @@
         "en": "Now, from the closest point to space to the hottest air ever measured."
       },
       "source": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-      "image": "Chimborazo volcano"
+      "image": "Chimborazo volcano Ecuador"
     },
     {
       "rank": 3,
@@ -181,7 +181,7 @@
         "en": "And number one is the exact opposite, the coldest place on the planet."
       },
       "source": "https://earthobservatory.nasa.gov/features/HottestSpot",
-      "image": "Lut Desert Iran"
+      "image": "Dasht-e Lut desert Iran"
     },
     {
       "rank": 1,
@@ -194,7 +194,7 @@
         "en": "The coldest place on Earth is a high ridge on the East Antarctic Plateau, between two ice domes called Dome Argus and Dome Fuji. Using satellites, scientists found pockets there where temperatures on clear winter nights drop below minus 92 degrees Celsius. The record? Minus 93.2 degrees, set in August 2010. That's several degrees colder than the previous record of minus 89.2, measured in 1983 at Russia's Vostok Station."
       },
       "source": "https://www.nasa.gov/news-release/nasa-usgs-landsat-8-satellite-pinpoints-coldest-spots-on-earth/",
-      "image": "East Antarctic Plateau"
+      "image": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001267"
     }
   ],
   "midroll_prompt": {

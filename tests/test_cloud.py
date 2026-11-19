@@ -25,8 +25,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 class FakeBackend:
     def __init__(self, files: dict[str, bytes] | None = None,
-                 results: Sequence[dict[str, Any]] = (), preflight_error: str = "") -> None:
+                 results: Sequence[dict[str, Any]] = (), preflight_error: str = "",
+                 gates: dict[str, dict[str, Any]] | None = None) -> None:
         self.preflight_error = preflight_error
+        self.gates = gates or {}
         self.files = dict(files or {})  # volume path (no leading slash) -> content
         self.results = list(results)
         self.calls: list[str] = []
@@ -37,7 +39,18 @@ class FakeBackend:
         self.files[cloud.VOLUME_REFERENCE.lstrip("/")] = local.read_bytes()
 
     def run_batch(self, jobs: Sequence[cloud.Job], *, detach: bool,
-                  on_result: Callable[[dict[str, Any]], None], preflight: bool = True) -> None:
+                  on_result: Callable[[dict[str, Any]], None], preflight: bool = True,
+                  on_images: Callable[[dict[str, dict[str, Any]]], None] | None = None,
+                  only_images: bool = False) -> None:
+        self.calls.append("images")
+        self.jobs = list(jobs)
+        gates = {j.episode_id: self.gates.get(j.episode_id, {"counts": {"intro": 1},
+                                                              "missing": [], "error": None})
+                 for j in jobs}
+        if on_images is not None:
+            on_images(gates)
+        if only_images:
+            return
         if preflight:
             self.calls.append("preflight")
             if self.preflight_error:
@@ -77,7 +90,9 @@ def _info(ep: str, status: str = "ok", gpu_s: float = 600.0, cpu_s: float = 900.
         channel="omnifacts", episode=ep, status=status, style="auto", started_at=t0,
         finished_at=t0 + timedelta(seconds=gpu_s + cpu_s), gpu="NVIDIA L4",
         narration_s=480.0, gpu_seconds=gpu_s, cpu_seconds=cpu_s,
-        outputs=["omnifacts_x_main.mp4"], error=None if status == "ok" else "boom",
+        outputs=["omnifacts_x_main.mp4"], error="boom" if status == "failed" else None,
+        missing_images=[{"segment": "item03", "have": 0, "need": 1}]
+        if status == "needs_review" else (),
     )
 
 
@@ -204,7 +219,7 @@ def test_build_runs_batch_and_prints_total(two_episodes: list[Path],
     backend = FakeBackend(results=[_info("ep102"), _info("ep101")])
     rc = cloud.main(["build", *map(str, two_episodes)], backend=backend)
     assert rc == 0
-    assert backend.calls == ["preflight", "run detach=True"]
+    assert backend.calls == ["images", "preflight", "run detach=True"]
     assert [j.episode_id for j in backend.jobs] == ["ep101", "ep102"]
     job = backend.jobs[0]
     assert job.args()[0] == "omnifacts" and job.args()[2] == "auto" and job.args()[3] == "ep101"
@@ -242,7 +257,9 @@ def test_build_info_format() -> None:
     assert info["started_at"] == "2026-11-18T12:00:00+00:00"
     assert info["estimated_usd"] == pytest.approx(
         sum(info["cost_breakdown"].values()), abs=1e-3)
-    assert set(info["cost_breakdown"]) == {"tts_gpu", "render_cpu", "orchestrator"}
+    assert set(info["cost_breakdown"]) == {"images_cpu", "tts_gpu", "render_cpu",
+                                           "orchestrator"}
+    assert info["missing_images"] == [] and info["narration_cached"] is False
 
 
 def test_build_info_failed_and_invalid() -> None:
@@ -344,8 +361,10 @@ def test_modal_app_adds_no_voice(monkeypatch: pytest.MonkeyPatch) -> None:
     assert cloud.image_ignore(Path("voice/narrator_ref.wav"))
     assert cloud.image_ignore(Path("narrator_ref.wav"))
     by_name = {f["name"]: f for f in functions}
-    assert set(by_name) == {"prefetch_models", "preflight", "synthesize_narration",
-                            "render_episode", "build_episode"}
+    assert set(by_name) == {"fetch_images", "prefetch_models", "preflight",
+                            "synthesize_narration", "render_episode", "build_episode"}
+    assert by_name["fetch_images"]["max_containers"] == 1  # one polite client
+    assert "gpu" not in by_name["fetch_images"]
     assert by_name["preflight"]["gpu"] == by_name["synthesize_narration"]["gpu"]
     assert by_name["preflight"]["image"] is mod.gpu_image
     assert by_name["synthesize_narration"]["gpu"] in cloud.GPU_USD_PER_S
@@ -748,7 +767,7 @@ def test_preflight_failure_starts_nothing(two_episodes: list[Path],
     backend = FakeBackend(results=[_info("ep101"), _info("ep102")],
                           preflight_error="ModelLoadError: watermarker missing")
     assert cloud.main(["build", *map(str, two_episodes)], backend=backend) == 4
-    assert backend.calls == ["preflight"]
+    assert backend.calls == ["images", "preflight"]
     err = capsys.readouterr().err
     assert "preflight failed" in err and "watermarker missing" in err
 
@@ -757,7 +776,7 @@ def test_skip_preflight(two_episodes: list[Path], capsys: pytest.CaptureFixture[
     backend = FakeBackend(results=[_info("ep101"), _info("ep102")], preflight_error="x")
     assert cloud.main(["build", *map(str, two_episodes), "--skip-preflight"],
                       backend=backend) == 0
-    assert backend.calls == ["run detach=True"]
+    assert backend.calls == ["images", "run detach=True"]
     assert "preflight (GPU" not in capsys.readouterr().out
 
 
@@ -771,3 +790,142 @@ def test_plan_includes_preflight_cost(two_episodes: list[Path],
     assert without == pytest.approx(episodes, abs=1e-3)
     assert 0 < cloud.preflight_usd() < 0.10  # a few cents
     assert "preflight (GPU smoke test" in capsys.readouterr().out
+
+
+# --- images one after another, image gate, cached narration, --only-images ---------
+
+
+def test_image_gate_rules() -> None:
+    keys = ["intro", "item10", "item09"]
+    assert cloud.image_gate({"intro": 1, "item10": 2, "item09": 4}, keys) == []
+    # one good photo of a rare subject is enough to build (warning only)
+    assert cloud.image_gate({"intro": 1, "item10": 1, "item09": 1}, keys) == []
+    assert cloud.image_gate({"intro": 0, "item10": 0, "item09": 2}, keys) == [
+        {"segment": "intro", "have": 0, "need": 1},
+        {"segment": "item10", "have": 0, "need": 1},
+    ]
+    # the hook borrows the countdown's photos: fine if anything was found
+    assert cloud.image_gate({"intro": 1, "item10": 2, "item09": 2}, ["hook", *keys],
+                            has_hook=True) == []
+    missing = cloud.image_gate({}, keys, has_hook=True)
+    assert missing[0] == {"segment": "hook", "have": 0, "need": 1}
+    assert len(missing) == 4
+
+
+def test_image_warnings_for_single_photo_items() -> None:
+    keys = ["hook", "intro", "item07", "item06", "item03", "item01"]
+    counts = {"intro": 1, "item07": 1, "item06": 1, "item03": 1, "item01": 4}
+    assert cloud.image_gate(counts, keys, has_hook=True) == []
+    warns = cloud.image_warnings(counts, keys)
+    assert [w.split(":")[0] for w in warns] == ["item07", "item06", "item03"]
+    assert all("2 recommended" in w for w in warns)
+    assert cloud.short_items([*warns, "some render warning"]) == "item07, item06, item03"
+    # 0 images is not a warning but a gate failure
+    assert cloud.image_warnings({"item07": 0}, ["item07"]) == []
+    assert cloud.image_gate({"item07": 0}, ["item07"]) == [
+        {"segment": "item07", "have": 0, "need": 1}]
+
+
+def test_ok_build_info_keeps_image_warnings(two_episodes: list[Path],
+                                            capsys: pytest.CaptureFixture[str]) -> None:
+    warns = cloud.image_warnings({"item07": 1}, ["item07"])
+    info = dict(_info("ep101"), warnings=warns)
+    cloud.validate_build_info(info)
+    assert info["status"] == "ok"
+    backend = FakeBackend(results=[info, _info("ep102")])
+    assert cloud.main(["build", *map(str, two_episodes)], backend=backend) == 0
+    assert "few images: item07" in capsys.readouterr().out
+
+
+def test_needs_review_build_info() -> None:
+    info = _info("ep003", status="needs_review", gpu_s=0, cpu_s=0)
+    cloud.validate_build_info(info)
+    assert info["status"] == "needs_review" and info["error"] is None
+    assert info["missing_images"] == [{"segment": "item03", "have": 0, "need": 1}]
+    assert info["cost_breakdown"]["tts_gpu"] == 0.0  # no GPU container was started
+    assert info["cost_breakdown"]["render_cpu"] == 0.0
+    bad = dict(info, missing_images=[])
+    with pytest.raises(ValueError, match="missing_images"):
+        cloud.validate_build_info(bad)
+
+
+def test_build_with_needs_review_exit_code(two_episodes: list[Path],
+                                           capsys: pytest.CaptureFixture[str]) -> None:
+    backend = FakeBackend(results=[_info("ep101"), _info("ep102", status="needs_review",
+                                                         gpu_s=0, cpu_s=0)])
+    assert cloud.main(["build", *map(str, two_episodes)], backend=backend) == 5
+    out = capsys.readouterr().out
+    assert "needs_review" in out and "item03 0/1" in out
+
+
+def test_exit_codes() -> None:
+    assert cloud.exit_code(0, 0) == 0
+    assert cloud.exit_code(1, 3) == 1
+    assert cloud.exit_code(0, 2) == 5
+
+
+def test_only_images_mode(two_episodes: list[Path], capsys: pytest.CaptureFixture[str]) -> None:
+    gates = {"ep101": {"counts": {"intro": 1, "item10": 1}, "error": None, "missing": [],
+                       "warnings": cloud.image_warnings({"item10": 1}, ["item10"])},
+             "ep102": {"counts": {"intro": 1, "item10": 0}, "error": None,
+                       "missing": [{"segment": "item10", "have": 0, "need": 1}]}}
+    backend = FakeBackend(results=[_info("ep101")], gates=gates)
+    rc = cloud.main(["build", *map(str, two_episodes), "--only-images"], backend=backend)
+    assert rc == 5
+    assert backend.calls == ["images"]  # no preflight, no builds
+    out = capsys.readouterr().out
+    assert "plan: images only" in out and "item10 0/1" in out
+    assert "below 2 (warning)" in out and "item10" in out
+    assert "1 episode(s) ready to build, 1 need review" in out
+
+
+def test_only_images_dry_run_cost(two_episodes: list[Path],
+                                  capsys: pytest.CaptureFixture[str]) -> None:
+    backend = FakeBackend()
+    assert cloud.main(["build", *map(str, two_episodes), "--only-images", "--dry-run"],
+                      backend=backend) == 0
+    assert backend.calls == []
+    out = capsys.readouterr().out
+    expected = 2 * cloud.estimate(0).images_usd + cloud.batch_overhead_usd()
+    assert f"total estimated: ${expected:.3f}" in out
+    assert "tts (gpu)" not in out
+
+
+def test_rebuild_estimate_has_no_gpu() -> None:
+    est = cloud.estimate(480.0)
+    assert est.rebuild_usd < est.usd
+    assert est.rebuild_usd == pytest.approx(
+        sum(cloud.cost_breakdown(0.0, est.render_s, est.render_s, est.images_s).values()),
+        abs=1e-3)
+    assert cloud.cost_breakdown(0.0, 0.0, 0.0)["tts_gpu"] == 0.0
+
+
+def test_plan_shows_rebuild_column(two_episodes: list[Path],
+                                   capsys: pytest.CaptureFixture[str]) -> None:
+    assert cloud.main(["build", *map(str, two_episodes), "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "rebuild $" in out and "narration cached" in out
+
+
+def test_narration_fingerprint(monkeypatch: pytest.MonkeyPatch, two_episodes: list[Path],
+                               tmp_path: Path) -> None:
+    from omnifacts.episode import load_episode
+
+    mod, _ = _load_modal_app(monkeypatch)
+    ep = load_episode(two_episodes[0])
+    fp = mod.narration_fingerprint(ep)
+    assert fp == mod.narration_fingerprint(load_episode(two_episodes[0]))
+    data = json.loads((two_episodes[0] / "episode.json").read_text())
+    data["title"]["en"] = "Another title"  # not narrated: same fingerprint
+    (two_episodes[0] / "episode.json").write_text(json.dumps(data))
+    assert mod.narration_fingerprint(load_episode(two_episodes[0])) == fp
+    data["intro"]["en"] = "A different intro."  # narrated: new fingerprint
+    (two_episodes[0] / "episode.json").write_text(json.dumps(data))
+    assert mod.narration_fingerprint(load_episode(two_episodes[0])) != fp
+    out_vol = tmp_path / "vol"
+    (out_vol / cloud.WORK_DIR).mkdir(parents=True)
+    assert mod._cached_narration(out_vol, fp) is None
+    (out_vol / cloud.WORK_DIR / cloud.NARRATION_MARK).write_text(
+        json.dumps({"fingerprint": fp, "narration_s": 412.0}))
+    assert mod._cached_narration(out_vol, fp) == {"fingerprint": fp, "narration_s": 412.0}
+    assert mod._cached_narration(out_vol, "other") is None

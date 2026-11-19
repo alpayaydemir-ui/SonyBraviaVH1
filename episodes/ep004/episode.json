@@ -55,7 +55,7 @@
         "en": "But the biggest drop on our list belongs to a moon of Uranus."
       },
       "source": "https://science.nasa.gov/saturn/moons/",
-      "image": "Saturn moons Cassini"
+      "image": "Cassini Saturn rings moons"
     },
     {
       "rank": 9,
@@ -71,7 +71,7 @@
         "en": "Next, a moon that almost didn't survive its own crater."
       },
       "source": "https://science.nasa.gov/uranus/moons/miranda/",
-      "image": "Miranda Voyager 2"
+      "image": "Miranda Uranus moon Voyager"
     },
     {
       "rank": 8,
@@ -87,7 +87,7 @@
         "en": "Next, a moon that's going the wrong way."
       },
       "source": "https://science.nasa.gov/saturn/moons/mimas/",
-      "image": "Mimas Herschel crater"
+      "image": "Mimas moon Saturn Cassini"
     },
     {
       "rank": 7,
@@ -103,7 +103,7 @@
         "en": "And our next moon is running out of time."
       },
       "source": "https://science.nasa.gov/neptune/moons/triton/",
-      "image": "Triton Voyager 2"
+      "image": "Triton Neptune moon Voyager"
     },
     {
       "rank": 6,
@@ -119,7 +119,7 @@
         "en": "Now, a moon so big it would be a planet anywhere else."
       },
       "source": "https://science.nasa.gov/mars/moons/phobos/",
-      "image": "Phobos HiRISE"
+      "image": "Phobos Mars moon HiRISE"
     },
     {
       "rank": 5,
@@ -135,7 +135,7 @@
         "en": "Next, Ganymede's neighbor, the most violent world we know."
       },
       "source": "https://science.nasa.gov/jupiter/moons/ganymede/",
-      "image": "Ganymede Juno"
+      "image": "Ganymede Jupiter moon Juno"
     },
     {
       "rank": 4,
@@ -151,7 +151,7 @@
         "en": "From fire, to a moon where the rain isn't water."
       },
       "source": "https://science.nasa.gov/jupiter/moons/io/",
-      "image": "Io volcano Galileo"
+      "image": "Io volcano Jupiter Galileo"
     },
     {
       "rank": 3,
@@ -183,7 +183,7 @@
         "en": "And number one has an ocean that makes ours look small."
       },
       "source": "https://science.nasa.gov/saturn/moons/enceladus/",
-      "image": "Enceladus plumes"
+      "image": "Enceladus plumes Cassini geysers"
     },
     {
       "rank": 1,
@@ -196,7 +196,7 @@
         "en": "Jupiter's moon Europa looks like a frozen ball of ice. But beneath that crust, scientists are almost certain there's a global ocean of salty liquid water. It's thought to be 60 to 150 kilometers deep. That means it holds more than twice as much water as all of Earth's oceans combined. It might even have all the ingredients for life as we know it. That's why NASA's Europa Clipper is heading there, to find out if places below the ice could support life."
       },
       "source": "https://europa.nasa.gov/why-europa/europa-up-close/",
-      "image": "Europa Galileo"
+      "image": "Europa Jupiter moon Galileo"
     }
   ],
   "midroll_prompt": {

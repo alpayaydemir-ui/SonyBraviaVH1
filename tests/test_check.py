@@ -18,7 +18,12 @@ EP002 = REPO_ROOT / "episodes" / "ep002"
 
 
 def _ep002() -> dict[str, Any]:
+    """ep002 as a passing fixture. Its "neutron star" hint predates the
+    3-word image-hint rule, so the copy gets a longer one."""
     data: dict[str, Any] = json.loads((EP002 / "episode.json").read_text(encoding="utf-8"))
+    for item in data["items"]:
+        if item.get("image") == "neutron star":
+            item["image"] = "neutron star artist concept"
     return data
 
 
@@ -45,14 +50,14 @@ def _failed(folder: Path) -> list[str]:
     return [r.message for r in results if r.status == "fail"]
 
 
-def test_ep002_passes(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main([str(EP002)]) == 0
+def test_ep002_passes(write_ep: Callable[..., Path], capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([str(write_ep(_ep002()))]) == 0
     out = capsys.readouterr().out
     assert "✗" not in out and "GEÇTİ" in out
 
 
-def test_ep002_copy_passes_alone(write_ep: Callable[..., Path]) -> None:
-    assert _failed(write_ep(_ep002())) == []
+def test_real_ep002_only_fails_on_its_short_image_hint() -> None:
+    assert [f for f in _failed(EP002)] == ["Zayıf görsel ipucu: #6 (çok kısa (2 kelime))"]
 
 
 @pytest.mark.parametrize("url, ok", [
@@ -101,6 +106,12 @@ BROKEN: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
     ("wikipedia", lambda d: _item(d, 3).update(source="https://en.wikipedia.org/wiki/DART"),
      "İzin listesi dışında"),
     ("image", lambda d: _item(d, 6).pop("image"), "Görsel ipucu eksik: #6"),
+    ("one-word image", lambda d: _item(d, 9).update(image="anglerfish"),
+     "Zayıf görsel ipucu: #9 (çok kısa (1 kelime))"),
+    ("two-word intro image", lambda d: d.update(intro_image="vampire squid"),
+     "Zayıf görsel ipucu: intro"),
+    ("foreign image url", lambda d: _item(d, 9).update(image="https://example.com/a.jpg"),
+     "desteklenmeyen URL (example.com)"),
     ("title", lambda d: d["title"].update(en="T" * 80), "YouTube başlığı 80"),
     ("es missing", lambda d: d["title"].pop("es"), "Çeviri eksik: title.es"),
     ("pt missing", lambda d: d["description"].pop("pt"), "description.pt"),
@@ -160,3 +171,33 @@ def test_one_bad_dir_fails_the_run(tmp_path: Path) -> None:
         (folder / "episode.json").write_text(json.dumps(data), encoding="utf-8")
     assert main([str(good)]) == 0
     assert main([str(good), str(bad)]) == 1
+
+
+@pytest.mark.parametrize("hint, problem", [
+    ("https://images.nasa.gov/details/PIA22556", ""),
+    ("https://commons.wikimedia.org/wiki/File:Vampyroteuthis_infernalis.jpg", ""),
+    ("https://oceanexplorer.noaa.gov/facts/isopod.html", ""),
+    ("Vampyroteuthis infernalis vampire squid", ""),
+    ("vampire squid", "çok kısa (2 kelime)"),
+    ("https://www.flickr.com/photos/x", "desteklenmeyen URL (www.flickr.com)"),
+    (None, "yok"),
+])
+def test_image_hint_problem(hint: str | None, problem: str) -> None:
+    assert check.image_hint_problem(hint) == problem
+
+
+def test_living_topic_warns_without_scientific_name(write_ep: Callable[..., Path]) -> None:
+    def creatures(d: dict[str, Any]) -> None:
+        d["topic"] = "10 Bizarre Creatures of the Deep Sea"
+        _item(d, 9)["image"] = "Vampyroteuthis infernalis vampire squid"
+
+    _, results = check_episode(write_ep(_break(creatures)))
+    warn = [r.message for r in results if r.status == "warn" and "Bilimsel ad" in r.message]
+    listed = warn[0].split(": ", 1)[1].split(", ") if warn else []
+    assert "#8" in listed and "#9" not in listed  # "spacesuit test chamber" vs a binomial
+    assert not [r for r in results if r.status == "fail"]
+
+
+def test_space_topic_needs_no_scientific_name(write_ep: Callable[..., Path]) -> None:
+    _, results = check_episode(write_ep(_ep002()))
+    assert not any("Bilimsel ad" in r.message for r in results)

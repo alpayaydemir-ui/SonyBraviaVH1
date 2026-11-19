@@ -35,6 +35,12 @@ def text(c: Console) -> str:
     return c.out.getvalue() + c.err.getvalue()
 
 
+def build_info(episode: str, status: str = "ok", schema: int = 2,
+               missing: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    return {"schema": schema, "channel": "omnifacts", "episode": episode, "status": status,
+            "missing_images": missing or [], "error": None}
+
+
 class World:
     """Context with a fake fetch and a fake YouTube; records calls."""
 
@@ -48,10 +54,14 @@ class World:
         self.fetch_error = fetch_error
         self.clock = now
         self.console = console()
+        self.builds: dict[str, dict[str, Any] | None] = {}  # episode -> build_info (default ok)
         self.ctx = Context(queue_path=self.queue_path, console=self.console,
                            now=lambda: self.clock, fetch=self.fetch, connect=self.connect,
                            sleep=lambda s: None, media_factory=fake_media,
-                           episodes_dir=tmp / "episodes")
+                           episodes_dir=tmp / "episodes", build_info=self.build_info)
+
+    def build_info(self, channel: str, episode: str) -> dict[str, Any] | None:
+        return self.builds.get(episode, build_info(episode))
 
     def fetch(self, channel: str, episode: str, dest: Path) -> Path:
         self.fetched.append((channel, episode))
@@ -450,3 +460,167 @@ def test_default_connect_never_prints_env_token(tmp_path: Path,
     assert secret not in out and "tok-ABCDEF-123" not in out
     assert "ortam değişkeni YT_TOKEN_JSON_OMNIFACTS" in out
 
+
+
+# --- workflow "Commit queue" step on a dirty tree (real git, local bare remote) ------------------------
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _commit_step(workflow: str) -> str:
+    yaml = pytest.importorskip("yaml")
+    doc = yaml.safe_load((ROOT / ".github" / "workflows" / workflow).read_text())
+    for job in doc["jobs"].values():
+        for step in job["steps"]:
+            if step.get("name") == "Commit queue":
+                return str(step["run"])
+    raise AssertionError(f"{workflow}: no 'Commit queue' step")
+
+
+def _git(cwd: Path, *args: str) -> str:
+    import subprocess
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True,
+                          text=True).stdout
+
+
+@pytest.mark.parametrize("workflow", ["cloud-build.yml", "daily-publish.yml"])
+def test_commit_step_pushes_only_queue_from_dirty_tree(tmp_path: Path, workflow: str) -> None:
+    """Run 44505290948: pip rewrote tracked build/lib/*, so pull --rebase refused to run."""
+    import shutil
+    import subprocess
+    if shutil.which("git") is None or shutil.which("bash") is None:
+        pytest.skip("git/bash missing")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid",
+               GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+
+    def git(cwd: Path, *args: str) -> str:
+        return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True,
+                              text=True, env=env).stdout
+
+    remote, seed, ci, other = (tmp_path / n for n in ("remote.git", "seed", "ci", "other"))
+    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(remote))
+    git(tmp_path, "clone", "-q", str(remote), str(seed))
+    (seed / "publish").mkdir()
+    (seed / "publish" / "queue.json").write_text('{"version": 1, "items": []}\n')
+    (seed / "build" / "lib").mkdir(parents=True)
+    (seed / "build" / "lib" / "cloud.py").write_text("old\n")       # tracked by mistake
+    (seed / "README").write_text("r\n")
+    git(seed, "add", "-A")
+    git(seed, "commit", "-q", "-m", "seed")
+    git(seed, "push", "-q", "origin", "HEAD:main")
+
+    git(tmp_path, "clone", "-q", str(remote), str(ci))
+    # Someone pushes in the meantime → the CI clone must rebase before pushing.
+    git(tmp_path, "clone", "-q", str(remote), str(other))
+    (other / "README").write_text("r2\n")
+    git(other, "commit", "-q", "-am", "concurrent")
+    git(other, "push", "-q")
+
+    # The job's leftovers: queue change + modified tracked file + untracked junk.
+    (ci / "publish" / "queue.json").write_text('{"version": 1, "items": [{"episode": "ep003"}]}\n')
+    (ci / "build" / "lib" / "cloud.py").write_text("rebuilt by pip\n")
+    (ci / "src" / "x.egg-info").mkdir(parents=True)
+    (ci / "src" / "x.egg-info" / "PKG-INFO").write_text("junk\n")
+    (ci / "stray.txt").write_text("junk\n")
+
+    proc = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", _commit_step(workflow)],
+                          cwd=ci, capture_output=True, text=True,
+                          env={**env, "COMMIT_MSG": "publish: queue ep003", "MODE": "run",
+                               "EPISODE": ""})
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "push edildi" in proc.stdout
+
+    git(other, "pull", "-q")
+    assert '"ep003"' in (other / "publish" / "queue.json").read_text()
+    assert (other / "README").read_text() == "r2\n"
+    assert (other / "build" / "lib" / "cloud.py").read_text() == "old\n"
+    assert not (other / "stray.txt").exists()
+    assert git(other, "show", "--name-only", "--format=%s", "HEAD").split() == \
+        ["publish:", "queue", "ep003", "publish/queue.json"]
+
+
+def test_commit_step_noop_when_queue_unchanged(tmp_path: Path) -> None:
+    import shutil
+    import subprocess
+    if shutil.which("git") is None:
+        pytest.skip("git missing")
+    _git(tmp_path, "init", "-q")
+    (tmp_path / "publish").mkdir()
+    (tmp_path / "publish" / "queue.json").write_text("{}\n")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+         "commit", "-q", "-m", "seed")
+    proc = subprocess.run(["bash", "-e", "-c", _commit_step("cloud-build.yml")], cwd=tmp_path,
+                          capture_output=True, text=True, env={**os.environ, "COMMIT_MSG": "x"})
+    assert proc.returncode == 0 and "değişmedi" in proc.stdout
+
+
+# --- build status gate (build_info.json from P18) -------------------------------------------------
+
+
+def test_add_skips_needs_review_build(world: World) -> None:
+    world.builds["ep005"] = build_info("ep005", "needs_review", missing=[
+        {"segment": "hook", "have": 0, "need": 1}, {"segment": "item_3", "have": 1, "need": 3}])
+    assert world.run("add", "ep005") == schedule.ADD_SKIPPED
+    assert world.queue().items == []
+    assert "inceleme gerekiyor: ep005 (eksik segmentler: hook 0/1, item_3 1/3)" in \
+        text(world.console)
+
+
+@pytest.mark.parametrize("info, needle", [
+    (None, "build bulunamadı: ep006"),
+    (build_info("ep006", schema=1), "eski build: ep006 (schema 1)"),
+    ({k: v for k, v in build_info("ep006").items() if k != "schema"}, "eski build: ep006"),
+    (build_info("ep006", "failed") | {"error": "boom"}, "build başarısız: ep006"),
+])
+def test_add_skips_unready_builds(world: World, info: dict[str, Any] | None,
+                                  needle: str) -> None:
+    world.builds["ep006"] = info
+    assert world.run("add", "ep006") == schedule.ADD_SKIPPED
+    assert world.queue().items == [] and needle in text(world.console)
+
+
+def test_add_ok_build_and_no_build_check(world: World) -> None:
+    world.builds["ep008"] = None
+    assert world.run("add", "ep007") == 0
+    assert world.run("add", "--no-build-check", "ep008") == 0
+    assert [i.episode for i in world.queue().items] == ["ep007", "ep008"]
+
+
+def test_cloud_build_info_reads_volume(monkeypatch: pytest.MonkeyPatch) -> None:
+    files = {"/builds/omnifacts/ep003/build_info.json":
+             json.dumps(build_info("ep003", "needs_review",
+                                   missing=[{"segment": "hook", "have": 0, "need": 1}])).encode(),
+             "/builds/omnifacts/ep004/build_failed.json":
+             json.dumps(build_info("ep004", "failed")).encode()}
+
+    class Backend:
+        def read_bytes(self, path: str) -> bytes | None:
+            return files.get(path)
+
+    module = types.SimpleNamespace(main=None, ModalBackend=Backend, VOLUME_BUILDS="/builds",
+                                   BUILD_INFO="build_info.json",
+                                   BUILD_FAILED="build_failed.json")
+    monkeypatch.setitem(sys.modules, "omnifacts.cloud", module)
+    info = schedule.cloud_build_info("omnifacts", "ep003")
+    assert info is not None and info["status"] == "needs_review"
+    assert schedule.cloud_build_info("omnifacts", "ep004")["status"] == "failed"  # type: ignore[index]
+    assert schedule.cloud_build_info("omnifacts", "ep009") is None
+
+
+def test_build_info_matches_p18_format(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Our reader understands the document P18 writes (needs_review + missing_images)."""
+    import importlib
+    monkeypatch.delitem(sys.modules, "omnifacts.cloud")  # the autouse fake → real module
+    cloud = importlib.import_module("omnifacts.cloud")
+    t = datetime(2026, 11, 19, tzinfo=UTC)
+    info = cloud.make_build_info(channel="omnifacts", episode="ep003", status="needs_review",
+                                 style=None, started_at=t, finished_at=t,
+                                 missing_images=[{"segment": "hook", "have": 0, "need": 1}])
+    assert schedule.build_problem("ep003", info) == \
+        "inceleme gerekiyor: ep003 (eksik segmentler: hook 0/1)"
+    ok = cloud.make_build_info(channel="omnifacts", episode="ep003", status="ok", style=None,
+                               started_at=t, finished_at=t)
+    assert schedule.build_problem("ep003", ok) is None

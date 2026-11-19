@@ -49,6 +49,9 @@ olacak.
 - `--max-usd 5`: tahmini toplam bu tutarı aşarsa **hiçbir şey başlatılmaz** (çıkış kodu 3)
 - `--dry-run`: planı ve maliyet tahminini yazar. Ağa dokunmaz, Modal gerekmez.
 - `--skip-preflight`: partiden önceki GPU ön kontrolünü atlar (aşağıya bak).
+- `--only-images`: yalnızca görselleri indirir (önbellekte olanlar tekrar inmez) ve görsel
+  kapısını kontrol eder. TTS ve render yapılmaz. Maliyeti dry-run gibi önceden yazılır;
+  bölüm başına bir sentin altındadır.
 - `--detach` (varsayılan) / `--no-detach`: detach açıkken bilgisayar kapansa da build'ler
   bulutta sürer. Sonucu `status` ve `fetch` ile alırsın. Yarıda durdurmak için:
   `.venv/bin/modal app stop omnifacts`
@@ -69,15 +72,39 @@ olacak.
 
 Çıkış kodları: `0` hepsi tamam, `1` en az bir bölüm başarısız, `2` hatalı argüman ya da
 bölüm, `3` bütçe aşımı nedeniyle başlatılmadı, `4` ön kontrol başarısız, hiçbir bölüm
-başlatılmadı.
+başlatılmadı, `5` hata yok ama en az bir bölüm `needs_review` (görseli eksik).
 
 ## Nasıl çalışır
 
-Her bölüm için `build_episode` (küçük bir yönetici fonksiyon) iki aşamayı sırayla çağırır:
+**Önce görseller, tek sırada.** `fetch_images` (1 çekirdekli tek bir CPU konteyneri,
+`max_containers=1`) partideki bölümlerin görsellerini **sırayla** arar ve indirir. İlk
+gerçek partide 7 bölüm Wikimedia'yı aynı anda vurdu ve HTTP 429 aldı. Her bölümün
+`images/` klasörü volume'da `/images/<kanal>/<ep>/` altında saklanır. Bu klasör sonraki
+çalıştırmaların önbelleğidir: `assets.fetch_image_sets` hazır olanları tekrar indirmez.
+
+**Görsel kapısı.** Her bölüm için `gate.json` yazılır. Her item segmentinde ve intro'da
+en az 1 görsel olmalıdır. Hook ayrıca aranmaz, item'ların ilk fotoğraflarını ödünç alır;
+bu yüzden bölümde herhangi bir görsel olması yeterlidir. Tek görselli item (nadir türler:
+Pseudoliparis, Osedax, barreleye gibi) build edilir, status `ok` kalır; `build_info.json`
+içindeki `warnings` listesine "item07: only 1 image(s), 2 recommended …" yazılır ve tabloda
+"few images" notu çıkar. Render tek görseli 10 sn'den uzun segmentlerde farklı Ken Burns
+hareketleriyle (zoom/pan) tekrar eder: her ≤10 sn'de yeni kadraj, art arda iki çekimde
+aynı hareket olmaz (gerçek item'lar ≥17 sn, yani en az 2 kadraj). Kapıdan geçemeyen
+bölüm GPU'ya ve render'a hiç gitmez. `build_info.json` dosyası `status: "needs_review"`
+ve eksik segmentlerin listesiyle (`missing_images`) yazılır. Maliyeti birkaç sentin
+altındadır. Hiçbir bölüm kapıdan geçemezse ön kontrol de atlanır.
+
+**P19 / kuyruk:** yalnızca `build_info.json` içinde `"status": "ok"` olan bölümler
+yüklenebilir. `needs_review` bölümler kuyruğa alınmamalı. Görselleri düzeltildikten sonra
+`--only-images` ile kontrol edilip yeniden build edilir.
+
+Ardından her bölüm için `build_episode` (küçük bir yönetici fonksiyon) iki aşamayı sırayla
+çağırır:
 
 1. **`synthesize_narration`: GPU (L4), 2 çekirdek, 8 GiB.** Chatterbox ile anlatımı üretir.
    Ses ve cümle önbelleği `/builds/<kanal>/<ep>/build/` altına yazılır.
-2. **`render_episode`: yalnızca CPU, 4 çekirdek, 8 GiB.** Normal `omnifacts build` akışını
+2. **`render_episode`: yalnızca CPU, 4 çekirdek, 8 GiB.** Görselleri volume'dan
+   **çevrimdışı** okur (görsel sunucularına hiç bağlanmaz). Normal `omnifacts build` akışını
    çalıştırır: görsel arama ve indirme, müzik, görseller, render, küçük resim, metadata.
    TTS adımı her cümleyi önbellekte bulur, bu yüzden model hiç yüklenmez. CPU imajında
    Chatterbox yoktur. Önbellekte eksik olursa saatlerce CPU'da sentez yapmaz, açık bir
@@ -105,8 +132,15 @@ ve model `'NoneType' object is not callable` hatasıyla düşer. GPU imajı bu y
 `setuptools<81` sabitler (`modal_app.PERTH_DEPS`). Yerelde de aynı durumda artık açık bir
 hata mesajı çıkar.
 
-Başarısız bir bölüm yeniden başlatılırsa önceki cümle önbelleği tekrar kullanılır. Bu
-durumda yalnızca eksik kısım sentezlenir.
+**Yeniden build (GPU'suz).** GPU aşaması bitince `build/narration.json` dosyasına
+anlatımın parmak izi yazılır: segment metinleri, diller ve anlatıcı ayarları (referans
+sesin özeti dahil). Aynı bölüm yeniden build edildiğinde parmak izi tutuyorsa GPU
+konteyneri hiç açılmaz. Render, volume'daki ses önbelleğini kullanır. Başlık veya
+açıklama değişikliği parmak izini bozmaz; anlatılan metin değişirse bozar. Önbellek
+eksik çıkarsa (CPU imajında Chatterbox yok, hızlı hata verir) bir kez GPU ile yeniden
+denenir. Yarıda kalan bir TTS de yeniden başlatıldığında cümle önbelleğini kullanır,
+yalnızca eksik kısmı sentezler. Plandaki `rebuild $` sütunu bu durumun tahminidir: 8–10
+dakikalık bir bölüm için **≈0,05–0,06 $** (yalnızca render, görseller ve yönetici).
 
 **Neden iki aşama?** GPU konteyneri saatte yaklaşık 0,96 $ tutar (L4 + 2 çekirdek +
 8 GiB). 4 çekirdekli CPU konteyneri saatte yaklaşık 0,25 $ tutar. Render (ffmpeg + Pillow)
@@ -131,8 +165,9 @@ ucuz.
 ```
 /voice/narrator_ref.wav              özel referans ses (setup)
 /cache/hf/                           HF_HOME: Chatterbox model ağırlıkları
+/images/<kanal>/<epNNN>/             görsel önbelleği (sets/, credits.json) + gate.json
 /builds/<kanal>/<epNNN>/             yükleme klasörü (mp4, thumbnail, srt, metadata, credits)
-/builds/<kanal>/<epNNN>/build_info.json     başarılı build'in özeti
+/builds/<kanal>/<epNNN>/build_info.json     özet: status "ok" ya da "needs_review"
 /builds/<kanal>/<epNNN>/build_failed.json   başarısızsa (aynı biçim, status "failed")
 /builds/<kanal>/<epNNN>/build/       ara dosyalar, TTS cümle önbelleği, episode.json kopyası
 ```
@@ -145,7 +180,7 @@ klasörleri, `.wav`/`.mp3` dosyaları ve önbellekler filtrelenir. Bunu
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "channel": "omnifacts",
   "episode": "ep003",
   "status": "ok",
@@ -158,13 +193,22 @@ klasörleri, `.wav`/`.mp3` dosyaları ve önbellekler filtrelenir. Bunu
   "gpu_seconds": 610.4,
   "cpu_seconds": 680.9,
   "estimated_usd": 0.2215,
-  "cost_breakdown": {"tts_gpu": 0.1728, "render_cpu": 0.0525, "orchestrator": 0.0062},
+  "cost_breakdown": {"images_cpu": 0.0018, "tts_gpu": 0.1728, "render_cpu": 0.0525,
+                     "orchestrator": 0.0062},
   "outputs": ["UPLOAD.md", "audio_en.m4a", "images/credits.json", "metadata_en.txt",
               "omnifacts_ep003_main.mp4", "subs_en.srt", "thumbnail_en.png"],
   "warnings": [],
-  "error": null
+  "error": null,
+  "narration_cached": false,
+  "image_counts": {"intro": 3, "item10": 4, "item09": 2},
+  "missing_images": []
 }
 ```
+
+`status` değerleri: `ok` (yüklenebilir), `needs_review` (görsel kapısı geçilmedi, render
+yok, `missing_images` örn. `[{"segment": "item03", "have": 0, "need": 1}]`), `failed`
+(`build_failed.json`). `narration_cached: true` anlatımın önbellekten geldiğini, GPU
+kullanılmadığını gösterir.
 
 `gpu_seconds` ve `cpu_seconds` fonksiyon gövdesinin süresidir. Maliyet hesabına her
 konteyner için 40 sn soğuk başlatma ve kapanma payı eklenir.

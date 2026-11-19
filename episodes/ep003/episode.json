@@ -39,7 +39,7 @@
   "intro": {
     "en": "This is OmniFacts, where every fact is backed by real science. Today: ten bizarre creatures of the deep sea. Number ten."
   },
-  "intro_image": "deep sea anglerfish",
+  "intro_image": "Okeanos Explorer deep-sea ROV",
   "items": [
     {
       "rank": 10,
@@ -55,7 +55,7 @@
         "en": "But the next creature's name is the scariest thing about it."
       },
       "source": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/anglerfish/",
-      "image": "anglerfish"
+      "image": "Melanocetus johnsonii humpback anglerfish"
     },
     {
       "rank": 9,
@@ -71,7 +71,7 @@
         "en": "Next, a bug you'd never want to find under a rock."
       },
       "source": "https://www.mbari.org/animal/vampire-squid/",
-      "image": "vampire squid"
+      "image": "Vampyroteuthis infernalis vampire squid"
     },
     {
       "rank": 8,
@@ -87,7 +87,7 @@
         "en": "And the next fish can see right through its own head."
       },
       "source": "https://oceanexplorer.noaa.gov/facts/isopod.html",
-      "image": "giant isopod Bathynomus"
+      "image": "Bathynomus giganteus giant isopod"
     },
     {
       "rank": 7,
@@ -103,7 +103,7 @@
         "en": "Next, a worm with no mouth and a very strange menu."
       },
       "source": "https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/",
-      "image": "barreleye fish Macropinna"
+      "image": "https://commons.wikimedia.org/wiki/File:Barreleye-fish_GoK.jpg"
     },
     {
       "rank": 6,
@@ -119,7 +119,7 @@
         "en": "And they're not the only deep-sea worms that live without a mouth."
       },
       "source": "https://www.mbari.org/project/osedax-studies/",
-      "image": "whale fall deep sea"
+      "image": "https://commons.wikimedia.org/wiki/File:Osedax_Japonicus,_at_Enoshima_Aquarium.jpg"
     },
     {
       "rank": 5,
@@ -135,7 +135,7 @@
         "en": "Next, a mother whose patience broke every record."
       },
       "source": "https://www.boem.gov/newsroom/ocean-science-news/tube-worms",
-      "image": "giant tube worms hydrothermal vent"
+      "image": "Riftia pachyptila giant tube worm"
     },
     {
       "rank": 4,
@@ -151,7 +151,7 @@
         "en": "But how deep can a fish actually survive?"
       },
       "source": "https://www.nationalgeographic.com/science/article/octopus-cares-for-her-eggs-for-53-months-then-dies",
-      "image": "Graneledone octopus eggs"
+      "image": "Graneledone boreopacifica octopus"
     },
     {
       "rank": 3,
@@ -167,7 +167,7 @@
         "en": "And at number two, the deep sea's favorite trick: making its own light."
       },
       "source": "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html",
-      "image": "snailfish deep sea"
+      "image": "https://commons.wikimedia.org/wiki/File:Pseudoliparis_amblystomopsis_2.jpg"
     },
     {
       "rank": 2,
@@ -183,7 +183,7 @@
         "en": "And now number one, the reason the deep sea still holds so many secrets."
       },
       "source": "https://www.nature.com/articles/srep45750",
-      "image": "bioluminescent jellyfish"
+      "image": "bioluminescent ctenophore comb jelly"
     },
     {
       "rank": 1,
@@ -196,7 +196,7 @@
         "en": "The ocean covers about 70 percent of our planet, and more than 90 percent of it is deep ocean, below 200 meters. So how much of the deep seafloor have humans actually seen? Less than 0.001 percent. That's an area about the size of Rhode Island. Even our maps are patchy. As of April 2026, only 28.7 percent of the seafloor had been mapped in high resolution. Every creature in this video comes from a world we've barely glimpsed."
       },
       "source": "https://oceanexplorer.noaa.gov/facts/explored.html",
-      "image": "Okeanos Explorer ROV deep sea"
+      "image": "Okeanos Explorer Deep Discoverer ROV"
     }
   ],
   "midroll_prompt": {

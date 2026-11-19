@@ -61,6 +61,42 @@ Follow `references/writing-guide.md`. Shape (see ep003 for a full example):
 - Narration is English only (es/pt/tr audio comes from YouTube auto-dubbing);
   es/pt are for title, description and headlines. TR is optional.
 
+### Image hints (`image`, `intro_image`): the rule
+
+The fetcher searches NASA Images + Wikimedia Commons with the hint and keeps a
+picture only if ≥ 50 % of the hint's keywords are in its title or categories.
+Short hints fail badly: "anglerfish" → a monkfish dish, "vampire squid" →
+Munch's painting *Vampire* ("vampire" alone is 1 of 2 keywords = 50 %).
+
+Priority:
+1. **URL** of one exact, licence-safe picture when search can't find the
+   subject: `https://images.nasa.gov/details/<id>`,
+   `https://commons.wikimedia.org/wiki/File:<name>` (licence PD, CC0, CC BY,
+   CC BY-SA) or a NOAA page. Verify it exists. A URL gives one sure image; the
+   other 3 per item come from the headline, so prefer text when text works.
+2. **Text, 3–5 words: scientific name + common name (+ one context word).**
+   Living things: `Vampyroteuthis infernalis vampire squid`,
+   `Falco peregrinus peregrine falcon`. Places/objects: proper name + type +
+   region: `Grand Prismatic Spring Yellowstone`, `Gjermundbu helmet Viking iron`.
+   Space: target + body + mission: `Enceladus plumes Cassini geysers`.
+   The scientific name must be at least half of the keywords, so no long tails
+   ("… deep sea MBARI" dilutes it below 50 %).
+3. **Never** one or two words, abstract words ("amazing", "facts"), or words
+   with famous other meanings on their own (vampire, mercury, nemo, crown).
+
+`omnifacts check` fails a hint that is neither a NASA/Commons/NOAA URL nor ≥ 3
+words, and warns when an item of a living-things topic has no scientific name.
+
+**Sample every episode before committing** (dry run, no download, ~2–4 min per
+episode because Commons rate-limits):
+```
+.venv/bin/python .claude/skills/omnifacts-episodes/scripts/preview_images.py episodes/epNNN
+```
+For each hint it lists the top NASA/Commons candidates that pass the licence,
+people and relevance filters. Rewrite any hint marked ✗ (fewer than 2 hits)
+or whose hits are off-topic (food, paintings, people, a different place), then
+run it again. For a URL hint it shows the one file it resolves to.
+
 ## 4. Choose the visual style
 
 The render picks the style from the topic: `omnifacts.styles.style_for_topic(topic)`

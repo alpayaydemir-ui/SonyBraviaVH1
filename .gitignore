@@ -3,6 +3,9 @@
 out/
 __pycache__/
 *.egg-info/
+# setuptools output of non-editable `pip install .` (CI)
+/build/
+/dist/
 .mypy_cache/
 .pytest_cache/
 episodes/*/build/

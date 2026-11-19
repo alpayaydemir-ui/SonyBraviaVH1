@@ -27,6 +27,14 @@ Read first: `episodes/ep003/episode.json` (reference episode),
    - No topic, title or fact (item headline) already used in `episodes/`.
      A new angle on an old theme is fine (ep001 ocean facts → ep003 deep-sea creatures).
    - Don't stack the same title pattern more than twice in a week ("…Sound Fake (But Are True)").
+   - **Pick only topics you can show.** The image fetcher drops photos of people,
+     food, labs and interiors, so a topic whose pictures are naturally people
+     (astronaut life, nutrition, diets, health experiments, inventors, sports)
+     renders with no images and lands in `needs_review` (ep009 astronauts did).
+     Every one of the 10 items needs a showable nature, space, landscape or
+     living-creature picture (an animal, a planet, a volcano, a fossil, an
+     artefact). For each candidate fact ask: "which outdoor/space/creature
+     photo shows this?" No clear answer → swap the fact, or the topic.
 4. Next id = highest `epNNN` + 1, zero-padded to 3 digits.
 
 ## 2. Research and verify every fact (WebSearch + WebFetch)
@@ -87,8 +95,11 @@ Priority:
 `omnifacts check` fails a hint that is neither a NASA/Commons/NOAA URL nor ≥ 3
 words, and warns when an item of a living-things topic has no scientific name.
 
-**Sample every episode before committing** (dry run, no download, ~2–4 min per
-episode because Commons rate-limits):
+**Sample every episode before committing — mandatory** (dry run, no download,
+~2–4 min per episode because Commons rate-limits). An item with 0 images makes
+the cloud run stop at `needs_review`; an item with 0 hits here must be fixed
+(rewrite the hint, use an exact NASA/Commons URL, or replace the fact with one
+that has a showable picture) and the script re-run until no item shows 0:
 ```
 .venv/bin/python .claude/skills/omnifacts-episodes/scripts/preview_images.py episodes/epNNN
 ```
@@ -128,6 +139,9 @@ python -m omnifacts check episodes/epNNN [episodes/epMMM …]
 new episode says GEÇTİ. Also run `.venv/bin/pytest -q tests/test_check.py`.
 
 ## 6. Commit and push
+
+Only after `omnifacts check` passes **and** `preview_images.py` shows no item
+with 0 images for every new episode.
 
 ```
 git add episodes/epNNN … research/batch-YYYY-MM-DD.md

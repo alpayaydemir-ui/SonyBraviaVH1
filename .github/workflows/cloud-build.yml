@@ -1,0 +1,115 @@
+# Cloud build (docs/PUBLISH.md, docs/CLOUD.md): new episodes → check → Modal build → queue.
+# Runs when episodes/** changes on a push, or by hand with a list of episodes.
+name: Cloud build
+
+on:
+  push:
+    paths:
+      - "episodes/**"
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Bölümler, boşlukla ayrılmış (ör. ep003 ep004). Boş: bu commit'te değişenler"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-queue   # shared with daily-publish.yml (both commit publish/queue.json)
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write   # commit publish/queue.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Which episodes
+        id: eps
+        env:
+          INPUT_EPISODES: ${{ inputs.episodes }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$INPUT_EPISODES" ]; then
+            list="$INPUT_EPISODES"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            list=$(git diff --name-only --diff-filter=AMR "$BEFORE" HEAD -- episodes/ \
+                   | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          else
+            list=$(git show --name-only --format= HEAD -- episodes/ | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          fi
+          keep=""
+          for ep in $list; do
+            if ! [[ "$ep" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$ ]]; then
+              echo "::warning::geçersiz bölüm adı atlandı: $ep"; continue
+            fi
+            if [ -f "episodes/$ep/episode.json" ]; then keep="$keep $ep"; fi
+          done
+          keep="${keep# }"
+          echo "Bölümler: ${keep:-yok}"
+          echo "list=$keep" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.eps.outputs.list != ''
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        if: steps.eps.outputs.list != ''
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu ".[upload,cloud]"
+
+      - name: Check episodes
+        if: steps.eps.outputs.list != ''
+        env:
+          EPS: ${{ steps.eps.outputs.list }}
+        run: |
+          dirs=(); for ep in $EPS; do dirs+=("episodes/$ep"); done
+          python -m omnifacts check "${dirs[@]}"
+
+      - name: Build on Modal
+        if: steps.eps.outputs.list != ''
+        env:
+          EPS: ${{ steps.eps.outputs.list }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          dirs=(); for ep in $EPS; do dirs+=("episodes/$ep"); done
+          python -m omnifacts cloud build "${dirs[@]}"
+
+      - name: Add to queue
+        if: steps.eps.outputs.list != ''
+        env:
+          EPS: ${{ steps.eps.outputs.list }}
+        run: |
+          for ep in $EPS; do python -m omnifacts schedule add "$ep"; done
+          python -m omnifacts.schedule preview --markdown >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit queue
+        if: steps.eps.outputs.list != ''
+        env:
+          EPS: ${{ steps.eps.outputs.list }}
+        run: |
+          if git diff --quiet -- publish/queue.json; then
+            echo "queue.json değişmedi"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publish/queue.json
+          git commit -m "publish: queue $EPS"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 5
+          done
+          echo "::error::queue.json push edilemedi"; exit 1

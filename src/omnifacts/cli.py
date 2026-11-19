@@ -27,13 +27,17 @@ Output layout (default ``out/<episode.id>/``)::
                                   subs_en.ass (--captions only), video_silent.mp4
 
 ``python -m omnifacts trends "<topic>"`` runs :mod:`omnifacts.trends`;
-``python -m omnifacts upload OUT_DIR`` runs :mod:`omnifacts.upload`.
+``python -m omnifacts upload OUT_DIR`` runs :mod:`omnifacts.upload`;
+``schedule …`` / ``cloud …`` / ``check …`` run :mod:`omnifacts.schedule`,
+:mod:`omnifacts.cloud` and :mod:`omnifacts.check` (imported lazily: a missing
+module or dependency gives a short error, not a traceback).
 """
 
 from __future__ import annotations
 
 import argparse
 import dataclasses
+import importlib
 import inspect
 import shutil
 import subprocess
@@ -806,19 +810,53 @@ def make_parser() -> argparse.ArgumentParser:
         "(python -m omnifacts upload --help)",
     )
     u.add_argument("args", nargs=argparse.REMAINDER)
+    for name, (_module, text, _hint) in SUBCOMMANDS.items():
+        if name in ("trends", "upload"):
+            continue
+        x = sub.add_parser(name, add_help=False,
+                           help=f"{text} (python -m omnifacts {name} --help)")
+        x.add_argument("args", nargs=argparse.REMAINDER)
     return parser
+
+
+# name -> (module, help, install hint); forwarded with the rest of argv
+SUBCOMMANDS: dict[str, tuple[str, str, str]] = {
+    "trends": ("omnifacts.trends", "YouTube research for a topic", ""),
+    "upload": ("omnifacts.upload", "upload a build folder with the YouTube Data API",
+               "pip install -e '.[upload]'"),
+    "schedule": ("omnifacts.schedule", "daily scheduled-publishing queue (publish/queue.json)",
+                 "pip install -e '.[upload]'"),
+    "cloud": ("omnifacts.cloud", "build episodes on Modal and fetch the results",
+              "pip install -e '.[cloud]'"),
+    "check": ("omnifacts.check", "check episode folders before a build", ""),
+}
+
+
+def forward(name: str, argv: Sequence[str]) -> int:
+    """Run ``omnifacts.<name>.main(argv)``, importing the module only now."""
+    module_name, _text, hint = SUBCOMMANDS[name]
+    try:
+        module = importlib.import_module(module_name)
+    except ImportError as exc:
+        missing = getattr(exc, "name", None)
+        what = (f"{module_name} modülü bu kurulumda yok" if missing == module_name
+                else f"{module_name} yüklenemedi: {exc}")
+        print(f"error: '{name}' komutu kullanılamıyor — {what}."
+              + (f" Gerekirse: {hint}" if hint else ""), file=sys.stderr)
+        return 2
+    entry = getattr(module, "main", None)
+    if not callable(entry):
+        print(f"error: '{name}' komutu kullanılamıyor — {module_name}.main yok.",
+              file=sys.stderr)
+        return 2
+    code = entry(list(argv))
+    return int(code) if isinstance(code, int) else 0
 
 
 def main(argv: Sequence[str] | None = None, *, steps: Steps | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv[:1] == ["trends"]:
-        from omnifacts import trends
-
-        return trends.main(argv[1:])
-    if argv[:1] == ["upload"]:
-        from omnifacts import upload
-
-        return upload.main(argv[1:])
+    if argv and argv[0] in SUBCOMMANDS:
+        return forward(argv[0], argv[1:])
     args = make_parser().parse_args(argv)
     if args.command == "build":
         voices = dict(args.voice) if args.voice else None

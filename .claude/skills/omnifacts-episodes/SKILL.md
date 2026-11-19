@@ -1,0 +1,108 @@
+---
+name: omnifacts-episodes
+description: Write a batch of OmniFacts "Top 10 / Did you know?" episodes (episodes/epNNN/episode.json) with web-verified sources, pass `python -m omnifacts check`, then commit and push so the cloud workflow renders them. Use when asked to write, plan or refill the weekly OmniFacts episode batch, or "N new episodes".
+---
+
+# OmniFacts episode batch
+
+Goal: write N new episodes (default 7 = one week, one video per day) that pass
+the checker, with every fact verified on the web. No paid tools. **Never invent
+a source, a number or a quote.** If you can't verify a fact, drop it.
+
+Read first: `episodes/ep003/episode.json` (reference episode),
+`src/omnifacts/episode.py` (schema), `src/omnifacts/check.py` (rules),
+`references/writing-guide.md` (voice, retention, template) and
+`references/sources.md` (allowed sources and how to verify).
+
+## 1. Pick topics (trend research + no repeats)
+
+1. List what exists: `ls episodes/` and read every `topic` / `title.en`
+   (`python -c "import json,glob;[print(p, json.load(open(p))['topic']) for p in sorted(glob.glob('episodes/*/episode.json'))]"`).
+2. Run trend research for 4–7 candidate themes (free, uses yt-dlp, ~1 min each):
+   `python -m omnifacts trends "<theme>" --queries 4 --per-query 30 --out research/`
+   Read the "Top 30 by views", "Title patterns" and "title ideas" sections.
+3. Choose N topics. Rules:
+   - Theme rotation across a batch: space, ocean, human body, animals, history,
+     Earth. Ocean and space perform best: **at least 2 per 7** are ocean or space.
+   - No topic, title or fact (item headline) already used in `episodes/`.
+     A new angle on an old theme is fine (ep001 ocean facts → ep003 deep-sea creatures).
+   - Don't stack the same title pattern more than twice in a week ("…Sound Fake (But Are True)").
+4. Next id = highest `epNNN` + 1, zero-padded to 3 digits.
+
+## 2. Research and verify every fact (WebSearch + WebFetch)
+
+For each episode collect 10 facts (aim for 11–12 candidates, keep the best 10):
+1. `WebSearch` with `allowed_domains` set to authoritative sites (see
+   `references/sources.md`) to find the page.
+2. **Open the page** (WebFetch, or `curl` + strip HTML) and find the sentence
+   that states the fact and every number you'll narrate. Keep the quote in your notes.
+3. If the page is blocked (403/CAPTCHA: ocean.si.edu, britannica.com, amnh.org,
+   loc.gov, cell.com often are), do not cite it from memory or from a search
+   snippet alone; find another allowed page that you can open, or drop the fact.
+4. Every number, date, name and superlative in the narration must be on the
+   cited page. Extra detail from a second verified page in the same episode is OK.
+5. One item = one source URL (https, allow-listed domain, the specific page, not a homepage).
+
+Write a short research note: `research/batch-YYYY-MM-DD.md` (topics, why, per
+item: source + the supporting quote, ≤15 words).
+
+## 3. Write each `episodes/epNNN/episode.json`
+
+Follow `references/writing-guide.md`. Shape (see ep003 for a full example):
+- `id`, `topic` (plain English, drives the visual style), `title` {en, es, pt}
+  (en ≤ 70 chars), `description` {en, es, pt} (hook sentence + comment question +
+  numbered source list + subscribe link + 3 hashtags), `tags` {en: [...]}.
+- `hook` (≤ 25 words), `intro` (≤ 28 words, no "Welcome"), `intro_image`.
+- `items`: 10 objects in order rank 10 → 1, each with `headline` {en ≤ 45 chars,
+  es, pt}, `text` {en, 60–110 words}, `teaser` {en, one sentence; not on #1},
+  `source`, `image`.
+- `midroll_prompt`: `{"after_rank": 5, "text": {"en": "…? Tell me in the comments."}}`
+- `outro` (≤ 50 words ≈ 20 s; recap the #1 fact, subscribe, "watch this next").
+- Narration is English only (es/pt/tr audio comes from YouTube auto-dubbing);
+  es/pt are for title, description and headlines. TR is optional.
+
+## 4. Choose the visual style
+
+The render picks the style from the topic: `omnifacts.styles.style_for_topic(topic)`
+(first keyword match wins; check it with
+`python -c "from omnifacts.styles import style_for_topic as s; print(s('<topic>'))"`).
+
+| Theme | Keywords that trigger it | Style |
+|---|---|---|
+| Space, moons, astronauts, tech | space, moon, planet, galaxy, nasa, universe, star | `hud-scifi` |
+| Ocean, deep sea, weather, light, brain/sleep | ocean, sea, deep, weather, light, brain | `aurora` |
+| Animals, food, fun/weird | animal, food, weird, funny, dog, cat | `neubrutal` |
+| History, world, records, human body | history, world, record, body, war, myth | `kinetic-type` |
+| Earth/geography (no keyword) | — | `vibrant-block` (default) |
+
+Pitfalls: earlier keyword groups win, and matching is by substring. "Weird
+History…" → `neubrutal` (weird beats history), "Strange History…" →
+`kinetic-type`. "Planet Earth" → `hud-scifi`. Word the topic so the intended
+style wins; `python -m omnifacts build --style NAME …` overrides it per run.
+Only touch `_TOPIC_STYLES` in `styles.py` if a whole new theme needs a style,
+append (don't reorder) and keep `tests/test_visuals.py` green.
+
+## 5. Check until it passes
+
+```
+python -m omnifacts check episodes/epNNN [episodes/epMMM …]
+```
+(same as `python -m omnifacts.check …`). Output is Turkish: ✓ pass, ⚠ advice,
+✗ fail with the fix after "→". Exit code 1 if any ✗. Fix and re-run until every
+new episode says GEÇTİ. Also run `.venv/bin/pytest -q tests/test_check.py`.
+
+## 6. Commit and push
+
+```
+git add episodes/epNNN … research/batch-YYYY-MM-DD.md
+git commit -m "Add episodes epNNN–epMMM (<themes>)"
+git push
+```
+The cloud workflow starts production when `episodes/**` changes on the pushed
+branch. Commit only the files you created. In an interactive session, ask before
+committing if the user hasn't said to.
+
+## 7. Report (Turkish, short)
+
+A table: numara, başlık, tema, stil, doğrulanan kaynak sayısı (x/10); the
+checker summary line; anything dropped or uncertain; the commit hash.

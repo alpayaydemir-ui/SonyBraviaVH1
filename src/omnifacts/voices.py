@@ -36,6 +36,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import os
 import random
 import re
 import subprocess
@@ -61,7 +62,11 @@ log = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # processed narrator clip (not in git); build it with prepare_reference()
-NARRATOR_REF = PROJECT_ROOT / "assets" / "voice" / "narrator_ref.wav"
+# (``$OMNIFACTS_NARRATOR_REF`` overrides it, e.g. the Modal volume copy)
+NARRATOR_REF = Path(
+    os.environ.get("OMNIFACTS_NARRATOR_REF")
+    or PROJECT_ROOT / "assets" / "voice" / "narrator_ref.wav"
+)
 # the raw recording it is made from
 NARRATOR_SOURCE = Path.home() / "Masaüstü" / "BelgeselSesi.wav"
 FALLBACK_HINT = "--voice en=edge:en-US-AndrewMultilingualNeural"
@@ -976,6 +981,19 @@ _CHATTERBOX_FILES = [
 ]
 
 
+def chatterbox_device() -> str:
+    """Torch device for Chatterbox: ``$OMNIFACTS_DEVICE`` (``cpu``, ``cuda``, ``auto``).
+
+    Default ``cpu`` (the local machine); the Modal GPU image sets ``cuda``.
+    """
+    want = os.environ.get("OMNIFACTS_DEVICE", "").strip().lower() or "cpu"
+    if want == "auto":
+        import torch
+
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    return want
+
+
 def _load_chatterbox_lowmem() -> Any:  # pragma: no cover - needs the real model
     """CPU loader for Chatterbox Multilingual that keeps RAM low.
 
@@ -1026,7 +1044,14 @@ def _load_chatterbox_lowmem() -> Any:  # pragma: no cover - needs the real model
     conds = None
     if (ckpt / "conds.pt").exists():
         conds = Conditionals.load(ckpt / "conds.pt", map_location=cpu).to("cpu")
-    return ChatterboxMultilingualTTS(t3, s3gen, ve, tokenizer, "cpu", conds=conds)
+    device = chatterbox_device()
+    if device != "cpu":  # loaded memory-mapped on the CPU first, then moved
+        ve.to(device)
+        t3.to(device)
+        s3gen.to(device)
+        if conds is not None:
+            conds = conds.to(device)
+    return ChatterboxMultilingualTTS(t3, s3gen, ve, tokenizer, device, conds=conds)
 
 
 _chatterbox_conds_key: tuple[str, int, int] | None = None

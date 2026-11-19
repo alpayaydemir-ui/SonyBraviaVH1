@@ -14,10 +14,16 @@ Uploads the folder written by ``omnifacts build``:
 
 OAuth: ``google-auth-oauthlib`` installed-app flow (local server, opens the
 browser) with the client file ``~/.config/omnifacts/client_secret.json``; the
-token is cached in ``~/.config/omnifacts/token.json`` (directory 700, file 600)
-and refreshed when it expires. Before uploading, the authorised channel
-(``channels.list(mine=True)``) must match ``--expect-channel``
-(default ``@OmniFacts_1907``).
+token is cached per channel profile (``--profile``, default ``omnifacts``) in
+``~/.config/omnifacts/token-<profile>.json`` (directory 700, file 600; the old
+``token.json`` still counts as the ``omnifacts`` token) and refreshed when it
+expires. Before uploading, the authorised channel (``channels.list(mine=True)``)
+must match the profile's channel (``--expect-channel`` overrides it).
+
+CI (GitHub Actions): the token JSON comes from ``YT_TOKEN_JSON_<PROFILE>`` and
+the client file from ``YT_CLIENT_SECRET_JSON`` (JSON text, never logged, never
+written to disk). Without a usable token no browser is opened there
+(``CI`` set or the token came from the environment): a clear error instead.
 
 Secrets (client secret, access / refresh tokens) are never printed: every line
 this module prints goes through :class:`Redactor`.
@@ -54,8 +60,32 @@ SCOPES: tuple[str, ...] = (
 )
 CONFIG_DIR = Path("~/.config/omnifacts")
 DEFAULT_CLIENT_SECRET = CONFIG_DIR / "client_secret.json"
-DEFAULT_TOKEN = CONFIG_DIR / "token.json"
+DEFAULT_TOKEN = CONFIG_DIR / "token.json"  # pre-profile token = profile "omnifacts"
 EXPECTED_CHANNEL = "@OmniFacts_1907"
+DEFAULT_PROFILE = "omnifacts"
+CLIENT_SECRET_ENV = "YT_CLIENT_SECRET_JSON"
+TOKEN_ENV_PREFIX = "YT_TOKEN_JSON_"
+
+
+@dataclass(frozen=True)
+class Profile:
+    """One YouTube channel this pipeline uploads to."""
+
+    name: str
+    expect_channel: str
+
+    @property
+    def token_path(self) -> Path:
+        return CONFIG_DIR / f"token-{self.name}.json"
+
+    @property
+    def token_env(self) -> str:
+        return TOKEN_ENV_PREFIX + re.sub(r"[^A-Z0-9]", "_", self.name.upper())
+
+
+PROFILES: dict[str, Profile] = {
+    DEFAULT_PROFILE: Profile(DEFAULT_PROFILE, EXPECTED_CHANNEL),
+}
 
 CATEGORY_ID = "28"  # Science & Technology
 MAIN_LANG = "en"
@@ -74,6 +104,7 @@ QUOTA_COST: dict[str, int] = {
     "thumbnails.set": 50,
     "captions.insert": 400,
 }
+UPDATE_COST = 1 + 50  # videos.list + videos.update (hold / release)
 DAILY_QUOTA = 10_000
 
 RESULT_FILE = "upload_result.json"
@@ -471,7 +502,100 @@ def prepare_thumbnail(path: Path, work_dir: Path,
         img = img.resize((int(img.width * 0.85), int(img.height * 0.85)), Image.Resampling.LANCZOS)
 
 
+# --- profiles / where the credentials come from --------------------------------------------
+
+
+def get_profile(name: str) -> Profile:
+    try:
+        return PROFILES[name]
+    except KeyError:
+        raise UploadError(f"bilinmeyen profil: {name!r} (bilinenler: "
+                          f"{', '.join(sorted(PROFILES))})") from None
+
+
+def default_token_path(profile: Profile) -> Path:
+    """``token-<profile>.json``; for ``omnifacts`` the old ``token.json`` if only it exists."""
+    path = profile.token_path.expanduser()
+    legacy = DEFAULT_TOKEN.expanduser()
+    if profile.name == DEFAULT_PROFILE and not path.exists() and legacy.is_file():
+        return legacy
+    return path
+
+
+def is_ci(env: Mapping[str, str]) -> bool:
+    return env.get("CI", "").strip().lower() not in ("", "0", "false", "no")
+
+
+@dataclass(frozen=True)
+class Auth:
+    """Resolved credentials source for one profile. The ``*_json`` fields hold
+    secrets: never print them (``repr`` hides them)."""
+
+    profile: Profile
+    client_secret: Path
+    token: Path
+    client_secret_json: str | None = field(default=None, repr=False)
+    token_json: str | None = field(default=None, repr=False)
+    interactive: bool = True  # may a browser authorisation be started?
+
+    @property
+    def source(self) -> str:
+        """Human-readable, secret-free description (for logs)."""
+        tok = f"ortam değişkeni {self.profile.token_env}" if self.token_json else str(self.token)
+        sec = f"ortam değişkeni {CLIENT_SECRET_ENV}" if self.client_secret_json \
+            else str(self.client_secret)
+        return f"profil {self.profile.name}: token {tok}, istemci {sec}"
+
+
+def resolve_auth(
+    profile: Profile,
+    *,
+    client_secret: Path | None = None,
+    token: Path | None = None,
+    env: Mapping[str, str] | None = None,
+) -> Auth:
+    """Explicit paths win; else ``YT_TOKEN_JSON_<PROFILE>`` / ``YT_CLIENT_SECRET_JSON``;
+    else the files in ``~/.config/omnifacts``."""
+    env = os.environ if env is None else env
+    token_json = None if token is not None else (env.get(profile.token_env) or "").strip() or None
+    secret_json = None if client_secret is not None else \
+        (env.get(CLIENT_SECRET_ENV) or "").strip() or None
+    return Auth(
+        profile=profile,
+        client_secret=(client_secret or DEFAULT_CLIENT_SECRET).expanduser(),
+        token=(token or default_token_path(profile)).expanduser(),
+        client_secret_json=secret_json,
+        token_json=token_json,
+        interactive=not (is_ci(env) or token_json is not None),
+    )
+
+
+def no_browser_message(auth: Auth) -> str:
+    return (
+        f"{auth.profile.name} profili için geçerli bir YouTube token'ı yok ve burada tarayıcı "
+        f"açılamaz (CI). Kendi bilgisayarında bir kez `python -m omnifacts upload ... "
+        f"--profile {auth.profile.name}` ile yetkilendir, sonra token'ı GitHub Secret olarak "
+        f"koy: gh secret set {auth.profile.token_env} < {auth.profile.token_path}"
+    )
+
+
 # --- OAuth -------------------------------------------------------------------------------
+
+
+def load_client_secret_json(text: str, console: Console) -> dict[str, Any]:
+    """``YT_CLIENT_SECRET_JSON``: same content as the client file; registered for
+    redaction before anything else happens with it."""
+    console.redact.add(text)
+    try:
+        data = json.loads(text)
+    except ValueError:
+        raise UploadError(f"{CLIENT_SECRET_ENV}: geçerli JSON değil (client_secret.json "
+                          "dosyasının içeriği olmalı)") from None
+    console.redact.add_mapping(data)
+    if not isinstance(data, dict) or "installed" not in data:
+        raise UploadError(f"{CLIENT_SECRET_ENV}: \"Desktop app\" türünde bir OAuth istemcisi "
+                          "bekleniyor")
+    return data
 
 
 def load_client_secret(path: Path, console: Console) -> dict[str, Any]:
@@ -516,6 +640,63 @@ def _load_token_file(path: Path) -> Any:
     return Credentials.from_authorized_user_file(str(path))  # type: ignore[no-untyped-call,unused-ignore]
 
 
+def _load_token_info(info: Mapping[str, Any]) -> Any:
+    from google.oauth2.credentials import Credentials
+
+    return Credentials.from_authorized_user_info(dict(info))  # type: ignore[no-untyped-call,unused-ignore]
+
+
+def get_env_credentials(
+    auth: Auth,
+    console: Console,
+    *,
+    load_info: Callable[[Mapping[str, Any]], Any] | None = None,
+    refresh: Callable[[Any], None] | None = None,
+) -> Any:
+    """Credentials from ``YT_TOKEN_JSON_<PROFILE>`` (CI). Refreshed in memory only;
+    never opens a browser, never writes the token anywhere."""
+    assert auth.token_json is not None
+    console.redact.add(auth.token_json)
+    client: dict[str, Any] = {}
+    if auth.client_secret_json:
+        client = load_client_secret_json(auth.client_secret_json, console).get("installed", {})
+    try:
+        info = json.loads(auth.token_json)
+    except ValueError:
+        raise UploadError(f"{auth.profile.token_env}: geçerli JSON değil (token-"
+                          f"{auth.profile.name}.json dosyasının içeriği olmalı)") from None
+    if not isinstance(info, dict):
+        raise UploadError(f"{auth.profile.token_env}: JSON nesnesi bekleniyor")
+    console.redact.add_mapping(info)
+    for key in ("client_id", "client_secret"):  # older token files may lack them
+        if not info.get(key) and client.get(key):
+            info[key] = client[key]
+    if not info.get("refresh_token"):
+        raise UploadError(f"{auth.profile.token_env}: refresh_token yok. "
+                          + no_browser_message(auth))
+    try:
+        creds = (load_info or _load_token_info)(info)
+    except Exception as exc:  # noqa: BLE001 - message could quote the token
+        raise UploadError(f"{auth.profile.token_env}: token okunamadı "
+                          f"({type(exc).__name__})") from None
+    _register_creds(console, creds)
+    has_scopes = getattr(creds, "has_scopes", None)
+    if callable(has_scopes) and not has_scopes(list(SCOPES)):
+        raise UploadError(f"{auth.profile.token_env}: token gerekli YouTube izinlerini "
+                          "içermiyor. " + no_browser_message(auth))
+    if not creds.valid:
+        try:
+            (refresh or _refresh)(creds)
+        except Exception as exc:  # noqa: BLE001 - RefreshError, network ...
+            raise UploadError(
+                f"{auth.profile.token_env}: token yenilenemedi ({type(exc).__name__}). "
+                "OAuth onay ekranı 'Testing' durumundaysa refresh token 7 günde düşer; "
+                "'In production' yap ve yeniden yetkilendir. " + no_browser_message(auth)
+            ) from None
+        _register_creds(console, creds)
+    return creds
+
+
 def _refresh(creds: Any) -> None:
     from google.auth.transport.requests import Request
 
@@ -550,8 +731,11 @@ def get_credentials(
     run_flow: Callable[[Path], Any] | None = None,
     load_token: Callable[[Path], Any] | None = None,
     refresh: Callable[[Any], None] | None = None,
+    interactive: bool = True,
+    no_browser_hint: str = "",
 ) -> Any:
-    """Cached token (refreshed if expired) or a new browser authorisation."""
+    """Cached token (refreshed if expired) or a new browser authorisation
+    (only if ``interactive``; otherwise ``UploadError``)."""
     load_client_secret(client_secret, console)
     load_token = load_token or _load_token_file
     refresh = refresh or _refresh
@@ -585,6 +769,9 @@ def get_credentials(
                 creds = None
         else:
             creds = None
+    if creds is None and not interactive:
+        raise UploadError(no_browser_hint or
+                          f"{token_path}: geçerli token yok ve tarayıcı açılamıyor (CI)")
     if creds is None:
         console.info("Google yetkilendirmesi gerekiyor. Hesap seçiminde OmniFacts kanalını "
                      "(marka hesabını) seç.")
@@ -797,6 +984,31 @@ def insert_captions(youtube: Any, video_id: str, path: Path, console: Console, *
     return f"ok ({caption_id})" if caption_id else "ok"
 
 
+def set_publish_at(youtube: Any, video_id: str, publish_at: datetime | None, console: Console,
+                   *, sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+    """Keep the video private and set (``datetime``) or remove (``None``) its
+    ``publishAt``. ``videos.update`` replaces the whole ``status`` part, so the
+    current one is read first (``videos.list`` 1 unit + ``videos.update`` 50)."""
+    resp = execute(youtube.videos().list(part="status", id=video_id),
+                   "videos.list", console, sleep)
+    items = (resp or {}).get("items") or []
+    if not items:
+        raise UploadError(f"video {video_id} bulunamadı (silinmiş ya da başka kanalda)")
+    status = dict(items[0].get("status") or {})
+    if status.get("privacyStatus") != "private" and not status.get("publishAt"):
+        raise UploadError(f"video {video_id} zaten yayında ({status.get('privacyStatus')}); "
+                          "zamanlaması değiştirilmedi — Studio'dan elle gizle")
+    keep = ("privacyStatus", "embeddable", "license", "publicStatsViewable",
+            "selfDeclaredMadeForKids", "containsSyntheticMedia")
+    body_status: dict[str, Any] = {k: status[k] for k in keep if k in status}
+    body_status["privacyStatus"] = "private"
+    if publish_at is not None:
+        body_status["publishAt"] = format_publish_at(publish_at)
+    execute(youtube.videos().update(part="status", body={"id": video_id, "status": body_status}),
+            "videos.update", console, sleep)
+    return body_status
+
+
 # --- result file -----------------------------------------------------------------------------
 
 
@@ -994,7 +1206,7 @@ def _size(n: int) -> str:
 
 
 def print_dry_run(plan: UploadPlan, console: Console, *, client_secret: Path,
-                  expect_channel: str, force: bool) -> bool:
+                  expect_channel: str, force: bool, auth: Auth | None = None) -> bool:
     """Print what would be sent; returns True when a real upload could start."""
     w = console.info
     w("DENEME MODU (--dry-run): ağa ve OAuth'a dokunulmadı, hiçbir şey yüklenmedi.")
@@ -1031,8 +1243,13 @@ def print_dry_run(plan: UploadPlan, console: Console, *, client_secret: Path,
     w(f"Tahmini kota: {sum(cost.values())} birim ("
       + " + ".join(f"{k} {v}" for k, v in cost.items()) + f"); günlük kota {DAILY_QUOTA}.")
     w(f"Beklenen kanal: {expect_channel}")
-    w(f"OAuth istemci dosyası: {client_secret} "
-      f"({'var' if client_secret.is_file() else 'YOK — gerçek yüklemeden önce gerekli'})")
+    if auth is not None and auth.client_secret_json:
+        w(f"OAuth istemcisi: ortam değişkeni {CLIENT_SECRET_ENV}")
+    else:
+        w(f"OAuth istemci dosyası: {client_secret} "
+          f"({'var' if client_secret.is_file() else 'YOK — gerçek yüklemeden önce gerekli'})")
+    if auth is not None:
+        w(f"Kimlik: {auth.source}")
     w("")
     w(PUBLISH_LOCK_WARNING)
     w(AUTO_DUB_NOTE)
@@ -1076,13 +1293,18 @@ def make_parser() -> argparse.ArgumentParser:
                    help="gizlilik (varsayılan: private)")
     p.add_argument("--publish-at", type=parse_publish_at, default=None, metavar="ISO8601",
                    help="zamanlanmış yayın, ör. 2026-11-20T18:00:00+03:00 (privacy private olur)")
-    p.add_argument("--client-secret", type=Path, default=DEFAULT_CLIENT_SECRET, metavar="YOL",
-                   help=f"Desktop OAuth istemci dosyası (varsayılan: {DEFAULT_CLIENT_SECRET})")
-    p.add_argument("--token", type=Path, default=DEFAULT_TOKEN, metavar="YOL",
-                   help=f"token önbelleği (varsayılan: {DEFAULT_TOKEN}, izin 600)")
-    p.add_argument("--expect-channel", default=EXPECTED_CHANNEL, metavar="KANAL",
+    p.add_argument("--profile", choices=sorted(PROFILES), default=DEFAULT_PROFILE,
+                   help=f"kanal profili: token ve beklenen kanal ondan gelir "
+                   f"(varsayılan: {DEFAULT_PROFILE})")
+    p.add_argument("--client-secret", type=Path, default=None, metavar="YOL",
+                   help=f"Desktop OAuth istemci dosyası (varsayılan: {CLIENT_SECRET_ENV} ortam "
+                   f"değişkeni ya da {DEFAULT_CLIENT_SECRET})")
+    p.add_argument("--token", type=Path, default=None, metavar="YOL",
+                   help=f"token önbelleği (varsayılan: {TOKEN_ENV_PREFIX}<PROFİL> ortam "
+                   f"değişkeni ya da {CONFIG_DIR}/token-<profil>.json, izin 600)")
+    p.add_argument("--expect-channel", default=None, metavar="KANAL",
                    help=f"beklenen kanal: @handle, kanal adı ya da kanal id "
-                   f"(varsayılan: {EXPECTED_CHANNEL}); farklıysa yükleme durur")
+                   f"(varsayılan: profilin kanalı, {EXPECTED_CHANNEL}); farklıysa yükleme durur")
     again = p.add_mutually_exclusive_group()
     again.add_argument("--force", action="store_true",
                        help=f"{RESULT_FILE} olsa bile yeni bir video olarak yükle")
@@ -1096,17 +1318,46 @@ def make_parser() -> argparse.ArgumentParser:
 Connect = Callable[[Path, Path, Console], Any]
 
 
-def connect(client_secret: Path, token: Path, console: Console) -> Any:
-    """OAuth (cached / refreshed / browser) and the ``youtube`` v3 service."""
-    if not client_secret.is_file():
-        raise MissingClientSecret(missing_client_secret_message(client_secret))
+def _require_google() -> None:
     try:
         import google_auth_oauthlib  # noqa: F401
         import googleapiclient  # noqa: F401
     except ImportError:
         raise UploadError("Google kütüphaneleri kurulu değil: "
                           ".venv/bin/pip install -e '.[upload]'") from None
+
+
+def connect(client_secret: Path, token: Path, console: Console) -> Any:
+    """OAuth (cached / refreshed / browser) and the ``youtube`` v3 service."""
+    if not client_secret.is_file():
+        raise MissingClientSecret(missing_client_secret_message(client_secret))
+    _require_google()
     return build_youtube(get_credentials(client_secret, token, console))
+
+
+def connect_auth(auth: Auth, console: Console) -> Any:
+    """``youtube`` v3 service for a resolved :class:`Auth` (file or environment)."""
+    if auth.token_json is not None:
+        _require_google()
+        return build_youtube(get_env_credentials(auth, console))
+    if auth.client_secret_json is not None:
+        # client from the environment, token from a file: the file flow needs a path
+        raise UploadError(f"{auth.profile.token_env} yok: {CLIENT_SECRET_ENV} tek başına "
+                          "yetmez. " + no_browser_message(auth))
+    if auth.interactive:
+        return connect(auth.client_secret, auth.token, console)
+    if not auth.client_secret.is_file():
+        raise MissingClientSecret(missing_client_secret_message(auth.client_secret))
+    _require_google()
+    return build_youtube(get_credentials(auth.client_secret, auth.token, console,
+                                         interactive=False,
+                                         no_browser_hint=no_browser_message(auth)))
+
+
+def _auth_connector(auth: Auth) -> Connect:
+    def connect_with(_client_secret: Path, _token: Path, console: Console) -> Any:
+        return connect_auth(auth, console)
+    return connect_with
 
 
 def main(
@@ -1119,8 +1370,16 @@ def main(
 ) -> int:
     args = make_parser().parse_args(list(sys.argv[1:] if argv is None else argv))
     console = console or Console()
-    client_secret = Path(args.client_secret).expanduser()
-    token = Path(args.token).expanduser()
+    profile = get_profile(args.profile)
+    auth = resolve_auth(profile, client_secret=args.client_secret, token=args.token)
+    if auth.client_secret_json:
+        console.redact.add(auth.client_secret_json)
+    if auth.token_json:
+        console.redact.add(auth.token_json)
+    args.expect_channel = args.expect_channel or profile.expect_channel
+    client_secret, token = auth.client_secret, auth.token
+    if connect_fn is None:
+        connect_fn = _auth_connector(auth)
     try:
         plan = build_plan(args.out_dir, privacy=args.privacy, publish_at=args.publish_at)
         if args.resume:
@@ -1128,13 +1387,14 @@ def main(
                            connect_fn=connect_fn, media_factory=media_factory, sleep=sleep)
         if args.dry_run:
             ok = print_dry_run(plan, console, client_secret=client_secret,
-                               expect_channel=args.expect_channel, force=args.force)
+                               expect_channel=args.expect_channel, force=args.force,
+                               auth=auth)
             return 0 if ok else 1
         for note in plan.notes:
             console.info(f"• {note}")
         plan.raise_problems()
         check_not_uploaded(plan.out_dir, args.force)  # before any OAuth / network
-        youtube = (connect_fn or connect)(client_secret, token, console)
+        youtube = connect_fn(client_secret, token, console)
         result = run_upload(plan, youtube, console, expect_channel=args.expect_channel,
                             force=args.force, media_factory=media_factory, sleep=sleep)
     except UploadError as exc:

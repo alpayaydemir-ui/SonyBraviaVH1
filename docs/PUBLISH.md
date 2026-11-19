@@ -78,7 +78,7 @@ gh secret list
 ### 4. Dalı main'e birleştir
 
 Zamanlanmış (cron) iş akışları yalnızca varsayılan daldan (`main`) çalışır.
-`omnifacts-pipeline` dalı main'e birleşince günlük iş başlar. İlk denemeyi elle yap:
+`omnifacts-pipeline` dalında `schedule:` tetikleyicisi hiç çalışmaz (elle *Run workflow* ve `episodes/**` push'u çalışır); dal main'e birleşince günlük iş başlar. İlk denemeyi elle yap:
 GitHub → **Actions → Daily publish → Run workflow** → mode: `preview`.
 
 ### 5. Actions'ın commit atabilmesi
@@ -157,6 +157,12 @@ sonuçlanana kadar elle yapılmalı.
 Günlük kota 10 000 birim. Bir yükleme ≈ 2 051 birim (video 1 600 + küçük resim 50 +
 altyazı 400 + kanal kontrolü 1); `hold`/`release` ≈ 51 birim. Günde 1 video bol bol yeter.
 Kota Pasifik saatiyle gece yarısı sıfırlanır.
+
+## Python sürümü
+
+Actions Python 3.13 kullanır ve yalnızca `check`, `cloud` ve `schedule` çalıştırır;
+`kokoro` (Python < 3.13 ister) orada kurulmaz. Seslendirme ve render Modal'da Python 3.12
+imajında yapılır.
 
 ## Güvenlik
 

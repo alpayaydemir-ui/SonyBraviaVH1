@@ -47,6 +47,11 @@ PYTHON_VERSION = "3.12"
 BASE_DEPS: tuple[str, ...] = ("edge-tts>=7", "Pillow>=10", "kokoro>=0.9.4", "numpy")
 CLONE_DEPS: tuple[str, ...] = ("chatterbox-tts==0.1.7",)
 CPU_TORCH = ("torch==2.6.0", "torchaudio==2.6.0")
+# resemble-perth (Chatterbox's PerTh watermark) imports pkg_resources, which
+# setuptools 81 removed; without it perth.PerthImplicitWatermarker is None and
+# ChatterboxMultilingualTTS() fails with "'NoneType' object is not callable".
+# torch 2.6 pulls setuptools on Python 3.12, so pin it below 81 (watermark stays on).
+PERTH_DEPS: tuple[str, ...] = ("setuptools<81",)
 CPU_TORCH_INDEX = "https://download.pytorch.org/whl/cpu"
 APT_PACKAGES: tuple[str, ...] = (
     "ffmpeg", "fontconfig", "fonts-dejavu-core", "fonts-liberation", "fonts-noto-core",
@@ -81,7 +86,7 @@ cpu_image = _with_source(
     _base.pip_install(*CPU_TORCH, index_url=CPU_TORCH_INDEX).pip_install(*BASE_DEPS)
 )
 gpu_image = _with_source(
-    _base.pip_install(*BASE_DEPS, *CLONE_DEPS).env({"OMNIFACTS_DEVICE": "cuda"})
+    _base.pip_install(*BASE_DEPS, *CLONE_DEPS, *PERTH_DEPS).env({"OMNIFACTS_DEVICE": "cuda"})
 )
 
 app = modal.App(cloud.APP_NAME, include_source=False)  # source comes from _with_source
@@ -133,6 +138,38 @@ def prefetch_models() -> dict[str, bool]:
     snapshot_download(repo_id=voices._CHATTERBOX_REPO, allow_patterns=voices._CHATTERBOX_FILES)
     volume.commit()
     return {"reference": Path(ENV["OMNIFACTS_NARRATOR_REF"]).is_file()}
+
+
+@app.function(image=gpu_image, gpu=cloud.TTS_RESOURCES.gpu, cpu=cloud.TTS_RESOURCES.cpu,
+              memory=cloud.TTS_RESOURCES.memory_mib, volumes=VOLUMES,
+              timeout=cloud.PREFLIGHT_TIMEOUT_S, scaledown_window=SCALEDOWN_S,
+              env={"HF_HUB_OFFLINE": "1"})
+def preflight() -> dict[str, Any]:
+    """Smoke test before a batch: load Chatterbox on the GPU (watermarker included)
+    and narrate one short sentence with the real narrator settings."""
+    t0 = time.monotonic()
+    import asyncio
+
+    import perth  # type: ignore[import-not-found,import-untyped,unused-ignore]
+    import torch
+
+    from omnifacts import voices
+
+    if perth.PerthImplicitWatermarker is None:  # see PERTH_DEPS
+        raise voices.ModelLoadError(
+            "perth.PerthImplicitWatermarker is None (pkg_resources missing; "
+            "the image needs setuptools<81)")
+    if not torch.cuda.is_available():
+        raise RuntimeError("no CUDA device in the GPU container")
+    cfg = voices.DEFAULT_VOICES["en"]
+    synth = voices.make_synthesizer(cfg, "en")
+    out = Path("/tmp/omnifacts/preflight/check.mp3")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cues = asyncio.run(synth(cloud.PREFLIGHT_TEXT, cfg.voice, out))
+    if not out.is_file() or out.stat().st_size == 0 or not cues:
+        raise RuntimeError("preflight produced no audio")
+    return {"seconds": time.monotonic() - t0, "gpu": torch.cuda.get_device_name(0),
+            "audio_s": float(cues[-1][1])}
 
 
 @app.function(image=gpu_image, gpu=cloud.TTS_RESOURCES.gpu, cpu=cloud.TTS_RESOURCES.cpu,

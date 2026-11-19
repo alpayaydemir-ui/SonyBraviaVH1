@@ -92,6 +92,9 @@ TTS_RESOURCES = Resources(cpu=2.0, memory_mib=8192, gpu=GPU)
 RENDER_RESOURCES = Resources(cpu=4.0, memory_mib=8192)
 ORCHESTRATOR_RESOURCES = Resources(cpu=0.25, memory_mib=512)
 TTS_TIMEOUT_S = 2 * 3600
+PREFLIGHT_TIMEOUT_S = 15 * 60
+PREFLIGHT_S = 150.0  # estimate: model load + one sentence on the GPU
+PREFLIGHT_TEXT = "Here is a quick check of the narrator voice."
 RENDER_TIMEOUT_S = 2 * 3600
 ORCHESTRATOR_TIMEOUT_S = TTS_TIMEOUT_S + RENDER_TIMEOUT_S + 600
 
@@ -195,6 +198,15 @@ def estimate(narration_s: float) -> Estimate:
         tts_s=TTS_FIXED_S + narration_s * TTS_GPU_RTF,
         render_s=RENDER_FIXED_S + narration_s * RENDER_RTF,
     )
+
+
+def preflight_usd() -> float:
+    """Cost of the GPU smoke test that runs before a batch."""
+    return round(TTS_RESOURCES.usd(PREFLIGHT_S), 4)
+
+
+class PreflightError(RuntimeError):
+    """The GPU smoke test failed: the batch was not started."""
 
 
 class BudgetError(Exception):
@@ -368,7 +380,7 @@ class Backend(Protocol):
 
     def run_batch(
         self, jobs: Sequence[Job], *, detach: bool,
-        on_result: Callable[[dict[str, Any]], None],
+        on_result: Callable[[dict[str, Any]], None], preflight: bool = True,
     ) -> None: ...
 
     def list_dir(self, path: str, *, recursive: bool = False) -> list[RemoteEntry]: ...
@@ -399,8 +411,10 @@ class ModalBackend:
 
     def run_batch(
         self, jobs: Sequence[Job], *, detach: bool,
-        on_result: Callable[[dict[str, Any]], None],
+        on_result: Callable[[dict[str, Any]], None], preflight: bool = True,
     ) -> None:
+        """Prefetch the weights, run the GPU smoke test (unless ``preflight=False``),
+        then the batch; raises :class:`PreflightError` before any episode starts."""
         from omnifacts import modal_app
 
         with self.modal.enable_output(), modal_app.app.run(detach=detach):
@@ -410,6 +424,14 @@ class ModalBackend:
                     f"no reference voice on the volume ({VOLUME_REFERENCE}); "
                     "run: python -m omnifacts.cloud setup"
                 )
+            if preflight:
+                print("preflight: one sentence on the GPU ...", flush=True)
+                try:
+                    check = modal_app.preflight.remote()
+                except Exception as exc:  # noqa: BLE001 - reported, batch not started
+                    raise PreflightError(f"{type(exc).__name__}: {exc}") from exc
+                print(f"preflight ok: {check.get('gpu')}, {check.get('audio_s', 0):.1f} s of "
+                      f"speech in {check.get('seconds', 0):.0f} s", flush=True)
             for result in modal_app.build_episode.starmap(
                 [job.args() for job in jobs], order_outputs=False, return_exceptions=True,
             ):
@@ -460,8 +482,8 @@ def _table(header: Sequence[str], rows: Iterable[Sequence[str]]) -> str:
                      for r in rows)
 
 
-def print_plan(jobs: Sequence[Job], max_usd: float) -> float:
-    total = round(sum(j.estimate.usd for j in jobs), 4)
+def print_plan(jobs: Sequence[Job], max_usd: float, *, preflight: bool = True) -> float:
+    total = round(sum(j.estimate.usd for j in jobs) + (preflight_usd() if preflight else 0), 4)
     print(f"plan: {len(jobs)} episode(s), channel {jobs[0].channel if jobs else '-'}; "
           f"TTS on {TTS_RESOURCES.gpu} GPU, render on {RENDER_RESOURCES.cpu:g}-core CPU")
     print(_table(
@@ -469,6 +491,9 @@ def print_plan(jobs: Sequence[Job], max_usd: float) -> float:
         ((j.episode_id, j.style, _fmt_s(j.estimate.narration_s), _fmt_s(j.estimate.tts_s),
           _fmt_s(j.estimate.render_s), f"{j.estimate.usd:.2f}") for j in jobs),
     ))
+    if preflight:
+        print(f"preflight (GPU smoke test, one sentence): ${preflight_usd():.2f} "
+              "(--skip-preflight to skip)")
     print(f"total estimated: ${total:.2f} (limit --max-usd {max_usd:.2f})")
     return total
 
@@ -479,7 +504,7 @@ def cmd_build(args: argparse.Namespace, backend_factory: Callable[[], Backend]) 
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    total = print_plan(jobs, args.max_usd)
+    total = print_plan(jobs, args.max_usd, preflight=not args.skip_preflight)
     try:
         check_budget(total, args.max_usd)
     except BudgetError as exc:
@@ -504,7 +529,12 @@ def cmd_build(args: argparse.Namespace, backend_factory: Callable[[], Backend]) 
     print(f"starting {len(jobs)} build(s) on Modal "
           f"({'detached: they keep running if this machine goes offline' if args.detach else 'attached'})",
           flush=True)
-    backend.run_batch(jobs, detach=args.detach, on_result=on_result)
+    try:
+        backend.run_batch(jobs, detach=args.detach, on_result=on_result,
+                          preflight=not args.skip_preflight)
+    except PreflightError as exc:
+        print(f"stop: preflight failed, no episode was started: {exc}", file=sys.stderr)
+        return 4
     return print_results(jobs, results)
 
 
@@ -600,6 +630,8 @@ def make_parser() -> argparse.ArgumentParser:
                    help=f"stop before starting if the estimate is higher (default {DEFAULT_MAX_USD:g})")
     b.add_argument("--dry-run", action="store_true",
                    help="print the plan and the cost estimate, start nothing")
+    b.add_argument("--skip-preflight", action="store_true",
+                   help="do not narrate a test sentence on the GPU before the batch")
     b.add_argument("--detach", action=argparse.BooleanOptionalAction, default=True,
                    help="keep the builds running if this machine disconnects (default: on)")
     st = sub.add_parser("status", help="list the builds on the volume")

@@ -25,7 +25,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 class FakeBackend:
     def __init__(self, files: dict[str, bytes] | None = None,
-                 results: Sequence[dict[str, Any]] = ()) -> None:
+                 results: Sequence[dict[str, Any]] = (), preflight_error: str = "") -> None:
+        self.preflight_error = preflight_error
         self.files = dict(files or {})  # volume path (no leading slash) -> content
         self.results = list(results)
         self.calls: list[str] = []
@@ -36,7 +37,11 @@ class FakeBackend:
         self.files[cloud.VOLUME_REFERENCE.lstrip("/")] = local.read_bytes()
 
     def run_batch(self, jobs: Sequence[cloud.Job], *, detach: bool,
-                  on_result: Callable[[dict[str, Any]], None]) -> None:
+                  on_result: Callable[[dict[str, Any]], None], preflight: bool = True) -> None:
+        if preflight:
+            self.calls.append("preflight")
+            if self.preflight_error:
+                raise cloud.PreflightError(self.preflight_error)
         self.calls.append(f"run detach={detach}")
         self.jobs = list(jobs)
         for r in self.results:
@@ -199,7 +204,7 @@ def test_build_runs_batch_and_prints_total(two_episodes: list[Path],
     backend = FakeBackend(results=[_info("ep102"), _info("ep101")])
     rc = cloud.main(["build", *map(str, two_episodes)], backend=backend)
     assert rc == 0
-    assert backend.calls == ["run detach=True"]
+    assert backend.calls == ["preflight", "run detach=True"]
     assert [j.episode_id for j in backend.jobs] == ["ep101", "ep102"]
     job = backend.jobs[0]
     assert job.args()[0] == "omnifacts" and job.args()[2] == "auto" and job.args()[3] == "ep101"
@@ -339,8 +344,10 @@ def test_modal_app_adds_no_voice(monkeypatch: pytest.MonkeyPatch) -> None:
     assert cloud.image_ignore(Path("voice/narrator_ref.wav"))
     assert cloud.image_ignore(Path("narrator_ref.wav"))
     by_name = {f["name"]: f for f in functions}
-    assert set(by_name) == {"prefetch_models", "synthesize_narration", "render_episode",
-                            "build_episode"}
+    assert set(by_name) == {"prefetch_models", "preflight", "synthesize_narration",
+                            "render_episode", "build_episode"}
+    assert by_name["preflight"]["gpu"] == by_name["synthesize_narration"]["gpu"]
+    assert by_name["preflight"]["image"] is mod.gpu_image
     assert by_name["synthesize_narration"]["gpu"] in cloud.GPU_USD_PER_S
     assert by_name["synthesize_narration"]["timeout"] >= 2 * 3600
     assert "gpu" not in by_name["render_episode"]  # the render runs on CPU only
@@ -603,3 +610,164 @@ def test_cli_reports_missing_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     monkeypatch.setenv(cloud.ROOT_ENV, str(tmp_path))
     assert cloud.main(["setup"], backend=FakeBackend()) == 2
     assert cloud.ROOT_ENV in capsys.readouterr().err
+
+
+# --- perth watermark, preflight, fail fast (first real run: 7/7 failed in TTS) -------
+
+
+def test_gpu_image_pins_setuptools_for_perth(monkeypatch: pytest.MonkeyPatch) -> None:
+    mod, _ = _load_modal_app(monkeypatch)
+    gpu_pips = [args for name, (args, _) in mod.gpu_image.ops if name == "pip_install"]
+    flat = [a for args in gpu_pips for a in args]
+    assert "chatterbox-tts==0.1.7" in flat and "setuptools<81" in flat
+    # same resolve as chatterbox, so pip cannot upgrade setuptools afterwards
+    assert any("chatterbox-tts==0.1.7" in args and "setuptools<81" in args for args in gpu_pips)
+
+
+def test_check_watermarker_reports_missing_pkg_resources(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    from omnifacts import voices
+
+    broken = types.ModuleType("perth")
+    broken.PerthImplicitWatermarker = None  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "perth", broken)
+    monkeypatch.setitem(sys.modules, "perth.perth_net", None)  # import -> ImportError
+    with pytest.raises(voices.ModelLoadError, match="setuptools<81"):
+        voices.check_watermarker()
+    ok = types.ModuleType("perth")
+    ok.PerthImplicitWatermarker = object  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "perth", ok)
+    voices.check_watermarker()
+
+
+@pytest.fixture
+def fresh_chatterbox(monkeypatch: pytest.MonkeyPatch) -> Any:
+    from omnifacts import voices
+
+    monkeypatch.setattr(voices, "_chatterbox_model", None)
+    monkeypatch.setattr(voices, "_chatterbox_error", None)
+    return voices
+
+
+def test_permanent_load_error_is_remembered(fresh_chatterbox: Any,
+                                            monkeypatch: pytest.MonkeyPatch) -> None:
+    voices = fresh_chatterbox
+    calls: list[int] = []
+
+    def load() -> Any:
+        calls.append(1)
+        raise TypeError("'NoneType' object is not callable")
+
+    monkeypatch.setattr(voices, "_load_chatterbox_lowmem", load)
+    for _ in range(3):
+        with pytest.raises(voices.ModelLoadError, match="NoneType"):
+            voices._chatterbox()
+    assert calls == [1]  # loaded once, not once per segment and retry
+
+
+def test_transient_load_error_is_not_remembered(fresh_chatterbox: Any,
+                                                monkeypatch: pytest.MonkeyPatch) -> None:
+    voices = fresh_chatterbox
+    outcomes: list[Any] = [ConnectionError("hub down"), "model"]
+
+    def load() -> Any:
+        item = outcomes.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    monkeypatch.setattr(voices, "_load_chatterbox_lowmem", load)
+    with pytest.raises(ConnectionError):
+        voices._chatterbox()
+    assert voices._chatterbox() == "model"
+
+
+@pytest.mark.parametrize("exc", [
+    TypeError("'NoneType' object is not callable"),
+    ImportError("No module named 'pkg_resources'"),
+])
+def test_tts_does_not_retry_permanent_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                             exc: Exception) -> None:
+    import asyncio
+
+    from omnifacts import tts, voices
+
+    monkeypatch.setattr(tts, "RETRY_DELAY", 0.0)
+    attempts: list[int] = []
+
+    async def broken(text: str, voice: str, out_mp3: Path) -> list[Any]:
+        attempts.append(1)
+        raise exc
+
+    with pytest.raises(tts.TTSError) as err:
+        asyncio.run(tts._synthesize_cached("Hi", "narrator", tmp_path, "intro/en", broken))
+    assert attempts == [1]
+    assert "internet" not in str(err.value) and str(exc) in str(err.value)
+    assert tts.is_permanent(voices.ModelLoadError("x"))
+    assert tts.is_permanent(voices.MissingReferenceError("x"))
+    assert not tts.is_permanent(ConnectionError("x"))
+
+
+def test_tts_still_retries_network_errors(tmp_path: Path,
+                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    import asyncio
+
+    from omnifacts import tts
+
+    monkeypatch.setattr(tts, "RETRY_DELAY", 0.0)
+    attempts: list[int] = []
+
+    async def flaky(text: str, voice: str, out_mp3: Path) -> list[Any]:
+        attempts.append(1)
+        raise OSError("connection reset")
+
+    with pytest.raises(tts.TTSError, match="internet"):
+        asyncio.run(tts._synthesize_cached("Hi", "narrator", tmp_path, "intro/en", flaky))
+    assert len(attempts) == tts.RETRIES + 1
+
+
+def test_cangjie_warning_silenced(caplog: pytest.LogCaptureFixture) -> None:
+    import logging
+
+    from omnifacts import voices
+
+    voices._quiet_cangjie_warning()
+    voices._quiet_cangjie_warning()  # idempotent
+    logger = logging.getLogger(voices._CANGJIE_LOGGER)
+    assert sum(isinstance(f, voices._DropCangjie) for f in logger.filters) == 1
+    with caplog.at_level(logging.WARNING, logger=voices._CANGJIE_LOGGER):
+        for _ in range(144):
+            logger.warning("Could not load Cangjie mapping: offline")
+        logger.warning("something else")
+    messages = [r.getMessage() for r in caplog.records if r.name == voices._CANGJIE_LOGGER]
+    assert messages == ["something else"]
+
+
+def test_preflight_failure_starts_nothing(two_episodes: list[Path],
+                                          capsys: pytest.CaptureFixture[str]) -> None:
+    backend = FakeBackend(results=[_info("ep101"), _info("ep102")],
+                          preflight_error="ModelLoadError: watermarker missing")
+    assert cloud.main(["build", *map(str, two_episodes)], backend=backend) == 4
+    assert backend.calls == ["preflight"]
+    err = capsys.readouterr().err
+    assert "preflight failed" in err and "watermarker missing" in err
+
+
+def test_skip_preflight(two_episodes: list[Path], capsys: pytest.CaptureFixture[str]) -> None:
+    backend = FakeBackend(results=[_info("ep101"), _info("ep102")], preflight_error="x")
+    assert cloud.main(["build", *map(str, two_episodes), "--skip-preflight"],
+                      backend=backend) == 0
+    assert backend.calls == ["run detach=True"]
+    assert "preflight (GPU" not in capsys.readouterr().out
+
+
+def test_plan_includes_preflight_cost(two_episodes: list[Path],
+                                      capsys: pytest.CaptureFixture[str]) -> None:
+    jobs = cloud.plan_jobs(two_episodes, channel="omnifacts", style="auto")
+    episodes = sum(j.estimate.usd for j in jobs)
+    with_check = cloud.print_plan(jobs, 5.0)
+    without = cloud.print_plan(jobs, 5.0, preflight=False)
+    assert with_check == pytest.approx(episodes + cloud.preflight_usd(), abs=1e-3)
+    assert without == pytest.approx(episodes, abs=1e-3)
+    assert 0 < cloud.preflight_usd() < 0.10  # a few cents
+    assert "preflight (GPU smoke test" in capsys.readouterr().out

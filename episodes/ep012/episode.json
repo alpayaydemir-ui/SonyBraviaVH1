@@ -1,0 +1,210 @@
+{
+  "id": "ep012",
+  "topic": "10 Dinosaur Facts From Earth's Deep History",
+  "title": {
+    "en": "10 Dinosaur Facts That Will Change How You See Them",
+    "es": "10 datos de dinosaurios que cambiarán cómo los ves",
+    "pt": "10 fatos sobre dinossauros que vão mudar como você os vê"
+  },
+  "description": {
+    "en": "A dinosaur with ginger stripes. An armored giant preserved in exquisite detail. A dinosaur bone that sat in a museum collection for 40 years. Here are 10 dinosaur facts, every one backed by the Natural History Museum in London and National Geographic.\n\n👇 Which dinosaur would you want to see alive? Tell us in the comments!\n\n📚 Sources:\n10. https://www.nhm.ac.uk/discover/debunking-dinosaur-myths-and-movie-misconceptions.html\n9. https://www.nhm.ac.uk/discover/dino-directory/spinosaurus.html\n8. https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html\n7. https://www.nationalgeographic.com/animals/article/100127-dinosaur-feathers-colors-nature\n6. https://www.nationalgeographic.com/science/article/nodosaur-dinosaur-fossil-study-borealopelta-coloration-science\n5. https://www.nhm.ac.uk/press-office/press-releases/first-ever-dinosaur-found-in-antarctica-described-for-science.html\n4. https://www.nhm.ac.uk/discover/what-is-the-biggest-dinosaur.html\n3. https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html\n2. https://www.nhm.ac.uk/discover/dino-directory/archaeopteryx.html\n1. https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html\n\n🔔 Subscribe for a new countdown of facts you didn't know: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Dinosaurs #Fossils #OmniFacts",
+    "es": "Un dinosaurio con rayas pelirrojas. Un gigante acorazado conservado con un detalle asombroso. Un hueso de dinosaurio que pasó 40 años en la colección de un museo. Estos son 10 datos de dinosaurios, todos respaldados por el Museo de Historia Natural de Londres y National Geographic.\n\n👇 ¿Qué dinosaurio querrías ver vivo? ¡Cuéntanos en los comentarios!\n\n📚 Fuentes:\n10. https://www.nhm.ac.uk/discover/debunking-dinosaur-myths-and-movie-misconceptions.html\n9. https://www.nhm.ac.uk/discover/dino-directory/spinosaurus.html\n8. https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html\n7. https://www.nationalgeographic.com/animals/article/100127-dinosaur-feathers-colors-nature\n6. https://www.nationalgeographic.com/science/article/nodosaur-dinosaur-fossil-study-borealopelta-coloration-science\n5. https://www.nhm.ac.uk/press-office/press-releases/first-ever-dinosaur-found-in-antarctica-described-for-science.html\n4. https://www.nhm.ac.uk/discover/what-is-the-biggest-dinosaur.html\n3. https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html\n2. https://www.nhm.ac.uk/discover/dino-directory/archaeopteryx.html\n1. https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html\n\n🔔 Suscríbete para más cuentas regresivas de datos que no conocías: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Dinosaurios #Fósiles #OmniFacts",
+    "pt": "Um dinossauro com listras ruivas. Um gigante blindado preservado em detalhes impressionantes. Um osso de dinossauro que passou 40 anos na coleção de um museu. Aqui estão 10 fatos sobre dinossauros, todos respaldados pelo Museu de História Natural de Londres e pela National Geographic.\n\n👇 Qual dinossauro você gostaria de ver vivo? Conta pra gente nos comentários!\n\n📚 Fontes:\n10. https://www.nhm.ac.uk/discover/debunking-dinosaur-myths-and-movie-misconceptions.html\n9. https://www.nhm.ac.uk/discover/dino-directory/spinosaurus.html\n8. https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html\n7. https://www.nationalgeographic.com/animals/article/100127-dinosaur-feathers-colors-nature\n6. https://www.nationalgeographic.com/science/article/nodosaur-dinosaur-fossil-study-borealopelta-coloration-science\n5. https://www.nhm.ac.uk/press-office/press-releases/first-ever-dinosaur-found-in-antarctica-described-for-science.html\n4. https://www.nhm.ac.uk/discover/what-is-the-biggest-dinosaur.html\n3. https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html\n2. https://www.nhm.ac.uk/discover/dino-directory/archaeopteryx.html\n1. https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html\n\n🔔 Inscreva-se para mais contagens regressivas de fatos que você não sabia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Dinossauros #Fósseis #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "dinosaurs",
+      "dinosaur facts",
+      "fossils",
+      "T. rex",
+      "Spinosaurus",
+      "Stegosaurus",
+      "Patagotitan",
+      "Archaeopteryx",
+      "Borealopelta",
+      "Sinosauropteryx",
+      "titanosaur",
+      "asteroid extinction",
+      "birds are dinosaurs",
+      "paleontology",
+      "Natural History Museum",
+      "did you know",
+      "OmniFacts"
+    ]
+  },
+  "hook": {
+    "en": "A dinosaur with ginger stripes. An armored giant fossilized in stunning detail. And number one is probably outside your window right now."
+  },
+  "intro": {
+    "en": "This is OmniFacts, where every fact is backed by real science. Today: ten dinosaur facts that change how you see them. Number ten."
+  },
+  "intro_image": "Tyrannosaurus rex skeleton fossil museum",
+  "items": [
+    {
+      "rank": 10,
+      "headline": {
+        "en": "Stegosaurus Did Not Have Two Brains",
+        "es": "El estegosaurio no tenía dos cerebros",
+        "pt": "O estegossauro não tinha dois cérebros"
+      },
+      "text": {
+        "en": "Stegosaurus weighed about 2,000 kilograms as an adult. That's two tonnes of armored plant-eater. But the space for its brain was tiny. So when early scientists noticed a big swelling in its spine, near the hips, a theory was born. Maybe Stegosaurus had a second brain back there to help run its body. According to London's Natural History Museum, it didn't. There may have been a bundle of nerves there. But not a second brain."
+      },
+      "teaser": {
+        "en": "Next, a giant hunter that may have spent its life in the water."
+      },
+      "source": "https://www.nhm.ac.uk/discover/debunking-dinosaur-myths-and-movie-misconceptions.html",
+      "image": "Stegosaurus stenops skeleton fossil"
+    },
+    {
+      "rank": 9,
+      "headline": {
+        "en": "The Giant Hunter That Went Fishing",
+        "es": "El gran cazador que pescaba",
+        "pt": "O grande caçador que pescava"
+      },
+      "text": {
+        "en": "Spinosaurus was a monster. About 14 meters long and 7,400 kilograms. That's longer than T. rex. On its back stood a sail about one and a half meters high. But this giant probably didn't spend its days chasing other dinosaurs. The shape of its jaws shows it fed on fish. Scientists think it may have lived a semi-aquatic life. And the bones from the first discovery, in 1912, were accidentally destroyed during the Second World War."
+      },
+      "teaser": {
+        "en": "But the next dinosaur had a bite that could crush bone."
+      },
+      "source": "https://www.nhm.ac.uk/discover/dino-directory/spinosaurus.html",
+      "image": "Spinosaurus aegyptiacus skeleton reconstruction"
+    },
+    {
+      "rank": 8,
+      "headline": {
+        "en": "T. rex Bit Harder Than Any Land Animal",
+        "es": "El T. rex mordía más fuerte que nadie",
+        "pt": "O T. rex mordia mais forte que tudo"
+      },
+      "text": {
+        "en": "Tyrannosaurus rex had 60 teeth, and some were up to 20 centimeters long. Together with its powerful jaws, they gave it the strongest bite of any known land animal. It was three to five times more powerful than a lion's bite, strong enough to crunch through bone. And T. rex didn't just rely on its teeth. A large part of its brain processed smells, so it could find food from far away, both live prey and dead bodies."
+      },
+      "teaser": {
+        "en": "Next, the first dinosaur whose real color we know."
+      },
+      "source": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+      "image": "Tyrannosaurus rex skull teeth fossil"
+    },
+    {
+      "rank": 7,
+      "headline": {
+        "en": "A Dinosaur With a Striped Ginger Tail",
+        "es": "Un dinosaurio con la cola a rayas rojizas",
+        "pt": "Um dinossauro com cauda listrada ruiva"
+      },
+      "text": {
+        "en": "For a long time, nobody knew what color dinosaurs were. Then, in 2010, scientists looked at fossil feathers from China under a powerful microscope. They found tiny pigment packets called melanosomes. A hundred of them could fit across a human hair. In a small feathered dinosaur called Sinosauropteryx, the dark bands of its tail were packed with them. The team concluded its tail was striped in chestnut to reddish-brown tones. It became the first dinosaur with a scientifically established color."
+      },
+      "teaser": {
+        "en": "And the next dinosaur was preserved in exquisite detail."
+      },
+      "source": "https://www.nationalgeographic.com/animals/article/100127-dinosaur-feathers-colors-nature",
+      "image": "Sinosauropteryx prima fossil feathered dinosaur"
+    },
+    {
+      "rank": 6,
+      "headline": {
+        "en": "A Dinosaur Fossilized in Stunning Detail",
+        "es": "Un dinosaurio fosilizado con todo detalle",
+        "pt": "Um dinossauro fossilizado em detalhes"
+      },
+      "text": {
+        "en": "On March 21, 2011, a machine operator in an oil sands mine in Alberta, Canada, hit something strange. It was a dinosaur. And not just bones. About 110 million years ago, this armored plant-eater, a nodosaur, died in a river and was swept out to sea. It weighed about 2,800 pounds and looked like a giant pineapple. Its armor was preserved in exquisite detail, along with what may be traces of its skin. A museum technician spent more than 7,000 hours freeing it from the rock."
+      },
+      "teaser": {
+        "en": "But the next dinosaur fossil waited 40 years to be recognized."
+      },
+      "source": "https://www.nationalgeographic.com/science/article/nodosaur-dinosaur-fossil-study-borealopelta-coloration-science",
+      "image": "Borealopelta markmitchelli nodosaur fossil"
+    },
+    {
+      "rank": 5,
+      "headline": {
+        "en": "Antarctica's First Dinosaur Bone",
+        "es": "El primer hueso de dinosaurio de la Antártida",
+        "pt": "O primeiro osso de dinossauro da Antártida"
+      },
+      "text": {
+        "en": "In 1985, a British Antarctic Survey expedition collected a fossil bone in Antarctica. They were mostly looking for ammonites. The bone went into a museum collection and stayed there for decades. Only recently did scientists recognize it. In June 2026, it was described as the first dinosaur fossil ever found on the Antarctic continent. It's part of the backbone of a titanosaur, six to seven meters long. About 82 million years ago, Antarctica was covered in lush forest."
+      },
+      "teaser": {
+        "en": "And its relatives include the biggest animal ever to walk the Earth."
+      },
+      "source": "https://www.nhm.ac.uk/press-office/press-releases/first-ever-dinosaur-found-in-antarctica-described-for-science.html",
+      "image": "Titanosaur sauropod dinosaur skeleton"
+    },
+    {
+      "rank": 4,
+      "headline": {
+        "en": "A Dinosaur That Weighed 57 Tonnes",
+        "es": "Un dinosaurio que pesaba 57 toneladas",
+        "pt": "Um dinossauro que pesava 57 toneladas"
+      },
+      "text": {
+        "en": "Dinosaurs were the largest land animals that have ever lived. And the biggest of all were the sauropods, the long-necked plant-eaters. One giant stands out. Patagotitan, a titanosaur from Argentina. The Natural History Museum lists it at 57 tonnes and 37.5 meters long. It may be the longest dinosaur that ever lived, and it probably stood about eight meters tall. For comparison, the museum notes, an African elephant weighs about six tonnes."
+      },
+      "teaser": {
+        "en": "But even the biggest dinosaurs couldn't survive what came next."
+      },
+      "source": "https://www.nhm.ac.uk/discover/what-is-the-biggest-dinosaur.html",
+      "image": "Patagotitan mayorum titanosaur skeleton"
+    },
+    {
+      "rank": 3,
+      "headline": {
+        "en": "The Asteroid Was 15 Kilometers Wide",
+        "es": "El asteroide medía 15 kilómetros",
+        "pt": "O asteroide tinha 15 quilômetros"
+      },
+      "text": {
+        "en": "Sixty-six million years ago, the dinosaurs had the ultimate bad day. An asteroid slammed into what is now Mexico. It's thought to have been between 10 and 15 kilometers wide. But it hit so fast that it blasted a crater 150 kilometers across. That's the Chicxulub crater, centered on the Yucatán Peninsula and now largely buried. Around 75 percent of Earth's animals died out, including all the dinosaurs that weren't birds."
+      },
+      "teaser": {
+        "en": "And at number two, a fossil that showed up at the perfect moment in history."
+      },
+      "source": "https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html",
+      "image": "Chicxulub crater Yucatan impact"
+    },
+    {
+      "rank": 2,
+      "headline": {
+        "en": "Half Bird, Half Dinosaur",
+        "es": "Mitad ave, mitad dinosaurio",
+        "pt": "Metade ave, metade dinossauro"
+      },
+      "text": {
+        "en": "Charles Darwin had just written On the Origin of Species. Two years later, in 1861, a fossil turned up in a limestone quarry in Germany, and it caused a lot of confusion. It was Archaeopteryx. It had broad feathered wings and a body about the size of a magpie. But it also had sharp teeth and a long, bony tail. Was it a bird or a dinosaur? London's Natural History Museum bought one in 1862. It's still on display."
+      },
+      "teaser": {
+        "en": "And now number one, the reason dinosaurs never really disappeared."
+      },
+      "source": "https://www.nhm.ac.uk/discover/dino-directory/archaeopteryx.html",
+      "image": "Archaeopteryx lithographica fossil London specimen"
+    },
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Dinosaurs Are Still All Around You",
+        "es": "Los dinosaurios siguen a tu alrededor",
+        "pt": "Os dinossauros ainda estão à sua volta"
+      },
+      "text": {
+        "en": "When the asteroid hit, most dinosaurs went extinct. But one group survived: birds. Birds evolved from small meat-eating dinosaurs called theropods, the same group as T. rex. The oldest bird-like fossils are more than 150 million years old, and they still had sharp teeth. Over the next 66 million years, birds evolved to survive in lots of different habitats. Today there are at least 11,000 bird species. So the pigeon on your street? It's a living dinosaur."
+      },
+      "source": "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html",
+      "image": "Columba livia rock pigeon"
+    }
+  ],
+  "midroll_prompt": {
+    "after_rank": 5,
+    "text": {
+      "en": "Which dinosaur fact surprised you the most so far? Tell me in the comments."
+    }
+  },
+  "outro": {
+    "en": "So remember: dinosaurs never fully disappeared. More than 11,000 species of them still fly around us as birds. If that blew your mind, subscribe to OmniFacts. And don't go anywhere, watch this next."
+  }
+}

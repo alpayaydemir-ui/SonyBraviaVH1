@@ -1,0 +1,211 @@
+{
+  "id": "ep010",
+  "topic": "10 Giant Creatures of the Ocean",
+  "title": {
+    "en": "10 Ocean Giants So Huge They Don't Seem Real",
+    "es": "10 gigantes del océano tan enormes que no parecen reales",
+    "pt": "10 gigantes do oceano tão enormes que nem parecem reais"
+  },
+  "description": {
+    "en": "A crab with a 12.5-foot leg span. A fish that weighs 5,000 pounds. A squid nobody had filmed alive until 2025. Here are 10 giant creatures of the ocean, every fact backed by NOAA, the National Park Service, WHOI, Scripps and National Geographic.\n\n👇 Which ocean giant would you least like to meet? Tell us in the comments!\n\n📚 Sources:\n10. https://www.nationalgeographic.com/animals/invertebrates/facts/japanese-spider-crab\n9. https://www.fisheries.noaa.gov/species/leatherback-turtle\n8. https://scripps.ucsd.edu/news/voyager-what-biggest-jellyfish\n7. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/oarfish/\n6. https://www.nps.gov/articles/ocean-sunfish-gentle-giants-now-found-in-acadia-s-waters.htm\n5. https://www.fisheries.noaa.gov/species/giant-manta-ray\n4. https://www.fisheries.noaa.gov/species/sperm-whale\n3. https://www.fisheries.noaa.gov/species/fin-whale\n2. https://www.nationalgeographic.com/animals/article/colossal-squid-sighting-deep-sea\n1. https://www.whoi.edu/ocean-learning-hub/ocean-facts/siphonophore/\n\n🔔 Subscribe for a new countdown of facts you didn't know: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#OceanGiants #OceanFacts #OmniFacts",
+    "es": "Un cangrejo con patas de casi cuatro metros. Un pez que pesa 2.300 kilos. Un calamar que nadie había filmado vivo hasta 2025. Estos son 10 gigantes del océano, con datos respaldados por NOAA, el Servicio de Parques Nacionales, WHOI, Scripps y National Geographic.\n\n👇 ¿Qué gigante del océano no querrías encontrarte? ¡Cuéntanos en los comentarios!\n\n📚 Fuentes:\n10. https://www.nationalgeographic.com/animals/invertebrates/facts/japanese-spider-crab\n9. https://www.fisheries.noaa.gov/species/leatherback-turtle\n8. https://scripps.ucsd.edu/news/voyager-what-biggest-jellyfish\n7. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/oarfish/\n6. https://www.nps.gov/articles/ocean-sunfish-gentle-giants-now-found-in-acadia-s-waters.htm\n5. https://www.fisheries.noaa.gov/species/giant-manta-ray\n4. https://www.fisheries.noaa.gov/species/sperm-whale\n3. https://www.fisheries.noaa.gov/species/fin-whale\n2. https://www.nationalgeographic.com/animals/article/colossal-squid-sighting-deep-sea\n1. https://www.whoi.edu/ocean-learning-hub/ocean-facts/siphonophore/\n\n🔔 Suscríbete para más cuentas regresivas de datos que no conocías: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#GigantesDelOcéano #DatosDelOcéano #OmniFacts",
+    "pt": "Um caranguejo com pernas de quase quatro metros. Um peixe que pesa 2.300 quilos. Uma lula que ninguém tinha filmado viva até 2025. Aqui estão 10 gigantes do oceano, com fatos respaldados por NOAA, o Serviço de Parques Nacionais, WHOI, Scripps e National Geographic.\n\n👇 Qual gigante do oceano você menos gostaria de encontrar? Conta pra gente nos comentários!\n\n📚 Fontes:\n10. https://www.nationalgeographic.com/animals/invertebrates/facts/japanese-spider-crab\n9. https://www.fisheries.noaa.gov/species/leatherback-turtle\n8. https://scripps.ucsd.edu/news/voyager-what-biggest-jellyfish\n7. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/oarfish/\n6. https://www.nps.gov/articles/ocean-sunfish-gentle-giants-now-found-in-acadia-s-waters.htm\n5. https://www.fisheries.noaa.gov/species/giant-manta-ray\n4. https://www.fisheries.noaa.gov/species/sperm-whale\n3. https://www.fisheries.noaa.gov/species/fin-whale\n2. https://www.nationalgeographic.com/animals/article/colossal-squid-sighting-deep-sea\n1. https://www.whoi.edu/ocean-learning-hub/ocean-facts/siphonophore/\n\n🔔 Inscreva-se para mais contagens regressivas de fatos que você não sabia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#GigantesDoOceano #FatosDoOceano #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "ocean giants",
+      "giant sea creatures",
+      "biggest sea animals",
+      "ocean facts",
+      "colossal squid",
+      "japanese spider crab",
+      "oarfish",
+      "ocean sunfish",
+      "giant manta ray",
+      "sperm whale",
+      "fin whale",
+      "siphonophore",
+      "lion's mane jellyfish",
+      "leatherback turtle",
+      "NOAA",
+      "marine life",
+      "did you know",
+      "OmniFacts"
+    ]
+  },
+  "hook": {
+    "en": "A crab with a 12.5-foot leg span. A fish that weighs 5,000 pounds. And number one grows longer than a whale."
+  },
+  "intro": {
+    "en": "This is OmniFacts, where every fact is backed by real science. Today: ten giant creatures of the ocean. Number ten."
+  },
+  "intro_image": "Megaptera novaeangliae humpback whale underwater",
+  "items": [
+    {
+      "rank": 10,
+      "headline": {
+        "en": "A Crab With a 12.5-Foot Leg Span",
+        "es": "Un cangrejo de 3,8 metros de patas",
+        "pt": "Um caranguejo de 3,8 metros de pernas"
+      },
+      "text": {
+        "en": "Some crabs fit in your hand. This one does not. Meet the Japanese spider crab. Of the 60,000 species of crustaceans on Earth, it's the largest. From the tip of one front claw to the other, it can span 12.5 feet. That's nearly four meters. It lives off the Pacific coast of Japan, as deep as 1,640 feet. And it takes its time. These gentle giants scavenge instead of hunting, and they can live up to 100 years."
+      },
+      "teaser": {
+        "en": "But the next giant has been swimming since the age of the dinosaurs."
+      },
+      "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/japanese-spider-crab",
+      "image": "Macrocheira kaempferi Japanese spider crab"
+    },
+    {
+      "rank": 9,
+      "headline": {
+        "en": "The Turtle That Weighs Half a Ton",
+        "es": "La tortuga que pesa media tonelada",
+        "pt": "A tartaruga que pesa meia tonelada"
+      },
+      "text": {
+        "en": "The leatherback sea turtle is the largest turtle in the world. Adults weigh 750 to 1,000 pounds. It's the only sea turtle with no hard shell. Its back is tough, rubbery skin over small bones. And it has existed in its current form since the age of the dinosaurs. It's also a champion diver. Its deepest recorded dive reached nearly 4,000 feet, deeper than most marine mammals. Some leatherbacks swim over 10,000 miles a year."
+      },
+      "teaser": {
+        "en": "Next, a jelly with tentacles as long as a blue whale."
+      },
+      "source": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
+      "image": "Dermochelys coriacea leatherback sea turtle"
+    },
+    {
+      "rank": 8,
+      "headline": {
+        "en": "A Jelly as Long as a Blue Whale",
+        "es": "Una medusa tan larga como una ballena azul",
+        "pt": "Uma água-viva do tamanho de uma baleia-azul"
+      },
+      "text": {
+        "en": "It has no skeleton at all. But it might be the longest jelly in the sea. The lion's mane jelly lives in cold northern waters, like the coast of Alaska. According to Scripps Institution of Oceanography, its tentacles have been known to reach about 30 meters. That's 100 feet, about the same length as a blue whale. Its bell is normally five to six feet across. But some reports describe bells nine feet wide."
+      },
+      "teaser": {
+        "en": "And the next giant may be where sea serpent legends came from."
+      },
+      "source": "https://scripps.ucsd.edu/news/voyager-what-biggest-jellyfish",
+      "image": "Cyanea capillata lion's mane jellyfish"
+    },
+    {
+      "rank": 7,
+      "headline": {
+        "en": "The Real-Life Sea Serpent",
+        "es": "La serpiente marina de la vida real",
+        "pt": "A serpente marinha da vida real"
+      },
+      "text": {
+        "en": "Sailors told stories of silver sea serpents. They may have been seeing this fish. The giant oarfish has a long, flat, ribbon-like body that shines like silver. The Guinness Book of World Records lists it as the longest bony fish alive. Its maximum reported length is 36 feet, about 11 meters. The heaviest one on record weighed 600 pounds. It lives as deep as 3,280 feet. When it's seen near the surface, it's usually injured or dying."
+      },
+      "teaser": {
+        "en": "But the heaviest bony fish looks like half a fish."
+      },
+      "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/oarfish/",
+      "image": "Regalecus glesne giant oarfish"
+    },
+    {
+      "rank": 6,
+      "headline": {
+        "en": "A Fish That Weighs 5,000 Pounds",
+        "es": "Un pez que pesa 2.300 kilos",
+        "pt": "Um peixe que pesa 2.300 quilos"
+      },
+      "text": {
+        "en": "It looks like someone forgot to finish it. The ocean sunfish has a round, flat body, two tall fins and no real tail. Yet it holds the record as the world's largest bony fish, reaching up to 5,000 pounds. Its favorite food? Jellyfish. Sunfish are sometimes seen lying on their sides at the surface. Scientists think they're sunbathing to warm up after hunting in cold, deep water. And despite that missing tail, they can leap 10 feet out of the water."
+      },
+      "teaser": {
+        "en": "Next, a giant that flies through the water on enormous wings."
+      },
+      "source": "https://www.nps.gov/articles/ocean-sunfish-gentle-giants-now-found-in-acadia-s-waters.htm",
+      "image": "Mola mola ocean sunfish"
+    },
+    {
+      "rank": 5,
+      "headline": {
+        "en": "A Ray With 26-Foot Wings",
+        "es": "Una raya con alas de 8 metros",
+        "pt": "Uma raia com asas de 8 metros"
+      },
+      "text": {
+        "en": "Picture a huge shadow gliding through the blue. It's a giant manta ray, the largest ray in the world. Its wingspan can reach 26 feet. That's almost eight meters, wingtip to wingtip. And this giant eats some of the smallest food in the sea. It's a filter feeder that swallows huge amounts of zooplankton. Giant mantas grow slowly and travel long distances. The biggest known population, over 22,000 of them, lives off Ecuador."
+      },
+      "teaser": {
+        "en": "And the next giant hunts in the dark, more than 600 meters down."
+      },
+      "source": "https://www.fisheries.noaa.gov/species/giant-manta-ray",
+      "image": "Mobula birostris giant manta ray"
+    },
+    {
+      "rank": 4,
+      "headline": {
+        "en": "The Giant That Hunts by Sound",
+        "es": "El gigante que caza con sonido",
+        "pt": "O gigante que caça com som"
+      },
+      "text": {
+        "en": "The sperm whale is the largest toothed whale on Earth. Males grow to about 52 feet long. Even a newborn calf is about 13 feet. Its head holds an oil sac called the spermaceti, which helps the whale focus sound. It hunts squid, sharks and fish in deep, dark water. Its dives routinely reach 2,000 feet and can last 45 minutes. Then it rests at the surface, sometimes floating still for up to 10 minutes."
+      },
+      "teaser": {
+        "en": "Next, the second-biggest animal on the planet."
+      },
+      "source": "https://www.fisheries.noaa.gov/species/sperm-whale",
+      "image": "Physeter macrocephalus sperm whale"
+    },
+    {
+      "rank": 3,
+      "headline": {
+        "en": "Earth's Second-Largest Whale",
+        "es": "La segunda ballena más grande del mundo",
+        "pt": "A segunda maior baleia do planeta"
+      },
+      "text": {
+        "en": "Only the blue whale is bigger. The fin whale is the second-largest whale species on Earth. It grows 75 to 85 feet long and weighs 40 to 80 tons. A newborn calf is already about 18 feet long and weighs up to 6,000 pounds. Instead of teeth, it has hundreds of baleen plates made of keratin, like your fingernails. It eats up to two tons of food a day. And it's fast. Early whalers left it alone because it was too quick."
+      },
+      "teaser": {
+        "en": "And at number two, a giant that nobody had filmed alive until 2025."
+      },
+      "source": "https://www.fisheries.noaa.gov/species/fin-whale",
+      "image": "Balaenoptera physalus fin whale"
+    },
+    {
+      "rank": 2,
+      "headline": {
+        "en": "The Colossal Squid Was Finally Filmed",
+        "es": "Por fin filmaron al calamar colosal",
+        "pt": "A lula-colossal finalmente foi filmada"
+      },
+      "text": {
+        "en": "Scientists first identified the colossal squid 100 years ago, from remains found in a sperm whale's stomach. It's the most massive squid in the world. Adults are estimated to reach about 23 feet and 1,100 pounds. But for a century, nobody had seen one alive in its home. Then, on March 9, 2025, a robot sub near the South Sandwich Islands filmed one at 1,968 feet. The surprise? It was a see-through juvenile, just one foot long."
+      },
+      "teaser": {
+        "en": "And now number one, a giant that can grow longer than a whale."
+      },
+      "source": "https://www.nationalgeographic.com/animals/article/colossal-squid-sighting-deep-sea",
+      "image": "Mesonychoteuthis hamiltoni colossal squid"
+    },
+    {
+      "rank": 1,
+      "headline": {
+        "en": "A Living Chain 154 Feet Long",
+        "es": "Una cadena viva de 47 metros",
+        "pt": "Uma corrente viva de 47 metros"
+      },
+      "text": {
+        "en": "Is it one animal, or thousands? A siphonophore looks like a single creature, but it's a colony of tiny parts called zooids. None of them can survive alone. The only siphonophore with a common name is the Portuguese man o' war. Some zooids catch prey, others digest it, others swim or reproduce. Together, some species form rope-like chains longer than a whale. The largest ever recorded, according to Woods Hole Oceanographic Institution, measured 47 meters. That's 154 feet. And many deep-sea siphonophores glow green, blue, and sometimes red."
+      },
+      "source": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/siphonophore/",
+      "image": "Physalia physalis Portuguese man o' war"
+    }
+  ],
+  "midroll_prompt": {
+    "after_rank": 5,
+    "text": {
+      "en": "Which ocean giant surprised you the most so far? Tell me in the comments."
+    }
+  },
+  "outro": {
+    "en": "So remember: the largest siphonophore ever recorded was a living chain 154 feet long. If that blew your mind, subscribe to OmniFacts. And don't go anywhere, watch this next."
+  }
+}

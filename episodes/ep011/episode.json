@@ -1,0 +1,210 @@
+{
+  "id": "ep011",
+  "topic": "10 Strange Facts About the Planets of Our Solar System",
+  "title": {
+    "en": "10 Planet Facts That Sound Impossible (But NASA Confirmed Them)",
+    "es": "10 datos de los planetas que parecen imposibles (pero la NASA los confirmó)",
+    "pt": "10 fatos sobre os planetas que parecem impossíveis (mas a NASA confirmou)"
+  },
+  "description": {
+    "en": "A planet that is shrinking. A day that lasts longer than a year. A planet that could float in a bathtub. Here are 10 strange facts about the planets of our solar system, every fact backed by NASA.\n\n👇 Which planet would you visit first? Tell us in the comments!\n\n📚 Sources:\n10. https://www.nasa.gov/missions/the-incredible-shrinking-mercury-is-active-after-all/\n9. https://science.nasa.gov/venus/facts/\n8. https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/\n7. https://www.nasa.gov/news-release/nasas-cassini-spacecraft-obtains-best-views-of-saturn-hexagon/\n6. https://science.nasa.gov/uranus/facts/\n5. https://science.nasa.gov/solar-system/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/\n4. https://science.nasa.gov/neptune/facts/\n3. https://science.nasa.gov/resource/jupiters-magnetic-field-visualization/\n2. https://science.nasa.gov/saturn/facts/\n1. https://science.nasa.gov/jupiter/facts/\n\n🔔 Subscribe for a new countdown of facts you didn't know: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Planets #SpaceFacts #OmniFacts",
+    "es": "Un planeta que se está encogiendo. Un día que dura más que un año. Un planeta que flotaría en una bañera. Estos son 10 datos extraños sobre los planetas de nuestro sistema solar, todos respaldados por la NASA.\n\n👇 ¿Qué planeta visitarías primero? ¡Cuéntanos en los comentarios!\n\n📚 Fuentes:\n10. https://www.nasa.gov/missions/the-incredible-shrinking-mercury-is-active-after-all/\n9. https://science.nasa.gov/venus/facts/\n8. https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/\n7. https://www.nasa.gov/news-release/nasas-cassini-spacecraft-obtains-best-views-of-saturn-hexagon/\n6. https://science.nasa.gov/uranus/facts/\n5. https://science.nasa.gov/solar-system/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/\n4. https://science.nasa.gov/neptune/facts/\n3. https://science.nasa.gov/resource/jupiters-magnetic-field-visualization/\n2. https://science.nasa.gov/saturn/facts/\n1. https://science.nasa.gov/jupiter/facts/\n\n🔔 Suscríbete para más cuentas regresivas de datos que no conocías: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Planetas #DatosDelEspacio #OmniFacts",
+    "pt": "Um planeta que está encolhendo. Um dia que dura mais que um ano. Um planeta que flutuaria numa banheira. Aqui estão 10 fatos estranhos sobre os planetas do nosso sistema solar, todos respaldados pela NASA.\n\n👇 Qual planeta você visitaria primeiro? Conta pra gente nos comentários!\n\n📚 Fontes:\n10. https://www.nasa.gov/missions/the-incredible-shrinking-mercury-is-active-after-all/\n9. https://science.nasa.gov/venus/facts/\n8. https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/\n7. https://www.nasa.gov/news-release/nasas-cassini-spacecraft-obtains-best-views-of-saturn-hexagon/\n6. https://science.nasa.gov/uranus/facts/\n5. https://science.nasa.gov/solar-system/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/\n4. https://science.nasa.gov/neptune/facts/\n3. https://science.nasa.gov/resource/jupiters-magnetic-field-visualization/\n2. https://science.nasa.gov/saturn/facts/\n1. https://science.nasa.gov/jupiter/facts/\n\n🔔 Inscreva-se para mais contagens regressivas de fatos que você não sabia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Planetas #FatosDoEspaço #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "planets",
+      "solar system",
+      "planet facts",
+      "space facts",
+      "Jupiter",
+      "Saturn",
+      "Uranus",
+      "Neptune",
+      "Venus",
+      "Mercury",
+      "Great Red Spot",
+      "Saturn hexagon",
+      "Saturn rings",
+      "NASA",
+      "astronomy",
+      "did you know",
+      "OmniFacts"
+    ]
+  },
+  "hook": {
+    "en": "A planet that's shrinking. A day longer than a year. And number one is an ocean bigger than anything on Earth."
+  },
+  "intro": {
+    "en": "This is OmniFacts, where every fact is backed by real science. Today: ten strange facts about the planets. Number ten."
+  },
+  "intro_image": "Solar System planets montage NASA",
+  "items": [
+    {
+      "rank": 10,
+      "headline": {
+        "en": "Mercury Is Still Shrinking",
+        "es": "Mercurio todavía se está encogiendo",
+        "pt": "Mercúrio ainda está encolhendo"
+      },
+      "text": {
+        "en": "It's small, it's hot, and it's shrinking. As Mercury's interior slowly cools, the whole planet contracts. Its crust cracks and pushes upward, forming cliffs hundreds of miles long. Some stand more than a mile high. For years, scientists thought all that happened in the distant past. But NASA's MESSENGER spacecraft spotted small cliffs, like stair steps, that must be geologically young. So Mercury is still contracting today. And it may even have Mercury-quakes."
+      },
+      "teaser": {
+        "en": "Next door, a planet where the clock makes no sense at all."
+      },
+      "source": "https://www.nasa.gov/missions/the-incredible-shrinking-mercury-is-active-after-all/",
+      "image": "https://images.nasa.gov/details/PIA03101"
+    },
+    {
+      "rank": 9,
+      "headline": {
+        "en": "On Venus, a Day Is Longer Than a Year",
+        "es": "En Venus, un día dura más que un año",
+        "pt": "Em Vênus, um dia dura mais que um ano"
+      },
+      "text": {
+        "en": "Imagine waiting for a sunset that takes months. Venus spins so slowly that one day there lasts 243 Earth days. But Venus goes around the Sun in only 225 Earth days. So a single day on Venus is longer than its whole year. And it gets stranger. Venus spins backward compared to Earth. If you could stand on its surface, you'd watch the Sun rise in the west and set in the east."
+      },
+      "teaser": {
+        "en": "But the next planet's most famous storm is losing a battle."
+      },
+      "source": "https://science.nasa.gov/venus/facts/",
+      "image": "Venus planet Magellan radar globe"
+    },
+    {
+      "rank": 8,
+      "headline": {
+        "en": "Jupiter's Great Red Spot Is Shrinking",
+        "es": "La Gran Mancha Roja se está encogiendo",
+        "pt": "A Grande Mancha Vermelha está encolhendo"
+      },
+      "text": {
+        "en": "Jupiter's Great Red Spot is a giant storm, larger than Earth. But it isn't as giant as it used to be. In the late 1800s, astronomers measured it at up to 25,500 miles on its long axis. When the Voyager probes flew past in 1979, it was 14,500 miles. Then in 2014, the Hubble Space Telescope measured it at about 10,250 miles across. That's the smallest it's ever been measured. It's even changing shape, from an oval to a circle."
+      },
+      "teaser": {
+        "en": "And the next storm has six perfectly straight sides."
+      },
+      "source": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/",
+      "image": "Jupiter Great Red Spot Hubble"
+    },
+    {
+      "rank": 7,
+      "headline": {
+        "en": "A Six-Sided Storm on Saturn",
+        "es": "Una tormenta de seis lados en Saturno",
+        "pt": "Uma tempestade de seis lados em Saturno"
+      },
+      "text": {
+        "en": "Look down at Saturn's north pole and you'll see something that doesn't look natural. A hexagon. It's a wavy jet stream of 200 mile per hour winds, spanning about 20,000 miles across. At its center spins a massive storm. NASA's Cassini spacecraft filmed it in detail. One scientist pointed out that a hurricane on Earth typically lasts a week. This storm has been there for decades, and maybe centuries."
+      },
+      "teaser": {
+        "en": "Next, a planet that rolls around the Sun on its side."
+      },
+      "source": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-obtains-best-views-of-saturn-hexagon/",
+      "image": "Saturn north pole hexagon Cassini"
+    },
+    {
+      "rank": 6,
+      "headline": {
+        "en": "Uranus Has 21-Year Winters",
+        "es": "Urano tiene inviernos de 21 años",
+        "pt": "Urano tem invernos de 21 anos"
+      },
+      "text": {
+        "en": "Most planets spin like tops. Uranus spins like a rolling ball. It's tilted 97.77 degrees, so its equator is nearly at a right angle to its orbit. That gives it the most extreme seasons in the solar system. A year on Uranus lasts about 84 Earth years. For nearly a quarter of each one, the Sun shines directly over one pole. The other half of the planet sinks into a 21-year-long, dark winter."
+      },
+      "teaser": {
+        "en": "But the next planet is slowly losing its most famous feature."
+      },
+      "source": "https://science.nasa.gov/uranus/facts/",
+      "image": "Uranus planet Voyager 2"
+    },
+    {
+      "rank": 5,
+      "headline": {
+        "en": "Saturn's Rings Are Raining Away",
+        "es": "Los anillos de Saturno se deshacen en lluvia",
+        "pt": "Os anéis de Saturno estão virando chuva"
+      },
+      "text": {
+        "en": "Saturn's rings won't last forever. They're mostly chunks of water ice. And Saturn's gravity and magnetic field are pulling them in as a dusty rain of ice. NASA scientists estimate this ring rain drains enough water to fill an Olympic-sized swimming pool every half hour. From that alone, the rings would be gone in 300 million years. Add the material Cassini saw falling into Saturn's equator, and they may have less than 100 million years left."
+      },
+      "teaser": {
+        "en": "Next, a planet found with pen and paper before anyone saw it."
+      },
+      "source": "https://science.nasa.gov/solar-system/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+      "image": "Saturn rings Cassini spacecraft view"
+    },
+    {
+      "rank": 4,
+      "headline": {
+        "en": "Neptune Was Found With Math",
+        "es": "Neptuno fue descubierto con matemáticas",
+        "pt": "Netuno foi descoberto com matemática"
+      },
+      "text": {
+        "en": "Uranus wasn't moving the way astronomers expected. Something was tugging on it. A French mathematician, Urbain Le Verrier, calculated where an unknown planet should be. He sent his prediction to Johann Galle in Berlin, who found Neptune on his first night of searching, in 1846. It was the first planet found by math, not by scanning the sky. And it's the windiest world we know, with winds over 1,200 miles per hour."
+      },
+      "teaser": {
+        "en": "But the biggest thing around Jupiter is something you can't even see."
+      },
+      "source": "https://science.nasa.gov/neptune/facts/",
+      "image": "Neptune planet Voyager 2 Great Dark Spot"
+    },
+    {
+      "rank": 3,
+      "headline": {
+        "en": "Jupiter's Invisible Giant",
+        "es": "El gigante invisible de Júpiter",
+        "pt": "O gigante invisível de Júpiter"
+      },
+      "text": {
+        "en": "Jupiter is the biggest planet. But its largest feature is invisible. It's Jupiter's magnetosphere, the bubble of space shaped by its powerful magnetic field. According to NASA, it's the largest object in the solar system. You can't see it with your eyes. But if it glowed in visible light, it would look two to three times the size of the Sun or the Moon in our night sky. It is right there in our sky, and nobody can see it."
+      },
+      "teaser": {
+        "en": "Next, a planet that could float in water."
+      },
+      "source": "https://science.nasa.gov/resource/jupiters-magnetic-field-visualization/",
+      "image": "Jupiter aurora magnetosphere Hubble"
+    },
+    {
+      "rank": 2,
+      "headline": {
+        "en": "Saturn Could Float in a Bathtub",
+        "es": "Saturno flotaría en una bañera",
+        "pt": "Saturno flutuaria numa banheira"
+      },
+      "text": {
+        "en": "Saturn is nine times wider than Earth. Yet it's the only planet in our solar system with an average density less than water. So, as NASA puts it, Saturn could float in a bathtub, if such a colossal thing existed. Its rings are just as surprising. They stretch up to 175,000 miles from the planet. But in the main rings, they're typically only about 30 feet tall. And one day on Saturn lasts only 10.7 hours."
+      },
+      "teaser": {
+        "en": "And now number one, an ocean bigger than any on Earth, but with no water."
+      },
+      "source": "https://science.nasa.gov/saturn/facts/",
+      "image": "Saturn planet Cassini mosaic"
+    },
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Jupiter Hides an Ocean of Hydrogen",
+        "es": "Júpiter esconde un océano de hidrógeno",
+        "pt": "Júpiter esconde um oceano de hidrogênio"
+      },
+      "text": {
+        "en": "Jupiter is so big that if it were a hollow shell, 1,000 Earths could fit inside. It's mostly hydrogen and helium, like the Sun. Deep inside, the pressure and heat squeeze hydrogen gas into a liquid. That gives Jupiter the largest ocean in the solar system, an ocean made of hydrogen instead of water. Even deeper, the hydrogen may act like a metal and conduct electricity. That's what powers Jupiter's huge magnetic field."
+      },
+      "source": "https://science.nasa.gov/jupiter/facts/",
+      "image": "Jupiter planet Juno JunoCam"
+    }
+  ],
+  "midroll_prompt": {
+    "after_rank": 5,
+    "text": {
+      "en": "Which planet fact surprised you the most so far? Tell me in the comments."
+    }
+  },
+  "outro": {
+    "en": "So remember: Jupiter hides the largest ocean in the solar system, and it's made of hydrogen. If that blew your mind, subscribe to OmniFacts. And don't go anywhere, watch this next."
+  }
+}

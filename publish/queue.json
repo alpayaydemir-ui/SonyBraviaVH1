@@ -28,7 +28,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep005",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-22T20:00:00Z",
       "video_id": "AKvQG-G4zZE",
       "notes": "2026-11-21 zamanlandı",
@@ -40,14 +40,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep006",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-11-23T20:00:00Z",
+      "video_id": "k2ZnWfoYKS0",
+      "notes": "2026-11-22 zamanlandı",
       "title": "10 Animal Superpowers That Sound Fake (But Are Real)",
       "added_at": "2026-11-19T13:23:30Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-11-22T20:24:07Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",

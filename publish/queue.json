@@ -40,7 +40,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep006",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-23T20:00:00Z",
       "video_id": "k2ZnWfoYKS0",
       "notes": "2026-11-22 zamanlandı",
@@ -52,14 +52,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep007",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-11-24T20:00:00Z",
+      "video_id": "2QQ73iIsoKk",
+      "notes": "2026-11-24 zamanlandı",
       "title": "10 Weird History Facts They Didn't Teach You in School",
       "added_at": "2026-11-19T13:23:31Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-11-24T00:43:37Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",

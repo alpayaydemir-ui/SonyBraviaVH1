@@ -64,7 +64,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep008",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-25T20:00:00Z",
       "video_id": "khB5LkBq_QQ",
       "notes": "2026-11-24 zamanlandı",
@@ -76,14 +76,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep010",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-11-26T20:00:00Z",
+      "video_id": "m_Dj8KrKCI4",
+      "notes": "2026-11-25 zamanlandı",
       "title": "10 Ocean Giants So Huge They Don't Seem Real",
       "added_at": "2026-11-22T20:23:37Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-11-25T22:22:24Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",

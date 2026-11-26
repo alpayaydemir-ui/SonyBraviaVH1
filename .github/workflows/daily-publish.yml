@@ -2,7 +2,8 @@
 #   - every day ~13:00 UTC: upload the next queued episode privately with
 #     publishAt = next free day 15:00 America/New_York (≥ 1 day review window)
 #   - every Monday: open an issue with the Turkish preview of the coming 7 days
-#   - by hand (Run workflow): run / hold / release / preview
+#   - by hand (Run workflow): run / hold / release / preview / upload-file
+#     (upload-file: a video rendered outside the pipeline, from branch media/<episode>)
 # Scheduled runs use the default branch; publish/queue.json is committed back by the bot.
 name: Daily publish
 
@@ -13,16 +14,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = sıradakini yükle, hold = durdur, release = tekrar zamanla, preview = önizleme"
+        description: "run = sıradakini yükle, hold = durdur, release = tekrar zamanla, preview = önizleme, upload-file = media/<bölüm> dalındaki videoyu yükle"
         type: choice
-        options: [run, hold, release, preview]
+        options: [run, hold, release, preview, upload-file]
         default: run
       episode:
-        description: "hold / release için bölüm (ör. ep003)"
+        description: "hold / release / upload-file için bölüm (ör. ep003)"
         type: string
         required: false
       at:
-        description: "release için isteğe bağlı zaman, ISO 8601 (ör. 2026-11-25T15:00:00-05:00)"
+        description: "release / upload-file için isteğe bağlı zaman, ISO 8601 (ör. 2026-11-25T15:00:00-05:00); upload-file'da boş = şimdi herkese açık"
         type: string
         required: false
 
@@ -66,11 +67,21 @@ jobs:
         run: pip install --no-deps .
 
       - name: Check input
-        if: env.MODE == 'hold' || env.MODE == 'release'
+        if: env.MODE == 'hold' || env.MODE == 'release' || env.MODE == 'upload-file'
         run: |
           if ! [[ "$EPISODE" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$ ]]; then
             echo "::error::episode girişi gerekli (ör. ep003)"; exit 1
           fi
+
+      - name: Fetch media
+        if: env.MODE == 'upload-file'
+        run: |
+          # Only the ref media/<episode>; extracted outside the checkout (never committed).
+          set -o pipefail
+          git fetch --quiet --depth 1 origin "refs/heads/media/$EPISODE"
+          mkdir -p "$RUNNER_TEMP/media"
+          git archive FETCH_HEAD "media/$EPISODE" | tar -x -C "$RUNNER_TEMP/media"
+          ls -l "$RUNNER_TEMP/media/media/$EPISODE"
 
       - name: Schedule ${{ env.MODE }}
         env:
@@ -86,6 +97,13 @@ jobs:
                        python -m omnifacts schedule release "$EPISODE" --at "$AT"
                      else
                        python -m omnifacts schedule release "$EPISODE"
+                     fi ;;
+            upload-file)
+                     media="$RUNNER_TEMP/media/media/$EPISODE"
+                     if [ -n "$AT" ]; then
+                       python -m omnifacts schedule upload-file "$EPISODE" --media "$media" --at "$AT"
+                     else
+                       python -m omnifacts schedule upload-file "$EPISODE" --media "$media"
                      fi ;;
             preview) : ;;
           esac

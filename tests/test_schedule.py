@@ -655,3 +655,128 @@ def test_build_info_matches_p18_format(monkeypatch: pytest.MonkeyPatch) -> None:
     ok = cloud.make_build_info(channel="omnifacts", episode="ep003", status="ok", style=None,
                                started_at=t, finished_at=t)
     assert schedule.build_problem("ep003", ok) is None
+
+
+# --- upload-file (a video rendered outside the pipeline, "build": "external") --------------------
+
+
+def _external(world: World, episode: str = "ep020") -> Path:
+    """episodes/<ep>/episode.json in the world + media/<ep>/video.mp4 + thumbnail.jpg."""
+    from PIL import Image
+
+    from conftest import make_episode_dict
+
+    data = make_episode_dict()
+    data.update(id=episode, build="external")
+    ep_dir = world.tmp / "episodes" / episode
+    ep_dir.mkdir(parents=True)
+    (ep_dir / "episode.json").write_text(json.dumps(data), encoding="utf-8")
+    media = world.tmp / "media" / episode
+    media.mkdir(parents=True)
+    (media / "video.mp4").write_bytes(b"\0" * 4096)
+    Image.new("RGB", (64, 36), (10, 20, 30)).save(media / "thumbnail.jpg")
+    return media
+
+
+def test_upload_file_now_public_and_recorded(world: World) -> None:
+    media = _external(world)
+    assert world.run("upload-file", "ep020", "--media", str(media)) == 0, text(world.console)
+    (item,) = world.queue().items
+    assert (item.episode, item.status, item.video_id) == ("ep020", "published", "vid12345678")
+    assert item.publish_at == item.uploaded_at == "2026-11-18T13:00:00Z"
+    assert item.title == "Title (en)"
+    body = world.yt.kwargs("videos.insert")["body"]
+    assert body["status"] == {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                              "containsSyntheticMedia": True}
+    assert body["snippet"]["title"] == "Title (en)"
+    assert sorted(body["localizations"]) == ["es", "pt"]
+    thumb = world.yt.kwargs("thumbnails.set")["media_body"]
+    assert (thumb["path"].name, thumb["mimetype"]) == ("thumbnail.jpg", "image/jpeg")
+    assert not [k for k, _ in world.yt.calls if k == "captions.insert"]
+    # the daily run never uploads it again
+    world.clock = NOW + timedelta(days=1)
+    assert world.run("run") == 0
+    assert world.fetched == []
+    assert world.run("upload-file", "ep020", "--media", str(media)) == 1
+    assert "zaten kuyrukta" in text(world.console)
+
+
+def test_upload_file_scheduled_and_takes_over_queued_item(world: World) -> None:
+    media = _external(world)
+    world.run("add", "ep020", "--no-build-check")
+    assert world.run("upload-file", "ep020", "--media", str(media),
+                     "--at", "2026-11-19T15:00:00-05:00") == 0, text(world.console)
+    (item,) = world.queue().items
+    assert (item.status, item.publish_at) == ("scheduled", "2026-11-19T20:00:00Z")
+    assert world.yt.kwargs("videos.insert")["body"]["status"]["privacyStatus"] == "private"
+    assert world.yt.kwargs("videos.insert")["body"]["status"]["publishAt"] == \
+        "2026-11-19T20:00:00Z"
+
+
+def test_upload_file_media_metadata_overrides(world: World) -> None:
+    media = _external(world)
+    (media / "metadata_en.txt").write_text(
+        "=== TITLE ===\nOwn title\n\n=== DESCRIPTION ===\nImage credits: X / CC BY 4.0\n\n"
+        "=== TAGS ===\nfacts\n", encoding="utf-8")
+    assert world.run("upload-file", "ep020", "--media", str(media)) == 0, text(world.console)
+    snippet = world.yt.kwargs("videos.insert")["body"]["snippet"]
+    assert (snippet["title"], snippet["description"]) == ("Own title",
+                                                          "Image credits: X / CC BY 4.0")
+
+
+@pytest.mark.parametrize("args", [
+    ["../ep020"],                                   # bad name
+    ["ep020", "--at", "2026-11-18T13:05:00Z"],      # less than 15 min ahead
+    ["ep404"],                                      # no episode.json
+])
+def test_upload_file_refusals(world: World, args: list[str]) -> None:
+    media = _external(world)
+    assert world.run("upload-file", *args[:1], "--media", str(media), *args[1:]) == 1
+    assert world.yt.calls == [] and not world.queue().items
+
+
+def test_upload_file_needs_video(world: World) -> None:
+    media = _external(world)
+    (media / "video.mp4").unlink()
+    assert world.run("upload-file", "ep020", "--media", str(media)) == 1
+    assert "video.mp4 bulunamadı" in text(world.console)
+
+
+def _step(workflow: str, name: str) -> str:
+    yaml = pytest.importorskip("yaml")
+    doc = yaml.safe_load((ROOT / ".github" / "workflows" / workflow).read_text())
+    for job in doc["jobs"].values():
+        for step in job["steps"]:
+            if step.get("name") == name:
+                return str(step["run"])
+    raise AssertionError(f"{workflow}: no {name!r} step")
+
+
+def test_cloud_build_skips_external_episodes(tmp_path: Path) -> None:
+    import shutil
+    import subprocess
+    if shutil.which("jq") is None or shutil.which("bash") is None:
+        pytest.skip("jq/bash missing")
+    for ep, extra in (("ep020", {"build": "external"}), ("ep021", {})):
+        (tmp_path / "episodes" / ep).mkdir(parents=True)
+        (tmp_path / "episodes" / ep / "episode.json").write_text(json.dumps({"id": ep, **extra}))
+    out = tmp_path / "gh_output"
+    proc = subprocess.run(["bash", "-e", "-c", _step("cloud-build.yml", "Which episodes")],
+                          cwd=tmp_path, capture_output=True, text=True,
+                          env={"PATH": os.environ["PATH"], "INPUT_EPISODES": "ep020 ep021",
+                               "GITHUB_OUTPUT": str(out)})
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert out.read_text() == "list=ep021\n"
+    assert "ep020 harici build" in proc.stdout
+
+
+@pytest.mark.parametrize(("episode", "ok"), [("ep020", True), ("../x", False), ("", False)])
+def test_daily_publish_input_check_covers_upload_file(episode: str, ok: bool) -> None:
+    import subprocess
+    yaml = pytest.importorskip("yaml")
+    doc = yaml.safe_load((ROOT / ".github" / "workflows" / "daily-publish.yml").read_text())
+    step = next(s for s in doc["jobs"]["publish"]["steps"] if s.get("name") == "Check input")
+    assert "upload-file" in step["if"]
+    proc = subprocess.run(["bash", "-e", "-c", step["run"]], capture_output=True, text=True,
+                          env={"PATH": os.environ["PATH"], "EPISODE": episode})
+    assert (proc.returncode == 0) is ok

@@ -280,6 +280,8 @@ Alanlar (`?` = isteğe bağlı):
 - **`midroll_prompt`?** — `after_rank` numaralı maddeden sonra okunan yorum çağrısı;
   o maddenin metnine (teaser'dan önce) eklenir.
 - **`intro_image`?** — intro için görsel arama metni / URL.
+- **`build`?** — yalnızca `"external"`: video pipeline dışında render edilir;
+  Cloud build bu bölümü atlar, yükleme `schedule upload-file` ile (docs/PUBLISH.md).
 
 Doğrulama kuralları (`omnifacts.episode.load_episode`, hata durumunda
 `EpisodeError` — mesajda alan ve dil yazar, ör. `items[3].headline.es: too long`):

@@ -3,6 +3,7 @@
 # mode=enqueue (by hand only) skips check + Modal build and only queues episodes
 # whose builds already exist on Modal (e.g. after a failed queue commit).
 # Either way only builds with build_info.json status "ok" are queued.
+# Episodes with "build": "external" in episode.json are skipped (docs/PUBLISH.md).
 name: Cloud build
 
 on:
@@ -61,7 +62,14 @@ jobs:
             if ! [[ "$ep" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$ ]]; then
               echo "::warning::geçersiz bölüm adı atlandı: $ep"; continue
             fi
-            if [ -f "episodes/$ep/episode.json" ]; then keep="$keep $ep"; fi
+            f="episodes/$ep/episode.json"
+            [ -f "$f" ] || continue
+            # "build": "external" = rendered outside the pipeline (schedule upload-file)
+            if jq -e '.build == "external"' "$f" >/dev/null; then
+              echo "::notice::$ep harici build (\"build\": \"external\"); Modal build/kuyruk atlandı"
+              continue
+            fi
+            keep="$keep $ep"
           done
           keep="${keep# }"
           echo "Bölümler: ${keep:-yok}"

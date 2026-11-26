@@ -201,3 +201,9 @@ def test_living_topic_warns_without_scientific_name(write_ep: Callable[..., Path
 def test_space_topic_needs_no_scientific_name(write_ep: Callable[..., Path]) -> None:
     _, results = check_episode(write_ep(_ep002()))
     assert not any("Bilimsel ad" in r.message for r in results)
+
+
+def test_build_external_passes_check(write_ep: Callable[..., Path]) -> None:
+    data = _ep002()
+    data["build"] = "external"
+    assert main([str(write_ep(data))]) == 0

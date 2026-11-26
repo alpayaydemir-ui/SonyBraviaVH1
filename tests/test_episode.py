@@ -546,3 +546,14 @@ def test_ep001_still_multilanguage() -> None:
     assert ep.narration_langs == LANGS
     assert ep.hook is None and ep.midroll_prompt is None
     assert ep.segments()[0].key == "intro"
+
+
+def test_build_external_accepted(episode_dict: dict[str, Any], write_episode: WriteEpisode) -> None:
+    assert load_episode(write_episode(episode_dict)).build is None
+    episode_dict["build"] = "external"
+    assert load_episode(write_episode(episode_dict)).build == "external"
+
+
+def test_build_other_value_rejected(episode_dict: dict[str, Any], write_episode: WriteEpisode) -> None:
+    episode_dict["build"] = "modal"
+    _expect_error(episode_dict, write_episode, "build", "external")

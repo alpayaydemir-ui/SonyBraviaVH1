@@ -155,6 +155,62 @@ Telefondan da yapılabilir (GitHub uygulaması → Actions).
 
 Yayın saati geçmiş bir videoyu bu araç gizlemez; Studio'dan elle *Private* yap.
 
+### Dışarıda render edilmiş tek bir videoyu yüklemek (upload-file)
+
+Modal'da üretilmemiş, yerelde hazırlanmış bir video (ör. ep020 animasyon filmi) için.
+Başlık, açıklama, etiketler ve es/pt çevirileri normal bölümler gibi
+`episodes/epNNN/episode.json`'dan üretilir; yapay zekâ beyanı (`containsSyntheticMedia`),
+"çocuklar için değil" ve kanal kontrolü aynıdır. Bölümler (chapters) ve görsel atıfları
+(*Image credits*) eklenmez — filmde CC BY görsel varsa aşağıdaki `metadata_en.txt` ile ver.
+
+1. `episode.json`'a `"build": "external"` ekle, sonra main'e push et. Cloud build bu bölümü
+   atlar (Modal build yok, kuyruğa eklenmez; iş özetinde "harici build" notu çıkar).
+   `omnifacts check` alanı kabul eder. Bu alan olmadan push edersen Modal da bir video
+   üretip kuyruğa ekler → aynı bölüm iki kez yüklenebilir.
+2. Videoyu ve küçük resmi geçici bir `media/epNNN` dalına koy (yalnızca medya, main'e
+   birleşmez; dosya ≤ 95 MB):
+
+   ```bash
+   git worktree add --orphan -b media/ep020 ../media-ep020
+   ```
+
+   ```bash
+   cd ../media-ep020 && mkdir -p media/ep020 && cp ~/film/video.mp4 ~/film/thumbnail.jpg media/ep020/ && git add media && git commit -m "media ep020" && git push origin media/ep020
+   ```
+
+   Zorunlu: `media/epNNN/video.mp4`. Küçük resim: `thumbnail.jpg` (ya da `.png`; > 2 MB
+   ise JPEG'e sıkıştırılır). İsteğe bağlı, varsa üretilenin yerine aynen kullanılır:
+   `metadata_en.txt`, `translations_es.txt`, `translations_pt.txt`, `subs_en.srt`
+   (yoksa altyazı yüklenmez).
+3. İş akışını çalıştır — şimdi herkese açık:
+
+   ```bash
+   gh workflow run daily-publish.yml -f mode=upload-file -f episode=ep020
+   ```
+
+   ya da zamanlı (gizli + publishAt, en az 15 dk sonrası):
+
+   ```bash
+   gh workflow run daily-publish.yml -f mode=upload-file -f episode=ep020 -f at=2026-11-27T15:00:00-05:00
+   ```
+
+   Site/telefon: Actions → Daily publish → Run workflow → mode: `upload-file`, episode,
+   isteğe bağlı at.
+4. Bölüm kuyruğa `published` (ya da `scheduled`) olarak video id ile yazılır ve
+   `queue.json` commit edilir; günlük iş onu bir daha yüklemez. Kuyrukta zaten yüklenmiş
+   (video id'li ya da `scheduled`/`published`/`held`) bir bölüm reddedilir; `queued`
+   duran bir kaydı ise devralır. O gün başka video yüklendiyse uyarır ama yükler; bu
+   yükleme günlük 1 video sayısına girer (o günkü zamanlı yükleme ertesi güne kalır).
+5. Bittikten sonra medya dalını sil:
+
+   ```bash
+   git push origin --delete media/ep020
+   ```
+
+Yerelde aynısı: `.venv/bin/python -m omnifacts schedule upload-file ep020 --media DIR [--at ISO]`.
+"Şimdi herkese açık" yükleme de aşağıdaki kilide tabidir: video `private` kalırsa
+Studio'dan kontrol et.
+
 ## ⚠ Denetlenmemiş projede publishAt kilidi
 
 Google'ın **YouTube API Services denetiminden (audit)** geçmemiş bir Cloud projesiyle API
@@ -172,12 +228,12 @@ sonuçlanana kadar elle yapılmalı.
 ## Kota
 
 Günlük kota 10 000 birim. Bir yükleme ≈ 2 051 birim (video 1 600 + küçük resim 50 +
-altyazı 400 + kanal kontrolü 1); `hold`/`release` ≈ 51 birim. Günde 1 video bol bol yeter.
+altyazı 400 + kanal kontrolü 1; `upload-file` altyazısızsa ≈ 1 651); `hold`/`release` ≈ 51 birim. Günde 1 video bol bol yeter.
 Kota Pasifik saatiyle gece yarısı sıfırlanır.
 
 ## Python sürümü
 
-Actions Python 3.13 kullanır ve yalnızca `check`, `cloud` ve `schedule` çalıştırır;
+Actions Python 3.13 kullanır ve yalnızca `check`, `cloud` ve `schedule` (ör. `upload-file`) çalıştırır;
 `kokoro` (Python < 3.13 ister) orada kurulmaz. Seslendirme ve render Modal'da Python 3.12
 imajında yapılır.
 

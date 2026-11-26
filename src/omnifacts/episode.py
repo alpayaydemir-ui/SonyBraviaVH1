@@ -36,7 +36,10 @@ HOOK_MAX_WORDS = 30  # English cold open: <= ~12 s at ~150 words per minute
 _TOP_LEVEL_FIELDS = frozenset(
     {"id", "topic", "title", "description", "tags", "intro", "items", "outro"}
 )
-_OPTIONAL_TOP_LEVEL_FIELDS = frozenset({"intro_image", "hook", "midroll_prompt"})
+_OPTIONAL_TOP_LEVEL_FIELDS = frozenset({"intro_image", "hook", "midroll_prompt", "build"})
+BUILD_EXTERNAL = "external"
+"""``"build": "external"``: the video is rendered outside the pipeline and uploaded with
+``schedule upload-file``; cloud-build.yml skips the Modal build / enqueue (docs/PUBLISH.md)."""
 _ITEM_FIELDS = frozenset({"rank", "headline", "text", "source"})
 _OPTIONAL_ITEM_FIELDS = frozenset({"image", "teaser"})
 _MIDROLL_FIELDS = frozenset({"after_rank", "text"})
@@ -95,6 +98,7 @@ class Episode:
     intro_image: str | None = None  # same meaning as Item.image, for the intro
     hook: Localized | None = None  # cold open, narrated before the intro (<= ~12 s)
     midroll_prompt: Midroll | None = None
+    build: str | None = None  # None (Modal build) or BUILD_EXTERNAL
 
     @property
     def narration_langs(self) -> tuple[str, ...]:
@@ -189,6 +193,9 @@ def _parse_episode(data: Any, root: Path) -> Episode:
         )
     items = _items(data["items"])
     midroll = _midroll(data["midroll_prompt"]) if "midroll_prompt" in data else None
+    build = data.get("build")
+    if build is not None and build != BUILD_EXTERNAL:
+        raise EpisodeError(f"build: only {BUILD_EXTERNAL!r} is allowed (got {build!r})")
     episode = Episode(
         id=_string(data["id"], "id"),
         topic=_string(data["topic"], "topic"),
@@ -202,6 +209,7 @@ def _parse_episode(data: Any, root: Path) -> Episode:
         intro_image=_optional_string(data, "intro_image", "intro_image"),
         hook=hook,
         midroll_prompt=midroll,
+        build=build,
     )
     _check_narration_langs(episode)
     return episode

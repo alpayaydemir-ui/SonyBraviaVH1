@@ -18,6 +18,10 @@ Subcommands::
     hold EP                   keep it private, remove publishAt → held
     release EP                schedule a held video again (failed → queued)
     preview [--days 7]        Turkish overview of the coming days
+    upload-file EP --media DIR [--at ISO]
+                              upload a video rendered outside the pipeline
+                              (DIR/video.mp4 + thumbnail.jpg) with the metadata
+                              of episodes/EP: public now, or private + publishAt
 
 Quota errors leave the item ``queued`` (retried the next day); other upload
 errors mark it ``failed`` (``release`` puts it back in the queue).
@@ -30,6 +34,7 @@ import importlib
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -499,6 +504,95 @@ def cmd_release(ctx: Context, episode: str, channel: str | None, at: datetime | 
     return 0
 
 
+MEDIA_VIDEO = "video.mp4"
+MEDIA_THUMBNAILS: tuple[str, ...] = ("thumbnail.jpg", "thumbnail.png")
+# Optional, used as is instead of what is generated from episode.json (e.g. image credits).
+MEDIA_OVERRIDES: tuple[str, ...] = (
+    upload.METADATA_FILE, upload.CAPTIONS_FILE,
+    *(f"translations_{lang}.txt" for lang in upload.LOCALIZATION_LANGS))
+
+
+def cmd_upload_file(ctx: Context, episode: str, media: Path, channel: str,
+                    at: datetime | None) -> int:
+    """Upload ``media/video.mp4`` (rendered outside the pipeline, ``"build": "external"``)
+    with the title/description/tags/translations of ``episodes/<ep>/episode.json`` and record
+    it in the queue (``published`` / ``scheduled``), so ``run`` never uploads it again.
+    Without ``at``: public now; with ``at``: private + publishAt."""
+    from omnifacts.episode import EpisodeError, load_episode
+    from omnifacts.metadata import MetadataError, write_metadata, write_translations
+
+    c = ctx.console
+    profile = upload.get_profile(channel)
+    if not _EP_RE.match(episode):
+        raise ScheduleError(f"geçersiz bölüm adı: {episode!r}")
+    queue = load_queue(ctx.queue_path)
+    item = next((i for i in queue.items if i.episode == episode and i.channel == channel), None)
+    if item is not None and (item.video_id or item.status not in ("queued", "failed")):
+        raise ScheduleError(f"{episode} ({channel}) zaten kuyrukta: durum {item.status}, video "
+                            f"{item.video_id or '-'}; tekrar yüklenmedi")
+    video = media / MEDIA_VIDEO
+    if not video.is_file():
+        raise ScheduleError(f"{video} bulunamadı")
+    now = ctx.now()
+    if at is not None and at.astimezone(UTC) <= now + timedelta(minutes=15):
+        raise ScheduleError(f"yayın zamanı en az 15 dk sonrası olmalı: {_iso(at)}")
+    try:
+        ep = load_episode(ctx.episodes_dir / episode)
+    except EpisodeError as exc:
+        raise ScheduleError(str(exc)) from None
+    if uploads_today(queue, channel, now) >= MAX_DAILY_UPLOADS:
+        c.warn(f"[{channel}] bugün zaten bir video yüklendi; yine de yükleniyor.")
+    with tempfile.TemporaryDirectory(prefix=f"omnifacts-{episode}-file-") as tmp:
+        work = Path(tmp)
+        (work / f"omnifacts_{episode}_main.mp4").symlink_to(video.resolve())
+        try:
+            write_metadata(ep, work)  # no chapters / image credits: not our render
+            write_translations(ep, work)
+        except MetadataError as exc:
+            raise ScheduleError(str(exc)) from None
+        for name in MEDIA_OVERRIDES:
+            if (media / name).is_file():
+                shutil.copyfile(media / name, work / name)
+                c.info(f"{name}: {media} içindeki dosya kullanılıyor")
+        plan = upload.build_plan(work, privacy=None if at else "public", publish_at=at, now=now)
+        plan.thumbnail = next((media / n for n in MEDIA_THUMBNAILS if (media / n).is_file()),
+                              None)
+        if plan.thumbnail is None:
+            c.warn(f"{media}: {' / '.join(MEDIA_THUMBNAILS)} yok; küçük resim atlanacak")
+        plan.raise_problems()
+        youtube = ctx.connect(channel, c)
+        if item is None:
+            item = Item(channel, episode, added_at=_iso(now))
+            queue.items.append(item)
+        try:
+            result = upload.run_upload(plan, youtube, c, expect_channel=profile.expect_channel,
+                                       force=False, media_factory=ctx.media_factory,
+                                       sleep=ctx.sleep)
+        except Exception:
+            partial = work / upload.RESULT_FILE
+            if partial.is_file():  # the video exists: record it so it is never uploaded twice
+                item.video_id = str(json.loads(partial.read_text(encoding="utf-8"))["video_id"])
+                item.status = "held"
+                item.uploaded_at = _iso(now)
+                item.note("upload-file yarıda kaldı; Studio'dan kontrol et", now)
+                save_queue(ctx.queue_path, queue)
+            raise
+    when = at.astimezone(UTC) if at is not None else now
+    item.status = "scheduled" if at is not None else "published"
+    item.video_id = str(result["video_id"])
+    item.publish_at = _iso(when)
+    item.title = str(result.get("title") or "") or episode_title(episode, ctx.episodes_dir)
+    item.uploaded_at = _iso(now)
+    extras = [f"{k}: {result.get(k)}" for k in upload.EXTRA_STEPS
+              if not str(result.get(k, "")).startswith("ok")]
+    item.note("dosyadan yüklendi (upload-file)" + (f" ({'; '.join(extras)})" if extras else ""),
+              now)
+    save_queue(ctx.queue_path, queue)
+    c.info(f"[{channel}] {episode} yüklendi → {item.studio_url} ; "
+           + (f"yayın {_tr_line(when)}" if at is not None else "herkese açık (public)"))
+    return 0
+
+
 def cmd_preview(ctx: Context, days: int, markdown: bool) -> int:
     ctx.console.info(render_preview(load_queue(ctx.queue_path), ctx.now(), days=days,
                                     markdown=markdown))
@@ -624,6 +718,14 @@ def make_parser() -> argparse.ArgumentParser:
         if name == "release":
             h.add_argument("--at", type=upload.parse_publish_at, default=None, metavar="ISO8601",
                            help="belirli bir zaman (varsayılan: sıradaki boş gün 15:00 NY)")
+    f = sub.add_parser("upload-file", help="dışarıda render edilmiş videoyu hemen yükle")
+    f.add_argument("episode", metavar="EP")
+    f.add_argument("--media", type=Path, required=True, metavar="KLASÖR",
+                   help=f"{MEDIA_VIDEO} + {MEDIA_THUMBNAILS[0]} (isteğe bağlı: "
+                        f"{', '.join(MEDIA_OVERRIDES)})")
+    f.add_argument("--channel", choices=channels, default=DEFAULT_CHANNEL)
+    f.add_argument("--at", type=upload.parse_publish_at, default=None, metavar="ISO8601",
+                   help="zamanlı (private + publishAt); boş: şimdi herkese açık")
     v = sub.add_parser("preview", help="önümüzdeki günlerin listesi (Türkçe)")
     v.add_argument("--days", type=int, default=7)
     v.add_argument("--markdown", action="store_true", help="Markdown (GitHub issue / özet)")
@@ -648,6 +750,8 @@ def main(argv: Sequence[str] | None = None, *, context: Context | None = None) -
             return cmd_hold(ctx, args.episode, args.channel)
         if args.cmd == "release":
             return cmd_release(ctx, args.episode, args.channel, args.at)
+        if args.cmd == "upload-file":
+            return cmd_upload_file(ctx, args.episode, args.media, args.channel, args.at)
         if args.cmd == "preview":
             return cmd_preview(ctx, args.days, args.markdown)
     except (ScheduleError, UploadError) as exc:

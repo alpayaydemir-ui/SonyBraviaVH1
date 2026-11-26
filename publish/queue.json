@@ -76,7 +76,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep010",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-26T20:00:00Z",
       "video_id": "m_Dj8KrKCI4",
       "notes": "2026-11-25 zamanlandı",
@@ -88,14 +88,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep011",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-11-27T20:00:00Z",
+      "video_id": "mKdQ3HBRMlE",
+      "notes": "2026-11-26 zamanlandı",
       "title": "10 Planet Facts That Sound Impossible (But NASA Confirmed Them)",
       "added_at": "2026-11-22T20:23:38Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-11-26T22:14:22Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",

@@ -192,6 +192,18 @@
       "added_at": "2026-11-23T19:19:14Z",
       "uploaded_at": null,
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep020",
+      "status": "scheduled",
+      "publish_at": "2026-11-27T15:00:00Z",
+      "video_id": "Xca1wDJzwqQ",
+      "notes": "2026-11-27 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Top 10 Surprising Thanksgiving Facts Your Family Doesn't Know",
+      "added_at": "2026-11-27T05:12:55Z",
+      "uploaded_at": "2026-11-27T05:12:55Z",
+      "attempts": 0
     }
   ]
 }

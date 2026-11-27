@@ -88,7 +88,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep011",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-27T20:00:00Z",
       "video_id": "mKdQ3HBRMlE",
       "notes": "2026-11-26 zamanlandı",
@@ -100,14 +100,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep012",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-11-28T20:00:00Z",
+      "video_id": "VeKDq57kWWw",
+      "notes": "2026-11-27 zamanlandı",
       "title": "10 Dinosaur Facts That Will Change How You See Them",
       "added_at": "2026-11-22T20:23:39Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-11-27T21:53:51Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -196,7 +196,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep020",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-27T15:00:00Z",
       "video_id": "Xca1wDJzwqQ",
       "notes": "2026-11-27 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

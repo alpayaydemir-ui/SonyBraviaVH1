@@ -53,6 +53,14 @@ ALLOWED_DOMAINS: tuple[str, ...] = (
 )
 ALLOWED_SUFFIXES: tuple[str, ...] = (".gov", ".edu", ".gov.uk", ".ac.uk", ".mil")
 REJECTED_DOMAINS: tuple[str, ...] = ("wikipedia.org", "wikimedia.org", "fandom.com")
+# Shorts about idiom origins also accept the standard phrase/etymology references.
+SHORT_EXTRA_DOMAINS: tuple[str, ...] = (
+    "phrases.org.uk", "wordorigins.org", "oup.com", "oed.com", "merriam-webster.com",
+    "etymonline.com",
+)
+SHORT_MIN_WORDS = 60  # ~20 s of narration
+SHORT_MAX_WORDS = 110  # ~45 s
+SHORT_TAG = "#Shorts"
 
 IMAGE_HINT_MIN_WORDS = 3
 IMAGE_URL_HOSTS: tuple[str, ...] = (
@@ -90,11 +98,11 @@ def minutes(n_words: int) -> float:
     return n_words / WORDS_PER_MINUTE
 
 
-def domain_allowed(url: str) -> bool:
+def domain_allowed(url: str, extra: tuple[str, ...] = ()) -> bool:
     host = (urlparse(url).hostname or "").lower()
     if not host or any(host == d or host.endswith("." + d) for d in REJECTED_DOMAINS):
         return False
-    if any(host == d or host.endswith("." + d) for d in ALLOWED_DOMAINS):
+    if any(host == d or host.endswith("." + d) for d in ALLOWED_DOMAINS + extra):
         return True
     return any(host.endswith(s) for s in ALLOWED_SUFFIXES)
 
@@ -205,9 +213,10 @@ def check_total(ep: Episode) -> Result:
 
 
 def check_sources(ep: Episode) -> list[Result]:
+    extra = SHORT_EXTRA_DOMAINS if ep.is_short else ()
     not_https = [f"#{it.rank}" for it in ep.items if urlparse(it.source).scheme != "https"]
     bad_domain = [f"#{it.rank} ({urlparse(it.source).hostname})" for it in ep.items
-                  if not domain_allowed(it.source)]
+                  if not domain_allowed(it.source, extra)]
     out = [
         Result("fail", f"https olmayan kaynak: {', '.join(not_https)}",
                "kaynağın https adresini kullan")
@@ -298,6 +307,29 @@ def check_titles(ep: Episode) -> list[Result]:
     return out
 
 
+def check_short(ep: Episode) -> list[Result]:
+    """Rules for a vertical Short: title ends with #Shorts, 60-110 narrated words, es/pt."""
+    title = ep.title["en"]
+    n = total_words(ep)
+    secs = n / WORDS_PER_MINUTE * 60
+    missing = [f"{field}.{lang}" for lang in TRANSLATION_LANGS
+               for field, loc in (("title", ep.title), ("description", ep.description))
+               if lang not in loc]
+    return [
+        Result("fail", f"Short başlığı '{SHORT_TAG}' ile bitmiyor",
+               f"başlığın sonuna ' {SHORT_TAG}' ekle")
+        if not title.rstrip().endswith(SHORT_TAG)
+        else Result("ok", f"Short başlığı {len(title)} karakter, {SHORT_TAG} ile bitiyor"),
+        Result("fail", f"Short anlatımı {n} kelime (≈{secs:.0f} sn)",
+               f"{SHORT_MIN_WORDS}–{SHORT_MAX_WORDS} kelime (≈20–45 sn) hedefle")
+        if not SHORT_MIN_WORDS <= n <= SHORT_MAX_WORDS
+        else Result("ok", f"Short anlatımı {n} kelime (≈{secs:.0f} sn)"),
+        Result("fail", f"Çeviri eksik: {', '.join(missing)}",
+               "ES ve PT başlık ve açıklama çevirilerini ekle")
+        if missing else Result("ok", "ES/PT başlık ve açıklama çevirileri var"),
+    ]
+
+
 def _other_episodes(ep_dir: Path) -> list[tuple[str, dict[str, Any]]]:
     parent = ep_dir.parent
     others = []
@@ -362,6 +394,10 @@ def check_episode(ep_dir: Path) -> tuple[str, list[Result]]:
     except EpisodeError as exc:
         return str(ep_dir), [Result("fail", f"Şema hatası: {exc}", "episode.json'u düzelt")]
     raw = json.loads((ep.root / EPISODE_FILENAME).read_text(encoding="utf-8"))
+    if ep.is_short:
+        results = [Result("ok", "Şema geçerli (load_episode, short)"), check_hook(ep),
+                   *check_short(ep), *check_sources(ep), *check_repeats(ep)]
+        return f"{ep.id} — {ep.title['en']}", results
     results = [Result("ok", "Şema geçerli (load_episode)"),
                check_hook(ep), check_intro(ep), check_rank_order(raw.get("items")),
                check_headlines(ep), check_teasers(ep), check_midroll(ep), check_outro(ep),

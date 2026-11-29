@@ -208,6 +208,13 @@ Başlık, açıklama, etiketler ve es/pt çevirileri normal bölümler gibi
    ```
 
 Yerelde aynısı: `.venv/bin/python -m omnifacts schedule upload-file ep020 --media DIR [--at ISO]`.
+
+**Shorts** (dikey, 20–45 sn; ilk parti ep021–ep027): `episode.json`'a `"format": "short"` +
+`"build": "external"` eklenir; tek item (rank 1) olur, `check` short kurallarını uygular (başlık
+`#Shorts` ile biter, 60–110 kelime, ES/PT çeviri; deyim kaynakları phrases.org.uk, wordorigins.org,
+OUP vb. kabul edilir). Shorts kendi saatine (17:00 UTC) `upload-file --at` ile zamanlanır;
+kuyruktaki başlığı `#Shorts` ile biten kayıt uzun videonun gününü ve günlük yükleme sayısını
+tutmaz. Kota yine ortaktır: aynı Pasifik gününde günlük işle birlikte en çok 4 short yükle.
 "Şimdi herkese açık" yükleme de aşağıdaki kilide tabidir: video `private` kalırsa
 Studio'dan kontrol et.
 

@@ -207,3 +207,30 @@ def test_build_external_passes_check(write_ep: Callable[..., Path]) -> None:
     data = _ep002()
     data["build"] = "external"
     assert main([str(write_ep(data))]) == 0
+
+
+def _short_ep() -> dict[str, Any]:
+    words = " ".join(["word"] * 70)
+    return {
+        "id": "ep900", "topic": "Idiom: test idiom", "build": "external", "format": "short",
+        "title": {"en": "Why Do We Say 'Test'? #Shorts", "es": "¿Por qué? #Shorts",
+                  "pt": "Por quê? #Shorts"},
+        "description": {"en": "d", "es": "d", "pt": "d"},
+        "tags": {"en": ["idioms"]}, "hook": {"en": "Why test?"}, "intro": {"en": "It means x."},
+        "items": [{"rank": 1, "headline": {"en": "Test"}, "text": {"en": words},
+                   "source": "https://www.phrases.org.uk/meanings/test.html"}],
+        "outro": {"en": "Follow OmniFacts for more."},
+    }
+
+
+def test_short_passes_short_rules(write_ep: Callable[..., Path]) -> None:
+    assert main([str(write_ep(_short_ep()))]) == 0
+
+
+def test_short_needs_shorts_tag_and_length(write_ep: Callable[..., Path]) -> None:
+    data = _short_ep()
+    data["title"]["en"] = "Why Do We Say 'Test'?"
+    data["items"][0]["text"]["en"] = "too short"
+    _, results = check_episode(write_ep(data))
+    fails = [r.message for r in results if r.status == "fail"]
+    assert any("#Shorts" in m for m in fails) and any("kelime" in m for m in fails)

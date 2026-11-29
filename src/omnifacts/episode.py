@@ -36,10 +36,15 @@ HOOK_MAX_WORDS = 30  # English cold open: <= ~12 s at ~150 words per minute
 _TOP_LEVEL_FIELDS = frozenset(
     {"id", "topic", "title", "description", "tags", "intro", "items", "outro"}
 )
-_OPTIONAL_TOP_LEVEL_FIELDS = frozenset({"intro_image", "hook", "midroll_prompt", "build"})
+_OPTIONAL_TOP_LEVEL_FIELDS = frozenset(
+    {"intro_image", "hook", "midroll_prompt", "build", "format"}
+)
 BUILD_EXTERNAL = "external"
 """``"build": "external"``: the video is rendered outside the pipeline and uploaded with
 ``schedule upload-file``; cloud-build.yml skips the Modal build / enqueue (docs/PUBLISH.md)."""
+FORMAT_SHORT = "short"
+"""``"format": "short"``: a vertical YouTube Short (needs ``"build": "external"``). It has one
+item (rank 1) instead of ``ITEM_COUNT``; ``check`` applies the short rules."""
 _ITEM_FIELDS = frozenset({"rank", "headline", "text", "source"})
 _OPTIONAL_ITEM_FIELDS = frozenset({"image", "teaser"})
 _MIDROLL_FIELDS = frozenset({"after_rank", "text"})
@@ -99,6 +104,11 @@ class Episode:
     hook: Localized | None = None  # cold open, narrated before the intro (<= ~12 s)
     midroll_prompt: Midroll | None = None
     build: str | None = None  # None (Modal build) or BUILD_EXTERNAL
+    format: str | None = None  # None (long-form countdown) or FORMAT_SHORT
+
+    @property
+    def is_short(self) -> bool:
+        return self.format == FORMAT_SHORT
 
     @property
     def narration_langs(self) -> tuple[str, ...]:
@@ -191,7 +201,12 @@ def _parse_episode(data: Any, root: Path) -> Episode:
             f"hook.en: too long ({_words(hook['en'])} > {HOOK_MAX_WORDS} words, "
             "the cold open must stay under ~12 s)"
         )
-    items = _items(data["items"])
+    fmt = data.get("format")
+    if fmt is not None and fmt != FORMAT_SHORT:
+        raise EpisodeError(f"format: only {FORMAT_SHORT!r} is allowed (got {fmt!r})")
+    if fmt == FORMAT_SHORT and data.get("build") != BUILD_EXTERNAL:
+        raise EpisodeError(f"format {FORMAT_SHORT!r} needs \"build\": {BUILD_EXTERNAL!r}")
+    items = _items(data["items"], count=1 if fmt == FORMAT_SHORT else ITEM_COUNT)
     midroll = _midroll(data["midroll_prompt"]) if "midroll_prompt" in data else None
     build = data.get("build")
     if build is not None and build != BUILD_EXTERNAL:
@@ -210,6 +225,7 @@ def _parse_episode(data: Any, root: Path) -> Episode:
         hook=hook,
         midroll_prompt=midroll,
         build=build,
+        format=fmt,
     )
     _check_narration_langs(episode)
     return episode
@@ -359,11 +375,11 @@ def _source(value: Any, field: str) -> str:
     return url
 
 
-def _items(value: Any) -> tuple[Item, ...]:
+def _items(value: Any, count: int = ITEM_COUNT) -> tuple[Item, ...]:
     if not isinstance(value, list):
         raise EpisodeError("items: must be a list")
-    if len(value) != ITEM_COUNT:
-        raise EpisodeError(f"items: expected exactly {ITEM_COUNT} items, got {len(value)}")
+    if len(value) != count:
+        raise EpisodeError(f"items: expected exactly {count} items, got {len(value)}")
     items: list[Item] = []
     seen: set[int] = set()
     for i, raw in enumerate(value):
@@ -379,8 +395,8 @@ def _items(value: Any) -> tuple[Item, ...]:
         rank = raw["rank"]
         if isinstance(rank, bool) or not isinstance(rank, int):
             raise EpisodeError(f"{where}.rank: must be an integer")
-        if not 1 <= rank <= ITEM_COUNT:
-            raise EpisodeError(f"{where}.rank: must be between 1 and {ITEM_COUNT}, got {rank}")
+        if not 1 <= rank <= count:
+            raise EpisodeError(f"{where}.rank: must be between 1 and {count}, got {rank}")
         if rank in seen:
             raise EpisodeError(f"{where}.rank: duplicate rank {rank}")
         seen.add(rank)

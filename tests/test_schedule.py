@@ -780,3 +780,15 @@ def test_daily_publish_input_check_covers_upload_file(episode: str, ok: bool) ->
     proc = subprocess.run(["bash", "-e", "-c", step["run"]], capture_output=True, text=True,
                           env={"PATH": os.environ["PATH"], "EPISODE": episode})
     assert (proc.returncode == 0) is ok
+
+
+def test_shorts_do_not_take_long_form_day_or_upload_count() -> None:
+    short = Item("omnifacts", "ep021", status="scheduled", publish_at="2026-11-19T17:00:00Z",
+                 video_id="v1", title="Why Do We Say 'X'? #Shorts",
+                 uploaded_at="2026-11-18T12:00:00Z")
+    q = Queue([short])
+    assert next_slot(q, "omnifacts", NOW).isoformat() == "2026-11-19T20:00:00+00:00"
+    assert schedule.uploads_today(q, "omnifacts", NOW) == 0
+    short.title = "A long-form title"
+    assert next_slot(q, "omnifacts", NOW).isoformat() == "2026-11-20T20:00:00+00:00"
+    assert schedule.uploads_today(q, "omnifacts", NOW) == 1

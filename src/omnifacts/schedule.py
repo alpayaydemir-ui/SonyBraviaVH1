@@ -89,6 +89,12 @@ class Item:
     def studio_url(self) -> str | None:
         return f"https://studio.youtube.com/video/{self.video_id}/edit" if self.video_id else None
 
+    @property
+    def is_short(self) -> bool:
+        """A YouTube Short (``"format": "short"``, title ends with #Shorts): it has its own
+        daily slot, so it neither takes the long-form day nor the daily upload count."""
+        return (self.title or "").rstrip().endswith("#Shorts")
+
     def when(self) -> datetime | None:
         return _parse_utc(self.publish_at) if self.publish_at else None
 
@@ -173,7 +179,7 @@ def taken_days(queue: Queue, channel: str) -> set[date]:
     days: set[date] = set()
     for item in queue.for_channel(channel):
         when = item.when()
-        if when is not None and item.status in ("scheduled", "published"):
+        if when is not None and item.status in ("scheduled", "published") and not item.is_short:
             days.add(when.astimezone(PUBLISH_TZ).date())
     return days
 
@@ -195,7 +201,8 @@ def quota_day(when: datetime) -> date:
 def uploads_today(queue: Queue, channel: str, now: datetime) -> int:
     today = quota_day(now)
     return sum(1 for i in queue.for_channel(channel)
-               if i.uploaded_at and quota_day(_parse_utc(i.uploaded_at)) == today)
+               if i.uploaded_at and not i.is_short
+               and quota_day(_parse_utc(i.uploaded_at)) == today)
 
 
 def mark_published(queue: Queue, now: datetime) -> list[Item]:

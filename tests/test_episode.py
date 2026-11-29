@@ -557,3 +557,20 @@ def test_build_external_accepted(episode_dict: dict[str, Any], write_episode: Wr
 def test_build_other_value_rejected(episode_dict: dict[str, Any], write_episode: WriteEpisode) -> None:
     episode_dict["build"] = "modal"
     _expect_error(episode_dict, write_episode, "build", "external")
+
+
+def _short(d: dict[str, Any]) -> dict[str, Any]:
+    d.update(build="external", format="short", items=[d["items"][2]])  # the rank-1 item
+    return d
+
+
+def test_short_format_has_one_item(episode_dict: dict[str, Any], write_episode: WriteEpisode) -> None:
+    ep = load_episode(write_episode(_short(episode_dict)))
+    assert ep.is_short and [it.rank for it in ep.items] == [1]
+
+
+def test_short_format_needs_external_build(episode_dict: dict[str, Any],
+                                           write_episode: WriteEpisode) -> None:
+    d = _short(episode_dict)
+    del d["build"]
+    _expect_error(d, write_episode, "format", "external")

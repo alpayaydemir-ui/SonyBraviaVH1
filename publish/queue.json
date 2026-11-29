@@ -240,6 +240,18 @@
       "added_at": "2026-11-29T15:02:50Z",
       "uploaded_at": "2026-11-29T15:02:50Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep024",
+      "status": "scheduled",
+      "publish_at": "2026-12-03T17:00:00Z",
+      "video_id": "8H2Wk6ofK2U",
+      "notes": "2026-11-29 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Why Do We Say 'Barking Up the Wrong Tree'? 🐶🌳 #Shorts",
+      "added_at": "2026-11-29T15:20:36Z",
+      "uploaded_at": "2026-11-29T15:20:36Z",
+      "attempts": 0
     }
   ]
 }

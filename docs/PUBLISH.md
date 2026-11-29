@@ -14,7 +14,7 @@ Her gün ~13:00 UTC (TR 16:00) — Daily publish iş akışı:
               → "scheduled" olur, queue.json commit edilir
   YouTube, zamanı gelince videoyu kendiliğinden herkese açık yapar.
 
-Her gün ~15:00 UTC — Shorts iş akışı (aşağıda "Shorts"): uzun bölümlerden kesilen dikey
+Her gün ~15:00 UTC — Shorts iş akışı (aşağıda "Uzun bölümlerden kesilen Shorts"): uzun bölümlerden kesilen dikey
 Short'lar, her gün 17:00 UTC'de bir tane.
 
 Her pazartesi 13:30 UTC: önümüzdeki 7 günün listesi (uzun + Shorts) GitHub'da bir issue
@@ -27,9 +27,8 @@ Her pazartesi ~14:00 UTC: haftalık analiz raporu issue'su (aşağıda).
   sonraysa yükler (Cmt → Pzt, Pzt → Çar, Çar → Cum); ertesi gün yedek denemedir.
   Kanal başına günde en fazla 1 uzun video yüklenir; yayın her zaman **en erken ertesi gün**.
 - Yayın saati: **15:00 America/New_York** — yaz saatinde TR 22:00, kışın TR 23:00 (yaz/kış saati geçişleri otomatik hesaplanır).
-- Bir günü yalnızca o gün **15:00 New York**'ta zamanlanmış video "dolu" yapar. Başka
-  saatte `upload-file --at` ile zamanlanan dikey Short'lar (ör. 17:00 UTC) uzun video
-  gününü kapatmaz ve günlük 1 uzun video sayısına girmez.
+- Başlığı `#Shorts` ile biten kuyruk kayıtları (ör. `upload-file` ile giden deyim
+  Short'ları) uzun video gününü kapatmaz ve günlük 1 uzun video sayısına girmez.
 - Kota dolarsa bölüm `queued` kalır, ertesi gün tekrar denenir. Başka bir hata olursa `failed` olur (bkz. *release*).
 
 ## Bir kerelik kurulum
@@ -229,7 +228,7 @@ tutmaz. Kota yine ortaktır: aynı Pasifik gününde günlük işle birlikte en 
 "Şimdi herkese açık" yükleme de aşağıdaki kilide tabidir: video `private` kalırsa
 Studio'dan kontrol et.
 
-## Shorts (uzun bölümlerden dikey)
+## Uzun bölümlerden kesilen Shorts (shorts.yml)
 
 Her uzun bölümün bir maddesi tek başına 1080x1920 bir Short olur (~35–45 sn):
 

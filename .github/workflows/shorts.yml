@@ -1,4 +1,4 @@
-# Vertical Shorts cut from the long episodes (docs/PUBLISH.md "Shorts").
+# Vertical Shorts cut from the long episodes (docs/PUBLISH.md "Uzun bölümlerden kesilen Shorts").
 #   - every day ~15:00 UTC: if the next Short (shorts/plan.json) is due within 2 days,
 #     render the next batch on Modal when needed (one GPU start for the new hook lines),
 #     upload it privately with publishAt = its day 17:00 UTC; publish/shorts.json is

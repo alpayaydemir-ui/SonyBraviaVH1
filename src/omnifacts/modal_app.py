@@ -401,7 +401,7 @@ def build_episode(
     return info
 
 
-# --- Shorts (omnifacts.shorts, docs/PUBLISH.md "Shorts") ------------------------------------
+# --- Shorts (omnifacts.shorts, docs/PUBLISH.md "Uzun bölümlerden kesilen Shorts") ------------------------------------
 
 
 def _shorts_lines(channel: str) -> Path:

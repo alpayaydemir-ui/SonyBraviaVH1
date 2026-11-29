@@ -1,4 +1,4 @@
-"""Vertical Shorts cut from the long countdown episodes (docs/PUBLISH.md "Shorts").
+"""Vertical Shorts cut from the long countdown episodes (docs/PUBLISH.md "Uzun bölümlerden kesilen Shorts").
 
 One Short = one countdown item of a long episode, 1080x1920, ~30-45 s:
 

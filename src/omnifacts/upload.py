@@ -58,6 +58,13 @@ SCOPES: tuple[str, ...] = (
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",  # captions + thumbnails
 )
+# Weekly report (omnifacts.analytics). Asked for at every new authorisation, but only
+# SCOPES are required for uploads: an older upload-only token keeps working.
+ANALYTICS_SCOPES: tuple[str, ...] = (
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+    "https://www.googleapis.com/auth/youtube.readonly",
+)
+AUTH_SCOPES: tuple[str, ...] = SCOPES + ANALYTICS_SCOPES
 CONFIG_DIR = Path("~/.config/omnifacts")
 DEFAULT_CLIENT_SECRET = CONFIG_DIR / "client_secret.json"
 DEFAULT_TOKEN = CONFIG_DIR / "token.json"  # pre-profile token = profile "omnifacts"
@@ -146,6 +153,10 @@ class UploadError(RuntimeError):
 
 class MissingClientSecret(UploadError):
     pass
+
+
+class MissingScopes(UploadError):
+    """The token lacks a required grant (re-authorise once)."""
 
 
 class ValidationError(UploadError):
@@ -652,9 +663,11 @@ def get_env_credentials(
     *,
     load_info: Callable[[Mapping[str, Any]], Any] | None = None,
     refresh: Callable[[Any], None] | None = None,
+    scopes: Sequence[str] = SCOPES,
 ) -> Any:
     """Credentials from ``YT_TOKEN_JSON_<PROFILE>`` (CI). Refreshed in memory only;
-    never opens a browser, never writes the token anywhere."""
+    never opens a browser, never writes the token anywhere. ``scopes``: required
+    grants (default: upload)."""
     assert auth.token_json is not None
     console.redact.add(auth.token_json)
     client: dict[str, Any] = {}
@@ -681,9 +694,9 @@ def get_env_credentials(
                           f"({type(exc).__name__})") from None
     _register_creds(console, creds)
     has_scopes = getattr(creds, "has_scopes", None)
-    if callable(has_scopes) and not has_scopes(list(SCOPES)):
-        raise UploadError(f"{auth.profile.token_env}: token gerekli YouTube izinlerini "
-                          "içermiyor. " + no_browser_message(auth))
+    if callable(has_scopes) and not has_scopes(list(scopes)):
+        raise MissingScopes(f"{auth.profile.token_env}: token gerekli YouTube izinlerini "
+                            "içermiyor. " + no_browser_message(auth))
     if not creds.valid:
         try:
             (refresh or _refresh)(creds)
@@ -706,8 +719,11 @@ def _refresh(creds: Any) -> None:
 def _run_installed_app_flow(client_secret: Path) -> Any:
     from google_auth_oauthlib.flow import InstalledAppFlow
 
-    flow = InstalledAppFlow.from_client_secrets_file(str(client_secret), scopes=list(SCOPES))
+    flow = InstalledAppFlow.from_client_secrets_file(str(client_secret),
+                                                     scopes=list(AUTH_SCOPES))
     return flow.run_local_server(
+        prompt="consent",  # always a refresh token, with every scope listed
+        access_type="offline",
         host="localhost",
         port=0,
         open_browser=True,

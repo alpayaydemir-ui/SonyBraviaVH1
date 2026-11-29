@@ -1,0 +1,56 @@
+# Weekly YouTube Analytics report (docs/PUBLISH.md "Haftalık analiz raporu").
+#   - every Monday ~14:00 UTC: last 7 days with data → GitHub issue (Turkish summary + table)
+#   - without the analytics grant (token from before the re-authorisation) the job
+#     only writes a note to the run summary and succeeds; no issue is opened.
+#   - by hand: Run workflow (issue: false = summary only, nothing opened)
+name: Weekly analytics
+
+on:
+  schedule:
+    - cron: "7 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Rapor issue olarak açılsın mı? (false = yalnızca iş özeti)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: pip install ".[upload]"
+      - name: Report
+        env:
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_TOKEN_JSON_OMNIFACTS: ${{ secrets.YT_TOKEN_JSON_OMNIFACTS }}
+        run: python -m omnifacts.analytics report --out report.md > /dev/null
+      - name: Summary / issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPEN_ISSUE: ${{ github.event_name == 'schedule' || inputs.issue }}
+        run: |
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          if grep -q 'analytics: skipped' report.md; then
+            echo "::notice::Analiz izni yok ya da veri alınamadı; issue açılmadı (docs/PUBLISH.md)."
+            exit 0
+          fi
+          if [ "$OPEN_ISSUE" = "true" ]; then
+            gh issue create --title "Haftalık analiz raporu $(date -u +%Y-%m-%d)" --body-file report.md
+          fi

@@ -59,7 +59,9 @@ PUBLISH_TIME = dtime(15, 0)
 TR_TZ = ZoneInfo("Europe/Istanbul")
 QUOTA_TZ = ZoneInfo("America/Los_Angeles")  # YouTube quota resets at Pacific midnight
 MIN_LEAD_DAYS = 1  # never schedule for today: at least one day to review
+MAX_LEAD_DAYS = 2  # upload only when the slot is at most this many days ahead
 MAX_DAILY_UPLOADS = 1  # per channel
+LONG_WEEKDAYS: tuple[int, ...] = (0, 2, 4)  # long-form days: Monday, Wednesday, Friday (NY)
 EPISODES_DIR = Path("episodes")
 
 _EP_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
@@ -175,7 +177,7 @@ def slot_on(day: date) -> datetime:
 
 
 def taken_days(queue: Queue, channel: str) -> set[date]:
-    """New York days that already have a video of this channel scheduled/published."""
+    """New York days that already have a long video of this channel scheduled/published."""
     days: set[date] = set()
     for item in queue.for_channel(channel):
         when = item.when()
@@ -186,12 +188,19 @@ def taken_days(queue: Queue, channel: str) -> set[date]:
 
 def next_slot(queue: Queue, channel: str, now: datetime,
               *, lead_days: int = MIN_LEAD_DAYS, skip: Iterable[date] = ()) -> datetime:
-    """First New York day ≥ today + ``lead_days`` with no video of ``channel``, 15:00."""
+    """First free long-form day (Mon/Wed/Fri, New York) ≥ today + ``lead_days``, 15:00."""
     taken = taken_days(queue, channel) | set(skip)
     day = now.astimezone(PUBLISH_TZ).date() + timedelta(days=lead_days)
-    while day in taken:
+    while day in taken or day.weekday() not in LONG_WEEKDAYS:  # module global: tests patch it
         day += timedelta(days=1)
     return slot_on(day)
+
+
+def too_early(slot: datetime, now: datetime) -> bool:
+    """The daily run waits until the slot is at most ``MAX_LEAD_DAYS`` New York days away
+    (Sat → Mon, Mon → Wed, Wed → Fri; the next day is the retry)."""
+    days = (slot.astimezone(PUBLISH_TZ).date() - now.astimezone(PUBLISH_TZ).date()).days
+    return days > MAX_LEAD_DAYS
 
 
 def quota_day(when: datetime) -> date:
@@ -199,6 +208,7 @@ def quota_day(when: datetime) -> date:
 
 
 def uploads_today(queue: Queue, channel: str, now: datetime) -> int:
+    """Long videos uploaded today (``#Shorts`` items do not count)."""
     today = quota_day(now)
     return sum(1 for i in queue.for_channel(channel)
                if i.uploaded_at and not i.is_short
@@ -412,6 +422,10 @@ def _run_channel(ctx: Context, queue: Queue, channel: str, now: datetime) -> tup
         c.info(f"[{channel}] kuyrukta bekleyen bölüm yok.")
         return 0, False
     slot = next_slot(queue, channel, now)
+    if too_early(slot, now):
+        c.info(f"[{channel}] sıradaki uzun video günü {_tr_line(slot)}; "
+               f"en fazla {MAX_LEAD_DAYS} gün önce yüklenir, bugün yükleme yok.")
+        return 0, False
     c.info(f"[{channel}] {item.episode}: yayın zamanı {_tr_line(slot)}")
     item.attempts += 1
     with tempfile.TemporaryDirectory(prefix=f"omnifacts-{item.episode}-") as tmp:
@@ -628,8 +642,8 @@ def _tr_line(when: datetime | None) -> str:
 
 
 def _projected(queue: Queue, channel: str, now: datetime) -> dict[str, datetime]:
-    """Estimated slots of the queued items: one upload per daily run, each to the
-    next free day."""
+    """Estimated slots of the queued items: each to the next free long-form day
+    (Mon/Wed/Fri)."""
     taken: set[date] = set()
     out: dict[str, datetime] = {}
     run_day = now
@@ -682,8 +696,9 @@ def render_preview(queue: Queue, now: datetime, *, days: int = 7, markdown: bool
     queued = sum(1 for i in queue.items if i.status == "queued")
     lines += [
         "",
-        f"Kuyrukta bekleyen: {queued} bölüm. Her gün bir video yüklenir ve ertesi gün "
-        "15:00 New York saatinde (TR 22:00/23:00) kendiliğinden yayınlanır.",
+        f"Kuyrukta bekleyen: {queued} bölüm. Uzun videolar haftada 3 gün (Pazartesi, "
+        "Çarşamba, Cuma) 15:00 New York saatinde (TR 22:00/23:00) kendiliğinden yayınlanır; "
+        "her biri yayından 1–2 gün önce yüklenir.",
         "Durdurmak için: GitHub → Actions → Daily publish → Run workflow → mode: hold, "
         "episode: epNNN (ya da: gh workflow run daily-publish.yml -f mode=hold -f episode=epNNN). "
         "Geri almak için mode: release.",

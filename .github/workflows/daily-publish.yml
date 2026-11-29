@@ -1,7 +1,8 @@
-# Daily scheduled publishing (docs/PUBLISH.md).
-#   - every day ~13:00 UTC: upload the next queued episode privately with
-#     publishAt = next free day 15:00 America/New_York (≥ 1 day review window)
-#   - every Monday: open an issue with the Turkish preview of the coming 7 days
+# Scheduled publishing of the long videos (docs/PUBLISH.md).
+#   - every day ~13:00 UTC: if the next free long-form day (Mon/Wed/Fri, 15:00
+#     America/New_York) is at most 2 days away, upload the next queued episode privately
+#     with that publishAt (≥ 1 day review window); otherwise nothing (Shorts: shorts.yml)
+#   - every Monday: open an issue with the Turkish preview of the coming 7 days (+ Shorts)
 #   - by hand (Run workflow): run / hold / release / preview / upload-file
 #     (upload-file: a video rendered outside the pipeline, from branch media/<episode>)
 # Scheduled runs use the default branch; publish/queue.json is committed back by the bot.
@@ -162,5 +163,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python -m omnifacts.schedule preview --markdown > preview.md
+          { echo; python -m omnifacts.shorts next --markdown || echo "(Shorts listesi alınamadı)"; } >> preview.md
           cat preview.md >> "$GITHUB_STEP_SUMMARY"
           gh issue create --title "Haftalık yayın önizlemesi $(date -u +%Y-%m-%d)" --body-file preview.md

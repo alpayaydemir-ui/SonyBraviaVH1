@@ -26,6 +26,14 @@ from test_upload import FakeHttpError, FakeYouTube, fake_media, make_out_dir
 NOW = datetime(2026, 11, 18, 13, 0, tzinfo=UTC)  # a Wednesday, 08:00 New York
 
 
+@pytest.fixture(autouse=True)
+def daily_cadence(monkeypatch: pytest.MonkeyPatch) -> None:
+    """These tests cover the slot/queue logic with a daily cadence; the real
+    Mon/Wed/Fri cadence and the upload window are covered in test_cadence.py."""
+    monkeypatch.setattr(schedule, "LONG_WEEKDAYS", tuple(range(7)))
+    monkeypatch.setattr(schedule, "MAX_LEAD_DAYS", 10_000)
+
+
 def console() -> Console:
     return Console(out=io.StringIO(), err=io.StringIO())
 

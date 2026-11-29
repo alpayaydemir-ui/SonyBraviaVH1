@@ -5,7 +5,8 @@ description: Write a batch of OmniFacts "Top 10 / Did you know?" episodes (episo
 
 # OmniFacts episode batch
 
-Goal: write N new episodes (default 7 = one week, one video per day) that pass
+Goal: write N new episodes (default **3 = one week**: long videos go out Mon/Wed/Fri,
+docs/PUBLISH.md; Shorts are cut from them automatically, `shorts/plan.json`) that pass
 the checker, with every fact verified on the web. No paid tools. **Never invent
 a source, a number or a quote.** If you can't verify a fact, drop it.
 
@@ -18,15 +19,31 @@ Read first: `episodes/ep003/episode.json` (reference episode),
 
 1. List what exists: `ls episodes/` and read every `topic` / `title.en`
    (`python -c "import json,glob;[print(p, json.load(open(p))['topic']) for p in sorted(glob.glob('episodes/*/episode.json'))]"`).
-2. Run trend research for 4–7 candidate themes (free, uses yt-dlp, ~1 min each):
-   `python -m omnifacts trends "<theme>" --queries 4 --per-query 30 --out research/`
-   Read the "Top 30 by views", "Title patterns" and "title ideas" sections.
+2. **Trend + seasonal calendar.** Look 1–3 weeks ahead (the batch publishes next week):
+   - Seasonal hooks: Christmas / winter holidays (Dec), New Year (Dec 31–Jan 1),
+     Super Bowl (early Feb), Valentine's Day (Feb 14), St. Patrick's Day (Mar 17),
+     Easter, Earth Day (Apr 22), summer / heat, Halloween (Oct), Thanksgiving (US, Nov),
+     plus real events: eclipses, meteor showers, launches, anniversaries.
+     At most one seasonal episode per batch; it must be published **before** the date.
+   - First the free tools and notes: `research/` (latest note only), then
+     `python -m omnifacts trends "<theme>" --queries 4 --per-query 30 --out research/`
+     for 3–5 candidate themes (yt-dlp, ~1 min each). Read "Top 30 by views",
+     "Title patterns" and "title ideas". Only then the web (WebSearch, standard first).
+   - Write the chosen calendar hook into the batch note in `research/`.
 3. Choose N topics. Rules:
-   - Theme rotation across a batch: space, ocean, human body, animals, history,
-     Earth. Ocean and space perform best: **at least 2 per 7** are ocean or space.
+   - Theme rotation across batches: space, ocean, human body, animals, history,
+     Earth. Ocean and space perform best: **at least 1 per 3** is ocean or space.
    - No topic, title or fact (item headline) already used in `episodes/`.
      A new angle on an old theme is fine (ep001 ocean facts → ep003 deep-sea creatures).
-   - Don't stack the same title pattern more than twice in a week ("…Sound Fake (But Are True)").
+   - **Titles and thumbnails must vary** (YouTube's July 2026 inauthentic /
+     repetitive-content policy): no title pattern twice in a batch and never one of the
+     last 6 published titles' patterns (`grep '"title"' publish/queue.json | tail -6`).
+     Retire "10 X That Sound Fake (But Are Real/True)" — it is already used 4 times.
+     Mix forms: a question ("Why Does Venus Spin Backwards?"), a superlative
+     ("The Deepest Places Humans Have Ever Reached"), a story ("The Volcano That
+     Cancelled Summer"), a number without "Top 10", a "vs." Don't start two titles of a
+     batch with the same two words. Thumbnail text (style) should differ from the
+     previous episode too: pick another style or another hero image.
    - **Pick only topics you can show.** The image fetcher drops photos of people,
      food, labs and interiors, so a topic whose pictures are naturally people
      (astronaut life, nutrition, diets, health experiments, inventors, sports)

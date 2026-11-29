@@ -239,7 +239,8 @@ hook sorusu (yeni satır, bir kez seslendirilir)
 ```
 
 - Görüntü: maddenin lisans filtresinden geçmiş görselleri (uzun videodakilerin aynısı),
-  bulanık tam ekran arka plan + yavaş yakınlaşan kare görsel, sert kesmeler. Ekranda
+  bulanık tam ekran arka plan + kare görsel; ~5 sn'de bir yeni kadraj (yakınlaşma,
+  uzaklaşma, sağa/sola kaydırma; tek görselli maddede de), sert kesmeler. Ekranda
   görsel atfı (sol üst), köşede "OmniFacts" işareti, üstte hook sorusu / madde başlığı,
   kelime kelime altyazı ve bitiş kartı ("FULL TOP 10 / LINK BELOW / FOLLOW OMNIFACTS").
   Altyazı ve yazılar Shorts arayüzünün kapladığı yerlerin dışında: sağ %12 ve alt %18 boş.

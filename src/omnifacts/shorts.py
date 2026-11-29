@@ -49,6 +49,7 @@ MAX_LEAD_DAYS = 2
 BATCH = 7  # Shorts rendered per Modal run (one GPU start for their hook lines)
 VOLUME_SHORTS = "/shorts"
 INFO_FILE = "short_info.json"
+RENDER_VERSION = 2  # bump when the look changes: older renders are made again
 CREDITS_FILE = "credits.txt"
 W, H = 1080, 1920
 FPS = 30
@@ -394,10 +395,19 @@ def build_ass(parts: Sequence[Part], hook: str, headline: str,
 # --- video ------------------------------------------------------------------------------------
 
 
-def image_times(total: float, count: int, min_s: float = 4.0) -> list[float]:
-    """Seconds per picture: at most ``count``, each ≥ ``min_s`` (one picture if short)."""
-    n = max(1, min(count, int(total // min_s)))
+SHOT_S = 5.0  # a new framing about every 5 s keeps a Short moving (also with 1 picture)
+
+
+def image_times(total: float, count: int, shot_s: float = SHOT_S) -> list[float]:
+    """Seconds per shot: ``total`` split into ~``shot_s`` shots (at least ``count`` while each
+    stays ≥ 3 s); the pictures repeat in turn with a different camera move."""
+    n = max(1, int(total // shot_s), min(count, int(total // 3.0)))
     return [total / n] * n
+
+
+# zoompan moves (z, x) for shot i % 4: in, out, pan right, pan left
+_MOVES = (("1.0+0.12*on/{f}", "iw/2-(iw/zoom/2)"), ("1.12-0.12*on/{f}", "iw/2-(iw/zoom/2)"),
+          ("1.18", "(iw-iw/zoom)*on/{f}"), ("1.18", "(iw-iw/zoom)*(1-on/{f})"))
 
 
 def ffmpeg_args(images: Sequence[Path], seconds: Sequence[float], audio: Path, ass: Path,
@@ -411,13 +421,13 @@ def ffmpeg_args(images: Sequence[Path], seconds: Sequence[float], audio: Path, a
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{sec:.3f}", "-i", str(img),
                  "-i", str(img)]
         bg, fg = 2 * i, 2 * i + 1
-        zoom = "1.0+0.10*on/{}".format(frames) if i % 2 == 0 else "1.10-0.10*on/{}".format(frames)
+        z, x = (m.format(f=frames) for m in _MOVES[i % len(_MOVES)])
         chains.append(
             f"[{bg}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
             f"boxblur=40:2,eq=brightness=-0.18,setsar=1[b{i}];"
             f"[{fg}:v]scale=2160:2160:force_original_aspect_ratio=increase,crop=2160:2160,"
-            f"zoompan=z='{zoom}':d={frames}:s={W}x{W}:fps={FPS}"
-            f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)',setsar=1[f{i}];"
+            f"zoompan=z='{z}':d={frames}:s={W}x{W}:fps={FPS}"
+            f":x='{x}':y='ih/2-(ih/zoom/2)',setsar=1[f{i}];"
             f"[b{i}][f{i}]overlay=0:{_IMAGE_Y}:shortest=1,trim=end_frame={frames},setpts=PTS-STARTPTS"
             f"[s{i}]")
     n = len(images)
@@ -544,7 +554,7 @@ def render_short(spec: Mapping[str, Any], episode: Any, *, parent_tts: Path, lin
     if not sets:
         raise ShortsError(f"{short.id}: görsel yok ({short.segment})")
     seconds = image_times(total, len(sets))
-    pics = sets[:len(seconds)]
+    pics = [sets[i % len(sets)] for i in range(len(seconds))]
     credit_lines, t = [], 0.0
     for asset, sec in zip(pics, seconds, strict=True):
         credit_lines.append((t, t + sec, asset.credit_line))
@@ -555,11 +565,12 @@ def render_short(spec: Mapping[str, Any], episode: Any, *, parent_tts: Path, lin
     subprocess.run(ffmpeg_args([a.path for a in pics], seconds, audio, ass, fonts, video),
                    check=True, capture_output=True)
     (out / upload.CAPTIONS_FILE).write_text(srt_text(parts), encoding="utf-8")
-    (out / CREDITS_FILE).write_text(credits_section(pics, "en"), encoding="utf-8")
+    (out / CREDITS_FILE).write_text(credits_section(sets[:len(seconds)], "en"), encoding="utf-8")
     stats = probe(video)
     problems, warnings = check_render(stats)
     info = {"id": short.id, "status": "failed" if problems else "ok", "stats": stats,
-            "problems": problems, "warnings": warnings, "images": len(pics),
+            "version": RENDER_VERSION,
+            "problems": problems, "warnings": warnings, "images": min(len(sets), len(seconds)),
             "spec": dict(spec), "rendered_at": schedule._iso(datetime.now(UTC))}
     (out / INFO_FILE).write_text(json.dumps(info, indent=2), encoding="utf-8")
     return info
@@ -637,7 +648,8 @@ def _episode_text(ctx: Context, ep: str) -> str:
 
 def _fresh(info: Mapping[str, Any] | None, short: Short) -> bool:
     """Rendered, passed the checks, and from the same hook/title/item as the plan now."""
-    return bool(info) and info.get("status") == "ok" and info.get("spec") == asdict(short)  # type: ignore[union-attr]
+    return bool(info) and info.get("status") == "ok" \
+        and info.get("spec") == asdict(short) and info.get("version") == RENDER_VERSION  # type: ignore[union-attr]
 
 
 def ensure_rendered(ctx: Context, short: Short, batch: Sequence[Short]) -> dict[str, Any]:

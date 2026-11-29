@@ -139,6 +139,21 @@ def test_vertical_render_smoke(tmp_path: Path) -> None:
     assert shorts.contact_sheet(video, tmp_path / "sheet.png").is_file()
 
 
+def test_image_times_keeps_moving_with_one_picture() -> None:
+    assert len(shorts.image_times(40.0, 1)) == 8  # a new framing every 5 s
+    assert len(shorts.image_times(8.0, 4)) == 2  # shots stay >= 3 s
+    assert sum(shorts.image_times(40.0, 4)) == pytest.approx(40.0)
+
+
+def test_stale_render_is_made_again(tmp_path: Path) -> None:
+    w = World(tmp_path)
+    sid = "ep006-r01"
+    short = next(p for p in shorts.load_plan(w.plan) if p.id == sid)
+    w.infos[sid] = {"id": sid, "status": "ok", "spec": asdict(short), "version": 1}
+    shorts.ensure_rendered(w.ctx, short, [])
+    assert w.built == [[sid]]
+
+
 def test_check_render_limits() -> None:
     ok = {"width": 1080, "height": 1920, "duration": 38.0, "lufs": -16.1}
     assert shorts.check_render(ok) == ([], [])
@@ -173,7 +188,8 @@ class World:
         self.built.append([sh.id for sh, _ in jobs])
         for sh, text in jobs:
             assert json.loads(text)["id"] == sh.parent
-            self.infos[sh.id] = {"id": sh.id, "status": "ok", "spec": asdict(sh)}
+            self.infos[sh.id] = {"id": sh.id, "status": "ok", "spec": asdict(sh),
+                                 "version": shorts.RENDER_VERSION}
         return list(self.infos.values())
 
     def fetch(self, channel: str, sid: str, dest: Path) -> None:

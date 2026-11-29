@@ -228,6 +228,18 @@
       "added_at": "2026-11-29T15:01:53Z",
       "uploaded_at": "2026-11-29T15:01:53Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep023",
+      "status": "scheduled",
+      "publish_at": "2026-12-02T17:00:00Z",
+      "video_id": "S-NTYZRxSDM",
+      "notes": "2026-11-29 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Why Do We Say 'Hold Your Horses'? 🐴 #Shorts",
+      "added_at": "2026-11-29T15:02:50Z",
+      "uploaded_at": "2026-11-29T15:02:50Z",
+      "attempts": 0
     }
   ]
 }

@@ -1,0 +1,215 @@
+{
+  "_note": "Shorts plan, best hooks first. Facts come from the parent episode (already source-checked). Validate: python -m omnifacts.shorts check",
+  "shorts": [
+    {
+      "id": "ep006-r01",
+      "parent": "ep006",
+      "rank": 1,
+      "hook": "Can an animal survive outer space?",
+      "title": "These Tiny Animals Survived 12 Days in Open Space #Shorts"
+    },
+    {
+      "id": "ep004-r09",
+      "parent": "ep004",
+      "rank": 9,
+      "hook": "How long would a fall off this cliff take?",
+      "title": "A Cliff So Tall a Dropped Rock Falls for 10 Minutes #Shorts"
+    },
+    {
+      "id": "ep011-r09",
+      "parent": "ep011",
+      "rank": 9,
+      "hook": "Where is a day longer than a year?",
+      "title": "On Venus, One Day Outlasts the Whole Year #Shorts"
+    },
+    {
+      "id": "ep003-r04",
+      "parent": "ep003",
+      "rank": 4,
+      "hook": "How long can a mother guard her eggs?",
+      "title": "This Octopus Guarded Her Eggs for 53 Months #Shorts"
+    },
+    {
+      "id": "ep007-r01",
+      "parent": "ep007",
+      "rank": 1,
+      "hook": "Did mammoths live in the age of the pyramids?",
+      "title": "Mammoths Still Walked the Earth When the Pyramids Stood #Shorts"
+    },
+    {
+      "id": "ep008-r05",
+      "parent": "ep008",
+      "rank": 5,
+      "hook": "Is Everest really the tallest mountain?",
+      "title": "Everest Isn't the Tallest Mountain on Earth #Shorts"
+    },
+    {
+      "id": "ep012-r01",
+      "parent": "ep012",
+      "rank": 1,
+      "hook": "Did the dinosaurs really all die out?",
+      "title": "The Pigeon on Your Street Is a Living Dinosaur #Shorts"
+    },
+    {
+      "id": "ep005-r01",
+      "parent": "ep005",
+      "rank": 1,
+      "hook": "Can your eye see a single photon?",
+      "title": "Your Eyes Can Detect a Single Photon of Light #Shorts"
+    },
+    {
+      "id": "ep013-r10",
+      "parent": "ep013",
+      "rank": 10,
+      "hook": "Can a volcano grow hair?",
+      "title": "Golden 'Hair' Made of Volcanic Glass? It's Real #Shorts"
+    },
+    {
+      "id": "ep010-r01",
+      "parent": "ep010",
+      "rank": 1,
+      "hook": "Is this one animal, or thousands?",
+      "title": "One Animal or Thousands? A 154-Foot Living Chain #Shorts"
+    },
+    {
+      "id": "ep006-r02",
+      "parent": "ep006",
+      "rank": 2,
+      "hook": "Can a frog freeze solid and live?",
+      "title": "This Frog Freezes Solid, Then Hops Away in Spring #Shorts"
+    },
+    {
+      "id": "ep007-r10",
+      "parent": "ep007",
+      "rank": 10,
+      "hook": "Why did America ban sliced bread?",
+      "title": "The Year America Banned Sliced Bread #Shorts"
+    },
+    {
+      "id": "ep004-r01",
+      "parent": "ep004",
+      "rank": 1,
+      "hook": "Which moon hides more water than Earth?",
+      "title": "Europa's Hidden Ocean May Hold Twice Earth's Seawater #Shorts"
+    },
+    {
+      "id": "ep003-r07",
+      "parent": "ep003",
+      "rank": 7,
+      "hook": "What fish has a see-through head?",
+      "title": "Meet the Fish With a Transparent Head #Shorts"
+    },
+    {
+      "id": "ep011-r02",
+      "parent": "ep011",
+      "rank": 2,
+      "hook": "Could a planet float in a bathtub?",
+      "title": "Why NASA Says Saturn Could Float in a Bathtub #Shorts"
+    },
+    {
+      "id": "ep005-r09",
+      "parent": "ep005",
+      "rank": 9,
+      "hook": "Do identical twins share fingerprints?",
+      "title": "Identical Twins Don't Share Fingerprints #Shorts"
+    },
+    {
+      "id": "ep008-r06",
+      "parent": "ep008",
+      "rank": 6,
+      "hook": "Where is the loneliest spot in the ocean?",
+      "title": "Point Nemo Is 2,688 km From the Nearest Shore #Shorts"
+    },
+    {
+      "id": "ep013-r09",
+      "parent": "ep013",
+      "rank": 9,
+      "hook": "Can lava come out black and turn white?",
+      "title": "Earth's Coolest Lava Comes Out Black, Then Turns White #Shorts"
+    },
+    {
+      "id": "ep010-r02",
+      "parent": "ep010",
+      "rank": 2,
+      "hook": "What took scientists a century to film?",
+      "title": "A Century Later, a Colossal Squid Was Filmed Alive #Shorts"
+    },
+    {
+      "id": "ep012-r10",
+      "parent": "ep012",
+      "rank": 10,
+      "hook": "Did Stegosaurus have two brains?",
+      "title": "Did Stegosaurus Really Have a Second Brain? #Shorts"
+    },
+    {
+      "id": "ep006-r04",
+      "parent": "ep006",
+      "rank": 4,
+      "hook": "How hard can a shrimp punch?",
+      "title": "A 4-Inch Shrimp Smashed Through Aquarium Glass #Shorts"
+    },
+    {
+      "id": "ep007-r06",
+      "parent": "ep007",
+      "rank": 6,
+      "hook": "Can birds beat an army?",
+      "title": "When Nearly 20,000 Emus Outlasted Australia's Soldiers #Shorts"
+    },
+    {
+      "id": "ep004-r03",
+      "parent": "ep004",
+      "rank": 3,
+      "hook": "Where does it rain methane?",
+      "title": "On Titan, the Rain Isn't Water #Shorts"
+    },
+    {
+      "id": "ep003-r10",
+      "parent": "ep003",
+      "rank": 10,
+      "hook": "What's the last light you'll ever see?",
+      "title": "Anglerfish Males Fuse With Their Mates for Life #Shorts"
+    },
+    {
+      "id": "ep011-r07",
+      "parent": "ep011",
+      "rank": 7,
+      "hook": "Why is there a hexagon on Saturn?",
+      "title": "Saturn Has a Hexagon-Shaped Storm at Its Pole #Shorts"
+    },
+    {
+      "id": "ep005-r05",
+      "parent": "ep005",
+      "rank": 5,
+      "hook": "How many blood cells do you make each second?",
+      "title": "Your Bones Make 2 Million Blood Cells Every Second #Shorts"
+    },
+    {
+      "id": "ep008-r07",
+      "parent": "ep008",
+      "rank": 7,
+      "hook": "Where does lightning strike the most?",
+      "title": "The Lightning Capital of the World Is a Lake #Shorts"
+    },
+    {
+      "id": "ep012-r07",
+      "parent": "ep012",
+      "rank": 7,
+      "hook": "What color were dinosaurs?",
+      "title": "The First Dinosaur Whose Color We Actually Know #Shorts"
+    },
+    {
+      "id": "ep010-r08",
+      "parent": "ep010",
+      "rank": 8,
+      "hook": "Can a jelly be as long as a blue whale?",
+      "title": "A Jelly With Tentacles as Long as a Blue Whale #Shorts"
+    },
+    {
+      "id": "ep013-r07",
+      "parent": "ep013",
+      "rank": 7,
+      "hook": "Can a volcano make its own lightning?",
+      "title": "At Its Peak, Hunga Tonga Made 2,600+ Lightning Flashes a Minute #Shorts"
+    }
+  ]
+}

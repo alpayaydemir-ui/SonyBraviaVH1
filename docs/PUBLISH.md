@@ -1,4 +1,4 @@
-# Günlük zamanlı yayın (GitHub Actions)
+# Zamanlı yayın (GitHub Actions): uzun videolar, Shorts, analiz
 
 Bilgisayar kapalıyken çalışan akış:
 
@@ -8,17 +8,28 @@ episodes/epNNN/episode.json push edilir
        └─ publish/queue.json'a "queued" olarak eklenir (bot commit'i)
 
 Her gün ~13:00 UTC (TR 16:00) — Daily publish iş akışı:
-  schedule run → sıradaki "queued" bölümün build'i Modal'dan indirilir
-              → YouTube'a GİZLİ (private) yüklenir, publishAt = sıradaki boş gün 15:00 New York
+  schedule run → sıradaki uzun video günü (Pzt/Çar/Cum) en fazla 2 gün sonraysa:
+              sıradaki "queued" bölümün build'i Modal'dan indirilir
+              → YouTube'a GİZLİ (private) yüklenir, publishAt = o gün 15:00 New York
               → "scheduled" olur, queue.json commit edilir
   YouTube, zamanı gelince videoyu kendiliğinden herkese açık yapar.
 
-Her pazartesi 13:30 UTC: önümüzdeki 7 günün listesi GitHub'da bir issue olarak açılır
-(GitHub sana e-posta gönderir). Beğenmediğin videoyu yayından önce durdurursun.
+Her gün ~15:00 UTC — Shorts iş akışı (aşağıda "Shorts"): uzun bölümlerden kesilen dikey
+Short'lar, her gün 17:00 UTC'de bir tane.
+
+Her pazartesi 13:30 UTC: önümüzdeki 7 günün listesi (uzun + Shorts) GitHub'da bir issue
+olarak açılır (GitHub sana e-posta gönderir). Beğenmediğin videoyu yayından önce durdurursun.
+Her pazartesi ~14:00 UTC: haftalık analiz raporu issue'su (aşağıda).
 ```
 
-- Kanal başına günde **en fazla 1** yükleme. Yayın her zaman **en erken ertesi gün**: en az ~1 gün kontrol payın olur.
+- **Uzun videolar haftada 3 gün: Pazartesi, Çarşamba, Cuma** (`schedule.LONG_WEEKDAYS`).
+  Günlük iş her gün çalışır ama yalnızca sıradaki uzun video günü en fazla 2 gün
+  sonraysa yükler (Cmt → Pzt, Pzt → Çar, Çar → Cum); ertesi gün yedek denemedir.
+  Kanal başına günde en fazla 1 uzun video yüklenir; yayın her zaman **en erken ertesi gün**.
 - Yayın saati: **15:00 America/New_York** — yaz saatinde TR 22:00, kışın TR 23:00 (yaz/kış saati geçişleri otomatik hesaplanır).
+- Bir günü yalnızca o gün **15:00 New York**'ta zamanlanmış video "dolu" yapar. Başka
+  saatte `upload-file --at` ile zamanlanan dikey Short'lar (ör. 17:00 UTC) uzun video
+  gününü kapatmaz ve günlük 1 uzun video sayısına girmez.
 - Kota dolarsa bölüm `queued` kalır, ertesi gün tekrar denenir. Başka bir hata olursa `failed` olur (bkz. *release*).
 
 ## Bir kerelik kurulum
@@ -218,6 +229,102 @@ tutmaz. Kota yine ortaktır: aynı Pasifik gününde günlük işle birlikte en 
 "Şimdi herkese açık" yükleme de aşağıdaki kilide tabidir: video `private` kalırsa
 Studio'dan kontrol et.
 
+## Shorts (uzun bölümlerden dikey)
+
+Her uzun bölümün bir maddesi tek başına 1080x1920 bir Short olur (~35–45 sn):
+
+```
+hook sorusu (yeni satır, bir kez seslendirilir)
+  → maddenin anlatımı (uzun videonun Modal'daki ses önbelleğinden; "Next, …" köprüsü kesilir)
+  → kapanış (3 sabit CTA'dan biri, bir kez seslendirilir, önbellekte durur)
+```
+
+- Görüntü: maddenin lisans filtresinden geçmiş görselleri (uzun videodakilerin aynısı),
+  bulanık tam ekran arka plan + yavaş yakınlaşan kare görsel, sert kesmeler. Ekranda
+  görsel atfı (sol üst), köşede "OmniFacts" işareti, üstte hook sorusu / madde başlığı,
+  kelime kelime altyazı ve bitiş kartı ("FULL TOP 10 / LINK BELOW / FOLLOW OMNIFACTS").
+  Altyazı ve yazılar Shorts arayüzünün kapladığı yerlerin dışında: sağ %12 ve alt %18 boş.
+- Ses -16 LUFS; süre 15–60 sn dışında render reddedilir, 20–45 sn dışında uyarı verir.
+- Açıklama: hook, maddenin ilk iki cümlesi, **uzun videonun bağlantısı**
+  (`publish/queue.json`'daki video id), kaynak ve görsel atıfları, `#Shorts`.
+  Shorts akışında açıklamadaki bağlantı tıklanmaz: Studio'da Short'a **"İlgili video"**
+  olarak uzun videoyu bağlamak (API'de yok, elle, Short başına 10 sn) izlenmeyi artırır.
+- Başlıklar planda elle yazılır, `#Shorts` ile biter, ≤ 100 karakter; iki başlık aynı üç
+  kelimeyle başlayamaz (tekrarlayan içerik politikası).
+
+**Plan:** `shorts/plan.json` — en güçlü hook'lar önce. Her kayıt: `id` (`epNNN-rRR`),
+`parent`, `rank`, `hook` (soru, `?` ile biter), `title`. Kontrol (ücretsiz):
+
+```bash
+.venv/bin/python -m omnifacts.shorts check
+```
+
+**Takvim:** 7 Aralık 2026'dan itibaren her gün **17:00 UTC** (TR 20:00) bir Short. Bir
+Short yalnızca ana uzun videosu o saate kadar zamanlanmış/yayınlanmışsa seçilir; art arda
+iki gün aynı bölümden Short çıkmaz (başka aday varsa). Shorts iş akışı (`shorts.yml`) her gün
+çalışır, sıradaki Short en fazla 2 gün sonraysa yükler (private + publishAt) ve
+`publish/shorts.json`'a yazar. Sıradakiler: `python -m omnifacts.shorts next` (haftalık
+önizleme issue'sunda da var).
+
+**Üretim (Modal):** sıradaki Short render edilmemişse sıradaki 7'si birlikte render
+edilir: yeni hook/CTA satırları tek bir GPU başlatmasıyla seslendirilir (yalnızca o satırlar,
+≈0,03–0,05 $), Short'lar CPU'da paralel üretilir (Short başına ≈0,01 $). Uzun videonun
+anlatımı yeniden sentezlenmez. Volume: `/shorts/<kanal>/<id>/` (mp4, `subs_en.srt`,
+`credits.txt`, `short_info.json`), satır önbelleği `/shorts/<kanal>/tts/`. Hook ya da başlık
+değişirse o Short bir sonraki çalışmada yeniden render edilir.
+
+**Deneme (yükleme yok, kayıt yok):**
+
+```bash
+gh workflow run shorts.yml -f mode=dry-run -f id=ep006-r01
+```
+
+Çıktı: iş özetinde süre/ses yüksekliği/boyut, `short-dry-run` artifact'ında kontak sayfası,
+mp4, metadata ve altyazı. Render volume'da kalır; gerçek yükleme aynı dosyayı kullanır.
+
+**Durdurmak / tekrar zamanlamak:**
+
+```bash
+gh workflow run shorts.yml -f mode=hold -f id=ep006-r01
+```
+
+```bash
+gh workflow run shorts.yml -f mode=release -f id=ep006-r01 -f at=2026-12-20T17:00:00Z
+```
+
+## Haftalık analiz raporu
+
+`weekly-analytics.yml` her pazartesi ~14:00 UTC son 7 günün (YouTube verisi ~2 gün geriden
+gelir) raporunu issue olarak açar: video başına izlenme, toplam izlenme, ortalama izleme
+süresi ve yüzdesi, kazanılan abone, API veriyorsa gösterim ve tıklama oranı, trafik
+kaynakları (Shorts akışı / ana sayfa / arama …) ve önceki haftaya göre değişim. Ücretsiz:
+YouTube Analytics API + Data API'den 1 birim.
+
+Token'da analiz izni yoksa iş **hata vermez**: özete "atlandı" notu yazar, issue açmaz.
+Elle deneme (issue açmadan): Actions → Weekly analytics → Run workflow.
+
+### Bir kerelik: analiz iznini ver (sahibin yapacağı, ~3 dakika)
+
+1. Google Cloud Console'da OmniFacts projesini seç ve **YouTube Analytics API**'yi aç:
+   https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com → **Enable**.
+2. Kendi bilgisayarında depo klasöründe `git pull` yap (`gh auth status` giriş yapmış olmalı).
+3. Şu komutu çalıştır:
+
+   ```bash
+   .venv/bin/python -m omnifacts.analytics authorize
+   ```
+
+4. Açılan tarayıcıda **OmniFacts kanalını (marka hesabını)** seç; "doğrulanmamış uygulama"
+   uyarısında *Advanced → devam* de; tüm izinlerde **İzin ver**. Komut yeni token'ı
+   `~/.config/omnifacts/token-omnifacts.json` dosyasına yazar ve GitHub secret'ı
+   `YT_TOKEN_JSON_OMNIFACTS`'ı **kendisi** günceller (token ekrana yazılmaz, sohbete
+   yapıştırılmaz).
+5. Kontrol: Actions → **Weekly analytics** → Run workflow → özette tablo görünür.
+
+Yeni token yükleme iznini de içerir: günlük yüklemeler aynen sürer. gh yoksa ya da secret
+yazılamazsa komut elle yapılacak tek satırı söyler
+(`gh secret set YT_TOKEN_JSON_OMNIFACTS < ~/.config/omnifacts/token-omnifacts.json`).
+
 ## ⚠ Denetlenmemiş projede publishAt kilidi
 
 Google'ın **YouTube API Services denetiminden (audit)** geçmemiş bir Cloud projesiyle API
@@ -235,7 +342,11 @@ sonuçlanana kadar elle yapılmalı.
 ## Kota
 
 Günlük kota 10 000 birim. Bir yükleme ≈ 2 051 birim (video 1 600 + küçük resim 50 +
-altyazı 400 + kanal kontrolü 1; `upload-file` altyazısızsa ≈ 1 651); `hold`/`release` ≈ 51 birim. Günde 1 video bol bol yeter.
+altyazı 400 + kanal kontrolü 1; `upload-file` altyazısızsa ≈ 1 651); `hold`/`release` ≈ 51 birim.
+Bir Short ≈ 2 001 birim (küçük resim yok). En yoğun gün: uzun video + Short ≈ 4 050 birim;
+bir yeniden deneme de sığar. Haftalık analiz raporu Data API'den yalnızca 1 birim harcar
+(YouTube Analytics API'nin kotası ayrıdır). Aynı gün `upload-file` ile çok sayıda video
+yüklemek kotayı doldurabilir: o günün zamanlı yüklemesi ertesi güne kalır.
 Kota Pasifik saatiyle gece yarısı sıfırlanır.
 
 ## Python sürümü

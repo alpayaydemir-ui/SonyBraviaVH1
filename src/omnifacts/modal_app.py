@@ -399,3 +399,69 @@ def build_episode(
     (out_vol / name).write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     volume.commit()
     return info
+
+
+# --- Shorts (omnifacts.shorts, docs/PUBLISH.md "Shorts") ------------------------------------
+
+
+def _shorts_lines(channel: str) -> Path:
+    from omnifacts import shorts
+
+    return shorts.lines_dir(DATA, cloud.safe_name(channel, "channel"))
+
+
+@app.function(image=cpu_image, volumes=VOLUMES, cpu=0.25, memory=512, timeout=300,
+              scaledown_window=SCALEDOWN_S)
+def short_lines_missing(channel: str, texts: list[str]) -> list[str]:
+    """Hook / CTA lines not yet in the Shorts line cache (no GPU when none)."""
+    from omnifacts import shorts
+
+    volume.reload()
+    return shorts.missing_lines(texts, _shorts_lines(channel))
+
+
+@app.function(image=gpu_image, gpu=cloud.TTS_RESOURCES.gpu, cpu=cloud.TTS_RESOURCES.cpu,
+              memory=cloud.TTS_RESOURCES.memory_mib, volumes=VOLUMES,
+              timeout=cloud.PREFLIGHT_TIMEOUT_S, scaledown_window=SCALEDOWN_S,
+              env={"HF_HUB_OFFLINE": "1"})
+def synthesize_short_lines(channel: str, texts: list[str]) -> int:
+    """GPU: only the new hook / CTA lines (the item narration comes from the long video)."""
+    from omnifacts import shorts
+
+    volume.reload()
+    count = shorts.synthesize_lines(texts, _shorts_lines(channel))
+    volume.commit()
+    return count
+
+
+@app.function(image=cpu_image, cpu=2.0, memory=4096, volumes=VOLUMES, timeout=1800,
+              scaledown_window=SCALEDOWN_S)
+def render_short(channel: str, episode_json_text: str, spec: dict[str, Any]) -> dict[str, Any]:
+    """CPU: one vertical Short from the parent's cached narration and images."""
+    from omnifacts import shorts
+    from omnifacts.episode import load_episode
+
+    volume.reload()
+    sid = cloud.safe_name(str(spec["id"]).lower(), "short id")
+    parent = str(spec["parent"])
+    ep_dir = _write_episode(episode_json_text, parent)
+    tmp = Path("/tmp/omnifacts/shorts") / sid
+    root = tmp / "imgroot"
+    _copy_tree(_ep_images(channel, parent), root / IMAGES_DIRNAME,
+               keep=lambda rel: rel.name != cloud.GATE_FILE)
+    out = Path(f"{DATA}{shorts.VOLUME_SHORTS}") / cloud.safe_name(channel, "channel") / sid
+    try:
+        info = shorts.render_short(
+            spec, load_episode(ep_dir), parent_tts=_ep_out(channel, parent) / cloud.WORK_DIR
+            / "tts", lines=_shorts_lines(channel), images_root=root, out=tmp / "out",
+            tmp=tmp / "work")
+    except Exception as exc:  # noqa: BLE001 - reported in short_info.json
+        info = {"id": spec["id"], "status": "failed", "error": f"{type(exc).__name__}: {exc}"[:1500],
+                "spec": spec}
+        (tmp / "out").mkdir(parents=True, exist_ok=True)
+        (tmp / "out" / shorts.INFO_FILE).write_text(json.dumps(info, indent=2), encoding="utf-8")
+    volume.reload()
+    shutil.rmtree(out, ignore_errors=True)
+    _copy_tree(tmp / "out", out)
+    volume.commit()
+    return info

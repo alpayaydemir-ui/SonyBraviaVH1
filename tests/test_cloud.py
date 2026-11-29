@@ -362,7 +362,12 @@ def test_modal_app_adds_no_voice(monkeypatch: pytest.MonkeyPatch) -> None:
     assert cloud.image_ignore(Path("narrator_ref.wav"))
     by_name = {f["name"]: f for f in functions}
     assert set(by_name) == {"fetch_images", "prefetch_models", "preflight",
-                            "synthesize_narration", "render_episode", "build_episode"}
+                            "synthesize_narration", "render_episode", "build_episode",
+                            "short_lines_missing", "synthesize_short_lines", "render_short"}
+    # Shorts: only the new hook/CTA lines touch the GPU, the render is CPU
+    assert by_name["synthesize_short_lines"]["gpu"] == by_name["synthesize_narration"]["gpu"]
+    assert not by_name["render_short"].get("gpu")
+    assert not by_name["short_lines_missing"].get("gpu")
     assert by_name["fetch_images"]["max_containers"] == 1  # one polite client
     assert "gpu" not in by_name["fetch_images"]
     assert by_name["preflight"]["gpu"] == by_name["synthesize_narration"]["gpu"]

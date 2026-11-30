@@ -252,6 +252,18 @@
       "added_at": "2026-11-29T15:20:36Z",
       "uploaded_at": "2026-11-29T15:20:36Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep025",
+      "status": "scheduled",
+      "publish_at": "2026-12-04T17:00:00Z",
+      "video_id": "ItrGHeFMKN8",
+      "notes": "2026-11-30 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Why Do We Say 'Let the Cat Out of the Bag'? 🐱👜 #Shorts",
+      "added_at": "2026-11-30T08:31:36Z",
+      "uploaded_at": "2026-11-30T08:31:36Z",
+      "attempts": 0
     }
   ]
 }

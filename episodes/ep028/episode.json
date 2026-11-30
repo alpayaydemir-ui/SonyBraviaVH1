@@ -1,0 +1,73 @@
+{
+  "id": "ep028",
+  "topic": "Story: While Sleeping at Night by Bülent Ersin, and the science of waking after decades",
+  "format": "story",
+  "build": "external",
+  "title": {
+    "en": "While Sleeping at Night: He Watched Her Smile for 18 Years",
+    "es": "While Sleeping at Night: la vio sonreír dormida durante 18 años",
+    "pt": "While Sleeping at Night: ele a viu sorrir dormindo por 18 anos"
+  },
+  "description": {
+    "en": "While Sleeping at Night: a short story by Bülent Ersin, narrated with his permission. A man stays awake every night for eighteen years just to watch his wife smile in her sleep... until the story's last line changes everything.\n\nThe story is fiction. After it, we look at the real science: a man who spoke again after 19 years in a minimally conscious state, the coma-like 'resignation syndrome' seen in Sweden, and whether patients in a vegetative state can dream (nobody knows for sure).\n\n📖 Story: \"While Sleeping at Night\" © Bülent Ersin. Used with permission.\n\n📚 Sources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC1483160/\nhttps://www.nbcnews.com/news/us-news/man-spent-19-years-coma-regaining-awareness-dies-57-rcna22746\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7369262/\nhttps://ki.se/en/gph/research/research-groups-at-gph/children-with-resignation-syndrome\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155704/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Subscribe for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shortstory #storytelling #coma",
+    "es": "While Sleeping at Night: un cuento de Bülent Ersin, narrado con su permiso. Un hombre se queda despierto cada noche durante dieciocho años solo para ver a su esposa sonreír dormida... hasta que la última línea lo cambia todo.\n\nEl cuento es ficción. Después vemos la ciencia real: un hombre que volvió a hablar tras 19 años en estado de mínima conciencia, el 'síndrome de resignación' observado en Suecia y si los pacientes en estado vegetativo pueden soñar (nadie lo sabe con certeza).\n\n📖 Cuento: \"While Sleeping at Night\" © Bülent Ersin. Usado con permiso.\n\n📚 Fuentes:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC1483160/\nhttps://www.nbcnews.com/news/us-news/man-spent-19-years-coma-regaining-awareness-dies-57-rcna22746\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7369262/\nhttps://ki.se/en/gph/research/research-groups-at-gph/children-with-resignation-syndrome\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155704/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Suscríbete: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#cuento #historia #coma",
+    "pt": "While Sleeping at Night: um conto de Bülent Ersin, narrado com sua permissão. Um homem fica acordado todas as noites durante dezoito anos só para ver a esposa sorrir dormindo... até que a última linha muda tudo.\n\nO conto é ficção. Depois, vemos a ciência real: um homem que voltou a falar após 19 anos em estado minimamente consciente, a 'síndrome de resignação' vista na Suécia e se pacientes em estado vegetativo podem sonhar (ninguém sabe ao certo).\n\n📖 Conto: \"While Sleeping at Night\" © Bülent Ersin. Usado com permissão.\n\n📚 Fontes:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC1483160/\nhttps://www.nbcnews.com/news/us-news/man-spent-19-years-coma-regaining-awareness-dies-57-rcna22746\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7369262/\nhttps://ki.se/en/gph/research/research-groups-at-gph/children-with-resignation-syndrome\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155704/\n\nAnimação desenhada inteiramente com código. A voz do narrador é gerada por IA.\n\n🔔 Inscreva-se: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#conto #historia #coma"
+  },
+  "tags": {
+    "en": [
+      "short story",
+      "While Sleeping at Night",
+      "Bülent Ersin",
+      "love story",
+      "grief",
+      "storytelling",
+      "vegetative state",
+      "minimally conscious state",
+      "Terry Wallis",
+      "resignation syndrome",
+      "can coma patients dream",
+      "plot twist story"
+    ]
+  },
+  "hook": {
+    "en": "For eighteen years, he stayed awake every night just to watch his wife smile in her sleep. The reason why will stay with you."
+  },
+  "intro": {
+    "en": "This is While Sleeping at Night, a short story by Bülent Ersin. Stay after it for the real science."
+  },
+  "items": [
+    {
+      "rank": 3,
+      "headline": {
+        "en": "Waking Up After 19 Years"
+      },
+      "text": {
+        "en": "The story is fiction. But long silences can end. In 2003, an Arkansas man named Terry Wallis spoke again after nineteen years in a minimally conscious state that began with a car crash. Brain scans later showed changes that scientists said might be new connections slowly growing back. They called it a possible explanation, not proof. And cases like his are extremely rare."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1483160/"
+    },
+    {
+      "rank": 2,
+      "headline": {
+        "en": "Can Despair Switch a Mind Off?"
+      },
+      "text": {
+        "en": "The story imagines grief shutting a man down. Medicine knows something close. Since 1999, doctors in Sweden have seen some children of asylum-seeking families stop eating, walking and talking, sinking into a coma-like state. Researchers link it to trauma and hopelessness. In 2014, Sweden named it resignation syndrome. Experts still debate what it really is."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7369262/"
+    },
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Could He Have Dreamed It All?"
+      },
+      "text": {
+        "en": "And the eighteen-year dream? In a 2011 study of eleven patients, people in a minimally conscious state still showed REM sleep, the stage most linked to vivid dreams. The five patients in a vegetative state showed no REM sleep at all. So could a mind like his dream a whole marriage? Nobody knows for sure."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155704/"
+    }
+  ],
+  "outro": {
+    "en": "In the story, he asks his doctor if waking up did him any good. Science can't answer that. What do you think? Tell us below. Follow OmniFacts for more."
+  }
+}

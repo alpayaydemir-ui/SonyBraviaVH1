@@ -1,0 +1,103 @@
+name: Voice samples (free engines)
+
+# Reads the same lines with several free voices (Edge neural, Kokoro) so a narrator can be
+# picked by ear. No GPU, no paid service. Output: one mp3 per voice on a temporary
+# voice-samples/<ep> branch (delete it when done) and as an artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Bölüm (ör. ep028)"
+        type: string
+        required: true
+      file:
+        description: "episodes/<ep>/ altındaki satır dosyası"
+        type: string
+        default: narration_trial.json
+      voices:
+        description: "engine:voice@speed listesi, boşlukla ayrılmış"
+        type: string
+        default: >-
+          edge:en-US-AndrewMultilingualNeural@0.92 edge:en-US-BrianMultilingualNeural@0.92
+          edge:en-US-ChristopherNeural@0.92 edge:en-US-AvaMultilingualNeural@0.92
+          kokoro:am_michael@0.92 kokoro:am_fenrir@0.92 kokoro:af_heart@0.92
+
+permissions:
+  contents: write   # pushes the samples to voice-samples/<ep>
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      EP: ${{ inputs.episode }}
+      LINES: ${{ inputs.file }}
+      VOICES: ${{ inputs.voices }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # kokoro needs < 3.13
+
+      - name: Install
+        run: |
+          if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || ! [[ "$LINES" =~ ^[A-Za-z0-9_.-]+\.json$ ]] \
+             || [ ! -f "episodes/$EP/$LINES" ]; then
+            echo "::error::episodes/$EP/$LINES bulunamadı"; exit 1
+          fi
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu .
+
+      - name: Read the lines with each voice
+        run: |
+          mkdir -p "$RUNNER_TEMP/samples"
+          python - <<'PY'
+          import asyncio, json, os, pathlib, subprocess
+          from omnifacts import voices
+          ep, tmp = os.environ["EP"], pathlib.Path(os.environ["RUNNER_TEMP"])
+          lines = [ln["text"] for ln in json.load(open(f"episodes/{ep}/{os.environ['LINES']}"))["lines"]]
+          for spec in os.environ["VOICES"].split():
+              engine, rest = spec.split(":", 1)
+              voice, _, speed = rest.partition("@")
+              cfg = voices.VoiceConfig(engine, voice, speed=float(speed or 1.0))
+              synth = voices.make_synthesizer(cfg, "en")
+              parts = []
+              for i, text in enumerate(lines):
+                  out = tmp / f"{voice}_{i}.mp3"
+                  try:
+                      asyncio.run(synth(text, voice, out))
+                      parts.append(out)
+                  except Exception as exc:  # one broken voice must not stop the others
+                      print(f"{spec}: {type(exc).__name__}: {exc}")
+                      break
+              if len(parts) != len(lines):
+                  continue
+              inputs = sum((["-i", str(p)] for p in parts), [])
+              chain = "".join(f"[{i}]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur=0.9[a{i}];"
+                              for i in range(len(parts)))
+              chain += "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[o]"
+              name = f"{engine}_{voice}.mp3"
+              subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", chain,
+                              "-map", "[o]", "-c:a", "libmp3lame", "-q:a", "2",
+                              str(tmp / "samples" / name)], check=True)
+              print("ok", name)
+          PY
+
+      - name: Push samples to voice-samples/<ep>
+        run: |
+          cd "$RUNNER_TEMP/samples"
+          ls -la
+          git init -q -b "voice-samples/$EP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "voice samples $EP"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voice-samples/$EP"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples-${{ inputs.episode }}
+          path: ${{ runner.temp }}/samples/
+          retention-days: 7

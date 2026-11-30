@@ -76,7 +76,8 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
-          modal volume get omnifacts-data /shorts/omnifacts/tts "$RUNNER_TEMP/cache"
+          mkdir -p "$RUNNER_TEMP/cache"
+          modal volume get --force omnifacts-data /shorts/omnifacts/tts "$RUNNER_TEMP/cache/"
           python - <<'PY'
           import json, os, pathlib, shutil
           ep, tmp = os.environ["EP"], pathlib.Path(os.environ["RUNNER_TEMP"])

@@ -574,3 +574,34 @@ def test_short_format_needs_external_build(episode_dict: dict[str, Any],
     d = _short(episode_dict)
     del d["build"]
     _expect_error(d, write_episode, "format", "external")
+
+
+def _story(d: dict[str, Any]) -> dict[str, Any]:
+    d.update(build="external", format="story",
+             items=[it for it in d["items"] if it["rank"] in (1, 2)])
+    return d
+
+
+def test_story_format_takes_one_to_five_items(episode_dict: dict[str, Any],
+                                              write_episode: WriteEpisode) -> None:
+    ep = load_episode(write_episode(_story(episode_dict)))
+    assert ep.is_story and not ep.is_short and len(ep.items) == 2
+
+
+def test_story_format_rejects_too_many_items(episode_dict: dict[str, Any],
+                                             write_episode: WriteEpisode) -> None:
+    d = _story(episode_dict)
+    d["items"] = [dict(d["items"][0], rank=r) for r in range(1, 7)]
+    _expect_error(d, write_episode, "items", "1-5")
+
+
+def test_story_format_needs_external_build(episode_dict: dict[str, Any],
+                                           write_episode: WriteEpisode) -> None:
+    d = _story(episode_dict)
+    del d["build"]
+    _expect_error(d, write_episode, "format", "external")
+
+
+def test_unknown_format_rejected(episode_dict: dict[str, Any], write_episode: WriteEpisode) -> None:
+    episode_dict.update(build="external", format="poem")
+    _expect_error(episode_dict, write_episode, "format", "story")

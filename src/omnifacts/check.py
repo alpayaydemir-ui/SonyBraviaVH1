@@ -61,6 +61,9 @@ SHORT_EXTRA_DOMAINS: tuple[str, ...] = (
 SHORT_MIN_WORDS = 60  # ~20 s of narration
 SHORT_MAX_WORDS = 110  # ~45 s
 SHORT_TAG = "#Shorts"
+STORY_ITEM_MIN_WORDS = 30  # coda fact parts of a "story" episode
+STORY_ITEM_MAX_WORDS = 110
+STORY_CREDIT_WORDS: tuple[str, ...] = ("story by", "written by", "based on")
 
 IMAGE_HINT_MIN_WORDS = 3
 IMAGE_URL_HOSTS: tuple[str, ...] = (
@@ -330,6 +333,23 @@ def check_short(ep: Episode) -> list[Result]:
     ]
 
 
+def check_story(ep: Episode) -> list[Result]:
+    """Rules for a narrated story + sourced coda: fact parts 30-110 words, author credited."""
+    bad = [f"#{it.rank} ({words(it.text['en'])})" for it in ep.items
+           if not STORY_ITEM_MIN_WORDS <= words(it.text["en"]) <= STORY_ITEM_MAX_WORDS]
+    desc = ep.description["en"].lower()
+    return [
+        Result("fail", f"Kapanış bilgi metni aralık dışı: {', '.join(bad)}",
+               f"her item {STORY_ITEM_MIN_WORDS}–{STORY_ITEM_MAX_WORDS} kelime olsun")
+        if bad else Result("ok", f"Kapanış bilgileri {STORY_ITEM_MIN_WORDS}–"
+                                 f"{STORY_ITEM_MAX_WORDS} kelime ({len(ep.items)} item)"),
+        Result("ok", "Açıklamada yazar atfı var")
+        if any(w in desc for w in STORY_CREDIT_WORDS)
+        else Result("fail", "Açıklamada yazar atfı yok",
+                    "açıklamaya 'A short story by <yazar>' ya da 'Based on ...' ekle"),
+    ]
+
+
 def _other_episodes(ep_dir: Path) -> list[tuple[str, dict[str, Any]]]:
     parent = ep_dir.parent
     others = []
@@ -397,6 +417,11 @@ def check_episode(ep_dir: Path) -> tuple[str, list[Result]]:
     if ep.is_short:
         results = [Result("ok", "Şema geçerli (load_episode, short)"), check_hook(ep),
                    *check_short(ep), *check_sources(ep), *check_repeats(ep)]
+        return f"{ep.id} — {ep.title['en']}", results
+    if ep.is_story:
+        results = [Result("ok", "Şema geçerli (load_episode, story)"), check_hook(ep),
+                   check_intro(ep), check_headlines(ep), check_outro(ep), *check_story(ep),
+                   *check_sources(ep), *check_titles(ep), *check_repeats(ep)]
         return f"{ep.id} — {ep.title['en']}", results
     results = [Result("ok", "Şema geçerli (load_episode)"),
                check_hook(ep), check_intro(ep), check_rank_order(raw.get("items")),

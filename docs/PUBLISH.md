@@ -228,6 +228,17 @@ tutmaz. Kota yine ortaktır: aynı Pasifik gününde günlük işle birlikte en 
 "Şimdi herkese açık" yükleme de aşağıdaki kilide tabidir: video `private` kalırsa
 Studio'dan kontrol et.
 
+**Hikâye bölümü** (`"format": "story"` + `"build": "external"`, ilki ep028): konuk yazarın
+metni + kaynaklı "gerçekten olabilir mi?" kapanışı. `items` yalnızca kapanıştaki bilgi parçalarıdır
+(1–5 adet, her biri 30–110 kelime, izin listesinden kaynaklı); hikâye metni videoda kalır.
+`check` açıklamada yazar atfı arar ("story by", "written by" ya da "based on").
+
+**Anlatıcı sesi (narrate.yml):** dış üretimli videonun sesi için `episodes/epNNN/narration.json`
+(`{"lines": [{"id", "text"}]}`) yaz, push et, sonra
+`gh workflow run narrate.yml -f episode=epNNN`. Modal'da yalnızca önbellekte olmayan satırlar
+seslendirilir (Shorts satır önbelleği); her satırın `mp3` + kelime zamanlı `json`'u
+`narration-epNNN` artifact'i olarak iner (`gh run download RUN_ID -n narration-epNNN`).
+
 ## Uzun bölümlerden kesilen Shorts (shorts.yml)
 
 Her uzun bölümün bir maddesi tek başına 1080x1920 bir Short olur (~35–45 sn):

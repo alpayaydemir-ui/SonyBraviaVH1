@@ -45,6 +45,13 @@ BUILD_EXTERNAL = "external"
 FORMAT_SHORT = "short"
 """``"format": "short"``: a vertical YouTube Short (needs ``"build": "external"``). It has one
 item (rank 1) instead of ``ITEM_COUNT``; ``check`` applies the short rules."""
+FORMAT_STORY = "story"
+"""``"format": "story"``: a narrated short story (e.g. a guest author's text) followed by a
+sourced "could this really happen?" coda (needs ``"build": "external"``). The story itself is
+fiction and lives in the video only; ``items`` are the coda's fact parts
+(``STORY_ITEM_COUNTS``), each with a source like any other item."""
+FORMATS = (FORMAT_SHORT, FORMAT_STORY)
+STORY_ITEM_COUNTS = range(1, 6)
 _ITEM_FIELDS = frozenset({"rank", "headline", "text", "source"})
 _OPTIONAL_ITEM_FIELDS = frozenset({"image", "teaser"})
 _MIDROLL_FIELDS = frozenset({"after_rank", "text"})
@@ -104,11 +111,15 @@ class Episode:
     hook: Localized | None = None  # cold open, narrated before the intro (<= ~12 s)
     midroll_prompt: Midroll | None = None
     build: str | None = None  # None (Modal build) or BUILD_EXTERNAL
-    format: str | None = None  # None (long-form countdown) or FORMAT_SHORT
+    format: str | None = None  # None (long-form countdown), FORMAT_SHORT or FORMAT_STORY
 
     @property
     def is_short(self) -> bool:
         return self.format == FORMAT_SHORT
+
+    @property
+    def is_story(self) -> bool:
+        return self.format == FORMAT_STORY
 
     @property
     def narration_langs(self) -> tuple[str, ...]:
@@ -202,11 +213,14 @@ def _parse_episode(data: Any, root: Path) -> Episode:
             "the cold open must stay under ~12 s)"
         )
     fmt = data.get("format")
-    if fmt is not None and fmt != FORMAT_SHORT:
-        raise EpisodeError(f"format: only {FORMAT_SHORT!r} is allowed (got {fmt!r})")
-    if fmt == FORMAT_SHORT and data.get("build") != BUILD_EXTERNAL:
-        raise EpisodeError(f"format {FORMAT_SHORT!r} needs \"build\": {BUILD_EXTERNAL!r}")
-    items = _items(data["items"], count=1 if fmt == FORMAT_SHORT else ITEM_COUNT)
+    if fmt is not None and fmt not in FORMATS:
+        raise EpisodeError(f"format: only {' / '.join(map(repr, FORMATS))} is allowed "
+                           f"(got {fmt!r})")
+    if fmt is not None and data.get("build") != BUILD_EXTERNAL:
+        raise EpisodeError(f"format {fmt!r} needs \"build\": {BUILD_EXTERNAL!r}")
+    counts = (range(1, 2) if fmt == FORMAT_SHORT else STORY_ITEM_COUNTS if fmt == FORMAT_STORY
+              else range(ITEM_COUNT, ITEM_COUNT + 1))
+    items = _items(data["items"], counts=counts)
     midroll = _midroll(data["midroll_prompt"]) if "midroll_prompt" in data else None
     build = data.get("build")
     if build is not None and build != BUILD_EXTERNAL:
@@ -375,11 +389,14 @@ def _source(value: Any, field: str) -> str:
     return url
 
 
-def _items(value: Any, count: int = ITEM_COUNT) -> tuple[Item, ...]:
+def _items(value: Any, counts: range = range(ITEM_COUNT, ITEM_COUNT + 1)) -> tuple[Item, ...]:
     if not isinstance(value, list):
         raise EpisodeError("items: must be a list")
-    if len(value) != count:
-        raise EpisodeError(f"items: expected exactly {count} items, got {len(value)}")
+    if len(value) not in counts:
+        want = (f"exactly {counts.start}" if len(counts) == 1
+                else f"{counts.start}-{counts.stop - 1}")
+        raise EpisodeError(f"items: expected {want} items, got {len(value)}")
+    count = len(value)
     items: list[Item] = []
     seen: set[int] = set()
     for i, raw in enumerate(value):

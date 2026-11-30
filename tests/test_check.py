@@ -234,3 +234,31 @@ def test_short_needs_shorts_tag_and_length(write_ep: Callable[..., Path]) -> Non
     _, results = check_episode(write_ep(data))
     fails = [r.message for r in results if r.status == "fail"]
     assert any("#Shorts" in m for m in fails) and any("kelime" in m for m in fails)
+
+
+def _story_ep() -> dict[str, Any]:
+    words = " ".join(["word"] * 50)
+    return {
+        "id": "ep901", "topic": "Story: test story", "build": "external", "format": "story",
+        "title": {"en": "A Test Story", "es": "Una historia", "pt": "Uma história"},
+        "description": {"en": "A short story by Test Author.", "es": "d", "pt": "d"},
+        "tags": {"en": ["story"]}, "hook": {"en": "What if?"}, "intro": {"en": "A story."},
+        "items": [{"rank": r, "headline": {"en": f"Fact {r}"}, "text": {"en": words},
+                   "source": f"https://pmc.ncbi.nlm.nih.gov/articles/PMC{r}/"} for r in (1, 2)],
+        "outro": {"en": "Follow OmniFacts for more."},
+    }
+
+
+def test_story_passes_story_rules(write_ep: Callable[..., Path]) -> None:
+    assert main([str(write_ep(_story_ep()))]) == 0
+
+
+def test_story_needs_credit_sources_and_length(write_ep: Callable[..., Path]) -> None:
+    data = _story_ep()
+    data["description"]["en"] = "No credit here."
+    data["items"][0]["text"]["en"] = "too short"
+    data["items"][1]["source"] = "https://en.wikipedia.org/wiki/Test"
+    _, results = check_episode(write_ep(data))
+    fails = [r.message for r in results if r.status == "fail"]
+    assert any("atfı" in m for m in fails) and any("aralık" in m for m in fails)
+    assert any("İzin listesi" in m for m in fails)

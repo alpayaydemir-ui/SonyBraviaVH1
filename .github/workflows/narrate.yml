@@ -1,0 +1,104 @@
+name: Narrate (external video voice)
+
+# Voices episodes/<ep>/narration.json with the OmniFacts narrator (Chatterbox on Modal GPU,
+# same shared line cache as the Shorts hook/CTA lines) and returns the clips as an artifact
+# (mp3 + word-cue json per line) for a video rendered outside the pipeline ("build": "external").
+# Lines already in the cache cost nothing; only new lines start a GPU.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Bölüm (ör. ep028); episodes/<ep>/narration.json okunur"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: narrate-${{ inputs.episode }}
+  cancel-in-progress: false
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EP: ${{ inputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[cloud]"
+
+      - name: Check input
+        run: |
+          if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || [ ! -f "episodes/$EP/narration.json" ]; then
+            echo "::error::episodes/<epNNN>/narration.json bulunamadı ($EP)"; exit 1
+          fi
+
+      - name: Synthesize missing lines (Modal GPU)
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          import modal
+          from omnifacts import modal_app
+
+          lines = json.load(open(f"episodes/{os.environ['EP']}/narration.json"))["lines"]
+          texts = [ln["text"] for ln in lines]
+          with modal.enable_output(), modal_app.app.run():
+              missing = modal_app.short_lines_missing.remote("omnifacts", texts)
+              print(f"{len(texts)} satır, {len(missing)} yeni", flush=True)
+              if missing:
+                  if not modal_app.prefetch_models.remote().get("reference"):
+                      sys.exit("Modal volume'da referans ses yok (cloud setup)")
+                  for i in range(0, len(missing), 8):  # stay well inside the GPU timeout
+                      modal_app.synthesize_short_lines.remote("omnifacts", missing[i:i + 8])
+              still = modal_app.short_lines_missing.remote("omnifacts", texts)
+              if still:
+                  sys.exit(f"{len(still)} satır seslendirilemedi")
+          PY
+
+      - name: Collect clips
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          modal volume get omnifacts-data /shorts/omnifacts/tts "$RUNNER_TEMP/cache"
+          python - <<'PY'
+          import json, os, pathlib, shutil
+          ep, tmp = os.environ["EP"], pathlib.Path(os.environ["RUNNER_TEMP"])
+          lines = json.load(open(f"episodes/{ep}/narration.json"))["lines"]
+          by_text = {}
+          for meta in tmp.glob("cache/**/*.json"):
+              try:
+                  by_text[json.loads(meta.read_text(encoding="utf-8"))["text"]] = meta
+              except (ValueError, KeyError):
+                  pass
+          out = tmp / "narration"
+          out.mkdir()
+          for ln in lines:
+              meta = by_text[ln["text"]]
+              shutil.copy(meta.with_suffix(".mp3"), out / f"{ln['id']}.mp3")
+              shutil.copy(meta, out / f"{ln['id']}.json")
+          print(f"{len(lines)} klip toplandı")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-${{ inputs.episode }}
+          path: ${{ runner.temp }}/narration/
+          retention-days: 7
+          if-no-files-found: error

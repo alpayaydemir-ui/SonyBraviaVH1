@@ -14,7 +14,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write   # pushes the clips to a temporary voice/<ep> branch
 
 concurrency:
   group: narrate-${{ inputs.episode }}
@@ -98,6 +98,17 @@ jobs:
               shutil.copy(meta, out / f"{ln['id']}.json")
           print(f"{len(lines)} klip toplandı")
           PY
+
+      - name: Push clips to voice/<ep> branch
+        run: |
+          # artifacts download from rotating blob hosts that sandboxed sessions cannot reach;
+          # a throwaway orphan branch is fetched with plain git (delete it when done)
+          cd "$RUNNER_TEMP/narration"
+          git init -q -b "voice/$EP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "voice $EP"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voice/$EP"
 
       - uses: actions/upload-artifact@v4
         with:

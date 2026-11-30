@@ -237,7 +237,8 @@ metni + kaynaklı "gerçekten olabilir mi?" kapanışı. `items` yalnızca kapan
 (`{"lines": [{"id", "text"}]}`) yaz, push et, sonra
 `gh workflow run narrate.yml -f episode=epNNN`. Modal'da yalnızca önbellekte olmayan satırlar
 seslendirilir (Shorts satır önbelleği); her satırın `mp3` + kelime zamanlı `json`'u
-`narration-epNNN` artifact'i olarak iner (`gh run download RUN_ID -n narration-epNNN`).
+`narration-epNNN` artifact'i ve geçici `voice/epNNN` dalı olarak iner
+(`git fetch origin voice/epNNN`; iş bitince `git push origin --delete voice/epNNN`).
 
 ## Uzun bölümlerden kesilen Shorts (shorts.yml)
 

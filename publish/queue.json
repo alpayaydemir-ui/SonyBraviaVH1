@@ -276,6 +276,18 @@
       "added_at": "2026-11-30T08:32:28Z",
       "uploaded_at": "2026-11-30T08:32:28Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep027",
+      "status": "scheduled",
+      "publish_at": "2026-12-06T17:00:00Z",
+      "video_id": "VgwFZD6uECM",
+      "notes": "2026-11-30 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Why Does It 'Cost an Arm and a Leg'? 💸 #Shorts",
+      "added_at": "2026-11-30T08:33:12Z",
+      "uploaded_at": "2026-11-30T08:33:12Z",
+      "attempts": 0
     }
   ]
 }

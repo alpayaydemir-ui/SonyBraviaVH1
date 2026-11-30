@@ -12,6 +12,14 @@ on:
         description: "Bölüm (ör. ep028); episodes/<ep>/narration.json okunur"
         type: string
         required: true
+      style:
+        description: "Boş = Shorts anlatıcısı; S1/S2/S3 = hikâye okuma ayarı (voices.STORY_PRESETS)"
+        type: string
+        required: false
+      file:
+        description: "episodes/<ep>/ altındaki satır dosyası"
+        type: string
+        default: narration.json
 
 permissions:
   contents: write   # pushes the clips to a temporary voice/<ep> branch
@@ -26,6 +34,8 @@ jobs:
     timeout-minutes: 60
     env:
       EP: ${{ inputs.episode }}
+      STYLE: ${{ inputs.style }}
+      LINES: ${{ inputs.file || 'narration.json' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,8 +52,12 @@ jobs:
 
       - name: Check input
         run: |
-          if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || [ ! -f "episodes/$EP/narration.json" ]; then
-            echo "::error::episodes/<epNNN>/narration.json bulunamadı ($EP)"; exit 1
+          if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || ! [[ "$LINES" =~ ^[A-Za-z0-9_.-]+\.json$ ]] \
+             || [ ! -f "episodes/$EP/$LINES" ]; then
+            echo "::error::episodes/$EP/$LINES bulunamadı"; exit 1
+          fi
+          if [ -n "$STYLE" ] && ! [[ "$STYLE" =~ ^S[0-9]$ ]]; then
+            echo "::error::style S1/S2/S3 olmalı ($STYLE)"; exit 1
           fi
 
       - name: Synthesize missing lines (Modal GPU)
@@ -56,17 +70,18 @@ jobs:
           import modal
           from omnifacts import modal_app
 
-          lines = json.load(open(f"episodes/{os.environ['EP']}/narration.json"))["lines"]
+          lines = json.load(open(f"episodes/{os.environ['EP']}/{os.environ['LINES']}"))["lines"]
           texts = [ln["text"] for ln in lines]
+          style = os.environ.get("STYLE") or None
           with modal.enable_output(), modal_app.app.run():
-              missing = modal_app.short_lines_missing.remote("omnifacts", texts)
+              missing = modal_app.short_lines_missing.remote("omnifacts", texts, style)
               print(f"{len(texts)} satır, {len(missing)} yeni", flush=True)
               if missing:
                   if not modal_app.prefetch_models.remote().get("reference"):
                       sys.exit("Modal volume'da referans ses yok (cloud setup)")
                   for i in range(0, len(missing), 8):  # stay well inside the GPU timeout
-                      modal_app.synthesize_short_lines.remote("omnifacts", missing[i:i + 8])
-              still = modal_app.short_lines_missing.remote("omnifacts", texts)
+                      modal_app.synthesize_short_lines.remote("omnifacts", missing[i:i + 8], style)
+              still = modal_app.short_lines_missing.remote("omnifacts", texts, style)
               if still:
                   sys.exit(f"{len(still)} satır seslendirilemedi")
           PY
@@ -80,14 +95,23 @@ jobs:
           modal volume get --force omnifacts-data /shorts/omnifacts/tts "$RUNNER_TEMP/cache/"
           python - <<'PY'
           import json, os, pathlib, shutil
+          from omnifacts import voices
           ep, tmp = os.environ["EP"], pathlib.Path(os.environ["RUNNER_TEMP"])
-          lines = json.load(open(f"episodes/{ep}/narration.json"))["lines"]
+          style = os.environ.get("STYLE") or None
+          lines = json.load(open(f"episodes/{ep}/{os.environ['LINES']}"))["lines"]
+          def wanted(engine):  # the same text exists once per voice setting in the cache
+              if style:
+                  return (voices.story_engine_marker(style) in engine
+                          and engine.endswith(voices.STORY_PHRASING.tag()))
+              return not engine.endswith(voices.STORY_PHRASING.tag())
           by_text = {}
           for meta in tmp.glob("cache/**/*.json"):
               if "sentences" in meta.parts or not meta.with_suffix(".mp3").is_file():
                   continue  # per-sentence pieces: not a whole line clip
               try:
-                  by_text[json.loads(meta.read_text(encoding="utf-8"))["text"]] = meta
+                  m = json.loads(meta.read_text(encoding="utf-8"))
+                  if wanted(m.get("engine", "")):
+                      by_text[m["text"]] = meta
               except (ValueError, KeyError):
                   pass
           out = tmp / "narration"
@@ -104,15 +128,16 @@ jobs:
           # artifacts download from rotating blob hosts that sandboxed sessions cannot reach;
           # a throwaway orphan branch is fetched with plain git (delete it when done)
           cd "$RUNNER_TEMP/narration"
-          git init -q -b "voice/$EP"
+          BR="voice/$EP${STYLE:+-$STYLE}"
+          git init -q -b "$BR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add . && git commit -q -m "voice $EP"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voice/$EP"
+          git add . && git commit -q -m "voice $EP $STYLE"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: narration-${{ inputs.episode }}
+          name: narration-${{ inputs.episode }}${{ inputs.style && format('-{0}', inputs.style) || '' }}
           path: ${{ runner.temp }}/narration/
           retention-days: 7
           if-no-files-found: error

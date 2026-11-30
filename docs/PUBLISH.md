@@ -239,6 +239,8 @@ metni + kaynaklı "gerçekten olabilir mi?" kapanışı. `items` yalnızca kapan
 seslendirilir (Shorts satır önbelleği); her satırın `mp3` + kelime zamanlı `json`'u
 `narration-epNNN` artifact'i ve geçici `voice/epNNN` dalı olarak iner
 (`git fetch origin voice/epNNN`; iş bitince `git push origin --delete voice/epNNN`).
+Hikâye okuma tonu için `-f style=S1|S2|S3` (`voices.STORY_PRESETS`: cümle cümle, uzun
+duraklamalı; dal `voice/epNNN-S2`), başka satır dosyası için `-f file=narration_trial.json`.
 
 ## Uzun bölümlerden kesilen Shorts (shorts.yml)
 

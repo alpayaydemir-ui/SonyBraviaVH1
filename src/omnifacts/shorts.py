@@ -481,10 +481,12 @@ def contact_sheet(video: Path, out: Path, every_s: float = 3.0) -> Path:
 # --- Modal side -------------------------------------------------------------------------------
 
 
-def _voice() -> Any:
+def _voice(style: str | None = None) -> Any:
+    """The Shorts narrator, or with ``style`` a :data:`voices.STORY_PRESETS` story reading."""
     from omnifacts import cli, tts, voices
 
-    cfg = voices.resolve_voices(None, cli.DEFAULT_LANGS)["en"]
+    cfg = (voices.story_config(style) if style
+           else voices.resolve_voices(None, cli.DEFAULT_LANGS)["en"])
     return tts._Voice(cfg.voice, cfg.cache_id(), voices.make_synthesizer(cfg, "en"))
 
 
@@ -503,19 +505,19 @@ def lines_dir(data: str, channel: str) -> Path:
     return Path(f"{data}{VOLUME_SHORTS}/{channel}/tts")
 
 
-def missing_lines(texts: Sequence[str], work: Path) -> list[str]:
-    voice = _voice()
+def missing_lines(texts: Sequence[str], work: Path, style: str | None = None) -> list[str]:
+    voice = _voice(style)
     return [t for t in dict.fromkeys(texts) if cached_clip(work, t, voice) is None]
 
 
-def synthesize_lines(texts: Sequence[str], work: Path) -> int:
+def synthesize_lines(texts: Sequence[str], work: Path, style: str | None = None) -> int:
     """GPU: hook / CTA lines into the shared line cache (the item narration is reused)."""
     import asyncio
 
     from omnifacts import tts
 
     work.mkdir(parents=True, exist_ok=True)
-    voice = _voice()
+    voice = _voice(style)
     jobs = [(f"line{i}", "en", t) for i, t in enumerate(dict.fromkeys(texts))]
     asyncio.run(tts._synthesize_all(jobs, work, {"en": voice}))
     return len(jobs)

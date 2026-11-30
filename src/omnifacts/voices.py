@@ -104,13 +104,20 @@ class ModelLoadError(PermanentVoiceError):
 # --- phrasing: how a local engine cuts and re-joins the script ---------------------
 
 CHATTERBOX_MAX_CHARS = 300  # longest text sent to chatterbox in one call
-PAUSE_STYLES: tuple[str, ...] = ("even", "varied")
+PAUSE_STYLES: tuple[str, ...] = ("even", "varied", "story")
 # silence (s) after a piece, by the punctuation that ends it ("varied" style)
 PAUSE_RANGES: dict[str, tuple[float, float]] = {
     "clause": (0.15, 0.25),  # , ; : (a long sentence cut at a clause)
     "period": (0.35, 0.50),  # .
     "question": (0.45, 0.60),  # ? ! …
     "paragraph": (0.70, 0.90),  # blank line in the script
+}
+# "story" style: a novel being read aloud, unhurried (guest stories, docs/PUBLISH.md)
+STORY_PAUSE_RANGES: dict[str, tuple[float, float]] = {
+    "clause": (0.30, 0.45),
+    "period": (0.75, 1.00),
+    "question": (0.90, 1.20),
+    "paragraph": (1.30, 1.60),
 }
 # The end of a segment has no pause of its own: BREATH + tts.SEGMENT_GAP
 # (0.1 + 0.6 s) follow it, longer than any pause inside a segment.
@@ -152,6 +159,7 @@ class Phrasing:
 
 
 SENTENCE_PHRASING = Phrasing(max_chars=0, max_sentences=1, pauses="even")  # pre-P14 behaviour
+STORY_PHRASING = Phrasing(max_chars=0, max_sentences=1, pauses="story")  # one sentence per call
 PARAGRAPH_PHRASING = Phrasing()
 
 
@@ -235,6 +243,14 @@ NARRATOR_PRESETS: dict[str, NarratorPreset] = {
     "Q": NarratorPreset(exaggeration=0.8, cfg_weight=0.4, temperature=0.85),
     "R": NarratorPreset(exaggeration=0.75, cfg_weight=0.3, temperature=0.9),
 }
+# Story-reading presets (a novel read aloud): lower cfg_weight = slower, more deliberate
+# delivery; exaggeration = how much feeling. Used with STORY_PHRASING via narrate.yml.
+STORY_PRESETS: dict[str, NarratorPreset] = {
+    "S1": NarratorPreset(exaggeration=0.6, cfg_weight=0.25, temperature=0.8),  # quiet, intimate
+    "S2": NarratorPreset(exaggeration=0.9, cfg_weight=0.3, temperature=0.8),  # warm, emotional
+    "S3": NarratorPreset(exaggeration=1.15, cfg_weight=0.2, temperature=0.85),  # dramatic
+}
+NARRATOR_PRESETS.update(STORY_PRESETS)
 NARRATOR_PRESET = "Q"  # the English default (picked by ear in P14)
 NARRATOR_SEED = 1907
 
@@ -254,6 +270,20 @@ def narrator_config(
         seed=NARRATOR_SEED,
         phrasing=phrasing,
     )
+
+
+def story_config(preset: str) -> VoiceConfig:
+    """The narrator reading a story: a :data:`STORY_PRESETS` entry + :data:`STORY_PHRASING`."""
+    if preset not in STORY_PRESETS:
+        raise ValueError(f"unknown story preset {preset!r} (choose from {', '.join(STORY_PRESETS)})")
+    return narrator_config(preset, STORY_PHRASING)
+
+
+def story_engine_marker(preset: str) -> str:
+    """The part of a story voice's ``cache_id`` that identifies the preset and phrasing
+    (no reference-file hash, so it can be matched where the reference is absent)."""
+    p = STORY_PRESETS[preset]
+    return f"|{p.exaggeration:g}|{p.cfg_weight:g}|t{p.temperature:g}|"
 
 
 # English is the only language produced by default (YouTube auto-dubbing does
@@ -551,7 +581,7 @@ def pause_bounds(
         return 0.0, 0.0, 0.0
     if style == "even":
         return even, even, even
-    lo, hi = PAUSE_RANGES[piece.boundary]
+    lo, hi = (STORY_PAUSE_RANGES if style == "story" else PAUSE_RANGES)[piece.boundary]
     u = random.Random(f"{seed}\0{piece.boundary}\0{piece.text}").random()
     return lo, hi, round(lo + u * (hi - lo), 3)
 

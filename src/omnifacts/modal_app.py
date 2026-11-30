@@ -412,24 +412,24 @@ def _shorts_lines(channel: str) -> Path:
 
 @app.function(image=cpu_image, volumes=VOLUMES, cpu=0.25, memory=512, timeout=300,
               scaledown_window=SCALEDOWN_S)
-def short_lines_missing(channel: str, texts: list[str]) -> list[str]:
+def short_lines_missing(channel: str, texts: list[str], style: str | None = None) -> list[str]:
     """Hook / CTA lines not yet in the Shorts line cache (no GPU when none)."""
     from omnifacts import shorts
 
     volume.reload()
-    return shorts.missing_lines(texts, _shorts_lines(channel))
+    return shorts.missing_lines(texts, _shorts_lines(channel), style)
 
 
 @app.function(image=gpu_image, gpu=cloud.TTS_RESOURCES.gpu, cpu=cloud.TTS_RESOURCES.cpu,
               memory=cloud.TTS_RESOURCES.memory_mib, volumes=VOLUMES,
               timeout=cloud.PREFLIGHT_TIMEOUT_S, scaledown_window=SCALEDOWN_S,
               env={"HF_HUB_OFFLINE": "1"})
-def synthesize_short_lines(channel: str, texts: list[str]) -> int:
+def synthesize_short_lines(channel: str, texts: list[str], style: str | None = None) -> int:
     """GPU: only the new hook / CTA lines (the item narration comes from the long video)."""
     from omnifacts import shorts
 
     volume.reload()
-    count = shorts.synthesize_lines(texts, _shorts_lines(channel))
+    count = shorts.synthesize_lines(texts, _shorts_lines(channel), style)
     volume.commit()
     return count
 

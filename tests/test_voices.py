@@ -741,7 +741,7 @@ def test_narrator_presets() -> None:
     q = voices.narrator_config("Q", SENTENCE_PHRASING)
     assert (q.exaggeration, q.cfg_weight, q.temperature) == (0.8, 0.4, 0.85)
     assert q.phrasing == SENTENCE_PHRASING
-    assert set(voices.NARRATOR_PRESETS) == {"P", "Q", "R"}
+    assert set(voices.NARRATOR_PRESETS) == {"P", "Q", "R", *voices.STORY_PRESETS}
 
 
 def test_split_chunk_finds_slow_emphatic_last_sentence() -> None:
@@ -755,3 +755,24 @@ def test_split_chunk_finds_slow_emphatic_last_sentence() -> None:
     spans = split_chunk(x, SR, texts)
     assert spans[2][0] / SR == pytest.approx(0.04 + 3.77 + 0.63 + 1.0 + 0.2 + 2.0 + 0.25, abs=0.02)
     assert spans[1][0] / SR == pytest.approx(0.04 + 3.77 + 0.63, abs=0.02)
+
+
+def test_story_pauses_are_longer_than_varied() -> None:
+    for kind in ("clause", "period", "question", "paragraph"):
+        lo, hi, target = pause_bounds(Piece("A line.", 0, kind), "story", 3)
+        assert (lo, hi) == voices.STORY_PAUSE_RANGES[kind] and lo <= target <= hi
+        assert lo > voices.PAUSE_RANGES[kind][0]
+
+
+def test_story_config_uses_story_preset_and_phrasing(tmp_path: Path) -> None:
+    cfg = voices.story_config("S2")
+    p = voices.STORY_PRESETS["S2"]
+    assert (cfg.exaggeration, cfg.cfg_weight, cfg.temperature) == (
+        p.exaggeration, p.cfg_weight, p.temperature)
+    assert cfg.phrasing == voices.STORY_PHRASING
+    cid = cfg.cache_id()
+    assert voices.story_engine_marker("S2") in cid
+    assert cid.endswith(voices.STORY_PHRASING.tag())
+    assert voices.story_engine_marker("S2") not in voices.narrator_config().cache_id()
+    with pytest.raises(ValueError, match="story preset"):
+        voices.story_config("Q")

@@ -84,6 +84,8 @@ jobs:
           lines = json.load(open(f"episodes/{ep}/narration.json"))["lines"]
           by_text = {}
           for meta in tmp.glob("cache/**/*.json"):
+              if "sentences" in meta.parts or not meta.with_suffix(".mp3").is_file():
+                  continue  # per-sentence pieces: not a whole line clip
               try:
                   by_text[json.loads(meta.read_text(encoding="utf-8"))["text"]] = meta
               except (ValueError, KeyError):

@@ -23,6 +23,11 @@ on:
           edge:en-US-ChristopherNeural@0.92 edge:en-US-AvaMultilingualNeural@0.92
           kokoro:am_michael@0.92 kokoro:am_fenrir@0.92 kokoro:af_heart@0.92
 
+      per_line:
+        description: "true = tek ses, her satır ayrı mp3 + cue json (dış üretimli video için)"
+        type: boolean
+        default: false
+
 permissions:
   contents: write   # pushes the samples to voice-samples/<ep>
 
@@ -34,6 +39,7 @@ jobs:
       EP: ${{ inputs.episode }}
       LINES: ${{ inputs.file }}
       VOICES: ${{ inputs.voices }}
+      PER_LINE: ${{ inputs.per_line }}
     steps:
       - uses: actions/checkout@v4
 
@@ -58,12 +64,23 @@ jobs:
           import asyncio, json, os, pathlib, subprocess
           from omnifacts import voices
           ep, tmp = os.environ["EP"], pathlib.Path(os.environ["RUNNER_TEMP"])
-          lines = [ln["text"] for ln in json.load(open(f"episodes/{ep}/{os.environ['LINES']}"))["lines"]]
+          rows = json.load(open(f"episodes/{ep}/{os.environ['LINES']}"))["lines"]
+          lines = [ln["text"] for ln in rows]
+          per_line = os.environ.get("PER_LINE") == "true"
           for spec in os.environ["VOICES"].split():
               engine, rest = spec.split(":", 1)
               voice, _, speed = rest.partition("@")
               cfg = voices.VoiceConfig(engine, voice, speed=float(speed or 1.0))
               synth = voices.make_synthesizer(cfg, "en")
+              if per_line:  # one clip + sentence cues per line, named by line id
+                  for row in rows:
+                      out = tmp / "samples" / f"{row['id']}.mp3"
+                      cues = asyncio.run(synth(row["text"], voice, out))
+                      (out.with_suffix(".json")).write_text(json.dumps(
+                          {"voice": voice, "engine": spec, "text": row["text"], "cues": cues},
+                          ensure_ascii=False), encoding="utf-8")
+                  print("ok per-line", spec, len(rows))
+                  break  # per-line mode uses the first voice only
               parts = []
               for i, text in enumerate(lines):
                   out = tmp / f"{voice}_{i}.mp3"
@@ -90,11 +107,13 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/samples"
           ls -la
-          git init -q -b "voice-samples/$EP"
+          BR="voice-samples/$EP"
+          if [ "$PER_LINE" = true ]; then BR="voice/$EP-edge"; fi
+          git init -q -b "$BR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -q -m "voice samples $EP"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voice-samples/$EP"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"
 
       - uses: actions/upload-artifact@v4
         with:

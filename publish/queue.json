@@ -124,7 +124,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep014",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-30T20:00:00Z",
       "video_id": "EStBzrcOaAw",
       "notes": "2026-11-29 zamanlandı",
@@ -136,14 +136,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep015",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-02T20:00:00Z",
+      "video_id": "Nt4BHv0y_1o",
+      "notes": "2026-12-01 zamanlandı",
       "title": "10 Mars Facts That Make the Red Planet Even Stranger",
       "added_at": "2026-11-22T20:23:42Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-01T03:45:19Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -208,7 +208,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep021",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-11-30T17:00:00Z",
       "video_id": "_ZL5VV_Hwpw",
       "notes": "2026-11-29 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

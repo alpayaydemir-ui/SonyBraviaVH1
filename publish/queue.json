@@ -148,14 +148,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep016",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-04T20:00:00Z",
+      "video_id": "jWPEWlJHAOE",
+      "notes": "2026-12-02 zamanlandı",
       "title": "10 Insect Facts That Sound Like Science Fiction",
       "added_at": "2026-11-22T20:23:43Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-02T11:43:43Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -220,7 +220,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep022",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-01T17:00:00Z",
       "video_id": "xUWqKxpEWxE",
       "notes": "2026-11-29 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

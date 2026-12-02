@@ -1,0 +1,117 @@
+name: Stock clips (Pexels)
+
+# Story footage for external videos from Pexels (free licence, commercial use allowed).
+#   mode=search: for every query in episodes/<ep>/clips.json, the first candidates' poster
+#                images + metadata (small) -> branch clips/<ep>-search
+#   mode=fetch : the chosen Pexels video ids, trimmed and re-encoded to 1080p (no audio)
+#                -> branch clips/<ep>
+# Needs the repository secret PEXELS_API_KEY (free key from pexels.com/api). Delete the clips/*
+# branches when the video is uploaded.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Bölüm (ör. ep028)"
+        type: string
+        required: true
+      mode:
+        type: choice
+        options: [search, fetch]
+        default: search
+      ids:
+        description: "fetch: Pexels video id listesi, boşlukla ayrılmış"
+        type: string
+        required: false
+
+permissions:
+  contents: write   # pushes the clips/* branch
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      EP: ${{ inputs.episode }}
+      MODE: ${{ inputs.mode }}
+      IDS: ${{ inputs.ids }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check input
+        run: |
+          if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || [ ! -f "episodes/$EP/clips.json" ]; then
+            echo "::error::episodes/$EP/clips.json bulunamadı"; exit 1
+          fi
+          if [ -z "$PEXELS_API_KEY" ]; then
+            echo "::error::PEXELS_API_KEY depo sırrı yok (Settings → Secrets and variables → Actions)"; exit 1
+          fi
+          if [ "$MODE" = fetch ] && ! [[ "$IDS" =~ ^[0-9\ ]+$ ]]; then
+            echo "::error::fetch için ids gerekli (yalnızca rakam ve boşluk)"; exit 1
+          fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+
+      - name: Search / fetch
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, time, urllib.parse, urllib.request
+          KEY, EP, MODE = os.environ["PEXELS_API_KEY"], os.environ["EP"], os.environ["MODE"]
+          OUT = pathlib.Path(os.environ["RUNNER_TEMP"]) / "out"
+          def api(path):
+              req = urllib.request.Request(f"https://api.pexels.com/{path}",
+                                           headers={"Authorization": KEY, "User-Agent": "omnifacts-clips"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.load(r)
+          def get(url, dest):
+              req = urllib.request.Request(url, headers={"User-Agent": "omnifacts-clips"})
+              with urllib.request.urlopen(req, timeout=300) as r, open(dest, "wb") as f:
+                  f.write(r.read())
+          def info(v):
+              return {"id": v["id"], "url": v["url"], "author": v["user"]["name"],
+                      "duration": v["duration"], "w": v["width"], "h": v["height"]}
+          meta = {}
+          if MODE == "search":
+              plan = json.load(open(f"episodes/{EP}/clips.json"))["queries"]
+              for key, queries in plan.items():
+                  for qi, q in enumerate(queries):
+                      res = api("videos/search?" + urllib.parse.urlencode(
+                          {"query": q, "per_page": 8, "orientation": "landscape", "size": "medium"}))
+                      n = 0
+                      for v in res.get("videos", []):
+                          if not 4 <= v["duration"] <= 40 or n >= 5:
+                              continue
+                          name = f"{key}_{qi}_{n}_{v['id']}.jpg"
+                          get(v["image"], OUT / name)
+                          meta[name] = dict(info(v), query=q, line=key)
+                          n += 1
+                      time.sleep(0.4)
+                  print(key, "ok")
+          else:
+              for vid in os.environ["IDS"].split():
+                  v = api(f"videos/videos/{vid}")
+                  files = sorted((f for f in v["video_files"] if f.get("width") and f["file_type"] == "video/mp4"),
+                                 key=lambda f: abs(f["width"] - 1920))
+                  src = OUT / f"src_{vid}.mp4"
+                  get(files[0]["link"], src)
+                  dest = OUT / f"{vid}.mp4"
+                  subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-t", "14", "-an",
+                                  "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
+                                  "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                                  str(dest)], check=True)
+                  src.unlink()
+                  meta[dest.name] = info(v)
+                  print(vid, "ok", dest.stat().st_size // 1_000_000, "MB")
+          (OUT / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
+          PY
+
+      - name: Push to clips/<ep> branch
+        run: |
+          cd "$RUNNER_TEMP/out"
+          BR="clips/$EP"; [ "$MODE" = search ] && BR="clips/$EP-search"
+          git init -q -b "$BR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "clips $EP $MODE"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"

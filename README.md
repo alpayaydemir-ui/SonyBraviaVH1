@@ -114,7 +114,11 @@ Yalnızca API anahtarı gerektirmeyen, telifsiz kaynaklar:
 - **Wikimedia Commons** — yalnızca kamu malı, CC0, CC BY, CC BY-SA.
 - **NOAA** — kamu malı; yalnızca `item.image` içinde doğrudan URL olarak.
 
-Ücretli / stok / "all rights reserved" görsel kullanılmaz. Seçilen her görselin
+**İstisna — dış üretimli hikâye videoları (Alpay onayı, 2026-12-02):** sahne betimleyen
+kısa video klipler **Pexels**'ten (Pexels lisansı: ücretsiz, ticari kullanım serbest) gelebilir;
+`stock-clips.yml` + depo sırrı `PEXELS_API_KEY`. Atıf zorunlu değildir ama açıklamaya yazılır.
+
+Ücretli / "all rights reserved" görsel kullanılmaz. Seçilen her görselin
 atfı `images/credits.json`'a, YouTube açıklamasının *Image credits* bölümüne ve
 `UPLOAD.md`'ye yazılır; kartta küçük bir kaynak satırı görünür. `episode.json`'da
 isteğe bağlı `"image"` (madde) / `"intro_image"` (üst düzey) alanlarıyla arama

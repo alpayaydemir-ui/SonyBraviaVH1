@@ -23,8 +23,12 @@ on:
         type: choice
         options: [search, fetch]
         default: search
+      keys:
+        description: "search: yalnızca bu clips.json anahtarları (boş = hepsi)"
+        type: string
+        required: false
       ids:
-        description: "fetch: Pexels video id listesi, boşlukla ayrılmış"
+        description: "fetch: video id listesi, boşlukla ayrılmış"
         type: string
         required: false
 
@@ -39,6 +43,7 @@ jobs:
       EP: ${{ inputs.episode }}
       MODE: ${{ inputs.mode }}
       IDS: ${{ inputs.ids }}
+      KEYS: ${{ inputs.keys }}
       PROVIDER: ${{ inputs.provider }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -101,6 +106,9 @@ jobs:
           meta = {}
           if MODE == "search":
               plan = json.load(open(f"episodes/{EP}/clips.json"))["queries"]
+              only = os.environ.get("KEYS", "").split()
+              if only:
+                  plan = {k: v for k, v in plan.items() if k in only}
               for key, queries in plan.items():
                   for qi, q in enumerate(queries):
                       n = 0

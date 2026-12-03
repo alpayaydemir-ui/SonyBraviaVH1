@@ -2,31 +2,117 @@
   "episode": "ep028",
   "note": "Stock-video search plan for the external story video: line id -> Pexels queries (first = preferred).",
   "queries": {
-    "hook": ["man watching woman sleeping night", "couple sleeping bed night"],
-    "intro": ["candle flame dark", "night window moonlight"],
-    "title": ["full moon clouds night"],
-    "p1a": ["woman sleeping smiling", "woman sleeping peacefully bed"],
-    "p1b": ["man awake night bed", "man lying awake dark"],
-    "p1c": ["hand stroking hair woman sleeping", "touching hair gently"],
-    "p1d": ["woman sleeping close up face"],
-    "p2a": ["couple first meeting smiling", "woman smiling at man"],
-    "p2b": ["woman whispering man ear", "couple laughing together"],
-    "p2c": ["couple holding hands", "romantic couple walking"],
-    "p2d": ["woman eyes close up", "woman looking away mysterious"],
-    "p3a": ["woman kissing man cheek bed morning", "morning sunlight bedroom curtains"],
-    "p3b": ["woman walking street sunlight", "woman walking home sunset"],
-    "p3c": ["autumn leaves falling", "snow falling night", "summer field sunset", "spiral staircase"],
-    "p4a": ["woman bare feet bed", "ring necklace chain"],
-    "p4b": ["empty bed morning", "man waiting alone window"],
-    "p4c": ["foggy street night", "hospital corridor walking"],
-    "p4d": ["man standing alone dark", "light fading darkness"],
-    "p5a": ["man waking up hospital bed", "blurry lights out of focus"],
-    "p5b": ["man alone window night city", "rain on window night"],
-    "note": ["handwriting letter pen", "writing in notebook pen close up"],
-    "coda": ["night sky stars timelapse"],
-    "item03": ["brain neurons", "doctor looking brain scan"],
-    "item02": ["Stockholm winter", "empty hospital room window"],
-    "item01": ["sleep laboratory", "man sleeping dreaming"],
-    "outro": ["moon clouds timelapse"]
+    "hook": [
+      "man watching woman sleeping night",
+      "couple sleeping bed night"
+    ],
+    "intro": [
+      "candle flame dark",
+      "night window moonlight"
+    ],
+    "title": [
+      "full moon clouds night"
+    ],
+    "p1a": [
+      "woman sleeping smiling",
+      "woman sleeping peacefully bed"
+    ],
+    "p1b": [
+      "man awake night bed",
+      "man lying awake dark"
+    ],
+    "p1c": [
+      "hand stroking hair woman sleeping",
+      "touching hair gently"
+    ],
+    "p1d": [
+      "woman sleeping close up face"
+    ],
+    "p2a": [
+      "couple first meeting smiling",
+      "woman smiling at man"
+    ],
+    "p2b": [
+      "woman whispering man ear",
+      "couple laughing together"
+    ],
+    "p2c": [
+      "couple holding hands",
+      "romantic couple walking"
+    ],
+    "p2d": [
+      "woman eyes close up",
+      "woman looking away mysterious"
+    ],
+    "p3a": [
+      "woman kissing man cheek bed morning",
+      "morning sunlight bedroom curtains"
+    ],
+    "p3b": [
+      "woman walking street sunlight",
+      "woman walking home sunset"
+    ],
+    "p3c": [
+      "autumn leaves falling",
+      "snow falling night",
+      "summer field sunset",
+      "spiral staircase"
+    ],
+    "p4a": [
+      "woman bare feet bed",
+      "ring necklace chain"
+    ],
+    "p4b": [
+      "empty bed morning",
+      "man waiting alone window"
+    ],
+    "p4c": [
+      "foggy street night",
+      "hospital corridor walking"
+    ],
+    "p4d": [
+      "man standing alone dark",
+      "light fading darkness"
+    ],
+    "p5a": [
+      "man waking up hospital bed",
+      "blurry lights out of focus"
+    ],
+    "p5b": [
+      "man alone window night city",
+      "rain on window night"
+    ],
+    "note": [
+      "handwriting letter pen",
+      "writing in notebook pen close up"
+    ],
+    "coda": [
+      "night sky stars timelapse"
+    ],
+    "item03": [
+      "brain neurons",
+      "doctor looking brain scan"
+    ],
+    "item02": [
+      "Stockholm winter",
+      "empty hospital room window"
+    ],
+    "item01": [
+      "sleep laboratory",
+      "man sleeping dreaming"
+    ],
+    "outro": [
+      "moon clouds timelapse"
+    ],
+    "p4a_feet": [
+      "woman bare feet bed",
+      "bare feet white sheets",
+      "woman feet close up"
+    ],
+    "p4a_chain": [
+      "ring on necklace chain",
+      "silver chain necklace neck",
+      "man touching necklace pendant"
+    ]
   }
 }

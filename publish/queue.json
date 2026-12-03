@@ -300,6 +300,18 @@
       "added_at": "2026-12-03T16:20:31Z",
       "uploaded_at": "2026-12-03T16:20:31Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep029",
+      "status": "scheduled",
+      "publish_at": "2026-12-07T22:00:00Z",
+      "video_id": "V-JHNhGiATg",
+      "notes": "2026-12-03 dosyadan yüklendi (upload-file)",
+      "title": "He Stayed Awake 18 Years to Watch Her Sleep. Why? #Shorts",
+      "added_at": "2026-12-03T16:21:46Z",
+      "uploaded_at": "2026-12-03T16:21:46Z",
+      "attempts": 0
     }
   ]
 }

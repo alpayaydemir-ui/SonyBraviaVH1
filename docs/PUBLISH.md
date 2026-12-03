@@ -252,22 +252,37 @@ hook sorusu (yeni satır, bir kez seslendirilir)
   → kapanış (3 sabit CTA'dan biri, bir kez seslendirilir, önbellekte durur)
 ```
 
-- Görüntü: maddenin lisans filtresinden geçmiş görselleri (uzun videodakilerin aynısı),
-  bulanık tam ekran arka plan + kare görsel; ~5 sn'de bir yeni kadraj (yakınlaşma,
-  uzaklaşma, sağa/sola kaydırma; tek görselli maddede de), sert kesmeler. Ekranda
-  görsel atfı (sol üst), köşede "OmniFacts" işareti, üstte hook sorusu / madde başlığı,
+- Görüntü: planda `clips` varsa maddeyi **birebir gösteren** Wikimedia Commons videoları
+  (ör. tardigrad mikroskop çekimi; render anında lisans filtresi: PD / CC0 / CC BY / CC BY-SA,
+  yazar adı şart) her iki çekimden birinde, aradakilerde maddenin lisanslı görselleri.
+  Uygun klip yoksa ya da indirilemezse yalnız görseller kullanılır (render durmaz, uyarı
+  `short_info.json`'da). Konuyu göstermeyen "temsili" klip **eklenmez**.
+- Hareket: ~3,3 sn'de bir kesme (2–4,5 sn; mümkünse cümle arasındaki duraklamaya oturur);
+  her çekimde kare görsel/klip ile bulanık arka plan ters yönde kayar (paralaks), görselde
+  Ken Burns. İlk 2–3 sn'de kinetik hook kartı (büyüyerek gelir, bir kelime renkli).
+- Çeşitlilik (şablon görünmesin): 3 görünüm yayın gününe göre döner, art arda iki gün
+  aynı olmaz — `top` (üst bant, sarı, "space" müziği), `card` (görsel üstünde kutulu kart,
+  camgöbeği, "ocean"), `words` (kelime kelime konuşmayla gelir, mercan, "neutral").
+  Altyazı rengi, hook düzeni, müzik tonu ve kamera hareketleri birlikte değişir.
+- Ses: anlatım + `music.py` ile sentezlenen fon müziği (konuşmada kısılır) + 2–4 hafif
+  efekt (açılışta "pop", hook→madde kesmesinde ve cümle arasındaki bir kesmede "whoosh",
+  bitiş kartında "pop"; hepsi ffmpeg ile üretilir, yalnız sessiz anlarda). Hedef **-14 LUFS**,
+  gerçek tepe ≤ -1 dBTP (render -2'ye normalleştirir; -0,3 üstü reddedilir).
+- Ekranda görsel/klip atfı (sol üst), köşede "OmniFacts" işareti, üstte madde başlığı,
   kelime kelime altyazı ve bitiş kartı ("FULL TOP 10 / LINK BELOW / FOLLOW OMNIFACTS").
   Altyazı ve yazılar Shorts arayüzünün kapladığı yerlerin dışında: sağ %12 ve alt %18 boş.
-- Ses -16 LUFS; süre 15–60 sn dışında render reddedilir, 20–45 sn dışında uyarı verir.
+- Süre 15–60 sn dışında render reddedilir, 20–45 sn dışında uyarı verir.
 - Açıklama: hook, maddenin ilk iki cümlesi, **uzun videonun bağlantısı**
-  (`publish/queue.json`'daki video id), kaynak ve görsel atıfları, `#Shorts`.
+  (`publish/queue.json`'daki video id), kaynak, görsel ve video atıfları, `#Shorts`.
   Shorts akışında açıklamadaki bağlantı tıklanmaz: Studio'da Short'a **"İlgili video"**
   olarak uzun videoyu bağlamak (API'de yok, elle, Short başına 10 sn) izlenmeyi artırır.
 - Başlıklar planda elle yazılır, `#Shorts` ile biter, ≤ 100 karakter; iki başlık aynı üç
   kelimeyle başlayamaz (tekrarlayan içerik politikası).
 
 **Plan:** `shorts/plan.json` — en güçlü hook'lar önce. Her kayıt: `id` (`epNNN-rRR`),
-`parent`, `rank`, `hook` (soru, `?` ile biter), `title`. Kontrol (ücretsiz):
+`parent`, `rank`, `hook` (soru, `?` ile biter), `title`, isteğe bağlı `clips` (en çok 4
+Commons dosya adı, `"File:….webm"`/`.ogv`; eklemeden önce klibe bakıp konuyla birebir
+eşleştiğini doğrula). Kontrol (ücretsiz):
 
 ```bash
 .venv/bin/python -m omnifacts.shorts check
@@ -284,7 +299,9 @@ iki gün aynı bölümden Short çıkmaz (başka aday varsa). Shorts iş akış�
 edilir: yeni hook/CTA satırları tek bir GPU başlatmasıyla seslendirilir (yalnızca o satırlar,
 ≈0,03–0,05 $), Short'lar CPU'da paralel üretilir (Short başına ≈0,01 $). Uzun videonun
 anlatımı yeniden sentezlenmez. Volume: `/shorts/<kanal>/<id>/` (mp4, `subs_en.srt`,
-`credits.txt`, `short_info.json`), satır önbelleği `/shorts/<kanal>/tts/`. Hook ya da başlık
+`credits.txt`, `short_info.json`), satır önbelleği `/shorts/<kanal>/tts/`, klip önbelleği
+`/shorts/<kanal>/clips/`. Görünüm yayın gününe bağlı olduğundan bir Short'un günü kayarsa
+o Short CPU'da yeniden render edilir (≈0,01 $, GPU yok). Hook ya da başlık
 değişirse o Short bir sonraki çalışmada yeniden render edilir.
 
 **Deneme (yükleme yok, kayıt yok):**

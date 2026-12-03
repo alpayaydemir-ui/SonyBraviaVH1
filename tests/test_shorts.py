@@ -118,31 +118,101 @@ def _tone(path: Path, sec: float) -> Path:
 @needs_ffmpeg
 def test_vertical_render_smoke(tmp_path: Path) -> None:
     clips = [("hook", _tone(tmp_path / "h.mp3", 1.0), 0.9, [(0.0, 0.9, "Why?")]),
-             ("item", _tone(tmp_path / "i.mp3", 3.0), 2.8, [(0.0, 2.8, "Water bears are tiny.")]),
+             ("item", _tone(tmp_path / "i.mp3", 3.0), 2.8, [(0.0, 1.2, "Water bears."),
+                                                            (1.6, 2.8, "They are tiny.")]),
              ("cta", _tone(tmp_path / "c.mp3", 1.0), 0.9, [(0.0, 0.9, shorts.CTAS[0])])]
-    parts = shorts.assemble_audio(clips, tmp_path / "a.m4a", tmp_path)
+    parts = shorts.assemble_audio(clips, tmp_path / "v.m4a", tmp_path, lead=shorts.LEAD_S)
     assert [p.kind for p in parts] == ["hook", "item", "cta"]
-    assert parts[1].start == pytest.approx(0.9 + shorts.GAP_S, abs=0.01)
-    ass = shorts.build_ass(parts, "Can it survive space?", "Water Bears",
-                           [(0, 9, "Image: NASA")], tmp_path / "s.ass")
-    body = ass.read_text(encoding="utf-8")
-    assert "PlayResX: 1080" in body and "PlayResY: 1920" in body and "\\\\N" not in body
+    assert parts[0].start == pytest.approx(shorts.LEAD_S, abs=0.01)
+    assert parts[1].start == pytest.approx(shorts.LEAD_S + 0.9 + shorts.GAP_S, abs=0.01)
+    total = parts[-1].end + 0.6
+    bounds = shorts.shot_bounds([0.0, parts[1].start - 0.1, parts[2].start - 0.1, total], [])
     img = tmp_path / "p.jpg"
     Image.new("RGB", (640, 400), (20, 80, 160)).save(img)
-    secs = shorts.image_times(parts[-1].end + 0.6, 2)
+    clip = tmp_path / "clip.webm"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:d=6:r=30",
+                    "-c:v", "libvpx-vp9", "-b:v", "200k", str(clip)], check=True)
+    footage = [shorts.Clip(clip, "File:X.webm", "A. Author", "CC BY 4.0", "https://x", 6.0)]
+    pic = type("Pic", (), {"path": img, "credit_line": "Image: NASA"})()
+    shots = shorts.assign_shots(bounds, [pic], footage, variant=1)
+    assert shots[0][0].clip and shots[0][1] == "Video: A. Author / CC BY 4.0"
+    for look in shorts.LOOKS:
+        ass = shorts.build_ass(parts, "Can it survive space?", "Water Bears",
+                               [(0, 9, "Image: NASA")], tmp_path / f"{look.hook}.ass", look)
+        body = ass.read_text(encoding="utf-8")
+        assert "PlayResX: 1080" in body and "PlayResY: 1920" in body and "\\\\N" not in body
+        assert "\\t(" in body  # kinetic hook
+    events = shorts.sfx_times(parts, bounds)
+    assert 2 <= len(events) <= 4
+    audio = shorts.finish_audio(tmp_path / "v.m4a", shorts.LOOKS[2], 7, events,
+                                tmp_path / "a.m4a", tmp_path)
     video = tmp_path / "v.mp4"
-    subprocess.run(shorts.ffmpeg_args([img] * len(secs), secs, tmp_path / "a.m4a", ass, None,
-                                      video), check=True, capture_output=True)
+    shorts.render_video([sh for sh, _ in shots], audio, ass, None, video, tmp_path / "w")
     stats = shorts.probe(video)
     assert (stats["width"], stats["height"]) == (1080, 1920)
+    assert stats["lufs"] == pytest.approx(shorts.LOUDNESS, abs=1.5)
+    assert stats["true_peak"] <= -1.0
     assert any("süre" in p for p in shorts.check_render(stats)[0])  # far below 15 s
     assert shorts.contact_sheet(video, tmp_path / "sheet.png").is_file()
 
 
-def test_image_times_keeps_moving_with_one_picture() -> None:
-    assert len(shorts.image_times(40.0, 1)) == 8  # a new framing every 5 s
-    assert len(shorts.image_times(8.0, 4)) == 2  # shots stay >= 3 s
-    assert sum(shorts.image_times(40.0, 4)) == pytest.approx(40.0)
+def test_shot_bounds_cut_every_few_seconds_on_pauses() -> None:
+    b = shorts.shot_bounds([0.0, 2.8, 33.0, 38.5], [6.3, 9.6, 16.5, 26.8, 30.2])
+    assert b[0] == 0.0 and b[-1] == 38.5 and {2.8, 33.0} <= set(b)
+    gaps = [y - x for x, y in zip(b, b[1:])]
+    assert all(shorts.SHOT_MIN - 1e-9 <= g <= shorts.SHOT_MAX + 1e-9 for g in gaps[1:-1])
+    assert {6.3, 9.6, 26.8, 30.2} & set(b)  # snapped to sentence pauses
+
+
+def test_sfx_only_in_pauses() -> None:
+    P = shorts.Part
+    parts = [P("hook", 0.3, 2.8, ((0.3, 2.8, "Why?"),)),
+             P("item", 3.15, 30.0, ((3.15, 10.0, "a"), (10.5, 20.0, "b"), (20.5, 30.0, "c"))),
+             P("cta", 30.35, 35.0, ((30.35, 35.0, "cta"),))]
+    ev = shorts.sfx_times(parts, [0.0, 2.97, 6.5, 10.25, 14.0, 20.25, 26.0, 30.17, 35.6])
+    assert [k for _, k in ev] == ["pop", "whoosh", "whoosh", "pop"]
+    for t, _ in ev:  # never while someone speaks
+        assert not any(a < t < b for p in parts for a, b, _ in p.cues)
+
+
+def test_looks_differ_on_consecutive_days() -> None:
+    sh = s("ep006", 1)
+    days = [datetime(2026, 12, d, 17, tzinfo=UTC) for d in range(7, 14)]
+    looks = [shorts.with_look(sh, d).look for d in days]
+    for a, b in zip(looks, looks[1:]):
+        assert a.hook != b.hook and a.accent != b.accent and a.mood != b.mood
+
+
+def test_plan_clips_are_validated_and_fresh_survives_json() -> None:
+    bad = Short("ep006-r01", "ep006", 1, "Can it?", "A Title Here #Shorts",
+                ("https://example.com/x.mp4",))
+    assert any("clips" in p for p in shorts.validate_plan([bad], ROOT / "episodes"))
+    ok = Short("ep006-r01", "ep006", 1, "Can it?", "A Title Here #Shorts", ("File:A b.webm",), 2)
+    info = {"status": "ok", "version": shorts.RENDER_VERSION,
+            "spec": json.loads(json.dumps(asdict(ok)))}
+    assert shorts._fresh(info, ok)
+    assert not shorts._fresh(info, shorts.with_look(ok, None, 0))
+
+
+def test_failed_clip_is_skipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from omnifacts import assets
+
+    def boom(url: str) -> Any:
+        raise assets.NetworkError("HTTP 429")
+
+    monkeypatch.setattr(assets, "_get_json", boom)
+    notes: list[str] = []
+    assert shorts.fetch_clips(["File:A.webm"], tmp_path, notes.append) == []
+    assert notes and "atlandı" in notes[0]
+
+
+def test_check_render_limits() -> None:
+    ok = {"width": 1080, "height": 1920, "duration": 38.0, "lufs": -14.1, "true_peak": -1.8}
+    assert shorts.check_render(ok) == ([], [])
+    assert shorts.check_render({**ok, "duration": 52.0})[1]  # warning only
+    assert shorts.check_render({**ok, "lufs": -24.0})[0]
+    assert shorts.check_render({**ok, "true_peak": -0.7})[1]
+    assert shorts.check_render({**ok, "true_peak": 0.0})[0]
 
 
 def test_stale_render_is_made_again(tmp_path: Path) -> None:
@@ -152,13 +222,6 @@ def test_stale_render_is_made_again(tmp_path: Path) -> None:
     w.infos[sid] = {"id": sid, "status": "ok", "spec": asdict(short), "version": 1}
     shorts.ensure_rendered(w.ctx, short, [])
     assert w.built == [[sid]]
-
-
-def test_check_render_limits() -> None:
-    ok = {"width": 1080, "height": 1920, "duration": 38.0, "lufs": -16.1}
-    assert shorts.check_render(ok) == ([], [])
-    assert shorts.check_render({**ok, "duration": 52.0})[1]  # warning only
-    assert shorts.check_render({**ok, "lufs": -24.0})[0]
 
 
 class World:
@@ -230,7 +293,8 @@ def test_run_waits_until_two_days_ahead(tmp_path: Path) -> None:
 def test_dry_run_one_id_uploads_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     w = World(tmp_path)
     monkeypatch.setattr(shorts, "probe", lambda v: {"width": 1080, "height": 1920,
-                                                    "duration": 38.0, "lufs": -16.0})
+                                                    "duration": 38.0, "lufs": -14.0,
+                                                    "true_peak": -1.5})
     monkeypatch.setattr(shorts, "contact_sheet", lambda v, o: o)
     assert w.run("run", "--dry-run", "--id", "ep006-r01") == 0, out_text(w.c)
     assert w.built == [["ep006-r01"]] and w.yt.calls == [] and not w.state.exists()

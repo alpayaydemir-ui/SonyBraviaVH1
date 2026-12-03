@@ -454,12 +454,14 @@ def render_short(channel: str, episode_json_text: str, spec: dict[str, Any]) -> 
         info = shorts.render_short(
             spec, load_episode(ep_dir), parent_tts=_ep_out(channel, parent) / cloud.WORK_DIR
             / "tts", lines=_shorts_lines(channel), images_root=root, out=tmp / "out",
-            tmp=tmp / "work")
+            tmp=tmp / "work", clips_dir=Path(f"{DATA}{shorts.VOLUME_SHORTS}")
+            / cloud.safe_name(channel, "channel") / "clips")
     except Exception as exc:  # noqa: BLE001 - reported in short_info.json
         info = {"id": spec["id"], "status": "failed", "error": f"{type(exc).__name__}: {exc}"[:1500],
                 "spec": spec}
         (tmp / "out").mkdir(parents=True, exist_ok=True)
         (tmp / "out" / shorts.INFO_FILE).write_text(json.dumps(info, indent=2), encoding="utf-8")
+    volume.commit()  # keep downloaded clips (cache) before the reload
     volume.reload()
     shutil.rmtree(out, ignore_errors=True)
     _copy_tree(tmp / "out", out)

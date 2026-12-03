@@ -399,13 +399,14 @@ def _decode_padded(mp3: Path, n_samples: int) -> bytes:
     return pcm + b"\0" * (n_samples * frame - len(pcm))
 
 
-def _encode_loudnorm(wav: Path, out: Path, n_samples: int) -> None:
+def _encode_loudnorm(wav: Path, out: Path, n_samples: int, *,
+                     target: float = LOUDNESS_TARGET, true_peak: float = TRUE_PEAK) -> None:
     """Two-pass EBU R128 loudnorm, encode AAC 48 kHz stereo .m4a.
 
     The output is forced to exactly ``n_samples``: loudnorm (dynamic mode) can
     otherwise change the stream length by tens of milliseconds.
     """
-    base = f"loudnorm=I={LOUDNESS_TARGET}:TP={TRUE_PEAK}:LRA=11"
+    base = f"loudnorm=I={target}:TP={true_peak}:LRA=11"
     probe = _run(
         ["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav),
          "-af", f"{base}:print_format=json", "-f", "null", "-"]

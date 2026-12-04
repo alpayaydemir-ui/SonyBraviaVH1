@@ -336,6 +336,18 @@
       "added_at": "2026-12-04T13:56:57Z",
       "uploaded_at": "2026-12-04T13:56:57Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep031",
+      "status": "scheduled",
+      "publish_at": "2026-12-08T23:00:00Z",
+      "video_id": "xHo3z-eUVpU",
+      "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Arkansas Has a Law on How to Say 'Arkansas' 🗣️ #Shorts",
+      "added_at": "2026-12-04T13:57:40Z",
+      "uploaded_at": "2026-12-04T13:57:40Z",
+      "attempts": 0
     }
   ]
 }

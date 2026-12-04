@@ -53,6 +53,15 @@ ucuz kontroller geçtikten sonra geç. Aşağıdaki **kalite tabanı hiçbir tas
 - Takılan iş varsa `modal app stop omnifacts`. Modal hesabında bütçe sınırı açık kalır.
 - Dış üretimli video (ör. Lemo stili) `"build": "external"` + `upload-file` yoluyla gider. Modal'a hiç uğramaz (`docs/PUBLISH.md`).
 
+## 4b. Lemo-Opuscar stilleri (Alpay kararı 04.12.2026)
+Kaynak: https://lemomo-ai.github.io/lemo-opuscar/ (github.com/lemomo-ai/lemo-opuscar). Kodla çalışan ücretsiz film stilleri; KeyfiZar'daki gibi **gerektiğinde** OmniFacts'te de kullanılır.
+- **Ne zaman:** özel ya da öne çıkan içerik (mevsimlik, seri açılışı, tek konulu hikâye) ve short'larda görsel çeşitlilik. Her videoda değil; haftalık otomatik rutin klasik hattı kullanır.
+- **Nasıl:** oturumda bir kez `git clone --depth 1` ile /tmp'ye indir, `npm install`. Video `"build": "external"` + `upload-file` yoluyla gider. Ses (Chatterbox anlatıcı), filigran, bitiş kartı ve yükleme bizim düzenimizle; Opuscar'ın kendi sesi kullanılmaz.
+- **Lisans:** ürettiğimiz filmler bizim (ticari dahil). Kod MIT; `STYLE.md`/docs CC BY-NC → okunup uygulanır, **depoya kopyalanmaz**.
+- **Yasak:** ✦ işaretli 3 ücretli stil (Manga Panels, Text Flash Cuts, Comic History) onaysız kullanılmaz.
+- **Takip:** kullanılan stil (Lemo no + ad) `episode.json` açıklamasına değil, `research/` notuna ve commit mesajına yazılır. Aynı stil art arda iki videoda kullanılmaz. Şimdiye kadar: 62 Sci-Fi Sitcom Toon (ep020).
+- Ortam: `fonts.gstatic.com` kapalıysa yazı tipleri raw.githubusercontent.com'dan; tarayıcı /opt/pw-browsers.
+
 ## 5. Disk ve artıklar
 - `out/` gitignore'da. Yüklenen videonun yerel kopyası, önizlemeler ve geçici klonlar (ör. `/tmp/opuscar-src`) iş bitince silinir.
 - Lemo-Opuscar dosyaları depoya kopyalanmaz (STYLE.md CC BY-NC).

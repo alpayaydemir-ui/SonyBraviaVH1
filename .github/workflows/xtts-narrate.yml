@@ -25,9 +25,15 @@ jobs:
   narrate:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]   # 6 fresh processes: XTTS + Whisper fill ~7 GB of the runner's 8 GB
     env:
       EP: ${{ inputs.episode }}
       LINES: ${{ inputs.file }}
+      PART: ${{ matrix.part }}
+      PARTS: 6
     steps:
       - uses: actions/checkout@v4
 
@@ -70,6 +76,8 @@ jobs:
           from TTS.api import TTS
           tmp = os.environ["RUNNER_TEMP"]; ref = f"{tmp}/ref.wav"; out = f"{tmp}/out"
           rows = json.load(open(f"episodes/{os.environ['EP']}/{os.environ['LINES']}"))["lines"]
+          rows = [r for i, r in enumerate(rows) if i % int(os.environ["PARTS"]) == int(os.environ["PART"])]
+          import gc
           print("model yükleniyor", flush=True)
           tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
           asr = WhisperModel("small", device="cpu", compute_type="int8")
@@ -107,8 +115,10 @@ jobs:
                   for seed in (7, 11, 23, 42, 99):
                       print(f"  {row['id']}#{k + 1} tohum {seed}", flush=True)
                       torch.manual_seed(seed)
-                      wav = np.asarray(tts.tts(text=say, speaker_wav=ref, language="tr", split_sentences=False,
-                                               temperature=0.6, repetition_penalty=5.0), dtype=np.float32)
+                      with torch.inference_mode():
+                          wav = np.asarray(tts.tts(text=say, speaker_wav=ref, language="tr", split_sentences=False,
+                                                   temperature=0.6, repetition_penalty=5.0), dtype=np.float32)
+                      gc.collect()
                       score, heard, last = check(wav, say)
                       cut, residual, found = kuyruk_kes(wav, SR, last)
                       clean = found and residual < ESIK_DB
@@ -134,14 +144,34 @@ jobs:
               json.dump({"voice": "xtts-belgesel", "text": row["text"], "cues": cues},
                         open(f"{out}/{row['id']}.json", "w"), ensure_ascii=False)
               print("ok", row["id"], round(t, 1), flush=True)
-          open(f"{out}/UYARILAR.txt", "w").write("\n".join(warn) + "\n")
+          open(f"{out}/UYARILAR-{os.environ['PART']}.txt", "w").write("\n".join(warn) + "\n")
           print("uyarılar:", len(warn)); print("\n".join(warn))
           PY
           cd "$RUNNER_TEMP/out" && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -c:a libmp3lame -q:a 2 "${f%.wav}.mp3" && rm "$f"; done
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xtts-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 3
+
+  gather:
+    needs: narrate
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      EP: ${{ inputs.episode }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: xtts-part-*
+          path: ${{ runner.temp }}/out
+          merge-multiple: true
       - name: Push to voice/kz-<ep>
         run: |
           cd "$RUNNER_TEMP/out"
+          cat UYARILAR-*.txt > UYARILAR.txt 2>/dev/null || true
+          ls
           git init -q -b "voice/kz-$EP"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -324,6 +324,18 @@
       "added_at": "2026-12-04T13:53:52Z",
       "uploaded_at": null,
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep030",
+      "status": "scheduled",
+      "publish_at": "2026-12-07T23:00:00Z",
+      "video_id": "ZW2CWZkLFNw",
+      "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Is This Texas Beer Law Real? 🍺 #Shorts",
+      "added_at": "2026-12-04T13:56:57Z",
+      "uploaded_at": "2026-12-04T13:56:57Z",
+      "attempts": 0
     }
   ]
 }

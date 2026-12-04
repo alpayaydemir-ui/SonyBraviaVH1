@@ -17,6 +17,14 @@ on:
         description: "episodes/<ep>/ altındaki satır dosyası (id, text, say)"
         type: string
         default: narration_tr.json
+      only:
+        description: "Yalnız bu satır id'leri (boşlukla; boş = hepsi)"
+        type: string
+        required: false
+      branch:
+        description: "Çıktı dalı (boş = voice/kz-<ep>)"
+        type: string
+        required: false
 
 permissions:
   contents: write   # pushes voice/kz-<ep>
@@ -28,12 +36,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]   # 6 fresh processes: XTTS + Whisper fill ~7 GB of the runner's 8 GB
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]   # fresh processes: XTTS + Whisper fill ~7 GB of 8 GB
     env:
       EP: ${{ inputs.episode }}
       LINES: ${{ inputs.file }}
       PART: ${{ matrix.part }}
-      PARTS: 6
+      PARTS: 12
+      ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@v4
 
@@ -76,6 +85,9 @@ jobs:
           from TTS.api import TTS
           tmp = os.environ["RUNNER_TEMP"]; ref = f"{tmp}/ref.wav"; out = f"{tmp}/out"
           rows = json.load(open(f"episodes/{os.environ['EP']}/{os.environ['LINES']}"))["lines"]
+          only = os.environ.get("ONLY", "").split()
+          if only:
+              rows = [r for r in rows if r["id"] in only]
           rows = [r for i, r in enumerate(rows) if i % int(os.environ["PARTS"]) == int(os.environ["PART"])]
           import gc
           print("model yükleniyor", flush=True)
@@ -112,7 +124,7 @@ jobs:
               pieces, cues, t = [], [], 0.0
               for k, (say, show) in enumerate(zip(say_parts, show_parts)):
                   say = tts_metni(say); best = None
-                  for seed in (7, 11, 23, 42, 99):
+                  for seed in (7, 11, 23, 42, 99, 3, 5, 13, 17, 31):
                       print(f"  {row['id']}#{k + 1} tohum {seed}", flush=True)
                       torch.manual_seed(seed)
                       with torch.inference_mode():
@@ -147,7 +159,7 @@ jobs:
           open(f"{out}/UYARILAR-{os.environ['PART']}.txt", "w").write("\n".join(warn) + "\n")
           print("uyarılar:", len(warn)); print("\n".join(warn))
           PY
-          cd "$RUNNER_TEMP/out" && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -c:a libmp3lame -q:a 2 "${f%.wav}.mp3" && rm "$f"; done
+          shopt -s nullglob; cd "$RUNNER_TEMP/out" && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -c:a libmp3lame -q:a 2 "${f%.wav}.mp3" && rm "$f"; done
 
       - uses: actions/upload-artifact@v4
         with:
@@ -161,6 +173,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EP: ${{ inputs.episode }}
+      BR: ${{ inputs.branch }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -172,8 +185,9 @@ jobs:
           cd "$RUNNER_TEMP/out"
           cat UYARILAR-*.txt > UYARILAR.txt 2>/dev/null || true
           ls
-          git init -q -b "voice/kz-$EP"
+          BR="${BR:-voice/kz-$EP}"
+          git init -q -b "$BR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -q -m "xtts voice $EP"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voice/kz-$EP"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"

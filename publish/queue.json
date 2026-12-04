@@ -348,6 +348,18 @@
       "added_at": "2026-12-04T13:57:40Z",
       "uploaded_at": "2026-12-04T13:57:40Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep032",
+      "status": "scheduled",
+      "publish_at": "2026-12-09T23:00:00Z",
+      "video_id": "P63Pn12M8w8",
+      "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Arizona's Donkey-in-a-Bathtub Law: Real or Myth? 🫏 #Shorts",
+      "added_at": "2026-12-04T13:58:34Z",
+      "uploaded_at": "2026-12-04T13:58:34Z",
+      "attempts": 0
     }
   ]
 }

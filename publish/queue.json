@@ -312,6 +312,18 @@
       "added_at": "2026-12-03T16:21:46Z",
       "uploaded_at": "2026-12-03T16:21:46Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep037",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "We Fact-Checked 10 'Dumb' US Laws. Most Are Myths",
+      "added_at": "2026-12-04T13:53:52Z",
+      "uploaded_at": null,
+      "attempts": 0
     }
   ]
 }

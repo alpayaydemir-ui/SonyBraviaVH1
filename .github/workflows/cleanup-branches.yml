@@ -16,6 +16,10 @@ on:
         description: "true = yalnızca listele, silme"
         type: boolean
         default: false
+      branches:
+        description: "Ek olarak silinecek geçici dallar (yalnız media/ voice/ voice-samples/ clips/ ile başlayanlar)"
+        type: string
+        required: false
 
 permissions:
   contents: write   # delete branches
@@ -30,6 +34,7 @@ jobs:
     timeout-minutes: 10
     env:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.branches || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,10 +54,14 @@ jobs:
           refs = subprocess.run(["git", "ls-remote", "--heads", "origin"], capture_output=True,
                                 text=True, check=True).stdout.split()
           pat = re.compile(r"^refs/heads/((?:media|voice|voice-samples|clips)/(ep\d{3})(?:-[A-Za-z0-9]+)?)$")
+          import os
+          extra = set(os.environ.get("EXTRA", "").split())
           for ref in refs:
               m = pat.match(ref)
-              if m and m.group(2) in done:
-                  print(m.group(1))
+              name = ref.removeprefix("refs/heads/")
+              if (m and m.group(2) in done) or (
+                      name in extra and re.match(r"^(media|voice|voice-samples|clips)/[A-Za-z0-9._-]+$", name)):
+                  print(name)
           PY
           if [ ! -s "$RUNNER_TEMP/delete.txt" ]; then echo "Silinecek dal yok."; exit 0; fi
           echo "Silinecek dallar:"; cat "$RUNNER_TEMP/delete.txt"

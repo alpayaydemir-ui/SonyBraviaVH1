@@ -1,0 +1,137 @@
+{
+  "episode": "ep028",
+  "lang": "tr",
+  "note": "Turkish version for KeyfiZar. Story = Bülent Ersin's Turkish original (only missing Turkish letters restored). 'say' = text read by TTS (numbers spelled out).",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "On sekiz yıl boyunca, karısının uykusunda gülümsemesini izlemek için her gece uyanık kaldı. Nedeni, uzun süre aklınızdan çıkmayacak.",
+      "say": "On sekiz yıl boyunca, karısının uykusunda gülümsemesini izlemek için her gece uyanık kaldı. Nedeni, uzun süre aklınızdan çıkmayacak."
+    },
+    {
+      "id": "intro",
+      "text": "Bu, Bülent Ersin'in Geceleri Uyurken adlı öyküsü. Öykünün ardından işin gerçek bilimine bakacağız.",
+      "say": "Bu, Bülent Ersin'in Geceleri Uyurken adlı öyküsü. Öykünün ardından işin gerçek bilimine bakacağız."
+    },
+    {
+      "id": "title",
+      "text": "Geceleri Uyurken. Bülent Ersin.",
+      "say": "Geceleri Uyurken. Bülent Ersin."
+    },
+    {
+      "id": "p1a",
+      "text": "Geceleri uyurken, sabah aydınlığına değin uykusunda tebessüm eden ve dudaklarındaki gülümsemeyle göklerde uçuşan meleklere benzeyen bir karım vardı.",
+      "say": "Geceleri uyurken, sabah aydınlığına değin uykusunda tebessüm eden ve dudaklarındaki gülümsemeyle göklerde uçuşan meleklere benzeyen bir karım vardı."
+    },
+    {
+      "id": "p1b",
+      "text": "18 yıl boyunca yüzündeki tebessümü izlemek için, Ondan daha geç saatlere kadar oturup, ondan daha önce uyumamaya çalıştım.",
+      "say": "on sekiz yıl boyunca yüzündeki tebessümü izlemek için, Ondan daha geç saatlere kadar oturup, ondan daha önce uyumamaya çalıştım."
+    },
+    {
+      "id": "p1c",
+      "text": "Altın renkli saçlarını, O uyuduktan hemen sonra parmaklarımın ucuyla billurdan yapılmış bir heykele dokunurcasına, kulaklarının arkasında toplarken, O sanki, annesi saçlarını okşamaya gelmiş bir bebek gibi gülümsemeye devam ederdi.",
+      "say": "Altın renkli saçlarını, O uyuduktan hemen sonra parmaklarımın ucuyla billurdan yapılmış bir heykele dokunurcasına, kulaklarının arkasında toplarken, O sanki, annesi saçlarını okşamaya gelmiş bir bebek gibi gülümsemeye devam ederdi."
+    },
+    {
+      "id": "p1d",
+      "text": "Ve ben saçlarını nazikçe toplamaya devam ederdim yine de; Onun tebessüm eden dudaklarını daha iyi görebileyim diye...",
+      "say": "Ve ben saçlarını nazikçe toplamaya devam ederdim yine de; Onun tebessüm eden dudaklarını daha iyi görebileyim diye..."
+    },
+    {
+      "id": "p2a",
+      "text": "Bana ilk seslenişini, adımın onun güzel dudaklarından yuvarlanıp, kulaklarıma ve oradan da yüreğimin en derin köşesine saplanışını hala ve hiç eksiksiz hatırlayabiliyorum.",
+      "say": "Bana ilk seslenişini, adımın onun güzel dudaklarından yuvarlanıp, kulaklarıma ve oradan da yüreğimin en derin köşesine saplanışını hala ve hiç eksiksiz hatırlayabiliyorum."
+    },
+    {
+      "id": "p2b",
+      "text": "Adımı söyledi ve benim adım, yirmi küsür yıldır taşıdığım adım, sanki başka bir anlam kazanmışçasına güzelleşivererek beynimde ve yüreğimde yer etti ve şöyle söyledim kendi kendime “ben adımı çok seviyorum”.",
+      "say": "Adımı söyledi ve benim adım, yirmi küsür yıldır taşıdığım adım, sanki başka bir anlam kazanmışçasına güzelleşivererek beynimde ve yüreğimde yer etti ve şöyle söyledim kendi kendime “ben adımı çok seviyorum”."
+    },
+    {
+      "id": "p2c",
+      "text": "Onun dokunduğu, anlattığı ve söylediği her şeyi sevdim ben. Hem de çok sevdim.",
+      "say": "Onun dokunduğu, anlattığı ve söylediği her şeyi sevdim ben. Hem de çok sevdim."
+    },
+    {
+      "id": "p2d",
+      "text": "Gözlerinde saklı olduğunu söyleyebileceğim ve fakat ne olduğunu asla bilemediğim, oysa her daim, bana anlatmasını ümit ettiğim sırları olduğunu düşündüm her zaman. Hiç Anlatmadı. Denemedi bile ve bende asla sormaya cesaret edemedim. Kim bilir belki de hiç bir şey yoktu aslında. Kim bilir...",
+      "say": "Gözlerinde saklı olduğunu söyleyebileceğim ve fakat ne olduğunu asla bilemediğim, oysa her daim, bana anlatmasını ümit ettiğim sırları olduğunu düşündüm her zaman. Hiç Anlatmadı. Denemedi bile ve bende asla sormaya cesaret edemedim. Kim bilir belki de hiç bir şey yoktu aslında. Kim bilir..."
+    },
+    {
+      "id": "p3a",
+      "text": "Beni, sabahları, ıslak dudaklarıyla yanaklarımı yıkarcasına, güzel bir rüyadan uyandırmak istermişçesine şefkatle öperek uyandıran bir karım vardı ve ben 18 yıl boyunca bilerek ondan daha erken saatlerde uyanmamaya çalıştım, ya da sadece uyuma numarası yaptım.",
+      "say": "Beni, sabahları, ıslak dudaklarıyla yanaklarımı yıkarcasına, güzel bir rüyadan uyandırmak istermişçesine şefkatle öperek uyandıran bir karım vardı ve ben on sekiz yıl boyunca bilerek ondan daha erken saatlerde uyanmamaya çalıştım, ya da sadece uyuma numarası yaptım."
+    },
+    {
+      "id": "p3b",
+      "text": "Güneş tepedeyken dışarı çıkar ve güzelliği düşüp, küçük elmas parçacıklarına ayrılmasın ya da birileri görüp çalmasın diye sessizce ve dikkatlice dolaşır gibi ortalıklarda dolaşırdı ve güneş tepedeyken, nasıl bir parıltıyla ortalıklarda dolanıyorsa, gün batıya meylettiğinde de o denli ışıltılı bir güzellikle geri dönerdi eve.",
+      "say": "Güneş tepedeyken dışarı çıkar ve güzelliği düşüp, küçük elmas parçacıklarına ayrılmasın ya da birileri görüp çalmasın diye sessizce ve dikkatlice dolaşır gibi ortalıklarda dolaşırdı ve güneş tepedeyken, nasıl bir parıltıyla ortalıklarda dolanıyorsa, gün batıya meylettiğinde de o denli ışıltılı bir güzellikle geri dönerdi eve."
+    },
+    {
+      "id": "p3c",
+      "text": "Mevsimler değişirken, ve bir yaz gidip bir yaz gelirken, böylece yıllar süratle geçip, geleceğin basamaklarını maziye doğru iner bulurken, O, nasıl böyle genç ve güzel kalabilmişti, hala hiçbir fikrim yoktu aslında.",
+      "say": "Mevsimler değişirken, ve bir yaz gidip bir yaz gelirken, böylece yıllar süratle geçip, geleceğin basamaklarını maziye doğru iner bulurken, O, nasıl böyle genç ve güzel kalabilmişti, hala hiçbir fikrim yoktu aslında."
+    },
+    {
+      "id": "p4a",
+      "text": "Çoraplara saklamaktan hiç hoşlanmadığı narin, beyaz ayakları vardı. Sağ ayağının küçük parmağına niçin takmaktan hoşlandığını bilmediğim, bu gün ise benim iri parmaklarıma olmadığı için boynumda gümüş bir zincirin ucunda taşıdığım, küçük bir yüzüğü vardı.",
+      "say": "Çoraplara saklamaktan hiç hoşlanmadığı narin, beyaz ayakları vardı. Sağ ayağının küçük parmağına niçin takmaktan hoşlandığını bilmediğim, bu gün ise benim iri parmaklarıma olmadığı için boynumda gümüş bir zincirin ucunda taşıdığım, küçük bir yüzüğü vardı."
+    },
+    {
+      "id": "p4b",
+      "text": "Giderken bana bıraktığı tek şey de bu yüzük oldu. Bir gün ansızın gidiverdi. Ya da aslında sadece siliniverdi belki de. Her şey muallakta kalıverdi O gidince. Ah, her şey muğlak...",
+      "say": "Giderken bana bıraktığı tek şey de bu yüzük oldu. Bir gün ansızın gidiverdi. Ya da aslında sadece siliniverdi belki de. Her şey muallakta kalıverdi O gidince. Ah, her şey muğlak..."
+    },
+    {
+      "id": "p4c",
+      "text": "Bir gün dışarı çıktı ve ben onu beklerken geriye baş sağlığı dileyen bir adam geldi. Ben hastaneye ulaştığımda O çoktan ötelere geçmişti ve ben Onu ancak morgda soğutucuda görebildim.",
+      "say": "Bir gün dışarı çıktı ve ben onu beklerken geriye baş sağlığı dileyen bir adam geldi. Ben hastaneye ulaştığımda O çoktan ötelere geçmişti ve ben Onu ancak morgda soğutucuda görebildim."
+    },
+    {
+      "id": "p4d",
+      "text": "Altın saçları kızıla boyanmış ve yüzünü öylece örtüvermişti. Ama bu sefer parmaklarımla narince dokunarak gülümseyip gülümsemediğini görmek için saçlarını, güzel, küçük kulaklarının arkasında toplayamadım. Sadece durdum ve öylece seyrettim. Seyrettim ve seyrettim.",
+      "say": "Altın saçları kızıla boyanmış ve yüzünü öylece örtüvermişti. Ama bu sefer parmaklarımla narince dokunarak gülümseyip gülümsemediğini görmek için saçlarını, güzel, küçük kulaklarının arkasında toplayamadım. Sadece durdum ve öylece seyrettim. Seyrettim ve seyrettim."
+    },
+    {
+      "id": "p5a",
+      "text": "Ve şimdi, 18 yıl sonra bir rüyadan uyandırıldım ve bu beni dehşetli bir baş dönmesiyle sonsuz bir sersemliğe düşürdü. Onu kaybetmenin acısı bir kez daha çöktü üzerime ama bu defa her şeyi çok daha bilinçli hissediyorum.",
+      "say": "Ve şimdi, on sekiz yıl sonra bir rüyadan uyandırıldım ve bu beni dehşetli bir baş dönmesiyle sonsuz bir sersemliğe düşürdü. Onu kaybetmenin acısı bir kez daha çöktü üzerime ama bu defa her şeyi çok daha bilinçli hissediyorum."
+    },
+    {
+      "id": "p5b",
+      "text": "Ben, şimdi, şehrin karanlığı her üzerime çöküşünde bu acıyı taptaze tekrar ve tekrar yaşamak için gecenin koynuna sığınıyorum ve siz doktor bey siz beni uyandırmakla gerçekten bana iyilik mi yaptınız hala bunu merak ediyorum.",
+      "say": "Ben, şimdi, şehrin karanlığı her üzerime çöküşünde bu acıyı taptaze tekrar ve tekrar yaşamak için gecenin koynuna sığınıyorum ve siz doktor bey siz beni uyandırmakla gerçekten bana iyilik mi yaptınız hala bunu merak ediyorum."
+    },
+    {
+      "id": "note",
+      "text": "18 aylık eşi bir trafik kazasında öldüğünde girdiği bunalımla yaşadığı bitkisel hayattan 18 yıl sonra kurtulan hastanın terapide yazdığı son notlardan biridir.",
+      "say": "on sekiz aylık eşi bir trafik kazasında öldüğünde girdiği bunalımla yaşadığı bitkisel hayattan on sekiz yıl sonra kurtulan hastanın terapide yazdığı son notlardan biridir."
+    },
+    {
+      "id": "coda",
+      "text": "Bu gerçekten olabilir mi?",
+      "say": "Bu gerçekten olabilir mi?"
+    },
+    {
+      "id": "item03",
+      "text": "Bu öykü kurgu. Ama uzun sessizlikler bazen sona erebilir. 2003'te Arkansaslı Terry Wallis, bir trafik kazasıyla başlayan ve minimal bilinç durumunda geçen on dokuz yılın ardından yeniden konuştu. Sonraki beyin taramalarında bilim insanları, yavaş yavaş yeniden büyüyen bağlantılar olabilecek değişiklikler gördü. Bunu kanıt değil, olası bir açıklama olarak sundular. Üstelik böyle vakalar son derece nadir.",
+      "say": "Bu öykü kurgu. Ama uzun sessizlikler bazen sona erebilir. İki bin üçte Arkansaslı Terry Wallis, bir trafik kazasıyla başlayan ve minimal bilinç durumunda geçen on dokuz yılın ardından yeniden konuştu. Sonraki beyin taramalarında bilim insanları, yavaş yavaş yeniden büyüyen bağlantılar olabilecek değişiklikler gördü. Bunu kanıt değil, olası bir açıklama olarak sundular. Üstelik böyle vakalar son derece nadir."
+    },
+    {
+      "id": "item02",
+      "text": "Öykü, yasın bir insanı tümüyle kapattığını hayal ediyor. Tıp buna yakın bir şey biliyor. 1999'dan beri İsveç'te doktorlar, sığınmacı ailelerin bazı çocuklarının yemeyi, yürümeyi ve konuşmayı bırakıp koma benzeri bir hâle girdiğini görüyor. Araştırmacılar bunu travma ve umutsuzlukla ilişkilendiriyor. İsveç 2014'te buna teslimiyet sendromu adını verdi. Uzmanlar hâlâ bunun tam olarak ne olduğunu tartışıyor.",
+      "say": "Öykü, yasın bir insanı tümüyle kapattığını hayal ediyor. Tıp buna yakın bir şey biliyor. Bin dokuz yüz doksan dokuzdan beri İsveç'te doktorlar, sığınmacı ailelerin bazı çocuklarının yemeyi, yürümeyi ve konuşmayı bırakıp koma benzeri bir hâle girdiğini görüyor. Araştırmacılar bunu travma ve umutsuzlukla ilişkilendiriyor. İsveç iki bin on dörtte buna teslimiyet sendromu adını verdi. Uzmanlar hâlâ bunun tam olarak ne olduğunu tartışıyor."
+    },
+    {
+      "id": "item01",
+      "text": "Peki on sekiz yıllık rüya? 2011'de on bir hastayla yapılan bir çalışmada, minimal bilinç durumundaki kişilerde canlı rüyalarla en çok ilişkilendirilen REM uykusu görüldü. Bitkisel hayattaki beş hastada ise hiç REM uykusu görülmedi. Peki onunki gibi bir zihin, koca bir evliliği rüyasında yaşayabilir mi? Bunu kimse kesin olarak bilmiyor.",
+      "say": "Peki on sekiz yıllık rüya? İki bin on birde on bir hastayla yapılan bir çalışmada, minimal bilinç durumundaki kişilerde canlı rüyalarla en çok ilişkilendirilen rem uykusu görüldü. Bitkisel hayattaki beş hastada ise hiç rem uykusu görülmedi. Peki onunki gibi bir zihin, koca bir evliliği rüyasında yaşayabilir mi? Bunu kimse kesin olarak bilmiyor."
+    },
+    {
+      "id": "outro",
+      "text": "Öyküde adam, doktoruna kendisini uyandırmanın gerçekten iyilik olup olmadığını soruyor. Bilim buna cevap veremez. Siz ne düşünüyorsunuz? Yorumlara yazın.",
+      "say": "Öyküde adam, doktoruna kendisini uyandırmanın gerçekten iyilik olup olmadığını soruyor. Bilim buna cevap veremez. Siz ne düşünüyorsunuz? Yorumlara yazın."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+name: XTTS narrate (Turkish, KeyfiZar voice)
+
+# Turkish narration for an external video with XTTS v2 + the narrator reference voice
+# (Modal volume /voice/narrator_ref.wav = BelgeselSesi.wav; never stored in the repo).
+# Same rules as KeyfiZar's xtts_say.py: up to 5 seeds per sentence, Whisper check (>= 0.97),
+# tail cut after the last word (keyfizar-cell/bist-tarama ses_duzen.py). CPU only, no paid service.
+# Output: one wav + sentence cues per line on branch voice/kz-<ep> (delete with cleanup-branches.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Bölüm (ör. ep028)"
+        type: string
+        required: true
+      file:
+        description: "episodes/<ep>/ altındaki satır dosyası (id, text, say)"
+        type: string
+        default: narration_tr.json
+
+permissions:
+  contents: write   # pushes voice/kz-<ep>
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      EP: ${{ inputs.episode }}
+      LINES: ${{ inputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || ! [[ "$LINES" =~ ^[A-Za-z0-9_.-]+\.json$ ]] \
+             || [ ! -f "episodes/$EP/$LINES" ]; then
+            echo "::error::episodes/$EP/$LINES bulunamadı"; exit 1
+          fi
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.5.1" "torchaudio==2.5.1"
+          pip install coqui-tts faster-whisper soundfile modal
+          git clone -q --depth 1 https://github.com/keyfizar-cell/bist-tarama "$RUNNER_TEMP/bist"
+
+      - name: Reference voice (Modal volume)
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          modal volume get --force omnifacts-data /voice/narrator_ref.wav "$RUNNER_TEMP/ref.wav"
+          ls -la "$RUNNER_TEMP/ref.wav"
+
+      - name: Synthesize (XTTS v2 + Whisper check)
+        env:
+          COQUI_TOS_AGREED: "1"
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          python - <<'PY'
+          import difflib, json, os, re, sys
+          import numpy as np, soundfile as sf, torch
+          sys.path.insert(0, os.path.join(os.environ["RUNNER_TEMP"], "bist/.claude/skills/cinematic-film/scripts"))
+          from ses_duzen import ESIK_DB, kuyruk_kes, son_kelime_basi, tts_metni
+          from faster_whisper import WhisperModel
+          from TTS.api import TTS
+          tmp = os.environ["RUNNER_TEMP"]; ref = f"{tmp}/ref.wav"; out = f"{tmp}/out"
+          rows = json.load(open(f"episodes/{os.environ['EP']}/{os.environ['LINES']}"))["lines"]
+          tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
+          asr = WhisperModel("small", device="cpu", compute_type="int8")
+          SR = 24000
+          norm = lambda s: re.sub(r"[^a-zçğıöşü ]", "", s.replace("İ", "i").replace("I", "ı").lower()).split()
+          def check(wav, text):
+              a16 = np.interp(np.arange(0, len(wav), SR / 16000), np.arange(len(wav)), wav).astype(np.float32)
+              segs, _ = asr.transcribe(a16, language="tr", word_timestamps=True)
+              words = [w for s in segs for w in (s.words or [])]
+              heard = " ".join(w.word for w in words)
+              return (difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio(), heard,
+                      son_kelime_basi(text, [(w.word, w.start) for w in words]))
+          def sentences(text):
+              parts = re.split(r"(?<=[.!?…])\s+", text.strip())
+              out, cur = [], ""
+              for p in parts:  # XTTS limit: keep pieces short, cut long ones at commas
+                  if len(p) > 220:
+                      bits, c = re.split(r"(?<=[,;])\s+", p), ""
+                      for b in bits:
+                          if c and len(c) + len(b) > 200: out.append(c); c = b
+                          else: c = f"{c} {b}".strip()
+                      p = c
+                  out.append(p)
+              return [p for p in out if p]
+          warn = []
+          for row in rows:
+              say_parts, show_parts = sentences(row["say"]), sentences(row["text"])
+              if len(show_parts) != len(say_parts):
+                  show_parts = [row["text"]] + [""] * (len(say_parts) - 1)
+              pieces, cues, t = [], [], 0.0
+              for k, (say, show) in enumerate(zip(say_parts, show_parts)):
+                  say = tts_metni(say); best = None
+                  for seed in (7, 11, 23, 42, 99):
+                      torch.manual_seed(seed)
+                      wav = np.asarray(tts.tts(text=say, speaker_wav=ref, language="tr", split_sentences=False,
+                                               temperature=0.6, repetition_penalty=5.0), dtype=np.float32)
+                      score, heard, last = check(wav, say)
+                      cut, residual, found = kuyruk_kes(wav, SR, last)
+                      clean = found and residual < ESIK_DB
+                      rank = (score >= 0.97, clean, score)
+                      if best is None or rank > best[0]:
+                          best = (rank, cut)
+                      if clean and score >= 0.97:
+                          break
+                  (ok, clean, score), wav = best
+                  if not (ok and clean):
+                      warn.append(f"{row['id']}#{k + 1} skor {score:.2f} kuyruk {'temiz' if clean else 'KİRLİ'}")
+                  if k:
+                      gap = 0.55 if say_parts[k - 1].endswith((",", ";")) else 0.75
+                      pieces.append(np.zeros(int(gap * SR), dtype=np.float32)); t += gap
+                  pieces.append(wav)
+                  d = len(wav) / SR
+                  if show:
+                      cues.append([round(t, 3), round(t + d, 3), show])
+                  elif cues:
+                      cues[-1][1] = round(t + d, 3)
+                  t += d
+              sf.write(f"{out}/{row['id']}.wav", np.concatenate(pieces), SR)
+              json.dump({"voice": "xtts-belgesel", "text": row["text"], "cues": cues},
+                        open(f"{out}/{row['id']}.json", "w"), ensure_ascii=False)
+              print("ok", row["id"], round(t, 1), flush=True)
+          open(f"{out}/UYARILAR.txt", "w").write("\n".join(warn) + "\n")
+          print("uyarılar:", len(warn)); print("\n".join(warn))
+          PY
+          cd "$RUNNER_TEMP/out" && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -c:a libmp3lame -q:a 2 "${f%.wav}.mp3" && rm "$f"; done
+
+      - name: Push to voice/kz-<ep>
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b "voice/kz-$EP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "xtts voice $EP"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voice/kz-$EP"

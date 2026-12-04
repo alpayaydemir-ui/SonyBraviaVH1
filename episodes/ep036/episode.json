@@ -1,0 +1,52 @@
+{
+  "id": "ep036",
+  "topic": "Weird US law fact-check: New Jersey: No Slurping Soup?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Slurping Soup Is Illegal in New Jersey… or Is It? 🍜 #Shorts",
+    "es": "Sorber la sopa es ilegal en Nueva Jersey… ¿o no? 🍜 #Shorts",
+    "pt": "Fazer barulho tomando sopa é ilegal em Nova Jersey… ou não? 🍜 #Shorts"
+  },
+  "description": {
+    "en": "Verdict: MYTH. Patch reporters could not find any soup-slurping rule in the New Jersey statutes. The only 'slurp' there: a 2016 joint resolution naming the third weekend in October the 'Shuck, Sip, and Slurp Weekend' to promote New Jersey oysters, wine and beer.\n\n📚 Sources:\nhttps://pub.njleg.gov/Bills/2016/JR16/8_.HTM\nhttps://patch.com/new-jersey/across-nj/njs-weirdest-laws-slurping-soup-buying-handcuffs-body-armor\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Not legal advice.\n\n🔔 Follow for more real-or-myth fact-checks: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #weirdlaws #factcheck",
+    "es": "Veredicto: MITO. Los periodistas de Patch no encontraron ninguna regla sobre sorber la sopa en las leyes de Nueva Jersey. El único 'slurp': una resolución de 2016 que nombra el tercer fin de semana de octubre 'Shuck, Sip, and Slurp Weekend' para promover las ostras, el vino y la cerveza del estado.\n\n📚 Fuentes:\nhttps://pub.njleg.gov/Bills/2016/JR16/8_.HTM\nhttps://patch.com/new-jersey/across-nj/njs-weirdest-laws-slurping-soup-buying-handcuffs-body-armor\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA. No es asesoría legal.\n\n🔔 Síguenos para más verificaciones de '¿real o mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leyesraras #verificación",
+    "pt": "Veredito: MITO. Os repórteres do Patch não encontraram nenhuma regra sobre sopa nas leis de Nova Jersey. O único 'slurp': uma resolução de 2016 que chama o terceiro fim de semana de outubro de 'Shuck, Sip, and Slurp Weekend', para promover as ostras, o vinho e a cerveja do estado.\n\n📚 Fontes:\nhttps://pub.njleg.gov/Bills/2016/JR16/8_.HTM\nhttps://patch.com/new-jersey/across-nj/njs-weirdest-laws-slurping-soup-buying-handcuffs-body-armor\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA. Não é aconselhamento jurídico.\n\n🔔 Siga para mais checagens de 'real ou mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leisestranhas #checagem"
+  },
+  "tags": {
+    "en": [
+      "new jersey soup law",
+      "slurping soup illegal",
+      "new jersey weird laws",
+      "shuck sip and slurp weekend",
+      "weird laws",
+      "dumb laws",
+      "real or myth",
+      "fact check",
+      "us laws",
+      "strange laws",
+      "myth busting"
+    ]
+  },
+  "hook": {
+    "en": "Is it really illegal to slurp soup in New Jersey?"
+  },
+  "intro": {
+    "en": "It's on almost every weird law list."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "New Jersey: No Slurping Soup?"
+      },
+      "text": {
+        "en": "But when reporters searched the New Jersey statutes, they couldn't find any soup rule at all. Verdict: myth. The only slurp they found was a party. In 2016, New Jersey named the third weekend of October the Shuck, Sip, and Slurp Weekend, to promote its oysters, wine and beer. So in New Jersey, a little slurp is practically encouraged."
+      },
+      "source": "https://pub.njleg.gov/Bills/2016/JR16/8_.HTM"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more."
+  }
+}

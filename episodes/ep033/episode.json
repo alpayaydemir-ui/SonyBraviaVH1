@@ -1,0 +1,53 @@
+{
+  "id": "ep033",
+  "topic": "Weird US law fact-check: Indiana: Pi Equals 3.2?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Day Indiana Almost Changed Pi 🥧 #Shorts",
+    "es": "El día que Indiana casi cambió el número pi 🥧 #Shorts",
+    "pt": "O dia em que Indiana quase mudou o número pi 🥧 #Shorts"
+  },
+  "description": {
+    "en": "Verdict: PARTLY TRUE. In 1897 Indiana's House passed House Bill 246, 67–0, built on an amateur mathematician's method that made pi 3.2. Purdue professor Clarence A. Waldo pointed out the errors, and the Senate postponed the bill indefinitely. It never became law.\n\n📚 Sources:\nhttps://www.in.gov/iara/from-the-vault-blog/vault-pi-bill/\nhttps://www.purdue.edu/newsroom/archive/releases/2014/Q1/purdue-professor-protected-pi-from-half-baked-bill-in-1897.html\nhttps://www.wrtv.com/news/local-news/indianapolis/it-would-have-been-a-laughingstock-hoosier-lawmakers-nearly-passed-the-indiana-pi-bill-in-1897\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Not legal advice.\n\n🔔 Follow for more real-or-myth fact-checks: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #weirdlaws #factcheck",
+    "es": "Veredicto: PARCIALMENTE CIERTO. En 1897 la Cámara de Indiana aprobó la ley 246, 67 a 0, basada en el método de un matemático aficionado que hacía pi igual a 3,2. El profesor Clarence A. Waldo, de Purdue, señaló los errores y el Senado pospuso el proyecto indefinidamente. Nunca fue ley.\n\n📚 Fuentes:\nhttps://www.in.gov/iara/from-the-vault-blog/vault-pi-bill/\nhttps://www.purdue.edu/newsroom/archive/releases/2014/Q1/purdue-professor-protected-pi-from-half-baked-bill-in-1897.html\nhttps://www.wrtv.com/news/local-news/indianapolis/it-would-have-been-a-laughingstock-hoosier-lawmakers-nearly-passed-the-indiana-pi-bill-in-1897\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA. No es asesoría legal.\n\n🔔 Síguenos para más verificaciones de '¿real o mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leyesraras #verificación",
+    "pt": "Veredito: PARCIALMENTE VERDADE. Em 1897 a Câmara de Indiana aprovou o projeto 246, por 67 a 0, baseado no método de um matemático amador que tornava pi igual a 3,2. O professor Clarence A. Waldo, de Purdue, apontou os erros e o Senado adiou o projeto indefinidamente. Nunca virou lei.\n\n📚 Fontes:\nhttps://www.in.gov/iara/from-the-vault-blog/vault-pi-bill/\nhttps://www.purdue.edu/newsroom/archive/releases/2014/Q1/purdue-professor-protected-pi-from-half-baked-bill-in-1897.html\nhttps://www.wrtv.com/news/local-news/indianapolis/it-would-have-been-a-laughingstock-hoosier-lawmakers-nearly-passed-the-indiana-pi-bill-in-1897\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA. Não é aconselhamento jurídico.\n\n🔔 Siga para mais checagens de 'real ou mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leisestranhas #checagem"
+  },
+  "tags": {
+    "en": [
+      "indiana pi bill",
+      "pi equals 3.2",
+      "pi bill 1897",
+      "math history",
+      "clarence waldo",
+      "weird laws",
+      "dumb laws",
+      "real or myth",
+      "fact check",
+      "us laws",
+      "strange laws",
+      "myth busting"
+    ]
+  },
+  "hook": {
+    "en": "Did Indiana really try to make pi equal three point two?"
+  },
+  "intro": {
+    "en": "Almost! In 1897, an amateur mathematician offered the state his new math, free of charge, and it became House Bill two forty-six."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Indiana: Pi Equals 3.2?"
+      },
+      "text": {
+        "en": "His method made pi three point two, and the House passed it, sixty-seven to zero. Then Purdue math professor Clarence Waldo happened to be at the Statehouse. He pointed out the mistakes, and the Senate postponed the bill indefinitely. The verdict: a real bill, never a law. Pi is safe."
+      },
+      "source": "https://www.in.gov/iara/from-the-vault-blog/vault-pi-bill/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more."
+  }
+}

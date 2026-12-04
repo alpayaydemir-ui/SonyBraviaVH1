@@ -1,0 +1,53 @@
+{
+  "id": "ep032",
+  "topic": "Weird US law fact-check: Arizona: Donkey in a Bathtub?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Arizona's Donkey-in-a-Bathtub Law: Real or Myth? 🫏 #Shorts",
+    "es": "La ley del burro en la bañera de Arizona: ¿real o mito? 🫏 #Shorts",
+    "pt": "A lei do burro na banheira do Arizona: real ou mito? 🫏 #Shorts"
+  },
+  "description": {
+    "en": "Verdict: MYTH. The flood-and-floating-donkey story is told on many weird-law lists, but no such law has been found; the Phoenix New Times says you can legally let a donkey nap in your tub. The real Arizona donkeys: the Black Mountain wild burros near Kingman and Oatman (Route 66), descendants of burros brought by miners and prospectors in the early 1860s (BLM).\n\n📚 Sources:\nhttps://www.blm.gov/programs/wild-horse-and-burro/herd-management/herd-management-areas/arizona/black-mountain\nhttps://www.phoenixnewtimes.com/news/10-arizona-dumb-laws-that-are-complete-horse-s-t-6666052\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Not legal advice.\n\n🔔 Follow for more real-or-myth fact-checks: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #weirdlaws #factcheck",
+    "es": "Veredicto: MITO. La historia de la inundación y el burro flotante aparece en muchas listas de leyes raras, pero nunca se ha encontrado esa ley; el Phoenix New Times dice que es legal dejar que un burro duerma en tu bañera. Los burros reales de Arizona: los burros salvajes de Black Mountain, cerca de Kingman y Oatman (Ruta 66), descendientes de los burros de mineros de principios de la década de 1860 (BLM).\n\n📚 Fuentes:\nhttps://www.blm.gov/programs/wild-horse-and-burro/herd-management/herd-management-areas/arizona/black-mountain\nhttps://www.phoenixnewtimes.com/news/10-arizona-dumb-laws-that-are-complete-horse-s-t-6666052\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA. No es asesoría legal.\n\n🔔 Síguenos para más verificaciones de '¿real o mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leyesraras #verificación",
+    "pt": "Veredito: MITO. A história da enchente e do burro boiando aparece em muitas listas de leis estranhas, mas essa lei nunca foi encontrada; o Phoenix New Times diz que é legal deixar um burro cochilar na sua banheira. Os burros reais do Arizona: os burros selvagens de Black Mountain, perto de Kingman e Oatman (Rota 66), descendentes dos burros de mineiros do início da década de 1860 (BLM).\n\n📚 Fontes:\nhttps://www.blm.gov/programs/wild-horse-and-burro/herd-management/herd-management-areas/arizona/black-mountain\nhttps://www.phoenixnewtimes.com/news/10-arizona-dumb-laws-that-are-complete-horse-s-t-6666052\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA. Não é aconselhamento jurídico.\n\n🔔 Siga para mais checagens de 'real ou mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leisestranhas #checagem"
+  },
+  "tags": {
+    "en": [
+      "arizona donkey bathtub law",
+      "donkey in bathtub",
+      "arizona weird laws",
+      "oatman burros",
+      "wild burros",
+      "weird laws",
+      "dumb laws",
+      "real or myth",
+      "fact check",
+      "us laws",
+      "strange laws",
+      "myth busting"
+    ]
+  },
+  "hook": {
+    "en": "Is it illegal to let a donkey sleep in a bathtub in Arizona?"
+  },
+  "intro": {
+    "en": "Weird law lists say yes, and they even tell a story."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Arizona: Donkey in a Bathtub?"
+      },
+      "text": {
+        "en": "Supposedly, a rancher's donkey napped in an old tub, a dam broke, and the whole town had to rescue the floating donkey. Verdict: myth. The Phoenix New Times checked Arizona's famous dumb laws and says you can legally let a donkey nap in your tub. The real Arizona donkey story? Wild burros, descended from the miners' burros of the eighteen sixties, still roam near Kingman along Route 66."
+      },
+      "source": "https://www.blm.gov/programs/wild-horse-and-burro/herd-management/herd-management-areas/arizona/black-mountain"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more."
+  }
+}

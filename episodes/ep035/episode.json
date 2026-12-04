@@ -1,0 +1,53 @@
+{
+  "id": "ep035",
+  "topic": "Weird US law fact-check: San Francisco: Underwear Rags?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "San Francisco Really Had a Used-Underwear Rag Rule 🚗 #Shorts",
+    "es": "San Francisco sí tenía una regla sobre trapos de ropa interior usada 🚗 #Shorts",
+    "pt": "San Francisco tinha mesmo uma regra sobre panos de cueca usada 🚗 #Shorts"
+  },
+  "description": {
+    "en": "Verdict: REAL, now repealed. San Francisco Health Code §694 banned selling or supplying used underclothing and rags as wiping rags (for machinery, automobiles, windows and more) unless they were sterilized, e.g. boiled for 10 minutes in caustic soda. It targeted rag sellers and employers, not people washing their own car. On July 28, 2026 the Board of Supervisors finally passed Ordinance 154-26, 11–0, deleting it in a code cleanup.\n\n📚 Sources:\nhttps://media.api.sf.gov/documents/o0154-26.pdf\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Not legal advice.\n\n🔔 Follow for more real-or-myth fact-checks: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #weirdlaws #factcheck",
+    "es": "Veredicto: REAL, ya derogada. El Código de Salud de San Francisco §694 prohibía vender o suministrar ropa interior usada y trapos como trapos de limpieza (para máquinas, automóviles, ventanas y más) si no estaban esterilizados, por ejemplo hervidos 10 minutos en sosa cáustica. Apuntaba a vendedores de trapos y empleadores. El 28 de julio de 2026 la Junta de Supervisores aprobó, 11 a 0, la ordenanza 154-26 que la eliminó.\n\n📚 Fuentes:\nhttps://media.api.sf.gov/documents/o0154-26.pdf\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA. No es asesoría legal.\n\n🔔 Síguenos para más verificaciones de '¿real o mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leyesraras #verificación",
+    "pt": "Veredito: REAL, já revogada. O Código de Saúde de San Francisco §694 proibia vender ou fornecer roupa íntima usada e trapos como panos de limpeza (para máquinas, automóveis, janelas e mais) sem esterilização, por exemplo fervidos 10 minutos em soda cáustica. O alvo eram vendedores de trapos e empregadores. Em 28 de julho de 2026 o Conselho de Supervisores aprovou, por 11 a 0, a lei 154-26 que a eliminou.\n\n📚 Fontes:\nhttps://media.api.sf.gov/documents/o0154-26.pdf\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA. Não é aconselhamento jurídico.\n\n🔔 Siga para mais checagens de 'real ou mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leisestranhas #checagem"
+  },
+  "tags": {
+    "en": [
+      "san francisco weird law",
+      "used underwear car law",
+      "san francisco health code",
+      "wiping rags law",
+      "repealed laws",
+      "weird laws",
+      "dumb laws",
+      "real or myth",
+      "fact check",
+      "us laws",
+      "strange laws",
+      "myth busting"
+    ]
+  },
+  "hook": {
+    "en": "Was it illegal to wipe your car with used underwear in San Francisco?"
+  },
+  "intro": {
+    "en": "Kind of! The city's health code banned selling old underwear as wiping rags, for cars, machines or windows, unless it was sterilized first."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "San Francisco: Underwear Rags?"
+      },
+      "text": {
+        "en": "The rule even explained how: boil it for ten minutes in caustic soda. So the real target was rag sellers and employers, not you polishing your car at home. Verdict: real, but gone. In July twenty twenty-six, supervisors voted eleven to zero to repeal it."
+      },
+      "source": "https://media.api.sf.gov/documents/o0154-26.pdf"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more."
+  }
+}

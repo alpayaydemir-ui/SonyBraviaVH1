@@ -1,0 +1,53 @@
+{
+  "id": "ep034",
+  "topic": "Weird US law fact-check: Alabama: Ice Cream in a Pocket?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Ice Cream in Your Back Pocket = Illegal in Alabama? 🍦 #Shorts",
+    "es": "¿Helado en el bolsillo trasero, ilegal en Alabama? 🍦 #Shorts",
+    "pt": "Sorvete no bolso de trás é ilegal no Alabama? 🍦 #Shorts"
+  },
+  "description": {
+    "en": "Verdict: MYTH. The story says horse thieves lured horses with an ice cream cone in a back pocket, but there is no evidence such a law ever existed in Alabama, or in Kentucky or Georgia, where the same tale is told. The ice cream cone itself made its big debut at the 1904 World's Fair.\n\n📚 Sources:\nhttps://www.smithsonianmag.com/smart-news/amazing-portable-edible-ice-cream-cone-180964939/\nhttps://www.mashed.com/1933561/is-it-illegal-eat-ice-cream-while-walking-alabama-local\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Not legal advice.\n\n🔔 Follow for more real-or-myth fact-checks: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #weirdlaws #factcheck",
+    "es": "Veredicto: MITO. La historia dice que los ladrones de caballos los atraían con un cono de helado en el bolsillo trasero, pero no hay pruebas de que esa ley existiera en Alabama, ni en Kentucky o Georgia, donde se cuenta lo mismo. El cono de helado se hizo famoso en la Feria Mundial de 1904.\n\n📚 Fuentes:\nhttps://www.smithsonianmag.com/smart-news/amazing-portable-edible-ice-cream-cone-180964939/\nhttps://www.mashed.com/1933561/is-it-illegal-eat-ice-cream-while-walking-alabama-local\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA. No es asesoría legal.\n\n🔔 Síguenos para más verificaciones de '¿real o mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leyesraras #verificación",
+    "pt": "Veredito: MITO. A história diz que ladrões de cavalos atraíam os animais com uma casquinha de sorvete no bolso de trás, mas não há prova de que essa lei tenha existido no Alabama, nem no Kentucky ou na Geórgia, onde a mesma história é contada. A casquinha ficou famosa na Feira Mundial de 1904.\n\n📚 Fontes:\nhttps://www.smithsonianmag.com/smart-news/amazing-portable-edible-ice-cream-cone-180964939/\nhttps://www.mashed.com/1933561/is-it-illegal-eat-ice-cream-while-walking-alabama-local\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA. Não é aconselhamento jurídico.\n\n🔔 Siga para mais checagens de 'real ou mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leisestranhas #checagem"
+  },
+  "tags": {
+    "en": [
+      "alabama ice cream law",
+      "ice cream cone back pocket",
+      "alabama weird laws",
+      "horse thieves",
+      "ice cream cone history",
+      "weird laws",
+      "dumb laws",
+      "real or myth",
+      "fact check",
+      "us laws",
+      "strange laws",
+      "myth busting"
+    ]
+  },
+  "hook": {
+    "en": "Is it illegal to carry an ice cream cone in your back pocket in Alabama?"
+  },
+  "intro": {
+    "en": "The legend says horse thieves did it, so a horse would follow the treat, and the thief could say it simply came along."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Alabama: Ice Cream in a Pocket?"
+      },
+      "text": {
+        "en": "But no evidence of this law has ever turned up, and the same tale gets pinned on Kentucky and Georgia too. The verdict: myth. And the cone itself only made its big debut at the nineteen-oh-four World's Fair. So go ahead. Your jeans might not thank you, though."
+      },
+      "source": "https://www.smithsonianmag.com/smart-news/amazing-portable-edible-ice-cream-cone-180964939/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more."
+  }
+}

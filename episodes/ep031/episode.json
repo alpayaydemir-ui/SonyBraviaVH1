@@ -1,0 +1,53 @@
+{
+  "id": "ep031",
+  "topic": "Weird US law fact-check: Arkansas: Say It Right?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Arkansas Has a Law on How to Say 'Arkansas' 🗣️ #Shorts",
+    "es": "Arkansas tiene una ley sobre cómo pronunciar 'Arkansas' 🗣️ #Shorts",
+    "pt": "O Arkansas tem uma lei sobre como pronunciar 'Arkansas' 🗣️ #Shorts"
+  },
+  "description": {
+    "en": "Verdict: REAL, but with no penalty. An 1881 resolution, still in the Arkansas Code (§1-4-105), says the name has three syllables with the final 's' silent, and calls the 'Ar-Kansas' pronunciation 'an innovation to be discouraged'. It sets no fine. Back then, even the state's two U.S. senators said it differently.\n\n📚 Sources:\nhttps://www.sos.arkansas.gov/education/arkansas-history/how-did-arkansas-get-its-name\nhttps://codes.findlaw.com/ar/title-1-general-provisions/ar-code-sect-1-4-105/\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Not legal advice.\n\n🔔 Follow for more real-or-myth fact-checks: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #weirdlaws #factcheck",
+    "es": "Veredicto: REAL, pero sin castigo. Una resolución de 1881, aún en el Código de Arkansas (§1-4-105), dice que el nombre tiene tres sílabas con la 's' final muda y llama a la pronunciación 'Ar-Kansas' 'una innovación que debe desalentarse'. No fija ninguna multa.\n\n📚 Fuentes:\nhttps://www.sos.arkansas.gov/education/arkansas-history/how-did-arkansas-get-its-name\nhttps://codes.findlaw.com/ar/title-1-general-provisions/ar-code-sect-1-4-105/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA. No es asesoría legal.\n\n🔔 Síguenos para más verificaciones de '¿real o mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leyesraras #verificación",
+    "pt": "Veredito: REAL, mas sem punição. Uma resolução de 1881, ainda no Código do Arkansas (§1-4-105), diz que o nome tem três sílabas com o 's' final mudo e chama a pronúncia 'Ar-Kansas' de 'uma inovação a ser desencorajada'. Não prevê multa.\n\n📚 Fontes:\nhttps://www.sos.arkansas.gov/education/arkansas-history/how-did-arkansas-get-its-name\nhttps://codes.findlaw.com/ar/title-1-general-provisions/ar-code-sect-1-4-105/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA. Não é aconselhamento jurídico.\n\n🔔 Siga para mais checagens de 'real ou mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leisestranhas #checagem"
+  },
+  "tags": {
+    "en": [
+      "arkansas pronunciation",
+      "how to pronounce arkansas",
+      "arkansas law",
+      "arkansaw",
+      "arkansas history",
+      "weird laws",
+      "dumb laws",
+      "real or myth",
+      "fact check",
+      "us laws",
+      "strange laws",
+      "myth busting"
+    ]
+  },
+  "hook": {
+    "en": "Is it against the law to say Ar-Kansas in Arkansas?"
+  },
+  "intro": {
+    "en": "Believe it or not, there's a real law about it, passed in 1881 and still in the state code."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Arkansas: Say It Right?"
+      },
+      "text": {
+        "en": "Back then, even the state's two senators disagreed. One was introduced as the senator from Arkansaw, the other from Ar-Kansas. Lawmakers settled it: three syllables, with the final S silent. Saying it the other way? Officially an innovation to be discouraged. The verdict: real. But there's no fine, so nobody gets arrested."
+      },
+      "source": "https://www.sos.arkansas.gov/education/arkansas-history/how-did-arkansas-get-its-name"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more."
+  }
+}

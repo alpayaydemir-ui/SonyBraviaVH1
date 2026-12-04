@@ -1,0 +1,52 @@
+{
+  "id": "ep030",
+  "topic": "Weird US law fact-check: Texas: Three Sips of Beer?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Is This Texas Beer Law Real? 🍺 #Shorts",
+    "es": "¿Es real esta ley de la cerveza en Texas? 🍺 #Shorts",
+    "pt": "Essa lei da cerveja no Texas é real? 🍺 #Shorts"
+  },
+  "description": {
+    "en": "Verdict: MYTH. No Texas law limits how many sips of beer you take while standing. What Texas really bans is public intoxication: appearing in public so intoxicated that you may endanger yourself or others (Penal Code §49.02, a Class C misdemeanor, fine up to $500).\n\n📚 Sources:\nhttps://www.tabc.texas.gov/faqs/\nhttps://keanradio.com/myth-or-fact-texas-laws/\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Not legal advice.\n\n🔔 Follow for more real-or-myth fact-checks: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #weirdlaws #factcheck",
+    "es": "Veredicto: MITO. Ninguna ley de Texas limita cuántos sorbos de cerveza tomas de pie. Lo que Texas sí prohíbe es la intoxicación pública: estar en público tan intoxicado que puedas ponerte en peligro a ti o a otros (Código Penal §49.02, multa de hasta 500 dólares).\n\n📚 Fuentes:\nhttps://www.tabc.texas.gov/faqs/\nhttps://keanradio.com/myth-or-fact-texas-laws/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA. No es asesoría legal.\n\n🔔 Síguenos para más verificaciones de '¿real o mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leyesraras #verificación",
+    "pt": "Veredito: MITO. Nenhuma lei do Texas limita quantos goles de cerveja você toma em pé. O que o Texas proíbe de verdade é a embriaguez em público: estar em público tão embriagado que possa pôr em perigo a si mesmo ou outros (Código Penal §49.02, multa de até 500 dólares).\n\n📚 Fontes:\nhttps://www.tabc.texas.gov/faqs/\nhttps://keanradio.com/myth-or-fact-texas-laws/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA. Não é aconselhamento jurídico.\n\n🔔 Siga para mais checagens de 'real ou mito?': https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #leisestranhas #checagem"
+  },
+  "tags": {
+    "en": [
+      "texas beer law",
+      "three sips of beer law",
+      "texas weird laws",
+      "public intoxication texas",
+      "weird laws",
+      "dumb laws",
+      "real or myth",
+      "fact check",
+      "us laws",
+      "strange laws",
+      "myth busting"
+    ]
+  },
+  "hook": {
+    "en": "Is it illegal to take more than three sips of beer standing up in Texas?"
+  },
+  "intro": {
+    "en": "That rule pops up on almost every weird law list."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Texas: Three Sips of Beer?"
+      },
+      "text": {
+        "en": "But fact-checkers found no actual law in Texas that limits your sips. Verdict: myth. What Texas law really bans is public intoxication: being so drunk in public that you may endanger yourself or someone else. That's a fine of up to five hundred dollars. So sip standing, sip sitting. Just don't overdo it."
+      },
+      "source": "https://www.tabc.texas.gov/faqs/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more."
+  }
+}

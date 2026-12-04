@@ -360,6 +360,18 @@
       "added_at": "2026-12-04T13:58:34Z",
       "uploaded_at": "2026-12-04T13:58:34Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep033",
+      "status": "scheduled",
+      "publish_at": "2026-12-10T23:00:00Z",
+      "video_id": "-R3BaSjhG2s",
+      "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The Day Indiana Almost Changed Pi 🥧 #Shorts",
+      "added_at": "2026-12-04T13:59:17Z",
+      "uploaded_at": "2026-12-04T13:59:17Z",
+      "attempts": 0
     }
   ]
 }

@@ -62,6 +62,23 @@ Kaynak: https://lemomo-ai.github.io/lemo-opuscar/ (github.com/lemomo-ai/lemo-opu
 - **Takip:** kullanılan stil (Lemo no + ad) `episode.json` açıklamasına değil, `research/` notuna ve commit mesajına yazılır. Aynı stil art arda iki videoda kullanılmaz. Şimdiye kadar: 62 Sci-Fi Sitcom Toon (ep020).
 - Ortam: `fonts.gstatic.com` kapalıysa yazı tipleri raw.githubusercontent.com'dan; tarayıcı /opt/pw-browsers.
 
+## 4c. Kanallar arası skill paylaşımı (Alpay kararı 04.12.2026)
+KeyfiZar için kullandığımız skill ve araçlar OmniFacts'te, OmniFacts'inkiler KeyfiZar'da **her zaman, ayrıca onay sormadan** kullanılabilir.
+- **KeyfiZar tarafı:** herkese açık `keyfizar-cell/bist-tarama` deposunun `.claude/skills/` klasöründe:
+  - `cinematic-film` ve betikleri: `kalite_kontrol.py`, `ses_duzen.py`, `render.py`, `marka.py`;
+  - `hyperframes*`, `media-use`;
+  - `keyfizar-haftalik` reçetesi.
+  
+  Oturumda yoksa /tmp'ye `git clone --depth 1` ile salt okunur indirilir; dosyalar bu depoya kopyalanmaz, lisans/KAYNAK notları geçerli.
+- **OmniFacts tarafı:** `omnifacts-episodes` (kaynak doğrulama yöntemi), `src/omnifacts` (Chatterbox, müzik/SFX, Shorts hattı, upload-file), Lemo-Opuscar (4b).
+- **Kanala özgü kalanlar (paylaşılmaz):**
+  - dil (OmniFacts İngilizce, KeyfiZar Türkçe);
+  - ses (OmniFacts Chatterbox anlatıcısı, KeyfiZar XTTS + BelgeselSesi.wav);
+  - marka katmanları ve kanal adı yazımı;
+  - yükleme hattı ve depo;
+  - KeyfiZar'ın numaralı stil seçme kuralı (`stiller.md`).
+- Ücretli araç onayı, kalite tabanı ve "depoya kopyalama yok" lisans kuralları iki kanalda da aynen geçerli.
+
 ## 5. Disk ve artıklar
 - `out/` gitignore'da. Yüklenen videonun yerel kopyası, önizlemeler ve geçici klonlar (ör. `/tmp/opuscar-src`) iş bitince silinir.
 - Lemo-Opuscar dosyaları depoya kopyalanmaz (STYLE.md CC BY-NC).

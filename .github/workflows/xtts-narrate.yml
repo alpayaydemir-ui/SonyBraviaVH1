@@ -60,7 +60,8 @@ jobs:
           COQUI_TOS_AGREED: "1"
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          python - <<'PY'
+          ( while true; do echo "[mem] $(free -m | awk '/Mem/{print $3"/"$2" MB"}') disk $(df -h / | awk 'NR==2{print $4}')"; sleep 60; done ) &
+          python -u - <<'PY'
           import difflib, json, os, re, sys
           import numpy as np, soundfile as sf, torch
           sys.path.insert(0, os.path.join(os.environ["RUNNER_TEMP"], "bist/.claude/skills/cinematic-film/scripts"))
@@ -69,8 +70,11 @@ jobs:
           from TTS.api import TTS
           tmp = os.environ["RUNNER_TEMP"]; ref = f"{tmp}/ref.wav"; out = f"{tmp}/out"
           rows = json.load(open(f"episodes/{os.environ['EP']}/{os.environ['LINES']}"))["lines"]
+          print("model yükleniyor", flush=True)
           tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
           asr = WhisperModel("small", device="cpu", compute_type="int8")
+          torch.set_num_threads(os.cpu_count() or 4)
+          print("modeller hazır", flush=True)
           SR = 24000
           norm = lambda s: re.sub(r"[^a-zçğıöşü ]", "", s.replace("İ", "i").replace("I", "ı").lower()).split()
           def check(wav, text):
@@ -101,6 +105,7 @@ jobs:
               for k, (say, show) in enumerate(zip(say_parts, show_parts)):
                   say = tts_metni(say); best = None
                   for seed in (7, 11, 23, 42, 99):
+                      print(f"  {row['id']}#{k + 1} tohum {seed}", flush=True)
                       torch.manual_seed(seed)
                       wav = np.asarray(tts.tts(text=say, speaker_wav=ref, language="tr", split_sentences=False,
                                                temperature=0.6, repetition_penalty=5.0), dtype=np.float32)

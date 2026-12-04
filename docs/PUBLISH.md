@@ -211,7 +211,9 @@ Başlık, açıklama, etiketler ve es/pt çevirileri normal bölümler gibi
    (video id'li ya da `scheduled`/`published`/`held`) bir bölüm reddedilir; `queued`
    duran bir kaydı ise devralır. O gün başka video yüklendiyse uyarır ama yükler; bu
    yükleme günlük 1 video sayısına girer (o günkü zamanlı yükleme ertesi güne kalır).
-5. Bittikten sonra medya dalını sil:
+5. Medya dalı (ve `voice/`, `voice-samples/`, `clips/` dalları) bölüm kuyrukta `scheduled`/`published`
+   olunca `cleanup-branches.yml` tarafından otomatik silinir (her Daily publish işinden sonra; elle:
+   `gh workflow run cleanup-branches.yml`). Elle silmek gerekirse:
 
    ```bash
    git push origin --delete media/ep020

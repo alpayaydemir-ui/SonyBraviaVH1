@@ -1,0 +1,63 @@
+name: Cleanup temporary branches
+
+# Deletes the throwaway branches of external videos once their episode is on YouTube:
+#   media/epNNN, voice/epNNN*, voice-samples/epNNN*, clips/epNNN*
+# A branch is deleted only when publish/queue.json has epNNN with a video_id and status
+# scheduled/published; anything else is left alone. Runs after every "Daily publish" run
+# (upload-file included) and by hand (dry_run lists without deleting). Alpay's approval: 2026-12-04.
+
+on:
+  workflow_run:
+    workflows: ["Daily publish"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = yalnızca listele, silme"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # delete branches
+
+concurrency:
+  group: cleanup-branches
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Delete branches of uploaded episodes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' > "$RUNNER_TEMP/delete.txt"
+          import json, re, subprocess
+          q = json.load(open("publish/queue.json"))
+          items = q if isinstance(q, list) else q.get("items", q)
+          items = items if isinstance(items, list) else list(items.values())
+          done = {str(i.get("episode") or i.get("id")) for i in items
+                  if i.get("video_id") and i.get("status") in ("scheduled", "published")}
+          refs = subprocess.run(["git", "ls-remote", "--heads", "origin"], capture_output=True,
+                                text=True, check=True).stdout.split()
+          pat = re.compile(r"^refs/heads/((?:media|voice|voice-samples|clips)/(ep\d{3})(?:-[A-Za-z0-9]+)?)$")
+          for ref in refs:
+              m = pat.match(ref)
+              if m and m.group(2) in done:
+                  print(m.group(1))
+          PY
+          if [ ! -s "$RUNNER_TEMP/delete.txt" ]; then echo "Silinecek dal yok."; exit 0; fi
+          echo "Silinecek dallar:"; cat "$RUNNER_TEMP/delete.txt"
+          { echo "### Silinen geçici dallar"; sed 's/^/- /' "$RUNNER_TEMP/delete.txt"; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$DRY_RUN" = true ]; then echo "dry_run: silinmedi"; exit 0; fi
+          while read -r br; do
+            gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/$br" && echo "silindi: $br"
+          done < "$RUNNER_TEMP/delete.txt"

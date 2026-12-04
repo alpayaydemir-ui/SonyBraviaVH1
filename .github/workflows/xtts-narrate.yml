@@ -73,10 +73,11 @@ jobs:
       - name: Synthesize (XTTS v2 + Whisper check)
         env:
           COQUI_TOS_AGREED: "1"
+          MALLOC_ARENA_MAX: "2"   # torch on CPU fragments memory; the 8 GB runner otherwise dies
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           ( while true; do echo "[mem] $(free -m | awk '/Mem/{print $3"/"$2" MB"}') disk $(df -h / | awk 'NR==2{print $4}')"; sleep 60; done ) &
-          python -u - <<'PY'
+          cat > "$RUNNER_TEMP/synth.py" <<'PY'
           import difflib, json, os, re, sys
           import numpy as np, soundfile as sf, torch
           sys.path.insert(0, os.path.join(os.environ["RUNNER_TEMP"], "bist/.claude/skills/cinematic-film/scripts"))
@@ -89,6 +90,7 @@ jobs:
           if only:
               rows = [r for r in rows if r["id"] in only]
           rows = [r for i, r in enumerate(rows) if i % int(os.environ["PARTS"]) == int(os.environ["PART"])]
+          rows = [r for r in rows if r["id"] == os.environ["ONE_ID"]]  # one line per process
           import gc
           print("model yükleniyor", flush=True)
           tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
@@ -156,9 +158,20 @@ jobs:
               json.dump({"voice": "xtts-belgesel", "text": row["text"], "cues": cues},
                         open(f"{out}/{row['id']}.json", "w"), ensure_ascii=False)
               print("ok", row["id"], round(t, 1), flush=True)
-          open(f"{out}/UYARILAR-{os.environ['PART']}.txt", "w").write("\n".join(warn) + "\n")
+          if warn:
+              open(f"{out}/UYARILAR-{os.environ['PART']}.txt", "a").write("\n".join(warn) + "\n")
           print("uyarılar:", len(warn)); print("\n".join(warn))
           PY
+          ids=$(python - <<'PY2'
+          import json, os
+          rows = json.load(open(f"episodes/{os.environ['EP']}/{os.environ['LINES']}"))["lines"]
+          only = os.environ.get("ONLY", "").split()
+          rows = [r for r in rows if not only or r["id"] in only]
+          print(" ".join(r["id"] for i, r in enumerate(rows) if i % int(os.environ["PARTS"]) == int(os.environ["PART"])))
+          PY2
+          )
+          echo "parça $PART: $ids"
+          for one in $ids; do ONE_ID="$one" python -u "$RUNNER_TEMP/synth.py" || echo "HATA $one"; done
           shopt -s nullglob; cd "$RUNNER_TEMP/out" && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -c:a libmp3lame -q:a 2 "${f%.wav}.mp3" && rm "$f"; done
 
       - uses: actions/upload-artifact@v4

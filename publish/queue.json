@@ -292,10 +292,10 @@
     {
       "channel": "omnifacts",
       "episode": "ep028",
-      "status": "scheduled",
-      "publish_at": "2026-12-07T20:00:00Z",
+      "status": "held",
+      "publish_at": null,
       "video_id": "YwT-gUkuUWU",
-      "notes": "2026-12-03 dosyadan yüklendi (upload-file)",
+      "notes": "2026-12-05 durduruldu (scheduled → held) | 2026-12-03 dosyadan yüklendi (upload-file)",
       "title": "While Sleeping at Night: He Watched Her Smile for 18 Years",
       "added_at": "2026-12-03T16:20:31Z",
       "uploaded_at": "2026-12-03T16:20:31Z",

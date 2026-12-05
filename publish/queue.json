@@ -384,6 +384,18 @@
       "added_at": "2026-12-05T16:06:20Z",
       "uploaded_at": "2026-12-05T16:06:20Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep035",
+      "status": "scheduled",
+      "publish_at": "2026-12-12T23:00:00Z",
+      "video_id": "H_bcUM4fR7U",
+      "notes": "2026-12-05 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "San Francisco Really Had a Used-Underwear Rag Rule 🚗 #Shorts",
+      "added_at": "2026-12-05T16:07:07Z",
+      "uploaded_at": "2026-12-05T16:07:07Z",
+      "attempts": 0
     }
   ]
 }

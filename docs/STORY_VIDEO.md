@@ -1,0 +1,55 @@
+# Hikâye videosu reçetesi (konuk öykü → OmniFacts EN + KeyfiZar TR)
+
+İlk örnek: ep028/ep029 + KeyfiZar 049, "While Sleeping at Night / Geceleri Uyurken" (Bülent Ersin,
+izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, buradan devam et.
+
+## Alpay'ın kararları (tekrar sorma)
+- **Görüntü:** kodla çizim YOK (sulu boya, ışık kutusu, çift pozlama ve Wikimedia fotoğrafı + Ken Burns
+  denendi, "yapay" bulundu). Hikâyeyi sahne sahne betimleyen **gerçek stok video**: Pixabay
+  (README'de onaylı istisna). Metinle birebir örtüşmeli (yanlış klip = izleyici fark ediyor; ör. "ayak
+  parmağındaki yüzük" sahnesine gelin elleri konmuştu).
+- **Ücretli AI video yok** (Veo/Seedance teklif edildi, "ücretsiz kalsın").
+- **EN ses:** Edge `en-US-BrianMultilingualNeural@0.92` (Chatterbox klonu Türk aksanlı bulundu; S1–S3
+  hikâye ayarları da beğenilmedi). Edge resmî API değil: kalıcı kanal sesi olacaksa ayrıca konuş.
+- **TR ses:** KeyfiZar standardı XTTS + BelgeselSesi (Modal `/voice/narrator_ref.wav`).
+- **Metin:** yazarın metni kelimesi kelimesine; yalnız eksik Türkçe harfler düzeltilir. TTS için ayrı
+  `say` alanı (sayılar yazıyla, okunuşu netleştiren virgüller); ekrandaki `text` değişmez.
+- **Çerçeve:** öykü kurgu olarak sunulur; ardından kaynaklı "Could this really happen?" kapanışı
+  (`"format": "story"`). Ciddi/yas içeriğinde KeyfiZar: yalnız filigran, sesli marka ve imza yok.
+- **Terapi notu sahnesi:** öykü sonrası karartma + 3 sn sessizlik, insansız görsel (eski mektup),
+  sabit ve dengeli satırlar, okundukça satır satır. (Yazan-kadın klibi + zıplayan yazı "saçma" bulundu.)
+- Short teaser finali açık etmez; uzun videodan 2 saat sonra.
+
+## Akış (komutlar)
+1. `episodes/epNNN/episode.json` (`format: story`, `build: external`) + `narration.json`
+   (`lines: [{id, text, say?}]`) → `python -m omnifacts check`.
+2. **Ses**
+   - EN: `voice-samples.yml` `per_line=true`, `voices=edge:en-US-BrianMultilingualNeural@0.92` → dal `voice/epNNN-edge`.
+   - TR: `xtts-narrate.yml` (`only=`, `whisper=medium`, `branch=`) → `voice/kz-epNNN*`. UYARILAR'daki "duyulan:" metnine bak:
+     rakam ("18" ↔ "on sekiz"), "bende/ben de" yanlış alarm; fazladan kelime gerçek hata → o cümlenin `say`'ini değiştirip yalnız onu yeniden üret.
+3. **Klipler:** `episodes/epNNN/clips.json` (satır id → sorgular) → `stock-clips.yml mode=search [keys=]`
+   (kapak resimleri, `clips/epNNN-search`) → temas kartına bakıp seç → `mode=fetch ids=…` (`clips/epNNN`).
+   Fotoğraf gerekirse `tools/story/find_photos.py` (Commons, depo lisans filtresi; 429'da yavaşla).
+4. **Kurgu:** `tools/story/build_story[_tr].py` (zaman çizelgesi + sentez müzik miksi) →
+   `tools/story/build_clips[_tr].py` (klipler + ASS katmanı; `picks.json`: anahtar → Pixabay id,
+   `id@1.8` = klibe 1,8 sn'den başla, `photo:ad` = durağan görsel; `STORY_PHOTOS` klasörü).
+   EN: 2 geçişli ~1700k (≤95 MB). TR: `icerik-uretim/araclar/bitir.py --imza 0` (marka.py yolu: `/home/user/bist-tarama`).
+5. **QC:** loudness −14, `blackdetect` (bilinçli karartmalar: morg sonrası ve not öncesi), not sahnesine bir kare.
+6. **Yayın**
+   - EN: `media/epNNN` dalı + `daily-publish.yml upload-file at=…`.
+     Düzeltme: `hold` → `upload-file replace=true`; eski video gizli kalır, Studio'dan elle silinir.
+   - TR: `icerik-uretim/videolar/NNN-ad/` (`video.mp4`, `meta.json`, `kapak.jpg`) + `stiller.md` satırı → tek push.
+7. **Temizlik:** `cleanup-branches.yml` yüklenen bölümün `media/voice/clips` dallarını siler; `voice/kz-*` için `branches=` ile.
+
+## Tuzaklar (yeniden yaşama)
+- **Oturum sınırları:** bu oturum dal silemez (403) → Actions iş akışı. Actions artifact'leri inemez (blob host kapalı) → çıktıyı geçici dala push'la.
+- **Runner belleği:** GitHub runner 8 GB. XTTS + Whisper birlikte bunu tüketir → satır başına ayrı süreç + `MALLOC_ARENA_MAX=2` (12 paralel parça).
+- **Klip seçimi:** kendi sonunda kararan klip (göz) döngüde karanlık boşluk yapar → uzun satırı iki klibe böl.
+  Dikey kırpmada kenardaki konu kaybolur (mum).
+- **Ağ:** `SonyBraviaVH1` bulut ortamında açık hostlar: www.nhs.uk, pmc.ncbi.nlm.nih.gov, ki.se, commons/upload/thumb.wikimedia.org.
+  Pexels yeni anahtar vermiyor; Pixabay anahtarı depo sırrı `PIXABAY_API_KEY`.
+- **Sürümler:** XTTS: torch 2.5.1 + transformers 4.46.2 (daha yenisi import hatası) + `six`.
+
+## Açık işler (05.12.2026)
+- Studio'dan eski EN video **YwT-gUkuUWU**'yu sil (yerine 21wJkZbWOv0 geldi).
+- TR (ewt3Mp0u-7o) yeniden denetlenmemiş satırları bir kez dinle: title, p1a–p5b, item02/03.

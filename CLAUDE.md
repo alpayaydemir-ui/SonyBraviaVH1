@@ -1,7 +1,7 @@
 # CLAUDE.md — OmniFacts (alpayaydemir-ui/SonyBraviaVH1)
 
 İngilizce "Top 10 / Did you know?" kanalı. Bölüm yazımı: `.claude/skills/omnifacts-episodes/SKILL.md`.
-Bulut üretimi: `docs/CLOUD.md`; yayın kuyruğu: `docs/PUBLISH.md`; genel: `README.md`.
+Bulut üretimi: `docs/CLOUD.md`; yayın kuyruğu: `docs/PUBLISH.md`; genel: `README.md`. **Güncel durum ve açık işler: `docs/DURUM.md` (önce bunu oku).**
 Konuk öykü / hikâye videosu (EN + KeyfiZar TR, stok klip, kararlar, tuzaklar): `docs/STORY_VIDEO.md` — önce onu oku.
 Kullanıcıyla yazışma **Türkçe**; videolar ve `episode.json` İngilizce.
 

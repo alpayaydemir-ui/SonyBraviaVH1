@@ -1,0 +1,61 @@
+# DURUM — kanal yönetimi özeti (son güncelleme 05.12.2026)
+
+Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `CLAUDE.md`, `docs/PUBLISH.md`.
+
+## Çalışma kuralları (Alpay)
+- **Yazışma ve izin:**
+  - Alpay'a yalnız Türkçe yazılır.
+  - Commit ve push yetkisi var.
+  - Yeni paket ya da ücretli servis için önce onay alınır.
+  - Sır yazdırılmaz.
+- **Bitiş özeti:** her aşama 5 satırlık Türkçe özetle biter.
+- **Kanallar arası skill paylaşımı serbest:** KeyfiZar ↔ OmniFacts (`CLAUDE.md` 4c). Lemo-Opuscar gerektiğinde kullanılır (4b).
+- **Kredi tasarrufu:**
+  - Alt oturum yalnız büyük üretim işlerinde açılır; görev tek mesajda, kendi başına anlaşılır yazılır.
+  - Uzun işler arka planda, tek bildirimle beklenir.
+  - Bekleme için hatırlatma (`send_later`) kurulur; yoklama yapılmaz.
+
+## OmniFacts (İngilizce, @OmniFacts_1907)
+- **Yayın düzeni (UTC):**
+  - Uzun video Pzt/Çar/Cum 20:00.
+  - Otomatik Shorts her gün 17:00 (uzun bölümlerden; `shorts/plan.json`, `shorts.yml`, kayıt `publish/shorts.json`). İlki ep006-r01, 07.12.
+  - İkinci short saati 23:00: hukuk serisi ep030–ep036, 07–13.12.
+- **Kota:** YouTube günde ≤4 yükleme (1600 birim/yükleme, 10k/gün; sıfırlanma 08:00 UTC).
+- **Yükleme yolları:**
+  - Klasik bölüm: `episodes/**` push → Modal.
+  - Dış üretim: `"build":"external"` + `media/epNNN` dalı + `daily-publish.yml` `mode=upload-file`.
+  - `media/*` dallarını `cleanup-branches.yml` siler.
+- **Yayında ve zamanlı:**
+  - Uzun: ep003–ep020, ep014–ep019 kuyrukta. ep020 Şükran Günü (Lemo 62). ep028–ep029 diğer sohbetten. ep037 "We Fact-Checked 10 'Dumb' US Laws" → 16.12.
+  - Shorts: deyimler ep021–ep027 (30.11–06.12), yasalar ep030–ep036.
+- **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:00 UTC, Sonnet. Depoyu kendisi bağlar, 3 uzun bölüm yazar, gündem ve mevsim adımı var, başlık kalıbı tekrar etmez.
+- **Büyüme planı (29.11):**
+  - Önce short.
+  - Uzun video haftada 3.
+  - Seri ve oynatma listeleri.
+  - Kalıp başlık yasak (YouTube Temmuz 2026 tekrarlayan içerik kuralı).
+  - Hedef: Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
+- **Shorts görünümü (03.12):** müzik altlığı + efekt; her ~3 sn hareket; 3 görünüm her gün sırayla döner; isteğe bağlı Commons klipleri (`clips`). Şimdilik yalnız ep006-r01'de klip var.
+
+## KeyfiZar (Türkçe; depolar keyfizar-cell/icerik-uretim özel, keyfizar-cell/bist-tarama herkese açık)
+- **Haftalık parti:** her Pazar 7 short (`keyfizar-haftalik` skill'i).
+- **Ses:** XTTS + BelgeselSesi.wav (Drive). TTS metninde "Keyfizar" tek kelime; kuyruk kesimi `ses_duzen.py`.
+- **bist-tarama kuralları:** her değişiklik dal → PR → squash ile girer; `SISTEM_DURUMU.md` aynı commit'te güncellenir.
+
+## Açık işler
+- [Alpay] **YouTube Analytics izni:**
+  - Cloud Console'da Analytics API → Enable.
+  - Bilgisayardaki yerel Claude Code oturumunda `python -m omnifacts.analytics authorize`.
+  - O zamana kadar `weekly-analytics.yml` hata vermeden atlar.
+- [Alpay, isteğe bağlı] Studio'da shortlara uzun videoyu "İlgili video" olarak bağla. ep023 "hosses" ve ep036 açılış sesini dinle.
+- **Bu oturumdaki hatırlatmalar:**
+  - `trig_01D3xCbAQvXKEn1LK93AyStS` (06.12 01:30 UTC): ep006-r01 yüklendi mi?
+  - `trig_01HT6ab9i16rR462HfPmQk2A` (06.12 09:00 UTC): ep036 yüklemesi.
+  - `trig_01CRpmUAs5TmRcQkyAXewGZt` (13.12 06:00 UTC): 2 haftalık performans değerlendirmesi.
+- **Beklemede (Alpay isterse):**
+  - Kalan 29 otomatik shorta konuyla eşleşen klip seçimi.
+  - Social Media Skills eklentisi denemesi.
+  - cinecode (sarpstar, MIT) ile ses ve müzik denemesi.
+- **Reddedilenler:**
+  - v2.video: şimdilik gerek yok.
+  - Open-Sora, Agnes, Seedance, open-generative-ai, AI-Content-Studio: ücretli ya da riskli.

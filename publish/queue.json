@@ -372,6 +372,18 @@
       "added_at": "2026-12-04T13:59:17Z",
       "uploaded_at": "2026-12-04T13:59:17Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep034",
+      "status": "scheduled",
+      "publish_at": "2026-12-11T23:00:00Z",
+      "video_id": "HODAS73dCxE",
+      "notes": "2026-12-05 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Ice Cream in Your Back Pocket = Illegal in Alabama? 🍦 #Shorts",
+      "added_at": "2026-12-05T16:06:20Z",
+      "uploaded_at": "2026-12-05T16:06:20Z",
+      "attempts": 0
     }
   ]
 }

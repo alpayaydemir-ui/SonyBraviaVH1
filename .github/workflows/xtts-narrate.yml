@@ -21,6 +21,10 @@ on:
         description: "Yalnız bu satır id'leri (boşlukla; boş = hepsi)"
         type: string
         required: false
+      whisper:
+        description: "Whisper denetim modeli (small / medium)"
+        type: string
+        default: small
       branch:
         description: "Çıktı dalı (boş = voice/kz-<ep>)"
         type: string
@@ -43,6 +47,7 @@ jobs:
       PART: ${{ matrix.part }}
       PARTS: 12
       ONLY: ${{ inputs.only }}
+      WHISPER: ${{ inputs.whisper || 'small' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -94,7 +99,7 @@ jobs:
           import gc
           print("model yükleniyor", flush=True)
           tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
-          asr = WhisperModel("small", device="cpu", compute_type="int8")
+          asr = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8")
           torch.set_num_threads(os.cpu_count() or 4)
           print("modeller hazır", flush=True)
           SR = 24000
@@ -138,12 +143,13 @@ jobs:
                       clean = found and residual < ESIK_DB
                       rank = (score >= 0.97, clean, score)
                       if best is None or rank > best[0]:
-                          best = (rank, cut)
+                          best = (rank, cut, heard)
                       if clean and score >= 0.97:
                           break
-                  (ok, clean, score), wav = best
+                  (ok, clean, score), wav, heard = best
                   if not (ok and clean):
-                      warn.append(f"{row['id']}#{k + 1} skor {score:.2f} kuyruk {'temiz' if clean else 'KİRLİ'}")
+                      warn.append(f"{row['id']}#{k + 1} skor {score:.2f} kuyruk {'temiz' if clean else 'KİRLİ'}"
+                                  f" | duyulan: {heard.strip()}")
                   if k:
                       gap = 0.55 if say_parts[k - 1].endswith((",", ";")) else 0.75
                       pieces.append(np.zeros(int(gap * SR), dtype=np.float32)); t += gap

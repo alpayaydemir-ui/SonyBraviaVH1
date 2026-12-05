@@ -165,6 +165,10 @@ Telefondan da yapılabilir (GitHub uygulaması → Actions).
 
 Yayın saati geçmiş bir videoyu bu araç gizlemez; Studio'dan elle *Private* yap.
 
+**Düzeltilmiş sürümle değiştirmek (replace):** önce `hold`, sonra yeni videoyu `media/<bölüm>`
+dalına koyup `upload-file` + `-f replace=true` (yerelde `--replace`). Yeni video yüklenir ve
+zamanlanır; eski video gizli kalır, kimliği kuyruk notuna yazılır, Studio'dan elle silinir.
+
 ### Dışarıda render edilmiş tek bir videoyu yüklemek (upload-file)
 
 Modal'da üretilmemiş, yerelde hazırlanmış bir video (ör. ep020 animasyon filmi) için.

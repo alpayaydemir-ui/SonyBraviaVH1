@@ -534,11 +534,12 @@ MEDIA_OVERRIDES: tuple[str, ...] = (
 
 
 def cmd_upload_file(ctx: Context, episode: str, media: Path, channel: str,
-                    at: datetime | None) -> int:
+                    at: datetime | None, replace: bool = False) -> int:
     """Upload ``media/video.mp4`` (rendered outside the pipeline, ``"build": "external"``)
     with the title/description/tags/translations of ``episodes/<ep>/episode.json`` and record
     it in the queue (``published`` / ``scheduled``), so ``run`` never uploads it again.
-    Without ``at``: public now; with ``at``: private + publishAt."""
+    Without ``at``: public now; with ``at``: private + publishAt. ``replace`` re-uploads a
+    ``held`` episode (a corrected cut): the old video stays private and its id is noted."""
     from omnifacts.episode import EpisodeError, load_episode
     from omnifacts.metadata import MetadataError, write_metadata, write_translations
 
@@ -548,9 +549,14 @@ def cmd_upload_file(ctx: Context, episode: str, media: Path, channel: str,
         raise ScheduleError(f"geçersiz bölüm adı: {episode!r}")
     queue = load_queue(ctx.queue_path)
     item = next((i for i in queue.items if i.episode == episode and i.channel == channel), None)
+    old_id = None
     if item is not None and (item.video_id or item.status not in ("queued", "failed")):
-        raise ScheduleError(f"{episode} ({channel}) zaten kuyrukta: durum {item.status}, video "
-                            f"{item.video_id or '-'}; tekrar yüklenmedi")
+        if replace and item.status == "held":
+            old_id = item.video_id
+        else:
+            hint = "; önce hold, sonra --replace" if replace else ""
+            raise ScheduleError(f"{episode} ({channel}) zaten kuyrukta: durum {item.status}, video "
+                                f"{item.video_id or '-'}; tekrar yüklenmedi{hint}")
     video = media / MEDIA_VIDEO
     if not video.is_file():
         raise ScheduleError(f"{video} bulunamadı")
@@ -608,6 +614,9 @@ def cmd_upload_file(ctx: Context, episode: str, media: Path, channel: str,
               if not str(result.get(k, "")).startswith("ok")]
     item.note("dosyadan yüklendi (upload-file)" + (f" ({'; '.join(extras)})" if extras else ""),
               now)
+    if old_id:
+        item.note(f"düzeltilmiş sürümle değiştirildi; eski video {old_id} gizli kaldı, Studio'dan sil",
+                  now)
     save_queue(ctx.queue_path, queue)
     c.info(f"[{channel}] {episode} yüklendi → {item.studio_url} ; "
            + (f"yayın {_tr_line(when)}" if at is not None else "herkese açık (public)"))
@@ -748,6 +757,8 @@ def make_parser() -> argparse.ArgumentParser:
     f.add_argument("--channel", choices=channels, default=DEFAULT_CHANNEL)
     f.add_argument("--at", type=upload.parse_publish_at, default=None, metavar="ISO8601",
                    help="zamanlı (private + publishAt); boş: şimdi herkese açık")
+    f.add_argument("--replace", action="store_true",
+                   help="beklemedeki (held) bölümü düzeltilmiş videoyla yeniden yükle")
     v = sub.add_parser("preview", help="önümüzdeki günlerin listesi (Türkçe)")
     v.add_argument("--days", type=int, default=7)
     v.add_argument("--markdown", action="store_true", help="Markdown (GitHub issue / özet)")
@@ -773,7 +784,8 @@ def main(argv: Sequence[str] | None = None, *, context: Context | None = None) -
         if args.cmd == "release":
             return cmd_release(ctx, args.episode, args.channel, args.at)
         if args.cmd == "upload-file":
-            return cmd_upload_file(ctx, args.episode, args.media, args.channel, args.at)
+            return cmd_upload_file(ctx, args.episode, args.media, args.channel, args.at,
+                                   replace=args.replace)
         if args.cmd == "preview":
             return cmd_preview(ctx, args.days, args.markdown)
     except (ScheduleError, UploadError) as exc:

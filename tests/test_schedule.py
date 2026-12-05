@@ -721,6 +721,23 @@ def test_upload_file_scheduled_and_takes_over_queued_item(world: World) -> None:
         "2026-11-19T20:00:00Z"
 
 
+def test_upload_file_replace_held_episode(world: World) -> None:
+    media = _external(world)
+    assert world.run("upload-file", "ep020", "--media", str(media),
+                     "--at", "2026-11-19T15:00:00-05:00") == 0, text(world.console)
+    old = world.queue().items[0].video_id
+    # --replace only applies to a held episode
+    assert world.run("upload-file", "ep020", "--media", str(media), "--replace") == 1
+    assert "önce hold" in text(world.console)
+    assert world.run("hold", "ep020") == 0, text(world.console)
+    assert world.run("upload-file", "ep020", "--media", str(media),
+                     "--at", "2026-11-19T15:00:00-05:00", "--replace") == 0, text(world.console)
+    (item,) = world.queue().items
+    assert (item.status, item.publish_at) == ("scheduled", "2026-11-19T20:00:00Z")
+    assert old and old in item.notes and "gizli kaldı" in item.notes
+
+
+
 def test_upload_file_media_metadata_overrides(world: World) -> None:
     media = _external(world)
     (media / "metadata_en.txt").write_text(

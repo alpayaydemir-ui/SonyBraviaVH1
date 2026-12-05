@@ -23,6 +23,10 @@ on:
         description: "hold / release / upload-file için bölüm (ör. ep003)"
         type: string
         required: false
+      replace:
+        description: "upload-file: beklemedeki (held) bölümü düzeltilmiş videoyla değiştir"
+        type: boolean
+        default: false
       at:
         description: "release / upload-file için isteğe bağlı zaman, ISO 8601 (ör. 2026-11-25T15:00:00-05:00); upload-file'da boş = şimdi herkese açık"
         type: string
@@ -46,6 +50,7 @@ jobs:
       MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'run' }}
       EPISODE: ${{ inputs.episode }}
       AT: ${{ inputs.at }}
+      REPLACE: ${{ github.event_name == 'workflow_dispatch' && inputs.replace && '--replace' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -102,9 +107,9 @@ jobs:
             upload-file)
                      media="$RUNNER_TEMP/media/media/$EPISODE"
                      if [ -n "$AT" ]; then
-                       python -m omnifacts schedule upload-file "$EPISODE" --media "$media" --at "$AT"
+                       python -m omnifacts schedule upload-file "$EPISODE" --media "$media" --at "$AT" $REPLACE
                      else
-                       python -m omnifacts schedule upload-file "$EPISODE" --media "$media"
+                       python -m omnifacts schedule upload-file "$EPISODE" --media "$media" $REPLACE
                      fi ;;
             preview) : ;;
           esac

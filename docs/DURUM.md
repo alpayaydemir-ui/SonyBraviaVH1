@@ -35,7 +35,8 @@ Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `C
   - Seri ve oynatma listeleri.
   - Kalıp başlık yasak (YouTube Temmuz 2026 tekrarlayan içerik kuralı).
   - Hedef: Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
-- **Shorts görünümü (03.12):** müzik altlığı + efekt; her ~3 sn hareket; 3 görünüm her gün sırayla döner; isteğe bağlı Commons klipleri (`clips`). Şimdilik yalnız ep006-r01'de klip var. ep011-r09'da (09.12) kendi Three.js 3D klibimiz var (`local:` klipler, `tools/three3d`, 06.12 denemesi).
+- **Shorts görünümü (03.12):** müzik altlığı + efekt; her ~3 sn hareket; 3 görünüm her gün sırayla döner; isteğe bağlı Commons klipleri (`clips`). Şimdilik yalnız ep006-r01'de klip var.
+- **Three.js (06.12, Alpay onayı):** `tools/three3d/` ile 3B klip → plan.json'da `"local:<ad>"` klip. İlk: ep011-r09 Venüs (09.12). Yeni uzay sahnesi `venus.html`'e eklenir. ep011-r09'da (09.12) kendi Three.js 3D klibimiz var (`local:` klipler, `tools/three3d`, 06.12 denemesi).
 
 ## KeyfiZar (Türkçe; depolar keyfizar-cell/icerik-uretim özel, keyfizar-cell/bist-tarama herkese açık)
 - **Haftalık parti:** her Pazar 7 short (`keyfizar-haftalik` skill'i).

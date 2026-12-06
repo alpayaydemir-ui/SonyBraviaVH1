@@ -396,6 +396,18 @@
       "added_at": "2026-12-05T16:07:07Z",
       "uploaded_at": "2026-12-05T16:07:07Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep036",
+      "status": "scheduled",
+      "publish_at": "2026-12-13T23:00:00Z",
+      "video_id": "fgDb8OuC5WE",
+      "notes": "2026-12-06 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Slurping Soup Is Illegal in New Jersey… or Is It? 🍜 #Shorts",
+      "added_at": "2026-12-06T20:07:42Z",
+      "uploaded_at": "2026-12-06T20:07:42Z",
+      "attempts": 0
     }
   ]
 }

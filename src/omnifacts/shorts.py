@@ -109,6 +109,8 @@ class Short:
     # licence-checked at render time, otherwise the item's pictures are used.
     clips: tuple[str, ...] = ()
     variant: int = 0  # index into LOOKS, set from the publish day (see with_look)
+    # parts of picture titles to leave out (an off-topic picture of the long video's item)
+    skip_images: tuple[str, ...] = ()
 
     @property
     def segment(self) -> str:
@@ -134,12 +136,13 @@ def load_plan(path: Path = PLAN_PATH) -> list[Short]:
     out = []
     for raw in data.get("shorts", []) if isinstance(data, dict) else []:
         try:
-            clips = raw.get("clips") or []
-            if not isinstance(clips, list):
+            clips, skip = raw.get("clips") or [], raw.get("skip_images") or []
+            if not isinstance(clips, list) or not isinstance(skip, list):
                 raise TypeError("clips")
             out.append(Short(str(raw["id"]), str(raw["parent"]), int(raw["rank"]),
                              str(raw["hook"]).strip(), str(raw["title"]).strip(),
-                             tuple(str(c).strip() for c in clips)))
+                             tuple(str(c).strip() for c in clips),
+                             skip_images=tuple(str(x).strip() for x in skip)))
         except (KeyError, TypeError, ValueError):
             raise ShortsError(f"{path}: bozuk kayıt {raw!r}") from None
     return out
@@ -184,6 +187,9 @@ def validate_plan(plan: Sequence[Short], episodes_dir: Path = schedule.EPISODES_
                                                for c in s.clips):
             problems.append(f"{s.id}: clips en fazla {MAX_CLIPS} Commons videosu "
                             "('File:….webm' / '.ogv') ya da 'local:<ad>' olmalı")
+        if len(s.skip_images) > MAX_CLIPS or not all(len(x) >= 4 for x in s.skip_images):
+            problems.append(f"{s.id}: skip_images en fazla {MAX_CLIPS} başlık parçası "
+                            "(en az 4 harf)")
         for c in s.clips:
             m_local = _LOCAL_CLIP_RE.match(c)
             if m_local:
@@ -904,7 +910,8 @@ def render_short(spec: Mapping[str, Any], episode: Any, *, parent_tts: Path, lin
     from omnifacts.assets import fetch_image_sets
     from omnifacts.metadata import credits_section
 
-    short = Short(**{**spec, "clips": tuple(spec.get("clips") or ())})
+    short = Short(**{**spec, "clips": tuple(spec.get("clips") or ()),
+                     "skip_images": tuple(spec.get("skip_images") or ())})
     voice = _voice()
     seg = next(s for s in episode.segments() if s.key == short.segment)
     item = next(i for i in episode.items if i.rank == short.rank)
@@ -926,6 +933,8 @@ def render_short(spec: Mapping[str, Any], episode: Any, *, parent_tts: Path, lin
     total = parts[-1].end + 0.6
     sets = fetch_image_sets(episode, images_root, per_segment=cli.IMAGES_PER_SEGMENT,
                             offline=True).get(short.segment, [])
+    sets = [p for p in sets
+            if not any(x.lower() in p.title.lower() for x in short.skip_images)]
     if not sets:
         raise ShortsError(f"{short.id}: görsel yok ({short.segment})")
     notes: list[str] = []
@@ -954,8 +963,8 @@ def render_short(spec: Mapping[str, Any], episode: Any, *, parent_tts: Path, lin
     credits = credits_section(used_pics, "en")
     used_clips = [c for c in footage if any(s.path == c.path for s, _ in shots)]
     if used_clips:
-        credits += "\n\nVideo credits:\n" + "\n".join(
-            f"• {c.author} ({c.license}): {c.source_url}" for c in used_clips)
+        credits += "\n\nVideo credits:\n" + "\n".join(dict.fromkeys(
+            f"• {c.author} ({c.license}): {c.source_url}" for c in used_clips))
     (out / CREDITS_FILE).write_text(credits, encoding="utf-8")
     stats = probe(video)
     problems, warnings = check_render(stats)

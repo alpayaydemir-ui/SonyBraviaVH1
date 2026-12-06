@@ -328,3 +328,14 @@ def test_real_local_clips_exist() -> None:
         for c in s.clips:
             if c.startswith("local:"):
                 assert shorts.local_clip(c.split(":", 1)[1], ROOT / "assets" / "clips").duration > 4
+
+
+def test_skip_images_loaded_and_validated(tmp_path: Path) -> None:
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps({"shorts": [{"id": "ep006-r01", "parent": "ep006", "rank": 1,
+                                            "hook": "Can it?", "title": "A Title Here #Shorts",
+                                            "skip_images": ["Earth Day"]}]}))
+    (s,) = shorts.load_plan(plan)
+    assert s.skip_images == ("Earth Day",)
+    bad = Short("ep006-r01", "ep006", 1, "Can it?", "A Title Here #Shorts", skip_images=("x",))
+    assert any("skip_images" in p for p in shorts.validate_plan([bad], ROOT / "episodes"))

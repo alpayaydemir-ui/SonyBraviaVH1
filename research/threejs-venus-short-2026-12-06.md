@@ -16,15 +16,20 @@ First Three.js use (Alpay approved the free MIT `three` npm package, pinned 0.18
   watermark, end card; clips alternate with the item's pictures (`assign_shots`).
 - Square clip, not 1080x1920: the pipeline crops a panning 1080x1080 window out of a
   1200x1200 source and puts captions below it (y > 1360), so labels stay inside x 160–1040.
+- First dry-run (Actions run 47696978461) showed: in-clip top titles collided with the hook/
+  headline band (top ~150 px of the square) → labels moved to the bottom; the item's second
+  picture is off-topic (NASA "Earth Day Blog Post", a butterfly) → new plan field
+  `"skip_images": ["Earth Day Blog Post"]` drops it from this Short; duplicate video credit
+  lines merged.
 - Reusable for later space Shorts: add a `--scene` to `venus.html` (or a sibling page),
   render to `assets/clips/<name>.mp4` + `.json`, reference `local:<name>` in the plan.
 
 ## Scenes
 - **spin**: textured Venus close-up, north up, turning backward (clockwise seen from the
-  north pole), arrow along the equator; labels "VENUS SPINS BACKWARD", "1 spin = 243 Earth days".
+  north pole), arrow along the equator; labels (bottom) "SPINS BACKWARD", "1 spin = 243 Earth days".
 - **orbit**: top view, Venus goes once around the Sun (counter-clockwise) while a surface pin
   turns clockwise; bars "1 orbit (year) 225 days" fills, "1 spin (day) 243 days" stops at
-  225/243 (~93 %); end text "Year over. Day not yet."
+  225/243 (~93 %); end text above the bars "Year over. Day not yet."
 
 ## Facts (fetched 2026-12-06)
 - NASA NSSDCA Venus fact sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html):

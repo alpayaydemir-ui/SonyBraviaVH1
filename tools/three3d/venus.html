@@ -11,21 +11,22 @@
   canvas { position: absolute; inset: 0; }
   .ui { position: absolute; left: 160px; right: 160px; font-family: SG, sans-serif; color: #fff;
         text-align: center; text-shadow: 0 3px 12px #000; }
-  #title { top: 96px; font-size: 58px; font-weight: 700; letter-spacing: 1px; }
-  #sub { top: 168px; font-size: 40px; font-weight: 500; color: #ffd27a; }
+  /* no text in the top 200 px: the Short's hook/headline band overlaps the clip there */
+  #title { bottom: 150px; font-size: 54px; font-weight: 700; letter-spacing: 1px; color: #ffd27a; }
+  #sub { font-size: 40px; font-weight: 600; color: #ffd27a; text-align: center; height: 48px; }
   #bars { bottom: 70px; font-size: 38px; font-weight: 600; text-align: left; }
   .row { margin-top: 22px; }
   .lab { display: flex; justify-content: space-between; }
   .bar { height: 22px; margin-top: 8px; border-radius: 11px; background: rgba(255,255,255,.16); overflow: hidden; }
   .fill { height: 100%; width: 0; border-radius: 11px; }
   #yfill { background: #5fd3ff; } #dfill { background: #ffb347; }
-  #spinlab { bottom: 86px; font-size: 46px; font-weight: 600; }
+  #spinlab { bottom: 78px; font-size: 46px; font-weight: 600; }
 </style>
 </head>
 <body>
 <div id="title" class="ui"></div>
-<div id="sub" class="ui"></div>
 <div id="bars" class="ui" hidden>
+  <div id="sub"></div>
   <div class="row"><div class="lab"><span>1 orbit (year)</span><span id="yv"></span></div>
     <div class="bar"><div id="yfill" class="fill"></div></div></div>
   <div class="row"><div class="lab"><span>1 spin (day)</span><span id="dv"></span></div>
@@ -70,10 +71,10 @@ const $ = (id) => document.getElementById(id);
 let draw;
 if (scene === "spin") {
   // close-up: north up, spinning backward (clockwise seen from above the north pole)
-  $("title").textContent = "VENUS SPINS BACKWARD";
+  $("title").textContent = "SPINS BACKWARD";
   $("spinlab").hidden = false;
   world.add(venus);
-  venus.scale.setScalar(1.95);
+  venus.scale.setScalar(1.85);
   world.add(new THREE.AmbientLight(0xffffff, 0.12));
   const sun = new THREE.DirectionalLight(0xfff1dc, 3.2); sun.position.set(-4, 1.5, 2.2); world.add(sun);
   // arrow along the equator showing the spin direction (east -> west, i.e. to the left in front)
@@ -90,14 +91,13 @@ if (scene === "spin") {
   arrow.add(head);
   arrow.rotation.x = 0.16;
   world.add(arrow);
-  camera.position.set(0, 1.1, 9.2); camera.lookAt(0, -0.1, 0);
+  camera.position.set(0, 1.1, 9.6); camera.lookAt(0, -0.45, 0);
   draw = (t) => {
     venus.rotation.y = 0.6 - t * 0.32;  // backward: negative = clockwise seen from +y (north)
     renderer.render(world, camera);
   };
 } else {
   // one Venus year seen from above: orbit (counter-clockwise) vs. spin (clockwise)
-  $("title").textContent = "ONE VENUS YEAR";
   $("bars").hidden = false;
   world.add(new THREE.AmbientLight(0xffffff, 0.08));
   const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(0.55, 48, 32),
@@ -113,7 +113,7 @@ if (scene === "spin") {
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, depthWrite: false }));
   glow.scale.setScalar(2.7); world.add(glow);
   const light = new THREE.PointLight(0xfff1dc, 60, 0, 1.6); world.add(light);
-  const R = 1.95;
+  const R = 1.8;
   const ringPts = [];
   for (let i = 0; i <= 256; i++) { const a = i / 256 * Math.PI * 2; ringPts.push(new THREE.Vector3(R * Math.cos(a), 0, -R * Math.sin(a))); }
   world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts),
@@ -126,7 +126,7 @@ if (scene === "spin") {
   pin.rotation.z = Math.PI / 2; pin.position.set(1.28, 0, 0); venus.add(pin);
   const tip = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb347 }));
   tip.position.set(1.6, 0, 0); venus.add(tip);
-  camera.position.set(0, 10.5, 5.2); camera.lookAt(0, 0, 0.25);
+  camera.position.set(0, 10.5, 5.2); camera.lookAt(0, 0, 0.75);
   const T0 = 0.8, T1 = 9.8;  // seconds: still, one orbit, hold
   draw = (t) => {
     const k = Math.min(1, Math.max(0, (t - T0) / (T1 - T0)));

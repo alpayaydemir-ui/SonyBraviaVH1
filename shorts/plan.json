@@ -28,6 +28,9 @@
       "clips": [
         "local:venus-spin",
         "local:venus-orbit"
+      ],
+      "skip_images": [
+        "Earth Day Blog Post"
       ]
     },
     {

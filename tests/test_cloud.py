@@ -354,7 +354,7 @@ def test_modal_app_adds_no_voice(monkeypatch: pytest.MonkeyPatch) -> None:
         locals_ = [(args[0], args[1], kw.get("ignore"))
                    for name, (args, kw) in image.ops if name.startswith("add_local")]
         assert [str(Path(p).relative_to(REPO_ROOT)) for p, _, _ in locals_] == \
-            ["src/omnifacts", "assets/fonts"]
+            ["src/omnifacts", "assets/fonts", "assets/clips"]
         for local, _, ignore in locals_:
             assert ignore is cloud.image_ignore
         assert not any(name == "add_local_file" for name, _ in image.ops)

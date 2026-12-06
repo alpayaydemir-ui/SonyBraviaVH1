@@ -263,6 +263,11 @@ hook sorusu (yeni satır, bir kez seslendirilir)
   yazar adı şart) her iki çekimden birinde, aradakilerde maddenin lisanslı görselleri.
   Uygun klip yoksa ya da indirilemezse yalnız görseller kullanılır (render durmaz, uyarı
   `short_info.json`'da). Konuyu göstermeyen "temsili" klip **eklenmez**.
+- Kendi 3D klibimiz (Three.js denemesi, 06.12): `clips` içinde `"local:<ad>"` →
+  `assets/clips/<ad>.mp4` + `<ad>.json` (author, license, source_url; doku lisansı). Üretim:
+  `tools/three3d` (`npm ci`, `node render.mjs --scene … --out ../../assets/clips/<ad>.mp4`;
+  1200x1200 kare, 30 fps, etiketler x 160–1040 içinde). Ayrıntı:
+  `research/threejs-venus-short-2026-12-06.md`.
 - Hareket: ~3,3 sn'de bir kesme (2–4,5 sn; mümkünse cümle arasındaki duraklamaya oturur);
   her çekimde kare görsel/klip ile bulanık arka plan ters yönde kayar (paralaks), görselde
   Ken Burns. İlk 2–3 sn'de kinetik hook kartı (büyüyerek gelir, bir kelime renkli).

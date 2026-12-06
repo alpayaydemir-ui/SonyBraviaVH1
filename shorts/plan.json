@@ -24,7 +24,11 @@
       "parent": "ep011",
       "rank": 9,
       "hook": "Where is a day longer than a year?",
-      "title": "On Venus, One Day Outlasts the Whole Year #Shorts"
+      "title": "On Venus, One Day Outlasts the Whole Year #Shorts",
+      "clips": [
+        "local:venus-spin",
+        "local:venus-orbit"
+      ]
     },
     {
       "id": "ep003-r04",

@@ -299,3 +299,32 @@ def test_dry_run_one_id_uploads_nothing(tmp_path: Path, monkeypatch: pytest.Monk
     assert w.run("run", "--dry-run", "--id", "ep006-r01") == 0, out_text(w.c)
     assert w.built == [["ep006-r01"]] and w.yt.calls == [] and not w.state.exists()
     assert "#Shorts" in out_text(w.c)
+
+
+def test_local_clip_is_validated_and_credited(tmp_path: Path) -> None:
+    """Three.js trial: "local:<name>" clips come from assets/clips with a credit sidecar."""
+    shutil.copytree(ROOT / "episodes" / "ep006", tmp_path / "episodes" / "ep006")
+    root = tmp_path / "assets" / "clips"
+    root.mkdir(parents=True)
+    (root / "spin.mp4").write_bytes(b"x")
+    (root / "spin.json").write_text(json.dumps(
+        {"author": "OmniFacts 3D", "license": "Public Domain",
+         "source_url": "https://science.nasa.gov/3d-resources/venus/", "duration": 11}))
+    clip = shorts.local_clip("spin", root)
+    assert clip.duration == 11 and "Public Domain" in clip.credit_line
+    (root / "bad.mp4").write_bytes(b"x")
+    (root / "bad.json").write_text(json.dumps({"author": "x"}))
+    with pytest.raises(shorts.ShortsError):
+        shorts.local_clip("bad", root)
+    for name, ok in (("local:spin", True), ("local:missing", False), ("local:Bad_Name", False)):
+        s = Short("ep006-r01", "ep006", 1, "Can it?", "A Title Here #Shorts", (name,))
+        problems = [p for p in shorts.validate_plan([s], tmp_path / "episodes")
+                    if "okunamadı" not in p]
+        assert (not problems) == ok, (name, problems)
+
+
+def test_real_local_clips_exist() -> None:
+    for s in shorts.load_plan(ROOT / "shorts" / "plan.json"):
+        for c in s.clips:
+            if c.startswith("local:"):
+                assert shorts.local_clip(c.split(":", 1)[1], ROOT / "assets" / "clips").duration > 4

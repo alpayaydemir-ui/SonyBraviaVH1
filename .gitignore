@@ -15,3 +15,6 @@ samples/
 client_secret*.json
 token*.json
 build/
+
+# Three.js 3D clips (tools/three3d)
+tools/three3d/node_modules/

@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js), NASA/JPL texture",
+  "license": "Public Domain",
+  "source_url": "https://science.nasa.gov/3d-resources/venus/",
+  "duration": 11.0,
+  "made_with": "tools/three3d/render.mjs --scene spin --seconds 11 (Three.js trial, Dec 2026)",
+  "texture": "NASA 3D Resources 'Venus' (NASA/JPL/Solar System Simulator, Magellan radar map), public domain",
+  "facts": "1 spin 243.0 d (sidereal rotation -5832.6 h), 1 orbit 224.7 d: NASA NSSDCA Venus fact sheet; science.nasa.gov/venus/facts"
+}

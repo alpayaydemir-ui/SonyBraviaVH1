@@ -1,0 +1,10 @@
+{
+  "name": "omnifacts-three3d",
+  "private": true,
+  "description": "Three.js 3D clips for Shorts (render.mjs -> assets/clips/*.mp4)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

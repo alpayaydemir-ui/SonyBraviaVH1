@@ -57,7 +57,9 @@ REMOTE_ROOT = "/app"  # project root inside the containers (voices/styles use pa
 IMAGE_DIRS: tuple[tuple[str, str], ...] = (
     ("src/omnifacts", f"{REMOTE_ROOT}/src/omnifacts"),
     ("assets/fonts", f"{REMOTE_ROOT}/assets/fonts"),
+    ("assets/clips", f"{REMOTE_ROOT}/assets/clips"),  # Shorts "local:" clips (tools/three3d)
 )
+_OPTIONAL_IMAGE_DIRS = frozenset({"assets/clips"})
 _IMAGE_SKIP_PARTS = frozenset({"voice", "__pycache__", ".mypy_cache", ".pytest_cache"})
 _IMAGE_SKIP_SUFFIXES = frozenset({".wav", ".mp3", ".m4a", ".flac", ".pyc"})
 
@@ -392,6 +394,8 @@ def image_dirs(root: Path | None = None) -> list[tuple[Path, str]]:
     for local_dir, remote_dir in IMAGE_DIRS:
         base = root / local_dir
         if not base.is_dir():
+            if local_dir in _OPTIONAL_IMAGE_DIRS:
+                continue
             raise ProjectRootError(f"{base} is missing (project root {root})")
         out.append((base, remote_dir))
     return out

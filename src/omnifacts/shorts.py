@@ -73,6 +73,9 @@ LEAD_S = 0.3  # silence before the hook: room for the opening "pop"
 MUSIC_DB = -16.0  # music under speech relative to the voice (music.mix_music)
 MAX_CLIPS = 4
 _CLIP_RE = re.compile(r"^File:[^|#<>\[\]{}]+\.(webm|ogv)$", re.IGNORECASE)
+# our own rendered clips (tools/three3d): "local:<name>" = assets/clips/<name>.mp4 + .json
+_LOCAL_CLIP_RE = re.compile(r"^local:([a-z0-9-]+)$")
+LOCAL_CLIPS = Path("assets/clips")  # relative to the project root (Modal: /app)
 
 
 @dataclass(frozen=True)
@@ -177,9 +180,17 @@ def validate_plan(plan: Sequence[Short], episodes_dir: Path = schedule.EPISODES_
                             "bitmeli")
         if any(c in s.title + s.hook for c in "<>"):
             problems.append(f"{s.id}: başlıkta/hook'ta < > olamaz")
-        if len(s.clips) > MAX_CLIPS or not all(_CLIP_RE.match(c) for c in s.clips):
+        if len(s.clips) > MAX_CLIPS or not all(_CLIP_RE.match(c) or _LOCAL_CLIP_RE.match(c)
+                                               for c in s.clips):
             problems.append(f"{s.id}: clips en fazla {MAX_CLIPS} Commons videosu "
-                            "('File:….webm' / '.ogv') olmalı")
+                            "('File:….webm' / '.ogv') ya da 'local:<ad>' olmalı")
+        for c in s.clips:
+            m_local = _LOCAL_CLIP_RE.match(c)
+            if m_local:
+                try:
+                    local_clip(m_local.group(1), episodes_dir.parent / LOCAL_CLIPS)
+                except ShortsError as exc:
+                    problems.append(f"{s.id}: {exc}")
         opening = title_opening(s.title)
         if opening in openings:
             problems.append(f"{s.id}: başlık {openings[opening]} ile aynı başlıyor "
@@ -785,6 +796,22 @@ def _media_seconds(path: Path) -> float:
         return 0.0
 
 
+def local_clip(name: str, root: Path | None = None) -> Clip:
+    """Our own clip ``assets/clips/<name>.mp4`` (e.g. a Three.js render, tools/three3d) with
+    its ``<name>.json`` credit (author, license, source_url; the texture's licence)."""
+    root = Path(__file__).resolve().parents[2] / LOCAL_CLIPS if root is None else root
+    video, meta_path = root / f"{name}.mp4", root / f"{name}.json"
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if not (video.is_file() and all(str(meta.get(k) or "").strip()
+                                        for k in ("author", "license", "source_url"))):
+            raise ValueError("mp4 ya da author/license/source_url eksik")
+    except (OSError, ValueError) as exc:
+        raise ShortsError(f"local:{name}: {exc}") from None
+    seconds = float(meta.get("duration") or 0) or _media_seconds(video)
+    return _clip_from_meta(video, {**meta, "title": f"local:{name}", "duration": seconds})
+
+
 def fetch_clip(title: str, cache: Path) -> Clip:
     """One Commons video, licence-checked like the pictures (PD / CC0 / CC BY / CC BY-SA,
     a nameable author for CC), the ≤1080p WebM transcode, cached in ``cache``."""
@@ -793,6 +820,9 @@ def fetch_clip(title: str, cache: Path) -> Clip:
 
     from omnifacts import assets
 
+    m_local = _LOCAL_CLIP_RE.match(title)
+    if m_local:
+        return local_clip(m_local.group(1))
     key = hashlib.sha1(title.encode("utf-8")).hexdigest()[:16]
     video, meta_path = cache / f"{key}.webm", cache / f"{key}.json"
     if video.is_file() and meta_path.is_file():

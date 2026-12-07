@@ -1,0 +1,52 @@
+{
+  "id": "ep052",
+  "topic": "OmniFacts Advent Calendar Day 12: Closest to the Sun in Winter",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Earth Is Closest to the Sun in January ☀️ #Shorts",
+    "es": "La Tierra está más cerca del Sol en enero ☀️ #Shorts",
+    "pt": "A Terra fica mais perto do Sol em janeiro ☀️ #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 12 of 24\n\nVerdict: MYTH. In the first week of January, Earth is about 1.6 million miles closer to the Sun than average, yet it's northern winter. Seasons are caused by Earth's 23.5° axial tilt: the Northern Hemisphere is tilted toward the Sun in June and away from it in December.\n\n📚 Sources:\nhttps://www.weather.gov/cle/seasons\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 12 de 24\n\nVeredicto: MITO. En la primera semana de enero la Tierra está unos 2,6 millones de km más cerca del Sol, y aun así es invierno en el norte. Las estaciones se deben a la inclinación de 23,5° del eje terrestre: en diciembre el hemisferio norte está inclinado lejos del Sol.\n\n📚 Fuentes:\nhttps://www.weather.gov/cle/seasons\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 12 de 24\n\nVeredito: MITO. Na primeira semana de janeiro a Terra fica cerca de 2,6 milhões de km mais perto do Sol, e mesmo assim é inverno no norte. As estações vêm da inclinação de 23,5° do eixo da Terra: em dezembro o hemisfério norte está inclinado para longe do Sol.\n\n📚 Fontes:\nhttps://www.weather.gov/cle/seasons\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "why is winter cold",
+      "perihelion",
+      "earth tilt",
+      "seasons explained",
+      "real or myth",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Is winter cold because Earth is farther from the Sun?"
+  },
+  "intro": {
+    "en": "Real or myth? Here's the twist. In the first week of January, Earth is about 1.6 million miles closer to the Sun."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Closest to the Sun in Winter"
+      },
+      "text": {
+        "en": "So the northern winter happens when we're nearly at our closest. The real reason is tilt. Earth is tilted 23.5 degrees on its axis, so in December the Northern Hemisphere is tilted away from the Sun. Verdict: myth. It's the tilt, not the distance."
+      },
+      "source": "https://www.weather.gov/cle/seasons"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

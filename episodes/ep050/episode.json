@@ -1,0 +1,51 @@
+{
+  "id": "ep050",
+  "topic": "OmniFacts Advent Calendar Day 10: How the Christmas Tree Spread",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "A Royal Picture Made the Christmas Tree Famous 🎄 #Shorts",
+    "es": "Una imagen real hizo famoso al árbol de Navidad 🎄 #Shorts",
+    "pt": "Uma imagem real deixou a árvore de Natal famosa 🎄 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 10 of 24\n\nHistorical records indicate a Christmas tree was raised in Strasbourg Cathedral in 1539, and the custom grew so popular that Freiburg banned felling trees for Christmas in 1554. In December 1848 an illustration of Queen Victoria, Prince Albert and their children around a decorated tree popularized the trend; the American magazine Godey's Lady's Book republished it, editing out Victoria's crown and Albert's royal sash.\n\n📚 Sources:\nhttps://www.nationalgeographic.com/history/article/christmas-tree-customs\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 10 de 24\n\nHay registros de un árbol de Navidad en la catedral de Estrasburgo en 1539; la costumbre fue tan popular que Friburgo prohibió talar árboles para Navidad en 1554. En 1848 una ilustración de la reina Victoria, el príncipe Alberto y sus hijos junto a un árbol decorado popularizó la moda; una revista estadounidense la reimprimió borrando la corona.\n\n📚 Fuentes:\nhttps://www.nationalgeographic.com/history/article/christmas-tree-customs\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 10 de 24\n\nHá registros de uma árvore de Natal na catedral de Estrasburgo em 1539; o costume ficou tão popular que Friburgo proibiu cortar árvores para o Natal em 1554. Em 1848 uma ilustração da rainha Vitória, do príncipe Albert e dos filhos ao redor de uma árvore decorada popularizou a moda; uma revista americana a reimprimiu apagando a coroa.\n\n📚 Fontes:\nhttps://www.nationalgeographic.com/history/article/christmas-tree-customs\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "christmas tree history",
+      "queen victoria christmas tree",
+      "strasbourg 1539",
+      "christmas history",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "How did the Christmas tree take over the world?"
+  },
+  "intro": {
+    "en": "Historical records show a Christmas tree raised in Strasbourg Cathedral in 1539."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "How the Christmas Tree Spread"
+      },
+      "text": {
+        "en": "The custom got so popular that nearby Freiburg banned cutting trees for Christmas in 1554. Then in 1848, a picture showed Queen Victoria, Prince Albert and their children around a decorated tree, and the trend took off. An American magazine reprinted it, but erased the queen's crown to make them look like an American family."
+      },
+      "source": "https://www.nationalgeographic.com/history/article/christmas-tree-customs"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

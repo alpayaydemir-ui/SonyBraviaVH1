@@ -1,0 +1,52 @@
+{
+  "id": "ep058",
+  "topic": "OmniFacts Advent Calendar Day 18: Rudolph, Almost Reginald",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Rudolph Was Almost Named Reginald 🦌 #Shorts",
+    "es": "Rodolfo casi se llamó Reginald 🦌 #Shorts",
+    "pt": "Rudolph quase se chamou Reginald 🦌 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 18 of 24\n\nIn 1939 Robert L. May, an ad writer for Montgomery Ward, created Rudolph for a holiday giveaway; names he considered included Rollo and Reginald. The store gave away more than two million copies of the booklet, and in 1949 May's brother-in-law Johnny Marks turned it into a song recorded by Gene Autry, which went on to sell tens of millions of records.\n\n📚 Sources:\nhttps://blogs.loc.gov/loc/2024/12/how-johnny-marks-king-of-christmas-hits-made-rudolph-a-classic/\nhttps://home.dartmouth.edu/news/2016/12/rudolphs-story-dear-many-year-after-year\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 18 de 24\n\nEn 1939 Robert L. May, redactor publicitario de Montgomery Ward, creó a Rudolph para un regalo navideño; entre los nombres que pensó estaban Rollo y Reginald. La tienda regaló más de dos millones de folletos y en 1949 su cuñado Johnny Marks lo convirtió en canción, grabada por Gene Autry.\n\n📚 Fuentes:\nhttps://blogs.loc.gov/loc/2024/12/how-johnny-marks-king-of-christmas-hits-made-rudolph-a-classic/\nhttps://home.dartmouth.edu/news/2016/12/rudolphs-story-dear-many-year-after-year\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 18 de 24\n\nEm 1939 Robert L. May, redator publicitário da Montgomery Ward, criou Rudolph para um brinde de Natal; entre os nomes pensados estavam Rollo e Reginald. A loja distribuiu mais de dois milhões de livretos e em 1949 seu cunhado Johnny Marks transformou a história em canção, gravada por Gene Autry.\n\n📚 Fontes:\nhttps://blogs.loc.gov/loc/2024/12/how-johnny-marks-king-of-christmas-hits-made-rudolph-a-classic/\nhttps://home.dartmouth.edu/news/2016/12/rudolphs-story-dear-many-year-after-year\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "rudolph the red nosed reindeer",
+      "rudolph history",
+      "robert l may",
+      "christmas songs",
+      "christmas history",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Rudolph almost had a different name. Can you guess it?"
+  },
+  "intro": {
+    "en": "In 1939, Robert May, an ad writer for the Montgomery Ward department store, created a reindeer story for a holiday giveaway."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Rudolph, Almost Reginald"
+      },
+      "text": {
+        "en": "Names he considered included Rollo and Reginald. The store gave away more than two million copies of his booklet. Then in 1949, May's brother-in-law Johnny Marks turned it into a song, recorded by Gene Autry. Tens of millions of records later, everyone knows Rudolph."
+      },
+      "source": "https://blogs.loc.gov/loc/2024/12/how-johnny-marks-king-of-christmas-hits-made-rudolph-a-classic/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

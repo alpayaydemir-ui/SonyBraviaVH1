@@ -1,0 +1,52 @@
+{
+  "id": "ep059",
+  "topic": "OmniFacts Advent Calendar Day 19: Kwanzaa: Seven Principles",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Kwanzaa: 7 Days, 7 Principles, 7 Candles 🕯️ #Shorts",
+    "es": "Kwanzaa: 7 días, 7 principios, 7 velas 🕯️ #Shorts",
+    "pt": "Kwanzaa: 7 dias, 7 princípios, 7 velas 🕯️ #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 19 of 24\n\nKwanzaa, first celebrated in 1966 and created by Dr. Maulana Karenga, runs from December 26 to January 1 as a celebration of African and African American culture. Its name means 'first fruits', and it honors seven principles (the Nguzo Saba), beginning with Umoja (unity) and ending with Imani (faith). The kinara holds seven candles: one black, three red and three green.\n\n📚 Sources:\nhttps://www.nps.gov/afbg/learn/historyculture/kwanzaa.htm\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 19 de 24\n\nKwanzaa, celebrada por primera vez en 1966 y creada por el Dr. Maulana Karenga, va del 26 de diciembre al 1 de enero y celebra la cultura africana y afroamericana. Su nombre significa 'primeros frutos' y honra siete principios, de la unidad a la fe. La kinara tiene siete velas: una negra, tres rojas y tres verdes.\n\n📚 Fuentes:\nhttps://www.nps.gov/afbg/learn/historyculture/kwanzaa.htm\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 19 de 24\n\nKwanzaa, celebrada pela primeira vez em 1966 e criada pelo Dr. Maulana Karenga, vai de 26 de dezembro a 1º de janeiro e celebra a cultura africana e afro-americana. O nome significa 'primeiros frutos' e honra sete princípios, da união à fé. A kinara tem sete velas: uma preta, três vermelhas e três verdes.\n\n📚 Fontes:\nhttps://www.nps.gov/afbg/learn/historyculture/kwanzaa.htm\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "kwanzaa",
+      "kwanzaa history",
+      "seven principles",
+      "kinara",
+      "winter holidays",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Today begins a seven-day holiday that was created in 1966. Do you know it?"
+  },
+  "intro": {
+    "en": "Kwanzaa runs from December 26 to January 1, celebrating African and African American culture."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Kwanzaa: Seven Principles"
+      },
+      "text": {
+        "en": "It was created by scholar Dr. Maulana Karenga. Kwanzaa means first fruits, from harvest celebrations across Africa. It honors seven principles, starting with unity and ending with faith. The candle holder, the kinara, holds seven candles: one black, three red and three green. Seven days, seven principles, seven candles."
+      },
+      "source": "https://www.nps.gov/afbg/learn/historyculture/kwanzaa.htm"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

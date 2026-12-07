@@ -1,0 +1,52 @@
+{
+  "id": "ep064",
+  "topic": "OmniFacts Advent Calendar Day 24: The First Times Square Ball",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "How a 700-Pound Ball Became New Year's Eve 🎆 #Shorts",
+    "es": "Cómo una bola de 317 kilos se volvió la Nochevieja 🎆 #Shorts",
+    "pt": "Como uma bola de 317 quilos virou o Réveillon 🎆 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 24 of 24\n\nThe first Times Square ball drop was on December 31, 1907, replacing earlier fireworks. That ball was made of wood and iron, five feet across, weighed 700 pounds and was covered in 100 light bulbs. It was inspired by a ball drop at the Royal Observatory in Greenwich, England, which helped ship captains synchronize their chronometers. It has dropped every year since, except 1942 and 1943 during wartime blackouts. Happy New Year!\n\n📚 Sources:\nhttps://www.ncei.noaa.gov/news/historical-holiday-weather-new-years-eve-1907\nhttps://www.census.gov/about/history/stories/monthly/2023/january-2023.html\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 24 de 24\n\nLa primera bajada de la bola en Times Square fue el 31 de diciembre de 1907 y reemplazó a los fuegos artificiales. Era de madera y hierro, medía 1,5 m, pesaba 317 kg y tenía 100 bombillas. Se inspiró en la bola del Real Observatorio de Greenwich, que ayudaba a los capitanes a ajustar sus relojes. ¡Feliz Año Nuevo!\n\n📚 Fuentes:\nhttps://www.ncei.noaa.gov/news/historical-holiday-weather-new-years-eve-1907\nhttps://www.census.gov/about/history/stories/monthly/2023/january-2023.html\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 24 de 24\n\nA primeira descida da bola na Times Square foi em 31 de dezembro de 1907 e substituiu os fogos de artifício. Era de madeira e ferro, tinha 1,5 m, pesava 317 kg e 100 lâmpadas. Inspirou-se na bola do Observatório Real de Greenwich, que ajudava os capitães a acertar os relógios. Feliz Ano-Novo!\n\n📚 Fontes:\nhttps://www.ncei.noaa.gov/news/historical-holiday-weather-new-years-eve-1907\nhttps://www.census.gov/about/history/stories/monthly/2023/january-2023.html\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "times square ball drop",
+      "new year's eve history",
+      "ball drop 1907",
+      "time ball",
+      "new year traditions",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Why does New York drop a ball at midnight?"
+  },
+  "intro": {
+    "en": "The first Times Square ball drop happened on December 31, 1907, replacing the fireworks of earlier years."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The First Times Square Ball"
+      },
+      "text": {
+        "en": "That ball was made of wood and iron, five feet wide, weighed 700 pounds, and had 100 light bulbs. It was inspired by a ball drop at the Royal Observatory in Greenwich, England, which helped ship captains set their clocks. It has dropped every year since, except 1942 and 1943, during wartime blackouts. Happy New Year!"
+      },
+      "source": "https://www.ncei.noaa.gov/news/historical-holiday-weather-new-years-eve-1907"
+    }
+  ],
+  "outro": {
+    "en": "Thanks for opening all 24 doors with OmniFacts."
+  }
+}

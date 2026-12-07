@@ -1,0 +1,52 @@
+{
+  "id": "ep045",
+  "topic": "OmniFacts Advent Calendar Day 5: Are Poinsettias Poisonous?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Poinsettias Are Poisonous… Right? 🌺 #Shorts",
+    "es": "Las flores de Pascua son venenosas… ¿verdad? 🌺 #Shorts",
+    "pt": "Bico-de-papagaio é venenoso… certo? 🌺 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 5 of 24\n\nVerdict: MYTH. The idea goes back to a 1920 article on poisonous plants in Hawaii that included an unconfirmed account. A 1971 Ohio State study fed rats extraordinarily high doses with no deaths or symptoms, and in the 1990s researchers found that of almost 23,000 poinsettia ingestions reported to poison control centers, more than 92% had no ill effects and no one died. Still not a snack.\n\n📚 Sources:\nhttps://extension.missouri.edu/news/poinsettias-not-toxic-not-too-tasty\nhttps://news.osu.edu/poinsettias-are-not-toxic/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 5 de 24\n\nVeredicto: MITO. La idea viene de un artículo de 1920 sobre plantas venenosas de Hawái con un relato no confirmado. Un estudio de 1971 de Ohio State no halló muertes ni síntomas en ratas con dosis altísimas, y de casi 23.000 ingestas reportadas a centros de toxicología, más del 92 % no tuvo efectos y nadie murió.\n\n📚 Fuentes:\nhttps://extension.missouri.edu/news/poinsettias-not-toxic-not-too-tasty\nhttps://news.osu.edu/poinsettias-are-not-toxic/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 5 de 24\n\nVeredito: MITO. A ideia vem de um artigo de 1920 sobre plantas venenosas do Havaí com um relato não confirmado. Um estudo de 1971 da Ohio State não achou mortes nem sintomas em ratos com doses altíssimas, e de quase 23.000 ingestões relatadas a centros de toxicologia, mais de 92% não tiveram efeitos e ninguém morreu.\n\n📚 Fontes:\nhttps://extension.missouri.edu/news/poinsettias-not-toxic-not-too-tasty\nhttps://news.osu.edu/poinsettias-are-not-toxic/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "poinsettia",
+      "are poinsettias poisonous",
+      "christmas plants",
+      "myth busting",
+      "real or myth",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Are poinsettias really poisonous?"
+  },
+  "intro": {
+    "en": "Real or myth? The warning goes back to a 1920 article about poisonous plants in Hawaii, based on an unconfirmed story."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Are Poinsettias Poisonous?"
+      },
+      "text": {
+        "en": "In 1971, Ohio State scientists fed rats extraordinarily high doses of poinsettia. No deaths, no symptoms. Later, researchers checked almost 23,000 poinsettia cases reported to poison control centers. More than 92 percent showed no ill effects, and no one died. Verdict: myth. They're still not food, though. Leave the leaves for decoration."
+      },
+      "source": "https://extension.missouri.edu/news/poinsettias-not-toxic-not-too-tasty"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ep051",
+  "topic": "OmniFacts Advent Calendar Day 11: Mistletoe: Dung on a Twig",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Mistletoe's Name Means 'Dung on a Twig' 🌿 #Shorts",
+    "es": "El nombre del muérdago significa 'estiércol en una rama' 🌿 #Shorts",
+    "pt": "O nome do visco em inglês significa 'esterco no galho' 🌿 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 11 of 24\n\nThe name mistletoe comes from Anglo-Saxon words meaning 'dung-on-a-twig'. Birds disperse its seeds, each coated in sticky viscin that cements it to a new host tree; some mistletoes have explosive fruits that hurl seeds 10 meters or more. Although parasites, mistletoes photosynthesize, and they provide food, shelter and hunting grounds for animals from birds to butterflies.\n\n📚 Sources:\nhttps://www.smithsonianmag.com/science-nature/biology-mistletoe-180976601/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 11 de 24\n\nLa palabra inglesa mistletoe viene de términos anglosajones que significan 'estiércol en una rama'. Las aves dispersan sus semillas, cubiertas de una sustancia pegajosa, la viscina; algunos muérdagos lanzan semillas a 10 metros o más. Aunque es parásito, hace fotosíntesis y alimenta a muchos animales.\n\n📚 Fuentes:\nhttps://www.smithsonianmag.com/science-nature/biology-mistletoe-180976601/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 11 de 24\n\nA palavra inglesa mistletoe vem de termos anglo-saxões que significam 'esterco no galho'. As aves espalham suas sementes, cobertas de uma substância pegajosa, a viscina; alguns viscos lançam sementes a 10 metros ou mais. Embora seja parasita, faz fotossíntese e alimenta muitos animais.\n\n📚 Fontes:\nhttps://www.smithsonianmag.com/science-nature/biology-mistletoe-180976601/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "mistletoe",
+      "mistletoe meaning",
+      "mistletoe facts",
+      "plant facts",
+      "christmas plants",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Would you still kiss under mistletoe if you knew what its name means?"
+  },
+  "intro": {
+    "en": "Mistletoe comes from Anglo-Saxon words meaning dung on a twig."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Mistletoe: Dung on a Twig"
+      },
+      "text": {
+        "en": "Fitting, because birds spread its seeds. Each seed is coated in a sticky goo called viscin, which cements it onto a new tree. Some mistletoes even have exploding fruits that fling seeds 10 meters or more. It's a parasite, but it still makes food from sunlight, and it feeds and shelters animals from birds to butterflies."
+      },
+      "source": "https://www.smithsonianmag.com/science-nature/biology-mistletoe-180976601/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

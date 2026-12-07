@@ -1,0 +1,52 @@
+{
+  "id": "ep062",
+  "topic": "OmniFacts Advent Calendar Day 22: Heat Loss Through Your Head?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Do You Really Lose Most Heat Through Your Head? 🧢 #Shorts",
+    "es": "¿Perdemos casi todo el calor por la cabeza? 🧢 #Shorts",
+    "pt": "Perdemos quase todo o calor pela cabeça? 🧢 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 22 of 24\n\nVerdict: MYTH. The idea likely began with an old military study in which subjects wore arctic survival suits without hats, so their heads were the only bare part. NOAA notes the head is about 7% of the body's surface and loses heat at about the same rate as any other exposed 7%. Any uncovered skin loses heat, so cover up all over.\n\n📚 Sources:\nhttps://www.noaa.gov/jetstream/synoptic/wind-chill\nhttps://medicine.iu.edu/news/2008/12/medical-myths-for-the-holiday-season-true-false-or-unproven\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 22 de 24\n\nVeredicto: MITO. La idea probablemente viene de un viejo estudio militar con trajes árticos sin gorro: la cabeza era lo único descubierto. Según NOAA, la cabeza es cerca del 7 % de la superficie del cuerpo y pierde calor al mismo ritmo que cualquier otro 7 % expuesto.\n\n📚 Fuentes:\nhttps://www.noaa.gov/jetstream/synoptic/wind-chill\nhttps://medicine.iu.edu/news/2008/12/medical-myths-for-the-holiday-season-true-false-or-unproven\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 22 de 24\n\nVeredito: MITO. A ideia provavelmente vem de um velho estudo militar com roupas árticas sem gorro: a cabeça era a única parte descoberta. Segundo a NOAA, a cabeça é cerca de 7% da superfície do corpo e perde calor no mesmo ritmo que qualquer outros 7% expostos.\n\n📚 Fontes:\nhttps://www.noaa.gov/jetstream/synoptic/wind-chill\nhttps://medicine.iu.edu/news/2008/12/medical-myths-for-the-holiday-season-true-false-or-unproven\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "body heat head myth",
+      "winter myths",
+      "cold weather myths",
+      "real or myth",
+      "health myths",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Do you really lose most of your body heat through your head?"
+  },
+  "intro": {
+    "en": "Real or myth? The idea likely comes from an old military study."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Heat Loss Through Your Head?"
+      },
+      "text": {
+        "en": "Subjects wore arctic survival suits, but no hats. Their heads lost the most heat, because they were the only bare part. NOAA says your head is about 7 percent of your body's surface, and it loses heat at about the same rate as any other 7 percent. Verdict: myth. Any bare skin loses heat, so cover it all up."
+      },
+      "source": "https://www.noaa.gov/jetstream/synoptic/wind-chill"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

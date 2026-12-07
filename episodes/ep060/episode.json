@@ -1,0 +1,52 @@
+{
+  "id": "ep060",
+  "topic": "OmniFacts Advent Calendar Day 20: Snow Is Clear Ice",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Snow Isn't Actually White ❄️ #Shorts",
+    "es": "La nieve en realidad no es blanca ❄️ #Shorts",
+    "pt": "A neve na verdade não é branca ❄️ #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 20 of 24\n\nSnow is made of ice crystals, and up close the individual crystals look clear, like glass. A pile of snow looks white for the same reason a pile of crushed glass does: light is partly reflected by each ice surface, bounces around and scatters back out, and since all colors are scattered roughly equally, the snowbank appears white.\n\n📚 Sources:\nhttps://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 20 de 24\n\nLa nieve está hecha de cristales de hielo que, de cerca, son transparentes como el vidrio. Un montón de nieve se ve blanco por la misma razón que el vidrio molido: la luz rebota en muchas superficies y todos los colores se dispersan casi por igual.\n\n📚 Fuentes:\nhttps://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 20 de 24\n\nA neve é feita de cristais de gelo que, de perto, são transparentes como vidro. Um monte de neve parece branco pelo mesmo motivo que o vidro moído: a luz ricocheteia em muitas superfícies e todas as cores se espalham quase igualmente.\n\n📚 Fontes:\nhttps://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "why is snow white",
+      "snow science",
+      "snow color",
+      "physics of light",
+      "winter science",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Snow looks white. But is it?"
+  },
+  "intro": {
+    "en": "Up close, each snow crystal is clear, like glass."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Snow Is Clear Ice"
+      },
+      "text": {
+        "en": "A pile of snow looks white for the same reason a pile of crushed glass does. Light partly reflects off every ice surface. In a snowbank, it bounces around and scatters back out, and since all colors scatter about equally, we see white. So snow is really clear ice, playing a trick with light."
+      },
+      "source": "https://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ep048",
+  "topic": "OmniFacts Advent Calendar Day 8: Las Posadas: Nine Nights",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Nine Nights of Knocking: Las Posadas 🌟 #Shorts",
+    "es": "Nueve noches tocando puertas: las Posadas 🌟 #Shorts",
+    "pt": "Nove noites batendo à porta: as Posadas 🌟 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 8 of 24\n\nIn Mexico, families, friends and neighbors hold Posadas for nine days, from December 16 to 24, going door to door and singing to ask for 'posada', a place to stay, as Mary and Joseph did. The nine days represent Mary's nine months of pregnancy, and the final house welcomes everyone with food, music and a star-shaped piñata.\n\n📚 Sources:\nhttps://hs.as.uky.edu/mexican-christmas-tradition-posadas\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 8 de 24\n\nEn México, familias, amigos y vecinos celebran las Posadas durante nueve días, del 16 al 24 de diciembre, yendo de puerta en puerta y cantando para pedir posada, como María y José. Los nueve días representan los nueve meses de embarazo de María, y la última casa recibe a todos con comida, música y una piñata de estrella.\n\n📚 Fuentes:\nhttps://hs.as.uky.edu/mexican-christmas-tradition-posadas\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 8 de 24\n\nNo México, famílias, amigos e vizinhos fazem as Posadas por nove dias, de 16 a 24 de dezembro, indo de porta em porta e cantando para pedir pousada, como Maria e José. Os nove dias representam os nove meses de gravidez de Maria, e a última casa recebe todos com comida, música e uma piñata em forma de estrela.\n\n📚 Fontes:\nhttps://hs.as.uky.edu/mexican-christmas-tradition-posadas\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "las posadas",
+      "posadas navideñas",
+      "mexican christmas traditions",
+      "christmas around the world",
+      "pinata",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Why do families in Mexico knock on doors for nine nights before Christmas?"
+  },
+  "intro": {
+    "en": "It's called Las Posadas, and it runs from December 16 to December 24."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Las Posadas: Nine Nights"
+      },
+      "text": {
+        "en": "Posada means a place to stay. Groups go door to door, singing, retelling Mary and Joseph's search for shelter. The nine nights stand for Mary's nine months of pregnancy. The idea is to keep knocking and singing until a host lets everyone in. And that final house has food, music, and a piñata shaped like a star."
+      },
+      "source": "https://hs.as.uky.edu/mexican-christmas-tradition-posadas"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

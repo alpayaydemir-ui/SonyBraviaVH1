@@ -1,0 +1,52 @@
+{
+  "id": "ep046",
+  "topic": "OmniFacts Advent Calendar Day 6: Shooting Stars From an Asteroid",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Tonight's Shooting Stars Come From an Asteroid ☄️ #Shorts",
+    "es": "Las estrellas fugaces de esta noche vienen de un asteroide ☄️ #Shorts",
+    "pt": "As estrelas cadentes de hoje vêm de um asteroide ☄️ #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 6 of 24\n\nThe 2026 Geminid meteor shower peaks overnight December 13–14. Unlike most showers, which come from comets, the Geminids come from 3200 Phaethon, an asteroid or possible \"rock comet\" discovered in 1983. The meteors hit the atmosphere at 22 miles (35 km) per second; under dark skies expect 40 to 50 per hour, and they tend to be yellow.\n\n📚 Sources:\nhttps://science.nasa.gov/solar-system/meteors-meteorites/geminids/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 6 de 24\n\nLa lluvia de meteoros Gemínidas 2026 alcanza su máximo la noche del 13 al 14 de diciembre. A diferencia de casi todas, viene de un asteroide, 3200 Faetón, descubierto en 1983. Los meteoros entran a 35 km por segundo; con cielo oscuro se ven de 40 a 50 por hora.\n\n📚 Fuentes:\nhttps://science.nasa.gov/solar-system/meteors-meteorites/geminids/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 6 de 24\n\nA chuva de meteoros Geminídeas 2026 tem pico na noite de 13 para 14 de dezembro. Diferente da maioria, ela vem de um asteroide, 3200 Faetonte, descoberto em 1983. Os meteoros entram a 35 km por segundo; com céu escuro, espere de 40 a 50 por hora.\n\n📚 Fontes:\nhttps://science.nasa.gov/solar-system/meteors-meteorites/geminids/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "geminids",
+      "geminid meteor shower 2026",
+      "meteor shower",
+      "3200 phaethon",
+      "night sky",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Tonight's shooting stars come from an asteroid. How?"
+  },
+  "intro": {
+    "en": "The Geminid meteor shower peaks overnight, December 13 to 14."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Shooting Stars From an Asteroid"
+      },
+      "text": {
+        "en": "Most meteor showers come from comets. The Geminids come from 3200 Phaethon, an asteroid, or maybe a rock comet, discovered in 1983. Its debris hits our air at 22 miles per second. Under dark skies, expect 40 to 50 meteors an hour, and they tend to be yellow. So find a dark spot, bundle up, and look up."
+      },
+      "source": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

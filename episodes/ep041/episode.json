@@ -1,0 +1,51 @@
+{
+  "id": "ep041",
+  "topic": "OmniFacts Advent Calendar Day 1: The First Printed Advent Calendar",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Who Made the First Advent Calendar? 🗓️ #Shorts",
+    "es": "¿Quién hizo el primer calendario de Adviento? 🗓️ #Shorts",
+    "pt": "Quem fez o primeiro calendário do Advento? 🗓️ #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 1 of 24\n\nIn the 19th century some German families counted down to Christmas with chalk marks on doors or homemade snacks and verses. In 1908 printer Gerhard Lang produced the first printed Advent calendar; as a child his mother had made him one with cardboard doors and candy inside. After WWII shortages nearly killed it, a 1953 photo of President Eisenhower opening one with his grandchildren helped make it popular in the U.S.\n\n📚 Sources:\nhttps://www.nationalgeographic.com/culture/article/advent-is-a-season-of-candlelight-reflection-and-expectation\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 1 de 24\n\nEn el siglo XIX algunas familias alemanas contaban los días hasta Navidad con marcas de tiza en las puertas o con dulces y versos caseros. En 1908 el impresor Gerhard Lang produjo el primer calendario de Adviento impreso. En 1953, una foto del presidente Eisenhower abriendo uno con sus nietos ayudó a popularizarlo en EE. UU.\n\n📚 Fuentes:\nhttps://www.nationalgeographic.com/culture/article/advent-is-a-season-of-candlelight-reflection-and-expectation\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 1 de 24\n\nNo século XIX algumas famílias alemãs contavam os dias até o Natal com marcas de giz nas portas ou doces e versos caseiros. Em 1908 o impressor Gerhard Lang produziu o primeiro calendário do Advento impresso. Em 1953, uma foto do presidente Eisenhower abrindo um com os netos ajudou a popularizá-lo nos EUA.\n\n📚 Fontes:\nhttps://www.nationalgeographic.com/culture/article/advent-is-a-season-of-candlelight-reflection-and-expectation\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "advent calendar history",
+      "first advent calendar",
+      "gerhard lang",
+      "christmas history",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Who made the very first printed Advent calendar?"
+  },
+  "intro": {
+    "en": "Door number one of our Advent calendar opens on the calendar itself."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The First Printed Advent Calendar"
+      },
+      "text": {
+        "en": "In the eighteen hundreds, some German families counted down to Christmas with chalk marks on doors, or homemade snacks and verses. Then in 1908, a printer named Gerhard Lang made the first printed one. As a boy, his mother had made him a calendar with cardboard doors and candy inside. After the war they almost vanished. Then in 1953, a photo of President Eisenhower opening one with his grandchildren helped make them popular in America."
+      },
+      "source": "https://www.nationalgeographic.com/culture/article/advent-is-a-season-of-candlelight-reflection-and-expectation"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

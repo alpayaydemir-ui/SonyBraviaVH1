@@ -1,0 +1,52 @@
+{
+  "id": "ep056",
+  "topic": "OmniFacts Advent Calendar Day 16: Norway's Gift to London",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "London's Christmas Tree Is a Thank-You From Norway 🎄 #Shorts",
+    "es": "El árbol de Navidad de Londres es un 'gracias' de Noruega 🎄 #Shorts",
+    "pt": "A árvore de Natal de Londres é um obrigado da Noruega 🎄 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 16 of 24\n\nSince 1947 Oslo has given London a Christmas tree for Trafalgar Square as a thank-you for Britain's support during the Second World War. The 2026 tree, nicknamed 'Jolly Cheery', is a 21-metre, 75-year-old Norwegian spruce that made a nearly 1,000-kilometre journey by sea and land; the tradition is in its 79th year.\n\n📚 Sources:\nhttps://www.westminster.gov.uk/news/welcoming-londons-festive-season-trafalgar-square-christmas-tree-switch\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 16 de 24\n\nDesde 1947 Oslo regala a Londres un árbol de Navidad para Trafalgar Square como agradecimiento por el apoyo británico en la Segunda Guerra Mundial. El árbol de 2026, apodado 'Jolly Cheery', es un abeto noruego de 21 metros y 75 años que viajó casi 1.000 km por mar y tierra.\n\n📚 Fuentes:\nhttps://www.westminster.gov.uk/news/welcoming-londons-festive-season-trafalgar-square-christmas-tree-switch\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 16 de 24\n\nDesde 1947 Oslo dá a Londres uma árvore de Natal para a Trafalgar Square como agradecimento pelo apoio britânico na Segunda Guerra Mundial. A árvore de 2026, apelidada de 'Jolly Cheery', é um abeto norueguês de 21 metros e 75 anos que viajou quase 1.000 km por mar e terra.\n\n📚 Fontes:\nhttps://www.westminster.gov.uk/news/welcoming-londons-festive-season-trafalgar-square-christmas-tree-switch\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "trafalgar square christmas tree",
+      "norway christmas tree london",
+      "oslo tree",
+      "christmas traditions",
+      "london christmas",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Why does Norway send London a giant Christmas tree every year?"
+  },
+  "intro": {
+    "en": "Since 1947, a tree from Oslo has stood in Trafalgar Square."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Norway's Gift to London"
+      },
+      "text": {
+        "en": "It's a thank-you for Britain's support during the Second World War. This year's tree is a 21-meter, 75-year-old Norwegian spruce, nicknamed Jolly Cheery. It made a nearly thousand-kilometer journey by sea and land. The tradition is now in its 79th year."
+      },
+      "source": "https://www.westminster.gov.uk/news/welcoming-londons-festive-season-trafalgar-square-christmas-tree-switch"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

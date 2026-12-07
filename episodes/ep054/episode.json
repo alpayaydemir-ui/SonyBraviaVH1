@@ -1,0 +1,52 @@
+{
+  "id": "ep054",
+  "topic": "OmniFacts Advent Calendar Day 14: The Longest Night of 2026",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Why Today Is the Longest Night of the Year 🌙 #Shorts",
+    "es": "Por qué hoy es la noche más larga del año 🌙 #Shorts",
+    "pt": "Por que hoje é a noite mais longa do ano 🌙 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 14 of 24\n\nThe December solstice 2026 arrives on December 21 at 20:50 UTC (U.S. Naval Observatory). In the Northern Hemisphere it marks the shortest day and longest night, when the Sun is directly over the Tropic of Capricorn. In Persian tradition the longest night is Yalda Night: families and friends stay awake past midnight with pomegranates, watermelon, nuts and poems by Hafez.\n\n📚 Sources:\nhttps://www.weather.gov/dvn/Climate_Astronomical_Seasons\nhttps://aa.usno.navy.mil/calculated/seasons?year=2026&tz=0&tz_sign=-1&tz_label=false&dst=false&submit=Get+Data\nhttps://middleeasterncultural.programs.uconn.edu/events/yalda/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 14 de 24\n\nEl solsticio de diciembre de 2026 llega el 21 de diciembre a las 20:50 UTC. En el hemisferio norte marca el día más corto y la noche más larga, con el Sol sobre el trópico de Capricornio. En la tradición persa es la Noche de Yalda: se trasnocha con granadas, sandía, frutos secos y poemas de Hafez.\n\n📚 Fuentes:\nhttps://www.weather.gov/dvn/Climate_Astronomical_Seasons\nhttps://aa.usno.navy.mil/calculated/seasons?year=2026&tz=0&tz_sign=-1&tz_label=false&dst=false&submit=Get+Data\nhttps://middleeasterncultural.programs.uconn.edu/events/yalda/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 14 de 24\n\nO solstício de dezembro de 2026 chega em 21 de dezembro às 20:50 UTC. No hemisfério norte marca o dia mais curto e a noite mais longa, com o Sol sobre o Trópico de Capricórnio. Na tradição persa é a Noite de Yalda: vira-se a noite com romãs, melancia, nozes e poemas de Hafez.\n\n📚 Fontes:\nhttps://www.weather.gov/dvn/Climate_Astronomical_Seasons\nhttps://aa.usno.navy.mil/calculated/seasons?year=2026&tz=0&tz_sign=-1&tz_label=false&dst=false&submit=Get+Data\nhttps://middleeasterncultural.programs.uconn.edu/events/yalda/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "winter solstice 2026",
+      "longest night of the year",
+      "yalda night",
+      "december solstice",
+      "shortest day",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Tonight is the longest night of the year. Why exactly today?"
+  },
+  "intro": {
+    "en": "The December solstice arrives today at twenty fifty, Universal Time."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The Longest Night of 2026"
+      },
+      "text": {
+        "en": "In the Northern Hemisphere, it marks the shortest day and the longest night, when the Sun is directly over the Tropic of Capricorn. In Persian tradition, the longest night is Yalda Night. Families and friends stay awake until after midnight, with pomegranates, watermelon, nuts, and poems by Hafez. And from here on, the days get longer again."
+      },
+      "source": "https://www.weather.gov/dvn/Climate_Astronomical_Seasons"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

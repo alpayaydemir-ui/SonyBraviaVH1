@@ -1,0 +1,52 @@
+{
+  "id": "ep042",
+  "topic": "OmniFacts Advent Calendar Day 2: Nine Candles for Eight Nights",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Hanukkah Has 8 Nights, So Why 9 Candles? 🕎 #Shorts",
+    "es": "Janucá dura 8 noches, ¿por qué 9 velas? 🕎 #Shorts",
+    "pt": "Hanucá dura 8 noites, por que 9 velas? 🕎 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 2 of 24\n\nHanukkah 2026 runs from sundown on Friday, December 4 to sundown on Saturday, December 12. The Jewish Festival of Lights commemorates the rededication of the Temple by the Maccabees. A Hanukkah menorah has nine candle holders: one for each night, plus a helper candle called the shamash that is used to light the others.\n\n📚 Sources:\nhttps://www.miamibeachfl.gov/miami-beach-menorah-lighting-commemorates-hanukkah-2026/\nhttps://bu.edu/today/close-ups/2026/menorah-festival-lights\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 2 de 24\n\nJanucá 2026 va desde la puesta del sol del viernes 4 de diciembre hasta la del sábado 12 de diciembre. La Fiesta de las Luces judía recuerda la rededicación del Templo por los macabeos. La menorá de Janucá tiene nueve brazos: uno por cada noche y una vela auxiliar, el shamash, que enciende las demás.\n\n📚 Fuentes:\nhttps://www.miamibeachfl.gov/miami-beach-menorah-lighting-commemorates-hanukkah-2026/\nhttps://bu.edu/today/close-ups/2026/menorah-festival-lights\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 2 de 24\n\nHanucá 2026 vai do pôr do sol da sexta-feira, 4 de dezembro, ao pôr do sol do sábado, 12 de dezembro. A Festa das Luzes judaica lembra a rededicação do Templo pelos macabeus. A menorá de Hanucá tem nove braços: um para cada noite e uma vela auxiliar, o shamash, que acende as outras.\n\n📚 Fontes:\nhttps://www.miamibeachfl.gov/miami-beach-menorah-lighting-commemorates-hanukkah-2026/\nhttps://bu.edu/today/close-ups/2026/menorah-festival-lights\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "hanukkah",
+      "hanukkah 2026",
+      "menorah",
+      "shamash",
+      "festival of lights",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Hanukkah lasts eight nights. So why does the menorah hold nine candles?"
+  },
+  "intro": {
+    "en": "This year, Hanukkah runs from sundown on December 4 to sundown on December 12."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Nine Candles for Eight Nights"
+      },
+      "text": {
+        "en": "It's the Jewish Festival of Lights, remembering the rededication of the Temple by the Maccabees. Eight holders are for the eight nights. The ninth is for the shamash, a helper candle that is used to light all the others. Nine flames, eight nights, and one very helpful candle."
+      },
+      "source": "https://www.miamibeachfl.gov/miami-beach-menorah-lighting-commemorates-hanukkah-2026/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

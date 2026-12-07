@@ -1,0 +1,52 @@
+{
+  "id": "ep049",
+  "topic": "OmniFacts Advent Calendar Day 9: Jingle Bells in Orbit",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The First Song Ever Played in Space 🎵 #Shorts",
+    "es": "La primera canción tocada en el espacio 🎵 #Shorts",
+    "pt": "A primeira música tocada no espaço 🎵 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 9 of 24\n\nOn December 16, 1965, just before re-entry, Gemini VI-A astronaut Tom Stafford reported 'an object, looks like a satellite going from north to south, probably in polar orbit.' Then Wally Schirra played 'Jingle Bells' on an 8-note Hohner 'Little Lady' harmonica while Stafford jingled sleigh bells: the first musical interlude from space. They donated the instruments to the Smithsonian's National Air and Space Museum in 1967.\n\n📚 Sources:\nhttps://airandspace.si.edu/stories/editorial/tom-staffords-jingle-bells-and-wally-schirras-harmonica\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 9 de 24\n\nEl 16 de diciembre de 1965, el astronauta Tom Stafford de la Gemini VI-A reportó 'un objeto, parece un satélite, de norte a sur, en órbita polar'. Luego Wally Schirra tocó 'Jingle Bells' con una armónica diminuta y Stafford agitó cascabeles: el primer interludio musical desde el espacio. Donaron los instrumentos al Smithsonian en 1967.\n\n📚 Fuentes:\nhttps://airandspace.si.edu/stories/editorial/tom-staffords-jingle-bells-and-wally-schirras-harmonica\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 9 de 24\n\nEm 16 de dezembro de 1965, o astronauta Tom Stafford, da Gemini VI-A, relatou 'um objeto, parece um satélite, de norte a sul, em órbita polar'. Então Wally Schirra tocou 'Jingle Bells' numa gaita minúscula e Stafford sacudiu guizos: o primeiro interlúdio musical do espaço. Eles doaram os instrumentos ao Smithsonian em 1967.\n\n📚 Fontes:\nhttps://airandspace.si.edu/stories/editorial/tom-staffords-jingle-bells-and-wally-schirras-harmonica\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "jingle bells in space",
+      "gemini 6",
+      "first song in space",
+      "space history",
+      "christmas in space",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "What was the first song ever played in space?"
+  },
+  "intro": {
+    "en": "On this day in 1965, Gemini 6 astronaut Tom Stafford radioed about an object in a polar orbit."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Jingle Bells in Orbit"
+      },
+      "text": {
+        "en": "He said it looked like a satellite, going from north to south. Then Mission Control heard music. Wally Schirra played Jingle Bells on a tiny harmonica, while Stafford jingled sleigh bells. It was the first musical interlude from space. In 1967, they gave the harmonica and bells to the Smithsonian."
+      },
+      "source": "https://airandspace.si.edu/stories/editorial/tom-staffords-jingle-bells-and-wally-schirras-harmonica"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

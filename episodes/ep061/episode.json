@@ -1,0 +1,52 @@
+{
+  "id": "ep061",
+  "topic": "OmniFacts Advent Calendar Day 21: Santa's Reindeer: Probably Female",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Santa's Reindeer Were Probably All Female 🦌 #Shorts",
+    "es": "Los renos de Papá Noel probablemente eran hembras 🦌 #Shorts",
+    "pt": "As renas do Papai Noel provavelmente eram fêmeas 🦌 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 21 of 24\n\nReindeer (caribou) are the only deer species in which both males and females grow antlers. Males shed theirs in early winter, while pregnant females keep their antlers the longest, until late spring. So an antlered reindeer leading a sled team at Christmas is probably female, as the Smithsonian's National Zoo points out.\n\n📚 Sources:\nhttps://nationalzoo.si.edu/animals/news/25-days-reindeer\nhttps://healthcare.utah.edu/the-scope/health-library/all/2021/12/santas-reindeers-are-probably-female\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 21 de 24\n\nLos renos son los únicos ciervos en los que machos y hembras tienen astas. Los machos las pierden a inicios del invierno y las hembras preñadas las conservan hasta la primavera. Así que un reno con astas en Navidad probablemente es hembra.\n\n📚 Fuentes:\nhttps://nationalzoo.si.edu/animals/news/25-days-reindeer\nhttps://healthcare.utah.edu/the-scope/health-library/all/2021/12/santas-reindeers-are-probably-female\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 21 de 24\n\nAs renas são os únicos cervos em que machos e fêmeas têm chifres. Os machos os perdem no início do inverno e as fêmeas prenhes os mantêm até a primavera. Então uma rena com chifres no Natal provavelmente é fêmea.\n\n📚 Fontes:\nhttps://nationalzoo.si.edu/animals/news/25-days-reindeer\nhttps://healthcare.utah.edu/the-scope/health-library/all/2021/12/santas-reindeers-are-probably-female\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "santa's reindeer",
+      "female reindeer",
+      "reindeer antlers",
+      "reindeer facts",
+      "christmas animals",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Were Santa's reindeer all girls?"
+  },
+  "intro": {
+    "en": "Reindeer are the only deer where both males and females grow antlers."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Santa's Reindeer: Probably Female"
+      },
+      "text": {
+        "en": "But males shed their antlers in early winter. Pregnant females keep theirs the longest, until late spring. So a reindeer with antlers leading a sled team at Christmas? Probably female. Dasher, Dancer, Prancer and Vixen? Probably all girls."
+      },
+      "source": "https://nationalzoo.si.edu/animals/news/25-days-reindeer"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

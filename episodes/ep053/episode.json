@@ -1,0 +1,51 @@
+{
+  "id": "ep053",
+  "topic": "OmniFacts Advent Calendar Day 13: The Real Candy Cane Story",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Candy Cane Story Is Probably a Legend 🍬 #Shorts",
+    "es": "La historia del bastón de caramelo es probablemente una leyenda 🍬 #Shorts",
+    "pt": "A história da bengala doce provavelmente é lenda 🍬 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 13 of 24\n\nA popular story says a 17th-century choirmaster at Cologne Cathedral had sugar sticks bent into crooks to amuse restless children, but it is unsubstantiated. The earliest version was most likely a plain white sugar stick, and an 1844 cookbook already described striped peppermint sticks. In 1919 Bob McCormack started a candy company in Albany, Georgia; his brother-in-law, Father Gregory Keller, invented a machine that bent the crooks automatically. Nearly two billion candy canes are made every year.\n\n📚 Sources:\nhttps://www.nationalgeographic.com/culture/article/the-sweet-and-sticky-story-of-candy-canes\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 13 de 24\n\nUna historia popular dice que un maestro de coro de la catedral de Colonia mandó doblar palitos de azúcar para entretener a los niños, pero no está comprobada. La primera versión fue probablemente un palito blanco, y un recetario de 1844 ya tenía bastones a rayas. Hoy se hacen casi dos mil millones al año.\n\n📚 Fuentes:\nhttps://www.nationalgeographic.com/culture/article/the-sweet-and-sticky-story-of-candy-canes\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 13 de 24\n\nUma história popular diz que um mestre de coro da catedral de Colônia mandou dobrar palitos de açúcar para entreter as crianças, mas ela não é comprovada. A primeira versão era provavelmente um palito branco, e um livro de receitas de 1844 já tinha bengalas listradas. Hoje são feitas quase dois bilhões por ano.\n\n📚 Fontes:\nhttps://www.nationalgeographic.com/culture/article/the-sweet-and-sticky-story-of-candy-canes\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "candy cane history",
+      "candy cane origin",
+      "christmas candy",
+      "food history",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Where did the candy cane really come from?"
+  },
+  "intro": {
+    "en": "A popular story says a choirmaster at Cologne Cathedral had sugar sticks bent into crooks, to amuse restless children. But that story is unproven."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The Real Candy Cane Story"
+      },
+      "text": {
+        "en": "The earliest version was most likely a plain white sugar stick. And an 1844 cookbook already had striped peppermint sticks. In 1919, Bob McCormack started a candy company in Albany, Georgia. His brother-in-law, Father Gregory Keller, invented a machine that bent the crooks automatically. Today, nearly two billion candy canes are made every year."
+      },
+      "source": "https://www.nationalgeographic.com/culture/article/the-sweet-and-sticky-story-of-candy-canes"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

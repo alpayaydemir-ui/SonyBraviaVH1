@@ -1,0 +1,52 @@
+{
+  "id": "ep057",
+  "topic": "OmniFacts Advent Calendar Day 17: A Misdial That Tracks Santa",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "A Wrong Number Started NORAD's Santa Tracker 📞 #Shorts",
+    "es": "Un número equivocado inició el rastreo de Papá Noel 📞 #Shorts",
+    "pt": "Um número errado começou o rastreio do Papai Noel 📞 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 17 of 24\n\nIn 1955 a Sears ad invited children to call Santa directly. One caller misdialed and reached Col. Harry Shoup at the Continental Air Defense Command (CONAD), which watched for attacks during the Cold War: 'Is this Santa Claus?' The week of Christmas, Shoup's staff added Santa and his sleigh to their tracking map, and in 1958 the newly established NORAD took over the tradition.\n\n📚 Sources:\nhttps://airandspace.si.edu/stories/editorial/yes-norad-says-there-santa-claus\nhttps://news.va.gov/98635/harry-shoup-the-santa-colonel/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 17 de 24\n\nEn 1955 un anuncio de Sears invitaba a los niños a llamar a Papá Noel. Un niño marcó mal y dio con el coronel Harry Shoup, del Mando de Defensa Aérea Continental (CONAD). Esa Navidad su equipo añadió a Papá Noel y su trineo a su mapa de rastreo, y en 1958 el nuevo NORAD heredó la tradición.\n\n📚 Fuentes:\nhttps://airandspace.si.edu/stories/editorial/yes-norad-says-there-santa-claus\nhttps://news.va.gov/98635/harry-shoup-the-santa-colonel/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 17 de 24\n\nEm 1955 um anúncio da Sears convidava as crianças a ligar para o Papai Noel. Uma criança discou errado e falou com o coronel Harry Shoup, do Comando de Defesa Aérea Continental (CONAD). Naquele Natal a equipe dele pôs o Papai Noel e o trenó no mapa de rastreio, e em 1958 o novo NORAD assumiu a tradição.\n\n📚 Fontes:\nhttps://airandspace.si.edu/stories/editorial/yes-norad-says-there-santa-claus\nhttps://news.va.gov/98635/harry-shoup-the-santa-colonel/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "norad tracks santa",
+      "norad santa history",
+      "harry shoup",
+      "christmas eve",
+      "santa tracker",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Why does a military command track Santa every Christmas Eve?"
+  },
+  "intro": {
+    "en": "In 1955, a Sears ad invited kids to call Santa directly."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "A Misdial That Tracks Santa"
+      },
+      "text": {
+        "en": "But one child misdialed and reached Colonel Harry Shoup at the Continental Air Defense Command, which watched for attacks during the Cold War. The little voice asked: Is this Santa Claus? That Christmas week, Shoup's staff added Santa and his sleigh to their tracking map. In 1958, the newly formed NORAD took over the job."
+      },
+      "source": "https://airandspace.si.edu/stories/editorial/yes-norad-says-there-santa-claus"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

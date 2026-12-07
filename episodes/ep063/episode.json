@@ -1,0 +1,52 @@
+{
+  "id": "ep063",
+  "topic": "OmniFacts Advent Calendar Day 23: 108 Bells for the New Year",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Why Japan's Temple Bells Ring 108 Times 🔔 #Shorts",
+    "es": "Por qué las campanas de Japón suenan 108 veces 🔔 #Shorts",
+    "pt": "Por que os sinos do Japão tocam 108 vezes 🔔 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 23 of 24\n\nOn New Year's Eve, Buddhist temples across Japan ring their bells 108 times before midnight (joya no kane). Each strike represents one of the 108 human desires and sins in Buddhist belief, and many people go with family to ring a bell themselves. Many also eat soba, buckwheat noodles believed to bring a long life.\n\n📚 Sources:\nhttps://www.nationalgeographic.com/travel/article/new-years-around-the-world\nhttps://sites.coloradocollege.edu/lotus/2019/01/15/shogatsu/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 23 de 24\n\nEn Nochevieja, los templos budistas de Japón tocan sus campanas 108 veces antes de medianoche (joya no kane). Cada golpe representa uno de los 108 deseos y faltas humanas según el budismo. Muchas familias también comen soba, fideos de alforfón asociados a una vida larga.\n\n📚 Fuentes:\nhttps://www.nationalgeographic.com/travel/article/new-years-around-the-world\nhttps://sites.coloradocollege.edu/lotus/2019/01/15/shogatsu/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 23 de 24\n\nNo Réveillon, os templos budistas do Japão tocam seus sinos 108 vezes antes da meia-noite (joya no kane). Cada badalada representa um dos 108 desejos e faltas humanas segundo o budismo. Muitas famílias também comem soba, macarrão de trigo-sarraceno associado a vida longa.\n\n📚 Fontes:\nhttps://www.nationalgeographic.com/travel/article/new-years-around-the-world\nhttps://sites.coloradocollege.edu/lotus/2019/01/15/shogatsu/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "joya no kane",
+      "japanese new year",
+      "108 bells",
+      "new year traditions",
+      "toshikoshi soba",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Why do temples in Japan ring their bells 108 times on New Year's Eve?"
+  },
+  "intro": {
+    "en": "On New Year's Eve, Buddhist temples across Japan ring their big bells before midnight."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "108 Bells for the New Year"
+      },
+      "text": {
+        "en": "Many families also eat soba, buckwheat noodles that are believed to bring a long life. The bells ring 108 times. Each strike stands for one of the 108 human desires and sins in Buddhist belief, cleared away before the new year. Many people even go to the temple to ring the bell themselves."
+      },
+      "source": "https://www.nationalgeographic.com/travel/article/new-years-around-the-world"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ep044",
+  "topic": "OmniFacts Advent Calendar Day 4: Reindeer Eyes Turn Blue",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Reindeer Eyes Turn Blue in Winter 🦌 #Shorts",
+    "es": "Los ojos de los renos se vuelven azules en invierno 🦌 #Shorts",
+    "pt": "Os olhos das renas ficam azuis no inverno 🦌 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 4 of 24\n\nArctic reindeer live through about three months of constant summer daylight and three months of winter darkness. The reflective layer behind their retina, the tapetum lucidum, is golden in summer and turns a deep blue in winter. Researchers led by Glen Jeffery of University College London found winter retinas are at least a thousand times more sensitive to light.\n\n📚 Sources:\nhttps://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 4 de 24\n\nLos renos del Ártico viven unos tres meses de luz constante en verano y tres de oscuridad en invierno. La capa reflectante detrás de su retina, el tapetum lucidum, es dorada en verano y se vuelve azul intenso en invierno, cuando su retina es al menos mil veces más sensible a la luz.\n\n📚 Fuentes:\nhttps://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 4 de 24\n\nAs renas do Ártico vivem cerca de três meses de luz constante no verão e três de escuridão no inverno. A camada refletora atrás da retina, o tapetum lucidum, é dourada no verão e fica azul-escura no inverno, quando a retina é pelo menos mil vezes mais sensível à luz.\n\n📚 Fontes:\nhttps://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "reindeer eyes",
+      "reindeer facts",
+      "tapetum lucidum",
+      "arctic animals",
+      "animal vision",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Did you know reindeer eyes change color with the seasons?"
+  },
+  "intro": {
+    "en": "In the Arctic, reindeer live through three months of constant summer sun, and three months of winter darkness."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Reindeer Eyes Turn Blue"
+      },
+      "text": {
+        "en": "In summer, the mirror layer behind their retina, the tapetum, is golden, like in most mammals. But in winter, it turns a deep, rich blue. Scientists at University College London found the winter eyes are at least a thousand times more sensitive to light. Rudolph's nose gets the fame. The eyes are the real winter trick."
+      },
+      "source": "https://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

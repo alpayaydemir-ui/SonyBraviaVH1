@@ -1,0 +1,52 @@
+{
+  "id": "ep047",
+  "topic": "OmniFacts Advent Calendar Day 7: Who Made Santa's Suit Red?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Coca-Cola Didn't Invent Red Santa 🎅 #Shorts",
+    "es": "Coca-Cola no inventó al Papá Noel rojo 🎅 #Shorts",
+    "pt": "A Coca-Cola não inventou o Papai Noel vermelho 🎅 #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 7 of 24\n\nVerdict: MYTH. Coca-Cola hired artist Haddon Sundblom in 1931 to paint Santa in a red suit, but the look is older. Thomas Nast first drew Santa for Harper's Weekly in 1863 in a stars-and-stripes outfit, later settled on a fur-trimmed suit in one solid color, and a popular 1885 Christmas card helped establish red.\n\n📚 Sources:\nhttps://www.kansashistory.gov/kansapedia/baby-santa-claus-outfit/16148\nhttps://blogs.loc.gov/maps/2024/12/the-changing-geography-of-the-gift-giver/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 7 de 24\n\nVeredicto: MITO. Coca-Cola contrató a Haddon Sundblom en 1931 para pintar a Papá Noel de rojo, pero el look es anterior. Thomas Nast lo dibujó en 1863 con estrellas y franjas, luego con un traje de un solo color, y una tarjeta navideña popular de 1885 ayudó a fijar el rojo.\n\n📚 Fuentes:\nhttps://www.kansashistory.gov/kansapedia/baby-santa-claus-outfit/16148\nhttps://blogs.loc.gov/maps/2024/12/the-changing-geography-of-the-gift-giver/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 7 de 24\n\nVeredito: MITO. A Coca-Cola contratou Haddon Sundblom em 1931 para pintar o Papai Noel de vermelho, mas o visual é mais antigo. Thomas Nast o desenhou em 1863 com estrelas e listras, depois com uma roupa de uma só cor, e um cartão de Natal popular de 1885 ajudou a fixar o vermelho.\n\n📚 Fontes:\nhttps://www.kansashistory.gov/kansapedia/baby-santa-claus-outfit/16148\nhttps://blogs.loc.gov/maps/2024/12/the-changing-geography-of-the-gift-giver/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "santa claus history",
+      "red santa suit",
+      "coca cola santa myth",
+      "thomas nast",
+      "real or myth",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Did Coca-Cola invent Santa's red suit?"
+  },
+  "intro": {
+    "en": "Real or myth? In 1931, Coca-Cola hired artist Haddon Sundblom to paint Santa in a red suit for its ads."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Who Made Santa's Suit Red?"
+      },
+      "text": {
+        "en": "But Santa's look was built long before. Cartoonist Thomas Nast first drew him in 1863, in a suit with stars and stripes. Nast later settled on a fur-trimmed suit in one solid color, and a popular Christmas card in 1885 helped make it red. Verdict: myth. Coke made red Santa famous, but it didn't invent him."
+      },
+      "source": "https://www.kansashistory.gov/kansapedia/baby-santa-claus-outfit/16148"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

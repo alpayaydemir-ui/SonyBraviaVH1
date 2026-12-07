@@ -1,0 +1,52 @@
+{
+  "id": "ep055",
+  "topic": "OmniFacts Advent Calendar Day 15: Odds of a White Christmas",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Your Real Odds of a White Christmas ⛄ #Shorts",
+    "es": "Tus verdaderas probabilidades de una Navidad blanca ⛄ #Shorts",
+    "pt": "Suas chances reais de um Natal branco ⛄ #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 15 of 24\n\nNOAA's Climate.gov map, based on the 1991–2020 U.S. Climate Normals, shows the historic probability of at least 1 inch of snow on the ground on December 25. Across much of the West Coast, Gulf Coast and Deep South it is under 10%; the snowiest places top 90%. Compared with the 1981–2010 map, more areas saw their chances decrease.\n\n📚 Sources:\nhttps://www.climate.gov/news-features/understanding-climate/interactive-map-are-you-dreaming-white-christmas\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 15 de 24\n\nEl mapa de NOAA (Climate.gov), basado en los datos de 1991–2020, muestra la probabilidad histórica de tener al menos 1 pulgada de nieve el 25 de diciembre en EE. UU. En gran parte de la costa oeste, la costa del Golfo y el sur profundo es menor al 10 %; en los lugares más nevados supera el 90 %.\n\n📚 Fuentes:\nhttps://www.climate.gov/news-features/understanding-climate/interactive-map-are-you-dreaming-white-christmas\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 15 de 24\n\nO mapa da NOAA (Climate.gov), baseado nos dados de 1991–2020, mostra a probabilidade histórica de ter pelo menos 1 polegada de neve no dia 25 de dezembro nos EUA. Em boa parte da costa oeste, da costa do Golfo e do Sul profundo é menor que 10%; nos lugares mais nevados passa de 90%.\n\n📚 Fontes:\nhttps://www.climate.gov/news-features/understanding-climate/interactive-map-are-you-dreaming-white-christmas\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "white christmas",
+      "chance of snow christmas",
+      "noaa white christmas map",
+      "snow facts",
+      "weather facts",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "What are your real odds of a white Christmas?"
+  },
+  "intro": {
+    "en": "NOAA mapped it for the United States, using weather records from 1991 to 2020."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Odds of a White Christmas"
+      },
+      "text": {
+        "en": "The map shows the chance of at least one inch of snow on the ground on December 25. Across much of the West Coast, the Gulf Coast and the Deep South, the chance is under 10 percent. In the snowiest places, it's over 90 percent. And compared with the older map, more areas saw their chances go down."
+      },
+      "source": "https://www.climate.gov/news-features/understanding-climate/interactive-map-are-you-dreaming-white-christmas"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

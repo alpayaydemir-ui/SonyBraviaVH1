@@ -1,0 +1,52 @@
+{
+  "id": "ep043",
+  "topic": "OmniFacts Advent Calendar Day 3: No Two Snowflakes Alike?",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "No Two Snowflakes Alike? A Physicist's Answer ❄️ #Shorts",
+    "es": "¿No hay dos copos de nieve iguales? ❄️ #Shorts",
+    "pt": "Não existem dois flocos de neve iguais? ❄️ #Shorts"
+  },
+  "description": {
+    "en": "🎄 OmniFacts Advent Calendar · Day 3 of 24\n\nVerdict: mostly real. A typical small snow crystal contains about 10^18 water molecules, so complex, branching snow crystals are extremely unlikely to ever match. But crystals with simple shapes, like plain hexagonal prisms, often look alike under a microscope.\n\n📚 Sources:\nhttps://www.its.caltech.edu/~atomic/snowcrystals/alike/alike.htm\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow to open a new door every day until New Year's Eve: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #adventcalendar #holidayfacts",
+    "es": "🎄 Calendario de Adviento de OmniFacts · Día 3 de 24\n\nVeredicto: casi real. Un cristal de nieve pequeño tiene unas 10^18 moléculas de agua, así que es muy improbable que dos copos complejos coincidan. Pero los cristales de formas simples, como los prismas hexagonales, a menudo se ven iguales al microscopio.\n\n📚 Fuentes:\nhttps://www.its.caltech.edu/~atomic/snowcrystals/alike/alike.htm\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para abrir una puerta nueva cada día hasta Nochevieja: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodeadviento #curiosidades",
+    "pt": "🎄 Calendário do Advento OmniFacts · Dia 3 de 24\n\nVeredito: quase real. Um pequeno cristal de neve tem cerca de 10^18 moléculas de água, então é muito improvável que dois flocos complexos sejam iguais. Mas cristais de formas simples, como prismas hexagonais, muitas vezes parecem iguais ao microscópio.\n\n📚 Fontes:\nhttps://www.its.caltech.edu/~atomic/snowcrystals/alike/alike.htm\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para abrir uma porta nova todo dia até o Réveillon: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #calendariodoadvento #curiosidades"
+  },
+  "tags": {
+    "en": [
+      "snowflakes",
+      "no two snowflakes alike",
+      "snow crystals",
+      "snow science",
+      "real or myth",
+      "advent calendar",
+      "omnifacts advent calendar",
+      "holiday facts",
+      "christmas facts",
+      "winter facts",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "Is it true that no two snowflakes are alike?"
+  },
+  "intro": {
+    "en": "Real or myth? Snow crystal scientists at Caltech say it depends on the snowflake."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "No Two Snowflakes Alike?"
+      },
+      "text": {
+        "en": "A small snow crystal holds about a billion billion water molecules. So complex, branching snowflakes are very unlikely to ever match. But crystals with simple shapes, like plain six-sided prisms, often look alike. Verdict: mostly real. Fancy flakes are one of a kind, but simple ones can look like twins."
+      },
+      "source": "https://www.its.caltech.edu/~atomic/snowcrystals/alike/alike.htm"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts to open tomorrow's door."
+  }
+}

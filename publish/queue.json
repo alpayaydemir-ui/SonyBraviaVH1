@@ -468,6 +468,18 @@
       "added_at": "2026-12-07T20:29:14Z",
       "uploaded_at": "2026-12-07T20:29:14Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep044",
+      "status": "scheduled",
+      "publish_at": "2026-12-11T14:00:00Z",
+      "video_id": "bjoH6gY79Tg",
+      "notes": "2026-12-07 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Reindeer Eyes Turn Blue in Winter 🦌 #Shorts",
+      "added_at": "2026-12-07T20:30:07Z",
+      "uploaded_at": "2026-12-07T20:30:07Z",
+      "attempts": 0
     }
   ]
 }

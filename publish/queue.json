@@ -456,6 +456,18 @@
       "added_at": "2026-12-07T20:27:22Z",
       "uploaded_at": "2026-12-07T20:27:22Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep043",
+      "status": "scheduled",
+      "publish_at": "2026-12-10T14:00:00Z",
+      "video_id": "G5rMTFtkUBA",
+      "notes": "2026-12-07 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "No Two Snowflakes Alike? A Physicist's Answer ❄️ #Shorts",
+      "added_at": "2026-12-07T20:29:14Z",
+      "uploaded_at": "2026-12-07T20:29:14Z",
+      "attempts": 0
     }
   ]
 }

@@ -408,6 +408,42 @@
       "added_at": "2026-12-06T20:07:42Z",
       "uploaded_at": "2026-12-06T20:07:42Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep038",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "A Woman Hit by a Meteorite, and 9 More Space-Rock Stories",
+      "added_at": "2026-12-07T20:26:38Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep039",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "How Do Animals Survive a Freezing Winter? 10 Surprising Answers",
+      "added_at": "2026-12-07T20:26:39Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep040",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "Antarctica vs. the Rest of Earth: 10 Extremes",
+      "added_at": "2026-12-07T20:26:41Z",
+      "uploaded_at": null,
+      "attempts": 0
     }
   ]
 }

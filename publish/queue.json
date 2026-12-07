@@ -444,6 +444,18 @@
       "added_at": "2026-12-07T20:26:41Z",
       "uploaded_at": null,
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep041",
+      "status": "scheduled",
+      "publish_at": "2026-12-08T14:00:00Z",
+      "video_id": "1PHPSQ4Wwdw",
+      "notes": "2026-12-07 dosyadan yüklendi (upload-file); queue commit çakıştı, elle kaydedildi (run 47909626360) (caption: skipped: dosya yok)",
+      "title": "Who Made the First Advent Calendar? 🗓️ #Shorts",
+      "added_at": "2026-12-07T20:27:22Z",
+      "uploaded_at": "2026-12-07T20:27:22Z",
+      "attempts": 0
     }
   ]
 }

@@ -160,14 +160,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep017",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-09T20:00:00Z",
+      "video_id": "yH5j-a_6tMM",
+      "notes": "2026-12-08 zamanlandı",
       "title": "Top 10 Winter Holiday Traditions Around the World You Never Knew",
       "added_at": "2026-11-23T19:19:12Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-08T02:53:53Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -292,7 +292,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep028",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-07T20:00:00Z",
       "video_id": "21wJkZbWOv0",
       "notes": "2026-12-05 düzeltilmiş sürümle değiştirildi; eski video YwT-gUkuUWU gizli kaldı, Studio'dan sil | 2026-12-05 dosyadan yüklendi (upload-file) | 2026-12-05 durduruldu (scheduled → held) | 2026-12-03 dosyadan yüklendi (upload-file)",
@@ -304,7 +304,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep029",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-07T22:00:00Z",
       "video_id": "V-JHNhGiATg",
       "notes": "2026-12-03 dosyadan yüklendi (upload-file)",
@@ -328,7 +328,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep030",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-07T23:00:00Z",
       "video_id": "ZW2CWZkLFNw",
       "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

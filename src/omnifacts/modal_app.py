@@ -434,6 +434,66 @@ def synthesize_short_lines(channel: str, texts: list[str], style: str | None = N
     return count
 
 
+@app.function(image=gpu_image, gpu=cloud.TTS_RESOURCES.gpu, cpu=cloud.TTS_RESOURCES.cpu,
+              memory=cloud.TTS_RESOURCES.memory_mib, volumes=VOLUMES,
+              timeout=cloud.PREFLIGHT_TIMEOUT_S, scaledown_window=SCALEDOWN_S,
+              env={"HF_HUB_OFFLINE": "1"})
+def voice_ab_samples(text: str, variants: list[dict[str, Any]],
+                     extra_ref: bytes | None = None) -> dict[str, bytes]:
+    """GPU: the same ``text`` with several narrator settings, for an A/B listening test.
+
+    Each variant: ``name``, ``ref`` ("narrator" = the volume clip, "extra" =
+    ``extra_ref``, "builtin" = Chatterbox's own default voice, no clone),
+    ``exaggeration``, ``cfg_weight``, ``temperature``.  Production code path
+    (multilingual model, language_id "en", seed, phrasing, post-FX); nothing is
+    cached or written to the volume.  Returns ``{name: mp3 bytes}``.
+    """
+    import asyncio
+    import dataclasses
+
+    from huggingface_hub import snapshot_download
+
+    from omnifacts import voices
+
+    volume.reload()
+    tmp = Path("/tmp/omnifacts/voice_ab")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    extra = tmp / "extra_ref.wav"
+    if extra_ref:
+        extra.write_bytes(extra_ref)
+
+    class BuiltinVoice(voices.ChatterboxSynth):  # the conds.pt that ships with the model
+        def _conditioned_model(self) -> Any:
+            from chatterbox.mtl_tts import Conditionals  # type: ignore[import-not-found]
+
+            model = voices._chatterbox()
+            ckpt = Path(snapshot_download(repo_id=voices._CHATTERBOX_REPO,
+                                          allow_patterns=voices._CHATTERBOX_FILES))
+            model.conds = Conditionals.load(ckpt / "conds.pt", map_location="cpu").to(model.device)
+            voices._chatterbox_conds_key = None  # the next clone variant re-embeds its clip
+            return model
+
+    out: dict[str, bytes] = {}
+    for v in variants:
+        name = cloud.safe_name(str(v["name"]), "variant")
+        ref = {"narrator": Path(ENV["OMNIFACTS_NARRATOR_REF"]), "extra": extra,
+               "builtin": Path(ENV["OMNIFACTS_NARRATOR_REF"])}[v["ref"]]
+        cfg = dataclasses.replace(
+            voices.narrator_config(), reference_wav=ref,
+            exaggeration=float(v["exaggeration"]), cfg_weight=float(v["cfg_weight"]),
+            temperature=float(v.get("temperature", 0.8)))
+        voices.check_reference(ref)
+        cls = BuiltinVoice if v["ref"] == "builtin" else voices.ChatterboxSynth
+        synth = cls("en", ref, exaggeration=cfg.exaggeration, cfg_weight=cfg.cfg_weight,
+                    temperature=cfg.temperature, seed=cfg.seed, phrasing=cfg.phrasing)
+        mp3 = tmp / f"{name}.mp3"
+        asyncio.run(synth(text, cfg.voice, mp3))  # no engine_id: no sentence cache
+        out[name] = mp3.read_bytes()
+        print(f"{name}: {len(out[name])} bytes", flush=True)
+    return out
+
+
 @app.function(image=cpu_image, cpu=2.0, memory=4096, volumes=VOLUMES, timeout=1800,
               scaledown_window=SCALEDOWN_S)
 def render_short(channel: str, episode_json_text: str, spec: dict[str, Any]) -> dict[str, Any]:

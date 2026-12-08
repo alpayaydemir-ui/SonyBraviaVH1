@@ -363,7 +363,8 @@ def test_modal_app_adds_no_voice(monkeypatch: pytest.MonkeyPatch) -> None:
     by_name = {f["name"]: f for f in functions}
     assert set(by_name) == {"fetch_images", "prefetch_models", "preflight",
                             "synthesize_narration", "render_episode", "build_episode",
-                            "short_lines_missing", "synthesize_short_lines", "render_short"}
+                            "short_lines_missing", "synthesize_short_lines", "render_short",
+                            "voice_ab_samples"}
     # Shorts: only the new hook/CTA lines touch the GPU, the render is CPU
     assert by_name["synthesize_short_lines"]["gpu"] == by_name["synthesize_narration"]["gpu"]
     assert not by_name["render_short"].get("gpu")
@@ -372,6 +373,8 @@ def test_modal_app_adds_no_voice(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "gpu" not in by_name["fetch_images"]
     assert by_name["preflight"]["gpu"] == by_name["synthesize_narration"]["gpu"]
     assert by_name["preflight"]["image"] is mod.gpu_image
+    assert by_name["voice_ab_samples"]["gpu"] == by_name["synthesize_narration"]["gpu"]
+    assert by_name["voice_ab_samples"]["image"] is mod.gpu_image
     assert by_name["synthesize_narration"]["gpu"] in cloud.GPU_USD_PER_S
     assert by_name["synthesize_narration"]["timeout"] >= 2 * 3600
     assert "gpu" not in by_name["render_episode"]  # the render runs on CPU only

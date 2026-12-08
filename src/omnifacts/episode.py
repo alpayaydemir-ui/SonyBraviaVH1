@@ -37,7 +37,7 @@ _TOP_LEVEL_FIELDS = frozenset(
     {"id", "topic", "title", "description", "tags", "intro", "items", "outro"}
 )
 _OPTIONAL_TOP_LEVEL_FIELDS = frozenset(
-    {"intro_image", "hook", "midroll_prompt", "build", "format"}
+    {"intro_image", "hook", "midroll_prompt", "build", "format", "playlist"}
 )
 BUILD_EXTERNAL = "external"
 """``"build": "external"``: the video is rendered outside the pipeline and uploaded with
@@ -51,6 +51,9 @@ sourced "could this really happen?" coda (needs ``"build": "external"``). The st
 fiction and lives in the video only; ``items`` are the coda's fact parts
 (``STORY_ITEM_COUNTS``), each with a source like any other item."""
 FORMATS = (FORMAT_SHORT, FORMAT_STORY)
+PLAYLIST_TITLE_MAX = 150  # YouTube playlist title limit
+"""``"playlist"``: exact title of a channel playlist; after upload the video is added to it
+(created public if missing). See omnifacts.playlist, docs/PUBLISH.md."""
 STORY_ITEM_COUNTS = range(1, 6)
 _ITEM_FIELDS = frozenset({"rank", "headline", "text", "source"})
 _OPTIONAL_ITEM_FIELDS = frozenset({"image", "teaser"})
@@ -112,6 +115,7 @@ class Episode:
     midroll_prompt: Midroll | None = None
     build: str | None = None  # None (Modal build) or BUILD_EXTERNAL
     format: str | None = None  # None (long-form countdown), FORMAT_SHORT or FORMAT_STORY
+    playlist: str | None = None  # exact playlist title (omnifacts.playlist)
 
     @property
     def is_short(self) -> bool:
@@ -225,6 +229,8 @@ def _parse_episode(data: Any, root: Path) -> Episode:
     build = data.get("build")
     if build is not None and build != BUILD_EXTERNAL:
         raise EpisodeError(f"build: only {BUILD_EXTERNAL!r} is allowed (got {build!r})")
+    if "playlist" in data and (problem := check_playlist_title(data["playlist"])):
+        raise EpisodeError(problem)
     episode = Episode(
         id=_string(data["id"], "id"),
         topic=_string(data["topic"], "topic"),
@@ -240,6 +246,7 @@ def _parse_episode(data: Any, root: Path) -> Episode:
         midroll_prompt=midroll,
         build=build,
         format=fmt,
+        playlist=data.get("playlist"),
     )
     _check_narration_langs(episode)
     return episode
@@ -311,6 +318,19 @@ def _one_sentence(loc: Localized, field: str) -> Localized:
         if len(_SENTENCE_BREAK.split(text.strip())) > 1:
             raise EpisodeError(f"{field}.{lang}: must be a single sentence")
     return loc
+
+
+def check_playlist_title(value: Any) -> str | None:
+    """Problem with a ``"playlist"`` value, or None."""
+    if not isinstance(value, str) or not value.strip():
+        return "playlist: must be a non-empty string (the exact playlist title)"
+    if value != value.strip():
+        return "playlist: no leading/trailing spaces (the title must match exactly)"
+    if len(value) > PLAYLIST_TITLE_MAX:
+        return f"playlist: too long ({len(value)} > {PLAYLIST_TITLE_MAX} characters)"
+    if "<" in value or ">" in value:
+        return "playlist: '<' and '>' are not allowed by YouTube"
+    return None
 
 
 def _string(value: Any, field: str) -> str:

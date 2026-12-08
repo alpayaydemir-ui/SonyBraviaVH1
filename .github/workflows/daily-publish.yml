@@ -5,6 +5,7 @@
 #   - every Monday: open an issue with the Turkish preview of the coming 7 days (+ Shorts)
 #   - by hand (Run workflow): run / hold / release / preview / upload-file
 #     (upload-file: a video rendered outside the pipeline, from branch media/<episode>)
+#     (playlist-sync: add uploaded episodes to their episode.json "playlist"; episode = optional list)
 # Scheduled runs use the default branch; publish/queue.json is committed back by the bot.
 name: Daily publish
 
@@ -15,12 +16,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = sıradakini yükle, hold = durdur, release = tekrar zamanla, preview = önizleme, upload-file = media/<bölüm> dalındaki videoyu yükle"
+        description: "run = sıradakini yükle, hold = durdur, release = tekrar zamanla, preview = önizleme, upload-file = media/<bölüm> dalındaki videoyu yükle, playlist-sync = yüklenmiş bölümleri oynatma listesine ekle"
         type: choice
-        options: [run, hold, release, preview, upload-file]
+        options: [run, hold, release, preview, upload-file, playlist-sync]
         default: run
       episode:
-        description: "hold / release / upload-file için bölüm (ör. ep003)"
+        description: "hold / release / upload-file için bölüm (ör. ep003); playlist-sync: boş = hepsi ya da boşlukla ayrılmış liste"
         type: string
         required: false
       replace:
@@ -111,6 +112,9 @@ jobs:
                      else
                        python -m omnifacts schedule upload-file "$EPISODE" --media "$media" $REPLACE
                      fi ;;
+            playlist-sync)
+                     # EPISODE: optional, space-separated (names validated by the command)
+                     python -m omnifacts schedule playlist-sync $EPISODE ;;
             preview) : ;;
           esac
 

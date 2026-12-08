@@ -248,6 +248,18 @@ seslendirilir (Shorts satır önbelleği); her satırın `mp3` + kelime zamanlı
 Hikâye okuma tonu için `-f style=S1|S2|S3` (`voices.STORY_PRESETS`: cümle cümle, uzun
 duraklamalı; dal `voice/epNNN-S2`), başka satır dosyası için `-f file=narration_trial.json`.
 
+### Oynatma listeleri (otomatik)
+`episode.json`'a isteğe bağlı `"playlist": "<tam başlık>"` (≤150 karakter, `<` `>` yok;
+`check` doğrular). Her başarılı yüklemeden sonra (`run` ve `upload-file`) kanal o başlıkta bir
+liste arar (`playlists.list mine=true`), yoksa **herkese açık** oluşturur (açıklama:
+`publish/playlists.json`, başlık → `description`), videoyu ekler (`playlistItems.insert`,
+~50 birim); zaten listedeyse eklemez. Sıra: bölüm adına göre (ep041 < ep042), geç yüklenen
+gün araya girer. Hata yüklemeyi bozmaz: uyarı + kuyrukta `playlist: hata` notu.
+Token'ın `youtube.force-ssl` izni yeterli, yeniden yetki gerekmez.
+Önceden yüklenmişleri eklemek: `daily-publish.yml` → `mode=playlist-sync` (episode boş = hepsi
+ya da `ep041 ep042`). Dış üretim (`"build": "external"`) bölümünde alanı eklemek cloud-build'i
+tetikler ama iş bölümü atlar (Modal yok, yeniden yükleme yok).
+
 ## Uzun bölümlerden kesilen Shorts (shorts.yml)
 
 Her uzun bölümün bir maddesi tek başına 1080x1920 bir Short olur (~35–45 sn):

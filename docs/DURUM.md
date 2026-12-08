@@ -29,6 +29,7 @@ Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `C
   - Uzun: ep003–ep020, ep014–ep019 kuyrukta. ep020 Şükran Günü (Lemo 62). ep028–ep029 diğer sohbetten. ep037 "We Fact-Checked 10 'Dumb' US Laws" → 16.12.
   - Shorts: deyimler ep021–ep027 (30.11–06.12), yasalar ep030–ep036.
 - **Advent Calendar (08–31.12, 14:00 UTC):** 24 short, ep041–ep064 (Gün N = ep(040+N), tarih N+7 Aralık), dış üretim. Not: `research/advent-2026-12-07.md`.
+  - Oynatma listesi otomatik (08.12): `"playlist"` alanı ep041–ep064'te; yükleme sonrası eklenir, eskiler `daily-publish` `mode=playlist-sync` ile (`docs/PUBLISH.md`).
   - Yüklendi: ep041–ep044, ep047, ep048. Kalanların videosu `media/epNNN` dallarında; günde en çok 2 `upload-file`, sırayla (bir iş bitmeden ikincisi gönderilmez: `publish-queue` grubunda bekleyen iş yenisiyle iptal olur).
 - **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:00 UTC, Sonnet. Depoyu kendisi bağlar, 3 uzun bölüm yazar, gündem ve mevsim adımı var, başlık kalıbı tekrar etmez.
 - **Büyüme planı (29.11):**

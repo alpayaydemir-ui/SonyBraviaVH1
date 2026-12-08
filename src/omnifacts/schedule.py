@@ -467,6 +467,7 @@ def _run_channel(ctx: Context, queue: Queue, channel: str, now: datetime) -> tup
               if not str(result.get(k, "")).startswith("ok")]
     item.note("zamanlandı" + (f" ({'; '.join(extras)})" if extras else ""), now)
     c.info(f"[{channel}] {item.episode} yüklendi → {item.studio_url} ; yayın {_tr_line(slot)}")
+    add_to_playlist(ctx, youtube, queue, item)
     return 0, True
 
 
@@ -617,9 +618,54 @@ def cmd_upload_file(ctx: Context, episode: str, media: Path, channel: str,
     if old_id:
         item.note(f"düzeltilmiş sürümle değiştirildi; eski video {old_id} gizli kaldı, Studio'dan sil",
                   now)
+    add_to_playlist(ctx, youtube, queue, item)
     save_queue(ctx.queue_path, queue)
     c.info(f"[{channel}] {episode} yüklendi → {item.studio_url} ; "
            + (f"yayın {_tr_line(when)}" if at is not None else "herkese açık (public)"))
+    return 0
+
+
+def add_to_playlist(ctx: Context, youtube: Any, queue: Queue, item: Item,
+                    cache: dict[str, str] | None = None) -> None:
+    """After a successful upload: the episode's ``"playlist"`` (omnifacts.playlist).
+    Never raises; a failure is only a warning and a queue note."""
+    from omnifacts import playlist
+
+    if not item.video_id:
+        return
+    try:
+        order = {i.video_id: i.episode for i in queue.for_channel(item.channel) if i.video_id}
+        note = playlist.add_episode(youtube, item.episode, item.video_id,
+                                    episodes_dir=ctx.episodes_dir, order=order,
+                                    console=ctx.console, sleep=ctx.sleep, cache=cache,
+                                    descriptions=ctx.queue_path.parent / "playlists.json")
+    except Exception as exc:  # noqa: BLE001 - the upload already succeeded
+        ctx.console.warn(f"{item.episode}: oynatma listesi atlandı ({_short(exc, ctx.console)})")
+        return
+    if note:
+        item.note(note, ctx.now())
+
+
+def cmd_playlist_sync(ctx: Context, episodes: Sequence[str], channel: str) -> int:
+    """Add already uploaded episodes (scheduled / published, with a ``"playlist"``) to their
+    playlists, in episode order. Already present videos are skipped. Queue is not changed."""
+    bad = [e for e in episodes if not _EP_RE.match(e)]
+    if bad:
+        raise ScheduleError(f"geçersiz bölüm adı: {', '.join(bad)}")
+    queue = load_queue(ctx.queue_path)
+    items = sorted((i for i in queue.for_channel(channel)
+                    if i.video_id and i.status in ("scheduled", "published")
+                    and (not episodes or i.episode in episodes)), key=lambda i: i.episode)
+    from omnifacts.playlist import episode_playlist
+
+    items = [i for i in items if episode_playlist(ctx.episodes_dir, i.episode)]
+    if not items:
+        ctx.console.info("oynatma listesine eklenecek yüklenmiş bölüm yok.")
+        return 0
+    youtube = ctx.connect(channel, ctx.console)
+    cache: dict[str, str] = {}
+    for item in items:
+        add_to_playlist(ctx, youtube, queue, item, cache)
     return 0
 
 
@@ -759,6 +805,10 @@ def make_parser() -> argparse.ArgumentParser:
                    help="zamanlı (private + publishAt); boş: şimdi herkese açık")
     f.add_argument("--replace", action="store_true",
                    help="beklemedeki (held) bölümü düzeltilmiş videoyla yeniden yükle")
+    pl = sub.add_parser("playlist-sync",
+                        help="yüklenmiş bölümleri episode.json \"playlist\" listesine ekle")
+    pl.add_argument("episodes", nargs="*", metavar="EP", help="boş: kuyruktaki hepsi")
+    pl.add_argument("--channel", choices=channels, default=DEFAULT_CHANNEL)
     v = sub.add_parser("preview", help="önümüzdeki günlerin listesi (Türkçe)")
     v.add_argument("--days", type=int, default=7)
     v.add_argument("--markdown", action="store_true", help="Markdown (GitHub issue / özet)")
@@ -786,6 +836,8 @@ def main(argv: Sequence[str] | None = None, *, context: Context | None = None) -
         if args.cmd == "upload-file":
             return cmd_upload_file(ctx, args.episode, args.media, args.channel, args.at,
                                    replace=args.replace)
+        if args.cmd == "playlist-sync":
+            return cmd_playlist_sync(ctx, args.episodes, args.channel)
         if args.cmd == "preview":
             return cmd_preview(ctx, args.days, args.markdown)
     except (ScheduleError, UploadError) as exc:

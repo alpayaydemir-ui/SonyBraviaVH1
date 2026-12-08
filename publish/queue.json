@@ -504,6 +504,18 @@
       "added_at": "2026-12-08T13:09:23Z",
       "uploaded_at": "2026-12-08T13:09:23Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep048",
+      "status": "scheduled",
+      "publish_at": "2026-12-15T14:00:00Z",
+      "video_id": "LB8YXnlLz4E",
+      "notes": "2026-12-08 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Nine Nights of Knocking: Las Posadas 🌟 #Shorts",
+      "added_at": "2026-12-08T13:10:23Z",
+      "uploaded_at": "2026-12-08T13:10:23Z",
+      "attempts": 0
     }
   ]
 }

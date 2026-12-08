@@ -113,7 +113,7 @@ def narration_fingerprint(episode: Any) -> str:
     narrator settings (incl. a hash of the reference clip, see VoiceConfig.cache_id)."""
     from omnifacts import cli, voices
 
-    cfg = voices.resolve_voices(None, cli.DEFAULT_LANGS)
+    cfg = voices.resolve_voices(None, cli.DEFAULT_LANGS, episode.id)
     data = {
         "langs": list(cli.DEFAULT_LANGS),
         "voices": {lang: c.cache_id() for lang, c in cfg.items()},
@@ -412,24 +412,27 @@ def _shorts_lines(channel: str) -> Path:
 
 @app.function(image=cpu_image, volumes=VOLUMES, cpu=0.25, memory=512, timeout=300,
               scaledown_window=SCALEDOWN_S)
-def short_lines_missing(channel: str, texts: list[str], style: str | None = None) -> list[str]:
-    """Hook / CTA lines not yet in the Shorts line cache (no GPU when none)."""
+def short_lines_missing(channel: str, texts: list[str], style: str | None = None,
+                        episode: str | None = None) -> list[str]:
+    """Hook / CTA lines not yet in the Shorts line cache (no GPU when none).
+    ``episode`` picks the narrator preset (voices.preset_for)."""
     from omnifacts import shorts
 
     volume.reload()
-    return shorts.missing_lines(texts, _shorts_lines(channel), style)
+    return shorts.missing_lines(texts, _shorts_lines(channel), style, episode)
 
 
 @app.function(image=gpu_image, gpu=cloud.TTS_RESOURCES.gpu, cpu=cloud.TTS_RESOURCES.cpu,
               memory=cloud.TTS_RESOURCES.memory_mib, volumes=VOLUMES,
               timeout=cloud.PREFLIGHT_TIMEOUT_S, scaledown_window=SCALEDOWN_S,
               env={"HF_HUB_OFFLINE": "1"})
-def synthesize_short_lines(channel: str, texts: list[str], style: str | None = None) -> int:
+def synthesize_short_lines(channel: str, texts: list[str], style: str | None = None,
+                           episode: str | None = None) -> int:
     """GPU: only the new hook / CTA lines (the item narration comes from the long video)."""
     from omnifacts import shorts
 
     volume.reload()
-    count = shorts.synthesize_lines(texts, _shorts_lines(channel), style)
+    count = shorts.synthesize_lines(texts, _shorts_lines(channel), style, episode)
     volume.commit()
     return count
 

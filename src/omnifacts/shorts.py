@@ -741,12 +741,13 @@ def contact_sheet(video: Path, out: Path, every_s: float = 3.0) -> Path:
 # --- Modal side -------------------------------------------------------------------------------
 
 
-def _voice(style: str | None = None) -> Any:
-    """The Shorts narrator, or with ``style`` a :data:`voices.STORY_PRESETS` story reading."""
+def _voice(style: str | None = None, episode: str | None = None) -> Any:
+    """The Shorts narrator of ``episode`` (voices.preset_for), or with ``style`` a
+    :data:`voices.STORY_PRESETS` story reading."""
     from omnifacts import cli, tts, voices
 
     cfg = (voices.story_config(style) if style
-           else voices.resolve_voices(None, cli.DEFAULT_LANGS)["en"])
+           else voices.resolve_voices(None, cli.DEFAULT_LANGS, episode)["en"])
     return tts._Voice(cfg.voice, cfg.cache_id(), voices.make_synthesizer(cfg, "en"))
 
 
@@ -765,19 +766,21 @@ def lines_dir(data: str, channel: str) -> Path:
     return Path(f"{data}{VOLUME_SHORTS}/{channel}/tts")
 
 
-def missing_lines(texts: Sequence[str], work: Path, style: str | None = None) -> list[str]:
-    voice = _voice(style)
+def missing_lines(texts: Sequence[str], work: Path, style: str | None = None,
+                  episode: str | None = None) -> list[str]:
+    voice = _voice(style, episode)
     return [t for t in dict.fromkeys(texts) if cached_clip(work, t, voice) is None]
 
 
-def synthesize_lines(texts: Sequence[str], work: Path, style: str | None = None) -> int:
+def synthesize_lines(texts: Sequence[str], work: Path, style: str | None = None,
+                     episode: str | None = None) -> int:
     """GPU: hook / CTA lines into the shared line cache (the item narration is reused)."""
     import asyncio
 
     from omnifacts import tts
 
     work.mkdir(parents=True, exist_ok=True)
-    voice = _voice(style)
+    voice = _voice(style, episode)
     jobs = [(f"line{i}", "en", t) for i, t in enumerate(dict.fromkeys(texts))]
     asyncio.run(tts._synthesize_all(jobs, work, {"en": voice}))
     return len(jobs)
@@ -912,7 +915,7 @@ def render_short(spec: Mapping[str, Any], episode: Any, *, parent_tts: Path, lin
 
     short = Short(**{**spec, "clips": tuple(spec.get("clips") or ()),
                      "skip_images": tuple(spec.get("skip_images") or ())})
-    voice = _voice()
+    voice = _voice(episode=short.parent)
     seg = next(s for s in episode.segments() if s.key == short.segment)
     item = next(i for i in episode.items if i.rank == short.rank)
     narr = cached_clip(parent_tts, seg.text["en"], voice)
@@ -985,15 +988,19 @@ def modal_build(channel: str, jobs: Sequence[tuple[Short, str]]) -> list[dict[st
 
     from omnifacts import modal_app
 
-    texts = [t for s, _ in jobs for t in (s.hook, s.cta)]
+    by_parent: dict[str, list[str]] = {}  # each parent keeps its own narrator preset
+    for s, _ in jobs:
+        by_parent.setdefault(s.parent, []).extend((s.hook, s.cta))
     results: list[dict[str, Any]] = []
     with modal.enable_output(), modal_app.app.run():
-        missing = modal_app.short_lines_missing.remote(channel, texts)
+        missing = {p: m for p, texts in by_parent.items()
+                   if (m := modal_app.short_lines_missing.remote(channel, texts, None, p))}
         if missing:
-            print(f"GPU: {len(missing)} yeni satır seslendiriliyor", flush=True)
+            print(f"GPU: {sum(map(len, missing.values()))} yeni satır seslendiriliyor", flush=True)
             if not modal_app.prefetch_models.remote().get("reference"):
                 raise ShortsError("Modal volume'da referans ses yok (cloud setup)")
-            modal_app.synthesize_short_lines.remote(channel, missing)
+            for p, m in missing.items():
+                modal_app.synthesize_short_lines.remote(channel, m, None, p)
         for r in modal_app.render_short.starmap(
                 [(channel, text, asdict(s)) for s, text in jobs], order_outputs=False,
                 return_exceptions=True):

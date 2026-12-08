@@ -73,15 +73,16 @@ jobs:
           lines = json.load(open(f"episodes/{os.environ['EP']}/{os.environ['LINES']}"))["lines"]
           texts = [ln["text"] for ln in lines]
           style = os.environ.get("STYLE") or None
+          ep = os.environ["EP"]  # picks the narrator preset (voices.preset_for)
           with modal.enable_output(), modal_app.app.run():
-              missing = modal_app.short_lines_missing.remote("omnifacts", texts, style)
+              missing = modal_app.short_lines_missing.remote("omnifacts", texts, style, ep)
               print(f"{len(texts)} satır, {len(missing)} yeni", flush=True)
               if missing:
                   if not modal_app.prefetch_models.remote().get("reference"):
                       sys.exit("Modal volume'da referans ses yok (cloud setup)")
                   for i in range(0, len(missing), 8):  # stay well inside the GPU timeout
-                      modal_app.synthesize_short_lines.remote("omnifacts", missing[i:i + 8], style)
-              still = modal_app.short_lines_missing.remote("omnifacts", texts, style)
+                      modal_app.synthesize_short_lines.remote("omnifacts", missing[i:i + 8], style, ep)
+              still = modal_app.short_lines_missing.remote("omnifacts", texts, style, ep)
               if still:
                   sys.exit(f"{len(still)} satır seslendirilemedi")
           PY
@@ -103,7 +104,8 @@ jobs:
               if style:
                   return (voices.story_engine_marker(style) in engine
                           and engine.endswith(voices.STORY_PHRASING.tag()))
-              return not engine.endswith(voices.STORY_PHRASING.tag())
+              return (voices.preset_marker(voices.preset_for(ep)) in engine
+                      and not engine.endswith(voices.STORY_PHRASING.tag()))
           by_text = {}
           for meta in tmp.glob("cache/**/*.json"):
               if "sentences" in meta.parts or not meta.with_suffix(".mp3").is_file():

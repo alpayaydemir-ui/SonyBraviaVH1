@@ -66,4 +66,9 @@ Basis: the Chatterbox README "Tips" (https://github.com/resemble-ai/chatterbox):
   Published episodes stay as they are.
 
 ## Result
-(Alpay's choice goes here.)
+- Alpay chose **B2** (08.12.2026). It is production preset `"N"` (exaggeration 0.6, cfg_weight 0,
+  temperature 0.8, seed 1907, same reference clip), set as `NARRATOR_PRESET = "N"`.
+- ep001–ep064 stay on `"Q"` (`voices.LEGACY_PRESET`, `LEGACY_LAST_EPISODE = 64`, `voices.preset_for`).
+  This covers long builds, Shorts lines and `narrate.yml`.
+- Checked: all 64 narration fingerprints are unchanged, so there is no re-synthesis and no
+  re-upload. New episodes (ep065+) get `"N"`.

@@ -732,16 +732,35 @@ def test_cache_keys_include_phrasing(tmp_path: Path) -> None:
 
 
 def test_narrator_presets() -> None:
-    assert voices.NARRATOR_PRESET == "Q"
+    assert voices.NARRATOR_PRESET == "N"
     p = voices.NARRATOR_PRESETS["P"]
     assert (p.exaggeration, p.cfg_weight, p.temperature) == (0.65, 0.3, 0.8)  # P11 "B"
+    n = voices.NARRATOR_PRESETS["N"]
+    assert (n.exaggeration, n.cfg_weight, n.temperature) == (0.6, 0.0, 0.8)  # A/B "b2_cfg0"
     en = DEFAULT_VOICES["en"]
-    assert en == voices.narrator_config("Q")
+    assert en == voices.narrator_config("N")
     assert en.phrasing == PARAGRAPH_PHRASING and en.seed == 1907
     q = voices.narrator_config("Q", SENTENCE_PHRASING)
     assert (q.exaggeration, q.cfg_weight, q.temperature) == (0.8, 0.4, 0.85)
     assert q.phrasing == SENTENCE_PHRASING
-    assert set(voices.NARRATOR_PRESETS) == {"P", "Q", "R", *voices.STORY_PRESETS}
+    assert set(voices.NARRATOR_PRESETS) == {"P", "Q", "R", "N", *voices.STORY_PRESETS}
+
+
+def test_built_episodes_keep_their_narrator() -> None:
+    """ep001-ep064 (built, queued, published, Advent) keep "Q": same cache ids, no re-synthesis."""
+    assert voices.LEGACY_PRESET == "Q" and voices.LEGACY_LAST_EPISODE == 64
+    for ep in ("ep001", "ep037", "ep064", "ep006-r01", "ep064-r10"):
+        assert voices.preset_for(ep) == "Q"
+    for ep in ("ep065", "ep120", "ep065-r01", None, "custom"):
+        assert voices.preset_for(ep) == "N"
+    old = voices.resolve_voices(None, ["en"], "ep037")["en"]
+    assert old == voices.narrator_config("Q")
+    assert voices.resolve_voices(None, ["en"], "ep065")["en"] == DEFAULT_VOICES["en"]
+    assert old.cache_id() != DEFAULT_VOICES["en"].cache_id()
+    assert voices.preset_marker("Q") in old.cache_id()
+    assert voices.preset_marker("N") not in old.cache_id()
+    custom = voices.VoiceConfig("edge", "en-US-AndrewNeural")
+    assert voices.resolve_voices({"en": custom}, ["en"], "ep037")["en"] == custom
 
 
 def test_split_chunk_finds_slow_emphatic_last_sentence() -> None:

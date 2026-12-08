@@ -102,7 +102,7 @@ def build_tracks(
             raise ValueError(f"unsupported language(s): {', '.join(unknown)}")
         plan = {lang: _Voice(VOICES[lang], "", synth) for lang in langs}
     else:
-        configs = resolve_voices(voices, langs)
+        configs = resolve_voices(voices, langs, episode.id)
         plan = {
             lang: _Voice(
                 cfg.voice,

@@ -242,6 +242,9 @@ NARRATOR_PRESETS: dict[str, NarratorPreset] = {
     "P": NarratorPreset(exaggeration=0.65, cfg_weight=0.3, temperature=0.8),
     "Q": NarratorPreset(exaggeration=0.8, cfg_weight=0.4, temperature=0.85),
     "R": NarratorPreset(exaggeration=0.75, cfg_weight=0.3, temperature=0.9),
+    # Accent A/B 08.12.2026 (research/voice-accent-2026-12-08.md, sample "b2_cfg0"):
+    # same reference clip, CFG off = no accent transfer from it -> neutral US English.
+    "N": NarratorPreset(exaggeration=0.6, cfg_weight=0.0, temperature=0.8),
 }
 # Story-reading presets (a novel read aloud): lower cfg_weight = slower, more deliberate
 # delivery; exaggeration = how much feeling. Used with STORY_PHRASING via narrate.yml.
@@ -251,8 +254,25 @@ STORY_PRESETS: dict[str, NarratorPreset] = {
     "S3": NarratorPreset(exaggeration=1.15, cfg_weight=0.2, temperature=0.85),  # dramatic
 }
 NARRATOR_PRESETS.update(STORY_PRESETS)
-NARRATOR_PRESET = "Q"  # the English default (picked by ear in P14)
+NARRATOR_PRESET = "N"  # the English default (picked by ear in the 08.12.2026 accent A/B)
+# Episodes up to ep064 were built (and their Shorts cut) with "Q": they keep it, so their
+# narration fingerprints and line caches stay valid and nothing is re-synthesised.
+LEGACY_PRESET = "Q"
+LEGACY_LAST_EPISODE = 64
 NARRATOR_SEED = 1907
+
+
+def preset_for(episode_id: str | None) -> str:
+    """The narrator preset of an episode (or a Short ``epNNN-rNN``): :data:`LEGACY_PRESET`
+    up to ep:data:`LEGACY_LAST_EPISODE`, :data:`NARRATOR_PRESET` after it and for ``None``."""
+    m = re.match(r"ep(\d+)", episode_id or "")
+    return LEGACY_PRESET if m and int(m.group(1)) <= LEGACY_LAST_EPISODE else NARRATOR_PRESET
+
+
+def preset_marker(preset: str) -> str:
+    """The part of a narrator ``cache_id`` naming ``preset`` (no reference-file hash)."""
+    p = NARRATOR_PRESETS[preset]
+    return f"|{p.exaggeration:g}|{p.cfg_weight:g}|t{p.temperature:g}|"
 
 
 def narrator_config(
@@ -282,8 +302,8 @@ def story_config(preset: str) -> VoiceConfig:
 def story_engine_marker(preset: str) -> str:
     """The part of a story voice's ``cache_id`` that identifies the preset and phrasing
     (no reference-file hash, so it can be matched where the reference is absent)."""
-    p = STORY_PRESETS[preset]
-    return f"|{p.exaggeration:g}|{p.cfg_weight:g}|t{p.temperature:g}|"
+    STORY_PRESETS[preset]  # KeyError for an unknown story preset
+    return preset_marker(preset)
 
 
 # English is the only language produced by default (YouTube auto-dubbing does
@@ -1379,10 +1399,17 @@ def prepare_reference(src: Path = NARRATOR_SOURCE, dst: Path = NARRATOR_REF) -> 
 
 
 def resolve_voices(
-    voices: Mapping[str, VoiceConfig] | None, langs: Sequence[str]
+    voices: Mapping[str, VoiceConfig] | None, langs: Sequence[str],
+    episode_id: str | None = None,
 ) -> dict[str, VoiceConfig]:
-    """Merge ``voices`` over :data:`DEFAULT_VOICES`; unknown languages raise."""
-    table = {**DEFAULT_VOICES, **(voices or {})}
+    """Merge ``voices`` over :data:`DEFAULT_VOICES`; unknown languages raise.
+
+    With ``episode_id`` the English narrator uses that episode's :func:`preset_for`.
+    """
+    table = dict(DEFAULT_VOICES)
+    if episode_id is not None:
+        table["en"] = narrator_config(preset_for(episode_id))
+    table.update(voices or {})
     unknown = [lang for lang in langs if lang not in table]
     if unknown:
         raise ValueError(f"unsupported language(s): {', '.join(unknown)}")

@@ -492,6 +492,18 @@
       "added_at": "2026-12-07T20:40:56Z",
       "uploaded_at": "2026-12-07T20:40:56Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep047",
+      "status": "scheduled",
+      "publish_at": "2026-12-14T14:00:00Z",
+      "video_id": "6mvL0prxOzA",
+      "notes": "2026-12-08 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Coca-Cola Didn't Invent Red Santa 🎅 #Shorts",
+      "added_at": "2026-12-08T13:09:23Z",
+      "uploaded_at": "2026-12-08T13:09:23Z",
+      "attempts": 0
     }
   ]
 }

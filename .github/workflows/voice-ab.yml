@@ -101,18 +101,23 @@ jobs:
           print(f"{len(clips)} örnek, {time.monotonic() - t0:.0f} s")
           PY
 
-      - name: Normalise to -14 LUFS (two-pass loudnorm)
+      - name: Normalise to -14 LUFS (loudnorm, re-run once if off by > 0.2 LU)
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           cd "$RUNNER_TEMP/raw"
+          lufs() { ffmpeg -hide_banner -nostats -i "$1" -af ebur128 -f null - 2>&1 \
+                   | grep -E "^ +I:" | tail -1 | awk '{print $2}'; }
           for f in *.mp3; do
-            m=$(ffmpeg -hide_banner -nostats -i "$f" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json \
-                -f null - 2>&1 | sed -n '/^{/,/^}/p')
-            g() { echo "$m" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
-            ffmpeg -loglevel error -y -i "$f" -af "loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset),aresample=24000" \
+            # linear (two-pass) mode cannot reach -14 under the true-peak ceiling: dynamic mode does
+            ffmpeg -loglevel error -y -i "$f" -af "loudnorm=I=-14:TP=-1.0:LRA=11,aresample=24000" \
               -c:a libmp3lame -b:a 192k "$RUNNER_TEMP/out/$f"
-            ffmpeg -hide_banner -nostats -i "$RUNNER_TEMP/out/$f" -af ebur128 -f null - 2>&1 \
-              | grep -E "^\s+I:" | tail -1 | sed "s|^|$f |"
+            i=$(lufs "$RUNNER_TEMP/out/$f")
+            t=$(python3 -c "i=float('$i'); print(round(-14 + (-14 - i), 1) if abs(i + 14) > 0.2 else '')")
+            if [ -n "$t" ]; then
+              ffmpeg -loglevel error -y -i "$RUNNER_TEMP/out/$f" -af "loudnorm=I=$t:TP=-1.0:LRA=11,aresample=24000" \
+                -c:a libmp3lame -b:a 192k "$RUNNER_TEMP/n.mp3" && mv "$RUNNER_TEMP/n.mp3" "$RUNNER_TEMP/out/$f"
+            fi
+            echo "$f $(lufs "$RUNNER_TEMP/out/$f") LUFS"
           done
 
       - uses: actions/upload-artifact@v4

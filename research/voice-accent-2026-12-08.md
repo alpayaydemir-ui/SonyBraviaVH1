@@ -16,7 +16,9 @@ production voice is **not** changed.
   > these laws are real. This is OmniFacts, where every claim gets checked. Today: ten famous dumb
   > laws, and which ones are real. Number ten. Supposedly, Minnesota bans hanging men's and women's
   > underwear on the same clothesline.
-- Post-processing: two-pass ffmpeg `loudnorm` to I=-14 LUFS, TP=-1.5 dBTP, LRA 11, then MP3 192k.
+- Post-processing: ffmpeg `loudnorm` (dynamic) to I=-14 LUFS, TP=-1.0 dBTP, LRA 11, then MP3 192k;
+  one corrective pass if the result is off by > 0.2 LU.
+  The first run's linear two-pass mode left -14.3…-15.3 LUFS (TP ceiling), so it was replaced and re-run.
 - Output: GitHub pre-release `voice-ab-2026-12-08` (private repo, not the YouTube channel), plus a
   7-day Actions artifact.
 

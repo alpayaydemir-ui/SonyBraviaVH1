@@ -24,6 +24,18 @@
       "added_at": "2026-12-06T22:23:18Z",
       "uploaded_at": "2026-12-06T22:23:18Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep011-r09",
+      "status": "scheduled",
+      "publish_at": "2026-12-09T17:00:00Z",
+      "video_id": "8hk62NOWJw8",
+      "notes": "2026-12-08 Short, ana video mKdQ3HBRMlE",
+      "title": "On Venus, One Day Outlasts the Whole Year #Shorts",
+      "added_at": "2026-12-08T04:23:18Z",
+      "uploaded_at": "2026-12-08T04:23:18Z",
+      "attempts": 0
     }
   ]
 }

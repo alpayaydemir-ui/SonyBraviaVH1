@@ -540,6 +540,18 @@
       "added_at": "2026-12-09T09:34:36Z",
       "uploaded_at": "2026-12-09T09:34:36Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep046",
+      "status": "scheduled",
+      "publish_at": "2026-12-13T14:00:00Z",
+      "video_id": "hCU_ODAla0Q",
+      "notes": "2026-12-09 playlist: eklendi | 2026-12-09 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Tonight's Shooting Stars Come From an Asteroid ☄️ #Shorts",
+      "added_at": "2026-12-09T09:35:31Z",
+      "uploaded_at": "2026-12-09T09:35:31Z",
+      "attempts": 0
     }
   ]
 }

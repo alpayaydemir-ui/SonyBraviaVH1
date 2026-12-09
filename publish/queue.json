@@ -528,6 +528,18 @@
       "added_at": "2026-12-09T09:33:31Z",
       "uploaded_at": null,
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep045",
+      "status": "scheduled",
+      "publish_at": "2026-12-12T14:00:00Z",
+      "video_id": "6QUyCkFSDHY",
+      "notes": "2026-12-09 playlist: eklendi | 2026-12-09 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Poinsettias Are Poisonous… Right? 🌺 #Shorts",
+      "added_at": "2026-12-09T09:34:36Z",
+      "uploaded_at": "2026-12-09T09:34:36Z",
+      "attempts": 0
     }
   ]
 }

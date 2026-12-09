@@ -49,7 +49,7 @@ from omnifacts.visuals import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-EP001_DIR = REPO_ROOT / "episodes" / "ep001"
+EP001_DIR = REPO_ROOT / "tests" / "fixtures" / "ep001"  # legacy multi-language fixture
 PHOTO = REPO_ROOT / "tests" / "fixtures" / "assets" / "photo.jpg"  # 1600x1000, not 16:9
 
 

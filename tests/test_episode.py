@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from conftest import EP001_DIR
+from conftest import EP001_DIR, EP002_DIR
 from omnifacts.episode import (
     HOOK_MAX_WORDS,
     LANGS,
@@ -102,9 +102,6 @@ def test_ep001_is_valid() -> None:
         assert item.source.startswith("https://")
         words = len(item.text["en"].split())
         assert 35 <= words <= 65, f"item{item.rank:02d} has {words} EN words"
-
-
-EP002_DIR = EP001_DIR.parent / "ep002"
 
 
 def _words(text: str) -> int:

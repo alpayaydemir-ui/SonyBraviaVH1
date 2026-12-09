@@ -27,7 +27,7 @@ from omnifacts.assets import (
 )
 from omnifacts.episode import Episode, load_episode
 
-from conftest import EP001_DIR
+from conftest import EP001_DIR, EP002_DIR
 
 REAL_TAXON_NAMES = assets.taxon_names
 
@@ -577,7 +577,7 @@ def test_fetch_images_ep002_live(tmp_path: Path) -> None:
     """Real APIs: with author queries (ep002 has ``image`` on every item) at least
     8 of 10 items get a licence-checked image. (ep001 has no queries; its
     guessed searches deliberately leave doubtful items without an image.)"""
-    episode = load_episode(EP001_DIR.parent / "ep002")
+    episode = load_episode(EP002_DIR)
     images = assets.fetch_images(episode, tmp_path)
     items = [k for k in images if k.startswith("item")]
     assert len(items) >= 8, sorted(images)

@@ -747,11 +747,13 @@ def test_narrator_presets() -> None:
 
 
 def test_built_episodes_keep_their_narrator() -> None:
-    """ep001-ep064 (built, queued, published, Advent) keep "Q": same cache ids, no re-synthesis."""
+    """ep002-ep064 (built, queued, published, Advent) keep "Q": same cache ids, no re-synthesis.
+    ep001 was never published and is rewritten as a new video, so it takes "N"."""
     assert voices.LEGACY_PRESET == "Q" and voices.LEGACY_LAST_EPISODE == 64
-    for ep in ("ep001", "ep037", "ep064", "ep006-r01", "ep064-r10"):
+    assert voices.NEW_VOICE_EPISODES == frozenset({1})
+    for ep in ("ep002", "ep037", "ep064", "ep006-r01", "ep064-r10"):
         assert voices.preset_for(ep) == "Q"
-    for ep in ("ep065", "ep120", "ep065-r01", None, "custom"):
+    for ep in ("ep001", "ep001-r03", "ep065", "ep120", "ep065-r01", None, "custom"):
         assert voices.preset_for(ep) == "N"
     old = voices.resolve_voices(None, ["en"], "ep037")["en"]
     assert old == voices.narrator_config("Q")

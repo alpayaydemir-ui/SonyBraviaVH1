@@ -110,5 +110,5 @@ def test_silent_music_is_rejected(tmp_path: Path) -> None:
 def test_mood_for_episodes(episode_dict: dict[str, Any], write_episode: Any) -> None:
     root = Path(__file__).resolve().parent.parent
     assert music.mood_for(load_episode(root / "episodes" / "ep002")) == "space"
-    assert music.mood_for(load_episode(root / "episodes" / "ep001")) == "ocean"
+    assert music.mood_for(load_episode(root / "tests" / "fixtures" / "ep001")) == "ocean"
     assert music.mood_for(load_episode(write_episode(episode_dict))) == "neutral"

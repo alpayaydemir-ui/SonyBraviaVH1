@@ -259,14 +259,19 @@ NARRATOR_PRESET = "N"  # the English default (picked by ear in the 08.12.2026 ac
 # narration fingerprints and line caches stay valid and nothing is re-synthesised.
 LEGACY_PRESET = "Q"
 LEGACY_LAST_EPISODE = 64
+# Never-published episodes rewritten as new videos after the A/B: "N" despite their number.
+NEW_VOICE_EPISODES = frozenset({1})  # ep001, rewritten 09.12.2026
 NARRATOR_SEED = 1907
 
 
 def preset_for(episode_id: str | None) -> str:
     """The narrator preset of an episode (or a Short ``epNNN-rNN``): :data:`LEGACY_PRESET`
-    up to ep:data:`LEGACY_LAST_EPISODE`, :data:`NARRATOR_PRESET` after it and for ``None``."""
+    up to ep:data:`LEGACY_LAST_EPISODE` (except :data:`NEW_VOICE_EPISODES`), :data:`NARRATOR_PRESET`
+    after it and for ``None``."""
     m = re.match(r"ep(\d+)", episode_id or "")
-    return LEGACY_PRESET if m and int(m.group(1)) <= LEGACY_LAST_EPISODE else NARRATOR_PRESET
+    n = int(m.group(1)) if m else None
+    legacy = n is not None and n <= LEGACY_LAST_EPISODE and n not in NEW_VOICE_EPISODES
+    return LEGACY_PRESET if legacy else NARRATOR_PRESET
 
 
 def preset_marker(preset: str) -> str:

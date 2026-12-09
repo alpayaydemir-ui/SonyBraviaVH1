@@ -13,7 +13,10 @@ import pytest
 from omnifacts.episode import LANGS
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-EP001_DIR = REPO_ROOT / "episodes" / "ep001"
+# Legacy multi-language prototype (the old ep001, kept as a fixture; episodes/ep001 was
+# rewritten as a new EN-only episode on 09.12.2026).
+EP001_DIR = REPO_ROOT / "tests" / "fixtures" / "ep001"
+EP002_DIR = REPO_ROOT / "episodes" / "ep002"
 
 
 def _loc(prefix: str) -> dict[str, str]:

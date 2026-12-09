@@ -1,5 +1,6 @@
 {
   "id": "ep002",
+  "build": "external",
   "topic": "10 Terrifying Facts About Space",
   "title": {
     "en": "10 Terrifying Space Facts That Will Keep You Up at Night",
@@ -128,7 +129,7 @@
         "en": "And next, the place where gravity turns people into pasta."
       },
       "source": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
-      "image": "neutron star"
+      "image": "neutron star pulsar artist concept"
     },
     {
       "rank": 5,

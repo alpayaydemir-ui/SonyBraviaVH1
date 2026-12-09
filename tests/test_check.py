@@ -18,12 +18,10 @@ EP002 = REPO_ROOT / "episodes" / "ep002"
 
 
 def _ep002() -> dict[str, Any]:
-    """ep002 as a passing fixture. Its "neutron star" hint predates the
-    3-word image-hint rule, so the copy gets a longer one."""
+    """ep002 as a passing fixture (a classic long episode, so without its
+    ``"build": "external"`` marker: it was built and uploaded by hand)."""
     data: dict[str, Any] = json.loads((EP002 / "episode.json").read_text(encoding="utf-8"))
-    for item in data["items"]:
-        if item.get("image") == "neutron star":
-            item["image"] = "neutron star artist concept"
+    data.pop("build", None)
     return data
 
 
@@ -56,8 +54,10 @@ def test_ep002_passes(write_ep: Callable[..., Path], capsys: pytest.CaptureFixtu
     assert "✗" not in out and "GEÇTİ" in out
 
 
-def test_real_ep002_only_fails_on_its_short_image_hint() -> None:
-    assert [f for f in _failed(EP002)] == ["Zayıf görsel ipucu: #6 (çok kısa (2 kelime))"]
+def test_real_ep001_and_ep002_pass() -> None:
+    """The two prototype episodes were brought up to the current rules on 09.12.2026."""
+    for ep in ("ep001", "ep002"):
+        assert _failed(REPO_ROOT / "episodes" / ep) == [], ep
 
 
 @pytest.mark.parametrize("url, ok", [

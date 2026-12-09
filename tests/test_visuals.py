@@ -36,7 +36,7 @@ from omnifacts.visuals import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-EP001_DIR = REPO_ROOT / "episodes" / "ep001"
+EP001_DIR = REPO_ROOT / "tests" / "fixtures" / "ep001"  # legacy multi-language fixture
 EP002_DIR = REPO_ROOT / "episodes" / "ep002"  # has a cold-open hook
 PHOTO = REPO_ROOT / "tests" / "fixtures" / "assets" / "photo.jpg"
 

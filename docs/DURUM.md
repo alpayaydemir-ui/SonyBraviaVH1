@@ -1,4 +1,4 @@
-# DURUM — kanal yönetimi özeti (son güncelleme 08.12.2026)
+# DURUM — kanal yönetimi özeti (son güncelleme 09.12.2026)
 
 Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `CLAUDE.md`, `docs/PUBLISH.md`.
 
@@ -39,7 +39,8 @@ Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `C
   - Kalıp başlık yasak (YouTube Temmuz 2026 tekrarlayan içerik kuralı).
   - Hedef: Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
 - **Shorts görünümü (03.12):** müzik altlığı + efekt; her ~3 sn hareket; 3 görünüm her gün sırayla döner; isteğe bağlı Commons klipleri (`clips`). Şimdilik yalnız ep006-r01'de klip var.
-- **Anlatıcı sesi (08.12):** Alpay A/B'de B2'yi seçti: preset `N` (exag 0.6, cfg 0), yalnız ep065+ için. ep001–064 `Q`da kalır (`voices.LEGACY_LAST_EPISODE`), yeniden sentez yok. Not: `research/voice-accent-2026-12-08.md`.
+- **Anlatıcı sesi (08.12):** Alpay A/B'de B2'yi seçti: preset `N` (exag 0.6, cfg 0), yalnız ep065+ için. ep002–064 `Q`da kalır (`voices.LEGACY_LAST_EPISODE`), yeniden sentez yok; ep001 istisna (`NEW_VOICE_EPISODES`, `N`). Not: `research/voice-accent-2026-12-08.md`.
+- **ep001/ep002 (09.12):** ep001 hiç yayınlanmamıştı → yeni uzun video olarak yeniden yazıldı ("Underwater Waterfalls, Lakes and Mountains: 10 Ocean Secrets", ses `N`), push ile Modal build + kuyruk (ep040'tan sonra). ep002 yayında (bH3kzzsB0iM): yalnız #6 görsel ipucu + `"build": "external"` (yeniden build/yükleme yok). Eski ep001 test fixture'ı: `tests/fixtures/ep001`. Not: `research/ep001-ep002-refresh-2026-12-09.md`.
 - **Three.js (06.12, Alpay onayı):** `tools/three3d/` ile 3B klip → plan.json'da `"local:<ad>"` klip. İlk: ep011-r09 Venüs (09.12). Yeni uzay sahnesi `venus.html`'e eklenir. ep011-r09'da (09.12) kendi Three.js 3D klibimiz var (`local:` klipler, `tools/three3d`, 06.12 denemesi).
 
 ## KeyfiZar (Türkçe; depolar keyfizar-cell/icerik-uretim özel, keyfizar-cell/bist-tarama herkese açık)

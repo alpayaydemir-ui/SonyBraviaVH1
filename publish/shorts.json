@@ -36,6 +36,18 @@
       "added_at": "2026-12-08T04:23:18Z",
       "uploaded_at": "2026-12-08T04:23:18Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep003-r04",
+      "status": "scheduled",
+      "publish_at": "2026-12-10T17:00:00Z",
+      "video_id": "yIS3gG1jXLo",
+      "notes": "2026-12-09 Short, ana video 3NRl49HZTGQ",
+      "title": "This Octopus Guarded Her Eggs for 53 Months #Shorts",
+      "added_at": "2026-12-09T01:19:39Z",
+      "uploaded_at": "2026-12-09T01:19:39Z",
+      "attempts": 0
     }
   ]
 }

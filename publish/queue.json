@@ -340,7 +340,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep031",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-08T23:00:00Z",
       "video_id": "xHo3z-eUVpU",
       "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -448,7 +448,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep041",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-08T14:00:00Z",
       "video_id": "1PHPSQ4Wwdw",
       "notes": "2026-12-07 dosyadan yüklendi (upload-file); queue commit çakıştı, elle kaydedildi (run 47909626360) (caption: skipped: dosya yok)",

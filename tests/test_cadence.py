@@ -43,3 +43,48 @@ def test_upload_window_two_days() -> None:
     assert not too_early(next_slot(Queue(), "omnifacts", sat), sat)  # Sat → Mon
     q = Queue([Item("omnifacts", "ep014", "scheduled", "2026-12-02T20:00:00Z", "v1")])
     assert too_early(next_slot(q, "omnifacts", tue), tue)  # Tue → Fri: wait a day
+
+
+def test_fixed_publish_at_on_queued_item(tmp_path) -> None:
+    """A queued item with a hand-set ``publish_at`` (here a Sunday) is uploaded once it is
+    ≤ MAX_LEAD_DAYS away, ahead of the queue; its day is taken; the others keep Mon/Wed/Fri."""
+    from test_schedule import World
+
+    w = World(tmp_path, now=datetime(2026, 12, 10, 13, 0, tzinfo=UTC))  # Thursday
+    schedule.save_queue(w.queue_path, Queue([
+        Item("omnifacts", "ep018", "scheduled", "2026-12-11T20:00:00Z", "v18"),  # Friday
+        Item("omnifacts", "ep019"),
+        Item("omnifacts", "ep066", publish_at="2026-12-13T20:00:00Z"),  # Sunday
+    ]))
+    assert w.run("run") == 0  # Sun is 3 days away, Mon 4: nothing today
+    assert w.fetched == []
+    w.clock = datetime(2026, 12, 11, 13, 0, tzinfo=UTC)
+    assert w.run("run") == 0
+    assert w.fetched == [("omnifacts", "ep066")]
+    q = w.queue()
+    assert q.find("ep066").status == "scheduled"
+    assert q.find("ep066").publish_at == "2026-12-13T20:00:00Z"
+    assert q.find("ep019").status == "queued"
+    w.clock = datetime(2026, 12, 12, 13, 0, tzinfo=UTC)
+    assert w.run("run") == 0
+    assert w.queue().find("ep019").publish_at == "2026-12-14T20:00:00Z"  # Monday
+
+
+def test_fixed_day_is_taken_and_projected() -> None:
+    q = Queue([Item("omnifacts", "ep067", publish_at="2026-12-16T20:00:00Z")])  # a Wednesday
+    tue = datetime(2026, 12, 15, 0, 0, tzinfo=UTC)
+    assert _iso(next_slot(q, "omnifacts", tue)) == "2026-12-18T20:00:00Z"
+    assert schedule._projected(q, "omnifacts", tue) == {
+        "ep067": datetime(2026, 12, 16, 20, 0, tzinfo=UTC)}
+
+
+def test_missed_fixed_date_goes_back_to_normal_order(tmp_path) -> None:
+    from test_schedule import World
+
+    w = World(tmp_path, now=datetime(2026, 12, 14, 13, 0, tzinfo=UTC))  # Monday
+    schedule.save_queue(w.queue_path, Queue([
+        Item("omnifacts", "ep066", publish_at="2026-12-13T20:00:00Z")]))
+    assert w.run("run") == 0
+    item = w.queue().find("ep066")
+    assert item.status == "scheduled" and item.publish_at == "2026-12-16T20:00:00Z"
+    assert "sabit tarih kaçtı" in item.notes

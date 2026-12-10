@@ -141,6 +141,15 @@ OmniFacts yayın takvimi — 18 Kasım Çarşamba → 24 Kasım Salı
 • 20 Kasım Cuma 15:00 New York (23:00 TR) — ep004 [omnifacts] — (başlık henüz yok) — kuyrukta (henüz yüklenmedi, tahmini)
 ```
 
+### Kuyruktaki bir bölüme sabit gün vermek (`publish_at`)
+
+Pzt/Çar/Cum dışında bir güne (ör. hafta sonu) koymak için `publish/queue.json`'da `queued`
+duran kayda elle `"publish_at": "2026-12-13T20:00:00Z"` (UTC, 15:00 New York) yaz, ayrı
+commit'le push et. Günlük iş (13:00 UTC) o gün en fazla 2 gün kalınca bölümü sıranın önüne
+alıp o saate zamanlar; o gün başka uzun video yüklemez (günde 1). Sabit gün, diğer bölümlerin
+gün seçiminde dolu sayılır; diğerleri Pzt/Çar/Cum sırasına devam eder. Tarih kaçmışsa
+(≤ 15 dk) alan silinir, bölüm normal sıraya döner. `hold` sabit tarihi de siler.
+
 ### Bir videoyu durdurmak (hold) ve geri almak (release)
 
 Yayından önce, tercihen haftalık önizlemeyi görünce:

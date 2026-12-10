@@ -21,11 +21,11 @@
 |---|---|
 | Hook | ≤ 25 words (hard limit 30), first 8 s: two strongest facts + a tease of #1 |
 | Intro | ≤ 28 words (≈10 s). Pattern: "This is OmniFacts, where every fact is backed by real science. Today: ten … Number ten." Never "Welcome". |
-| Items | exactly 10, rank 10 → 1, 60–110 words each, build to the best fact at #1 |
+| Items | exactly 10, rank 10 → 1, 60–137 words each, build to the best fact at #1 |
 | Teaser | one sentence at the end of #10…#2 that bridges to the next item without spoiling it |
 | Midroll | after #5: one comment question ("Which one … so far? Tell me in the comments.") |
 | Outro | ≤ 50 words (≈20 s, end screen): recap #1, subscribe, "And don't go anywhere, watch this next." |
-| Total | 5–8 min at 150 words/min (≈ 750–1,200 words) |
+| Total | 5–10 min at 150 words/min (≈ 750–1,500 words); over 10 min fails `check` |
 | Headline | ≤ 45 characters, a claim, not a label ("Io Has Hundreds of Erupting Volcanoes") |
 | Title | ≤ 70 chars, number + strong adjective + topic; es/pt translations |
 | Visual change | every 6–10 s: the renderer cycles 4 images per item, so give a specific `image` hint (URL or ≥ 3 words, scientific name for living things) |

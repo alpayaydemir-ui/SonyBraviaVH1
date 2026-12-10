@@ -79,7 +79,9 @@ class Item:
     channel: str
     episode: str
     status: str = "queued"
-    publish_at: str | None = None  # UTC, "2026-11-20T20:00:00Z"
+    # UTC, "2026-11-20T20:00:00Z". On a ``queued`` item it is a fixed slot set by hand (any
+    # weekday): the daily run uploads it when it is ≤ MAX_LEAD_DAYS away, ahead of the queue.
+    publish_at: str | None = None
     video_id: str | None = None
     notes: str = ""
     title: str | None = None
@@ -177,11 +179,13 @@ def slot_on(day: date) -> datetime:
 
 
 def taken_days(queue: Queue, channel: str) -> set[date]:
-    """New York days that already have a long video of this channel scheduled/published."""
+    """New York days that already have a long video of this channel scheduled/published
+    (or a queued one with a fixed ``publish_at``)."""
     days: set[date] = set()
     for item in queue.for_channel(channel):
         when = item.when()
-        if when is not None and item.status in ("scheduled", "published") and not item.is_short:
+        if when is not None and item.status in ("scheduled", "published", "queued") \
+                and not item.is_short:
             days.add(when.astimezone(PUBLISH_TZ).date())
     return days
 
@@ -417,15 +421,30 @@ def _run_channel(ctx: Context, queue: Queue, channel: str, now: datetime) -> tup
     if uploads_today(queue, channel, now) >= MAX_DAILY_UPLOADS:
         c.info(f"[{channel}] bugün zaten {MAX_DAILY_UPLOADS} video yüklendi; yarın devam.")
         return 0, False
-    item = next((i for i in queue.for_channel(channel) if i.status == "queued"), None)
-    if item is None:
-        c.info(f"[{channel}] kuyrukta bekleyen bölüm yok.")
-        return 0, False
-    slot = next_slot(queue, channel, now)
-    if too_early(slot, now):
-        c.info(f"[{channel}] sıradaki uzun video günü {_tr_line(slot)}; "
-               f"en fazla {MAX_LEAD_DAYS} gün önce yüklenir, bugün yükleme yok.")
-        return 0, False
+    queued = [i for i in queue.for_channel(channel) if i.status == "queued"]
+    changed = False
+    for fixed in (i for i in queued if i.publish_at):
+        when = fixed.when()
+        if when is not None and when <= now + timedelta(minutes=15):  # missed: normal order
+            fixed.publish_at = None
+            fixed.note("sabit tarih kaçtı; sıradaki boş uzun video gününe", now)
+            changed = True
+    due = sorted((i for i in queued if i.publish_at and not too_early(i.when(), now)),
+                 key=lambda i: i.publish_at or "")
+    if due:
+        item, slot = due[0], due[0].when()
+        assert slot is not None
+    else:
+        item = next((i for i in queued if not i.publish_at), None)
+        if item is None:
+            c.info(f"[{channel}] kuyrukta bekleyen bölüm yok"
+                   + (" (sabit tarihliler zamanı gelince yüklenir)." if queued else "."))
+            return 0, changed
+        slot = next_slot(queue, channel, now)
+        if too_early(slot, now):
+            c.info(f"[{channel}] sıradaki uzun video günü {_tr_line(slot)}; "
+                   f"en fazla {MAX_LEAD_DAYS} gün önce yüklenir, bugün yükleme yok.")
+            return 0, changed
     c.info(f"[{channel}] {item.episode}: yayın zamanı {_tr_line(slot)}")
     item.attempts += 1
     with tempfile.TemporaryDirectory(prefix=f"omnifacts-{item.episode}-") as tmp:
@@ -697,8 +716,8 @@ def _tr_line(when: datetime | None) -> str:
 
 
 def _projected(queue: Queue, channel: str, now: datetime) -> dict[str, datetime]:
-    """Estimated slots of the queued items: each to the next free long-form day
-    (Mon/Wed/Fri)."""
+    """Estimated slots of the queued items: a fixed ``publish_at`` as is, the others each to
+    the next free long-form day (Mon/Wed/Fri)."""
     taken: set[date] = set()
     out: dict[str, datetime] = {}
     run_day = now
@@ -706,6 +725,9 @@ def _projected(queue: Queue, channel: str, now: datetime) -> dict[str, datetime]
         run_day = now + timedelta(days=1)
     for item in queue.for_channel(channel):
         if item.status != "queued":
+            continue
+        if item.publish_at:  # fixed slot (set by hand)
+            out[item.episode] = _parse_utc(item.publish_at)
             continue
         slot = next_slot(queue, channel, run_day, skip=taken)
         out[item.episode] = slot

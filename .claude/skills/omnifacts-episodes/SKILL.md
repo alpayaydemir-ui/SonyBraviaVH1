@@ -79,7 +79,7 @@ Follow `references/writing-guide.md`. Shape (see ep003 for a full example):
   numbered source list + subscribe link + 3 hashtags), `tags` {en: [...]}.
 - `hook` (≤ 25 words), `intro` (≤ 28 words, no "Welcome"), `intro_image`.
 - `items`: 10 objects in order rank 10 → 1, each with `headline` {en ≤ 45 chars,
-  es, pt}, `text` {en, 60–110 words}, `teaser` {en, one sentence; not on #1},
+  es, pt}, `text` {en, 60–137 words; whole episode 5–10 min, hard cap 10}, `teaser` {en, one sentence; not on #1},
   `source`, `image`.
 - `midroll_prompt`: `{"after_rank": 5, "text": {"en": "…? Tell me in the comments."}}`
 - `outro` (≤ 50 words ≈ 20 s; recap the #1 fact, subscribe, "watch this next").

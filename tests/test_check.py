@@ -101,7 +101,7 @@ BROKEN: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
     ("midroll rank", lambda d: d["midroll_prompt"].update(after_rank=3), "Midroll #3"),
     ("outro", lambda d: d["outro"].update(en="word " * 60), "Outro çok uzun"),
     ("short item", lambda d: _item(d, 2)["text"].update(en="Too short."), "#2 (2)"),
-    ("long item", lambda d: _item(d, 2)["text"].update(en="word " * 120), "#2 (120)"),
+    ("long item", lambda d: _item(d, 2)["text"].update(en="word " * 140), "#2 (140)"),
     ("http", lambda d: _item(d, 3).update(source="http://www.nasa.gov/x"), "https olmayan"),
     ("wikipedia", lambda d: _item(d, 3).update(source="https://en.wikipedia.org/wiki/DART"),
      "İzin listesi dışında"),
@@ -262,3 +262,17 @@ def test_story_needs_credit_sources_and_length(write_ep: Callable[..., Path]) ->
     fails = [r.message for r in results if r.status == "fail"]
     assert any("atfı" in m for m in fails) and any("aralık" in m for m in fails)
     assert any("İzin listesi" in m for m in fails)
+
+
+
+def test_total_cap_is_ten_minutes(write_ep: Callable[..., Path],
+                                  monkeypatch: pytest.MonkeyPatch) -> None:
+    """Long videos: 5–10 min (hard cap 10); item word range scaled with it (60–137)."""
+    assert (check.TOTAL_MIN_MINUTES, check.TOTAL_MAX_MINUTES) == (5.0, 10.0)
+    assert (check.ITEM_MIN_WORDS, check.ITEM_MAX_WORDS) == (60, 137)
+    folder = write_ep(_ep002())
+    n = check.total_words(check.load_episode(folder / "episode.json"))
+    monkeypatch.setattr(check, "WORDS_PER_MINUTE", n / 9.5)  # ≈9.5 min: ok now
+    assert not any("Toplam süre" in f for f in _failed(folder))
+    monkeypatch.setattr(check, "WORDS_PER_MINUTE", n / 10.5)  # ≈10.5 min: over the cap
+    assert any("Toplam süre" in f for f in _failed(folder))

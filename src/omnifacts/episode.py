@@ -56,7 +56,9 @@ PLAYLIST_TITLE_MAX = 150  # YouTube playlist title limit
 (created public if missing). See omnifacts.playlist, docs/PUBLISH.md."""
 STORY_ITEM_COUNTS = range(1, 6)
 _ITEM_FIELDS = frozenset({"rank", "headline", "text", "source"})
-_OPTIONAL_ITEM_FIELDS = frozenset({"image", "teaser"})
+_OPTIONAL_ITEM_FIELDS = frozenset({"image", "teaser", "clip"})
+# our own rendered clip (tools/three3d) shown as one of the item's shots: assets/clips/<name>.mp4
+LOCAL_CLIP_RE = re.compile(r"^local:([a-z0-9-]+)$")
 _MIDROLL_FIELDS = frozenset({"after_rank", "text"})
 _SENTENCE_BREAK = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=\S)")
 
@@ -77,6 +79,9 @@ class Item:
     # Optional one-sentence curiosity bridge to the next item, narrated at the
     # end of this item (part of the item's segment, not a segment of its own).
     teaser: Localized | None = None
+    # Optional "local:<name>": our own 16:9 clip (assets/clips/<name>.mp4 + .json credit,
+    # tools/three3d) played as the item's second shot in the long video.
+    clip: str | None = None
 
 
 @dataclass(frozen=True)
@@ -341,6 +346,13 @@ def _string(value: Any, field: str) -> str:
     return value
 
 
+def _clip(data: Mapping[str, Any], field: str) -> str | None:
+    value = _optional_string(data, "clip", field)
+    if value is not None and not LOCAL_CLIP_RE.match(value):
+        raise EpisodeError(f"{field}: must be 'local:<name>' (a-z, 0-9, -), got {value!r}")
+    return value
+
+
 def _optional_string(data: Mapping[str, Any], key: str, field: str) -> str | None:
     """``None`` if ``key`` is absent; otherwise it must be a non-empty string."""
     if key not in data:
@@ -449,6 +461,7 @@ def _items(value: Any, counts: range = range(ITEM_COUNT, ITEM_COUNT + 1)) -> tup
                                   f"{where}.teaser")
                     if "teaser" in raw else None
                 ),
+                clip=_clip(raw, f"{where}.clip"),
             )
         )
     items.sort(key=lambda it: it.rank, reverse=True)

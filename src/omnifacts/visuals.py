@@ -50,6 +50,7 @@ __all__ = [
 ]
 
 WIDTH, HEIGHT = 1920, 1080
+CLIPS_DIR = Path(__file__).resolve().parents[2] / "assets" / "clips"  # item "clip": local:<name>
 THUMB_WIDTH, THUMB_HEIGHT = 1280, 720
 THUMB_MAX_BYTES = 2 * 1024 * 1024
 
@@ -153,8 +154,24 @@ def render_backgrounds(images: ImageMap, episode: Episode, out_dir: Path, *,
             path = bdir / f"{seg.key}_00.png"
             backdrop(st, (WIDTH, HEIGHT), seed=seg.key).save(path, compress_level=3)
             paths.append(path)
+        clip = item_clip(episode, seg)
+        if clip is not None:  # our own 3D clip as the second shot (after the headline)
+            paths.insert(min(1, len(paths)), clip)
         result[seg.key] = paths
     return result
+
+
+def item_clip(episode: Episode, seg: Segment, root: Path = CLIPS_DIR) -> Path | None:
+    """The item's own clip (``"clip": "local:<name>"`` -> ``root/<name>.mp4``), if it exists."""
+    item = next((it for it in episode.items if seg.kind == "item" and it.rank == seg.rank), None)
+    if item is None or not item.clip:
+        return None
+    path = root / f"{item.clip.removeprefix('local:')}.mp4"
+    if not path.is_file():
+        print(f"  warning: {item.clip} not found ({path}); item #{item.rank} uses its pictures",
+              flush=True)
+        return None
+    return path
 
 
 def render_cards(

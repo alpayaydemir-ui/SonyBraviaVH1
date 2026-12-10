@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- OmniFacts Three.js clips: how the Great Pyramid was built (simplified model, not to scale in
+     block count: ~40 visible layers stand for ~200 courses).
+     ?scene=rise    : the pyramid rising layer by layer (2.3 million blocks, originally ~147 m / 481 ft)
+     ?scene=ramps   : three construction HYPOTHESES, labelled as such: straight, zigzag, internal ramp
+     ?scene=casing  : the smooth white limestone casing over the stepped core, later stripped
+     Facts: smithsonianmag.com "Ponder the Pyramids of Giza"; nationalgeographic.com Giza pyramids;
+     smithsonianmag.com "Monumental Shift" (ramp hypotheses); scientificamerican.com (muon scan). -->
+<html><head><meta charset="utf-8"></head><body>
+<script type="module">
+import { THREE, W, H, WIDE, scene, setup, label, credit, caption, clamp, smooth, show, done, rng }
+  from "/tools/three3d/common.js";
+
+const { renderer, world, camera } = setup({ fov: 36, bg: "#9cc3e6" });
+renderer.shadowMap.enabled = true;
+world.background = new THREE.Color(0x9cc3e6);
+world.fog = new THREE.Fog(0xc9d9e6, 120, 420);
+world.add(new THREE.HemisphereLight(0xe8f0ff, 0x9a7a50, 1.0));
+const sun = new THREE.DirectionalLight(0xfff0d6, 2.6);
+sun.position.set(-60, 90, 70); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 300 });
+world.add(sun);
+const sand = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0xd9b98a, roughness: 1 }));
+sand.rotation.x = -Math.PI / 2; sand.receiveShadow = true; world.add(sand);
+
+// model in metres / 5: base 230 m -> 46, height ~147 m -> 29.4
+const BASE = 46, HEIGHT = 29.4, LAYERS = 40, LH = HEIGHT / LAYERS;
+const side = (y) => BASE * (1 - y / HEIGHT);
+const rnd = rng(11);
+const stoneMat = new THREE.MeshStandardMaterial({ color: 0xc9a979, roughness: 0.95 });
+const layers = [];
+for (let i = 0; i < LAYERS; i++) {
+  const s = side(i * LH + LH);  // stepped: each course a little smaller than the one below
+  const m = stoneMat.clone(); m.color.offsetHSL(0, 0, (rnd() - 0.5) * 0.05);
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(s, LH, s), m);
+  slab.position.y = i * LH + LH / 2; slab.castShadow = slab.receiveShadow = true;
+  world.add(slab); layers.push(slab);
+}
+const cap = caption({ color: "#ffffff" });
+const top = (text, color = "#fff1c9") => label(text, Object.assign({ fontSize: WIDE ? "50px" : "46px", fontWeight: 700, color, textAlign: "center" },
+  WIDE ? { left: "300px", right: "300px", top: "56px" } : { left: "160px", right: "160px", top: "225px" }));
+function beam(a, b, w, h, mat) {  // a box from point a to point b
+  const len = a.distanceTo(b);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, len), mat);
+  m.position.copy(a).add(b).multiplyScalar(0.5); m.lookAt(b); m.castShadow = true;
+  world.add(m); return m;
+}
+const orbit = (t, r, y, a0, speed = 0.05) => {
+  camera.position.set(Math.sin(a0 + t * speed) * r, y, Math.cos(a0 + t * speed) * r);
+};
+let draw;
+
+if (scene === "rise") {
+  const counter = top("");
+  credit("3D: OmniFacts (Three.js) · simplified model");
+  draw = (t) => {
+    const built = clamp((t - 0.3) / 8.5) * LAYERS;
+    layers.forEach((l, i) => {
+      const f = clamp(built - i);
+      l.visible = f > 0; l.scale.set(1, Math.max(f, 0.001), 1); l.position.y = i * LH + LH * f / 2;
+    });
+    counter.textContent = `Layer ${Math.min(LAYERS, Math.ceil(built))} of ${LAYERS} (model)`;
+    counter.style.opacity = show(t, 0.3, 9.2);
+    cap.textContent = t < 6 ? "About 2.3 million stone blocks" : "Originally about 147 m (481 ft) tall";
+    cap.style.opacity = show(t, 0.8, 12.5);
+    orbit(t, WIDE ? 88 : 105, 18 + t * 1.2, 0.7, 0.06);
+    camera.lookAt(0, 9 + t * 0.4, 0);
+    renderer.render(world, camera);
+  };
+}
+
+if (scene === "ramps") {
+  // build up to 60 % for the ramp hypotheses
+  const UP = 26, yTop = UP * LH;
+  layers.forEach((l, i) => { l.visible = i < UP; });
+  const rampMat = new THREE.MeshStandardMaterial({ color: 0xa88a5e, roughness: 1, transparent: true });
+  const glow = new THREE.MeshStandardMaterial({ color: 0xff7a3c, emissive: 0xff5a20, emissiveIntensity: 0.6, transparent: true });
+  // 1) straight ramp from the south: about 1 in 10
+  const straight = beam(new THREE.Vector3(0, 0.5, side(0) / 2 + yTop * 6), new THREE.Vector3(0, yTop, side(yTop) / 2), 7, 1.2, rampMat);
+  // 2) zigzag ramp on the south face
+  const zz = [];
+  const zig = [[-1, 0], [1, 0.25], [-1, 0.5], [1, 0.75], [-0.2, 1.0]];
+  for (let k = 0; k < zig.length - 1; k++) {
+    const [xa, fa] = zig[k], [xb, fb] = zig[k + 1];
+    const ya = fa * yTop, yb = fb * yTop;
+    zz.push(beam(new THREE.Vector3(xa * side(ya) * 0.4, ya + 0.6, side(ya) / 2 + 1.4),
+                 new THREE.Vector3(xb * side(yb) * 0.4, yb + 0.6, side(yb) / 2 + 1.4), 2.4, 1.0, rampMat));
+  }
+  // 3) internal ramp: a square spiral a few metres inside the faces
+  const inner = [];
+  const pts = [];
+  for (let k = 0; k <= 12; k++) {
+    const y = 4 + k * (yTop - 5) / 12, h = side(y) / 2 - 2.6;
+    const c = [[h, h], [-h, h], [-h, -h], [h, -h]][k % 4];
+    pts.push(new THREE.Vector3(c[0], y, c[1]));
+  }
+  for (let k = 0; k < pts.length - 1; k++) inner.push(beam(pts[k], pts[k + 1], 1.4, 1.1, glow));
+  const head = top("HOW? STILL DEBATED. THREE HYPOTHESES:", "#ffe08a");
+  const sub = label("", Object.assign({ fontSize: WIDE ? "44px" : "42px", fontWeight: 700, color: "#ffffff", textAlign: "center" },
+    WIDE ? { left: "300px", right: "300px", top: "122px" } : { left: "160px", right: "160px", top: "290px" }));
+  credit("3D: OmniFacts (Three.js) · hypotheses, not proven methods");
+  const phase = (t) => (t < 4.2 ? 0 : t < 8.2 ? 1 : 2);
+  draw = (t) => {
+    const p = phase(t);
+    const a = [show(t, 0.3, 4.0), show(t, 4.3, 8.0), show(t, 8.3, 12.6)];
+    straight.material.opacity = a[0]; straight.visible = a[0] > 0.01;
+    zz.forEach((z) => { z.visible = a[1] > 0.01; }); rampMat.opacity = Math.max(a[0], a[1]);
+    inner.forEach((z) => { z.visible = a[2] > 0.01; }); glow.opacity = a[2];
+    layers.forEach((l) => { l.material.transparent = p === 2; l.material.opacity = p === 2 ? 1 - 0.72 * a[2] : 1; l.material.depthWrite = p !== 2; });
+    sub.textContent = ["Hypothesis 1 · Straight ramp", "Hypothesis 2 · Zigzag ramp up one face", "Hypothesis 3 · Internal spiral ramp"][p];
+    sub.style.opacity = a[p];
+    cap.textContent = ["Problem: it would need a mile or more of ramp", "Problem: it could block the builders' sight lines", "Muon scans suggest it isn't there"][p];
+    cap.style.opacity = a[p];
+    if (p === 0) { camera.position.set(92, 34, 120); camera.lookAt(0, 8, 40); }
+    else if (p === 1) { camera.position.set(28, 22, 78); camera.lookAt(0, 9, 0); }
+    else { orbit(t - 8.3, WIDE ? 62 : 74, 30, 0.9, 0.08); camera.lookAt(0, 8, 0); }
+    if (!WIDE) camera.position.multiplyScalar(1.18);
+    renderer.render(world, camera);
+  };
+}
+
+if (scene === "casing") {
+  // smooth white casing: a true pyramid (4-sided cone) over the stepped core
+  const caseMat = new THREE.MeshStandardMaterial({ color: 0xf4f0e6, roughness: 0.25, metalness: 0.05, transparent: true });
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(BASE / Math.SQRT2 + 0.3, HEIGHT + 0.4, 4, 1), caseMat);
+  cone.rotation.y = Math.PI / 4; cone.position.y = (HEIGHT + 0.4) / 2; cone.castShadow = true; world.add(cone);
+  const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+  renderer.localClippingEnabled = true; caseMat.clippingPlanes = [clip];
+  const head = top("");
+  credit("3D: OmniFacts (Three.js) · simplified model");
+  draw = (t) => {
+    const up = smooth(clamp((t - 0.8) / 4.5)) * (HEIGHT + 0.5);
+    clip.constant = up;  // casing appears from the bottom up
+    const fade = 1 - smooth(clamp((t - 8.6) / 1.4));
+    caseMat.opacity = fade; cone.visible = fade > 0.01 && up > 0.05;
+    sun.position.set(-60 + 40 * Math.sin(t * 0.3), 90, 70);  // the glint moves over the faces
+    head.textContent = t < 8.4 ? "THE ORIGINAL LOOK" : "TODAY";
+    head.style.opacity = show(t, 0.3, 12.6);
+    cap.textContent = t < 8.4 ? "Polished white limestone casing" : "The casing was stripped away; the stepped core shows";
+    cap.style.opacity = show(t, 1.0, 12.6);
+    orbit(t, WIDE ? 92 : 110, 20, -0.5, 0.05); camera.lookAt(0, 11, 0);
+    renderer.render(world, camera);
+  };
+}
+
+done(draw);
+</script></body></html>

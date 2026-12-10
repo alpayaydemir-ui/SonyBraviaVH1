@@ -37,6 +37,7 @@ ITEM_MAX_WORDS = 110
 TOTAL_MIN_MINUTES = 5.0
 TOTAL_MAX_MINUTES = 8.0
 TITLE_MAX_CHARS = 70
+MAX_ITEM_CLIPS = 4  # items with an own 3D clip ("clip": "local:<name>")
 MIDROLL_AFTER_RANK = 5
 TRANSLATION_LANGS: tuple[str, ...] = ("es", "pt")
 
@@ -286,6 +287,30 @@ def check_images(ep: Episode) -> list[Result]:
     return out
 
 
+def check_clips(ep: Episode, root: Path | None = None) -> list[Result]:
+    """Items' own 3D clips (``"clip": "local:<name>"``): the mp4 + credit json exist, and
+    only a few key scenes use one (the rest are licence-checked pictures)."""
+    clips = [(it.rank, it.clip) for it in ep.items if it.clip]
+    if not clips:
+        return []
+    from omnifacts.shorts import LOCAL_CLIPS, ShortsError, local_clip  # noqa: PLC0415
+
+    root = Path(__file__).resolve().parents[2] / LOCAL_CLIPS if root is None else root
+    bad = []
+    for rank, clip in clips:
+        try:
+            local_clip(clip.removeprefix("local:"), root)
+        except ShortsError as exc:
+            bad.append(f"#{rank} {exc}")
+    out = [Result("fail", f"Klip eksik/bozuk: {'; '.join(bad)}",
+                  "tools/three3d ile assets/clips/<ad>.mp4 + .json (author/license/source_url) "
+                  "üret") if bad else Result("ok", f"{len(clips)} 3D klip (assets/clips) hazır")]
+    if len(clips) > MAX_ITEM_CLIPS:
+        out.append(Result("warn", f"{len(clips)} item'da klip var",
+                          f"3D yalnız {MAX_ITEM_CLIPS} kilit sahnede; gerisi lisanslı görsel"))
+    return out
+
+
 def check_titles(ep: Episode) -> list[Result]:
     out = []
     n = len(ep.title["en"])
@@ -427,7 +452,7 @@ def check_episode(ep_dir: Path) -> tuple[str, list[Result]]:
                check_hook(ep), check_intro(ep), check_rank_order(raw.get("items")),
                check_headlines(ep), check_teasers(ep), check_midroll(ep), check_outro(ep),
                check_item_lengths(ep), check_total(ep), *check_sources(ep),
-               *check_images(ep), *check_titles(ep), *check_repeats(ep)]
+               *check_images(ep), *check_clips(ep), *check_titles(ep), *check_repeats(ep)]
     return f"{ep.id} — {ep.title['en']}", results
 
 

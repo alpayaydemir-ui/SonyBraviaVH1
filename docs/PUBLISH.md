@@ -280,7 +280,9 @@ hook sorusu (yeni satır, bir kez seslendirilir)
   `tools/three3d` (`npm ci`, `node render.mjs --scene … --out ../../assets/clips/<ad>.mp4`;
   1200x1200 kare, 30 fps, etiketler x 160–1040 içinde). Ayrıntı:
   `research/threejs-venus-short-2026-12-06.md`. Klipte üst ~200 px'e yazı konmaz (hook/başlık
-  bandı). Konu dışı bir madde görseli `"skip_images": ["<başlık parçası>"]` ile bu Short'tan çıkarılır.
+  bandı). Uzun bölümde (10.12): madde alanı `"clip": "local:<ad>"` → klip maddenin 2. çekimi
+  olur (1920x1080, 12 sn; `--page <sayfa> --size 1920x1080`); `check` eksik klip/kredide
+  durur, 4'ten fazla klipte uyarır. Not: `research/threejs-batch1-2026-12-10.md`. Konu dışı bir madde görseli `"skip_images": ["<başlık parçası>"]` ile bu Short'tan çıkarılır.
 - Hareket: ~3,3 sn'de bir kesme (2–4,5 sn; mümkünse cümle arasındaki duraklamaya oturur);
   her çekimde kare görsel/klip ile bulanık arka plan ters yönde kayar (paralaks), görselde
   Ken Burns. İlk 2–3 sn'de kinetik hook kartı (büyüyerek gelir, bir kelime renkli).

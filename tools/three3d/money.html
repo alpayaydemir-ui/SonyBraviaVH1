@@ -1,0 +1,212 @@
+<!doctype html>
+<!-- OmniFacts Three.js clips: what $1 million / $1 billion in $100 bills looks like.
+     Generic bill bricks only: plain pale-green blocks with a white strap "$10,000 BUNDLE";
+     no real currency design is drawn.
+     ?scene=million : 100 bundles of 100 × $100 stack into $1,000,000 next to a person
+     ?scene=pallets : 10 pallets of $100,000,000 = $1,000,000,000 next to a person, a car, a house
+     ?scene=count   : counting to a billion at one number a second = about 31.7 years
+     Sizes: note 6.14 × 2.61 in (15.6 × 6.63 cm, BEP); 1 g a note (BEP); a mile-high stack holds
+     more than 14.5 million notes (uscurrency.gov) -> about 0.111 mm a note, a 100-note bundle
+     about 1.1 cm. 1 billion s / 31,536,000 s per 365-day year (NIST SP 811) = 31.7 years. -->
+<html><head><meta charset="utf-8"></head><body>
+<script type="module">
+import { THREE, W, H, WIDE, scene, setup, label, credit, caption, clamp, smooth, show, done, rng }
+  from "/tools/three3d/common.js";
+
+const { renderer, world, camera } = setup({ fov: 34, bg: "#0d1320" });
+renderer.shadowMap.enabled = true;
+world.background = new THREE.Color(0x1a2130);
+world.fog = new THREE.Fog(0x1a2130, 30, 120);
+const BL = 0.156, BW = 0.0663, BH = 0.0111;  // one $10,000 bundle (100 notes), metres
+
+function canvasTex(w, h, paint) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  paint(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+// top of a bundle: plain green paper + white strap with the label
+const topTex = canvasTex(1024, 436, (g, w, h) => {
+  g.fillStyle = "#b9d3a8"; g.fillRect(0, 0, w, h);
+  g.strokeStyle = "#8fb27c"; g.lineWidth = 10; g.strokeRect(18, 18, w - 36, h - 36);
+  g.fillStyle = "#f4f1e6"; g.fillRect(w * 0.36, 0, w * 0.28, h);
+  g.fillStyle = "#2c4a2a"; g.font = "bold 58px sans-serif"; g.textAlign = "center";
+  g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 2);
+  g.fillText("$10,000", 0, -14); g.font = "bold 40px sans-serif"; g.fillText("BUNDLE", 0, 40); g.restore();
+});
+const sideTex = canvasTex(512, 64, (g, w, h) => {  // edge of 100 stacked notes
+  g.fillStyle = "#c8dcbb"; g.fillRect(0, 0, w, h);
+  for (let y = 2; y < h; y += 3) { g.fillStyle = y % 2 ? "#aac59a" : "#d9e8cf"; g.fillRect(0, y, w, 1); }
+  g.fillStyle = "#f4f1e6"; g.fillRect(w * 0.36, 0, w * 0.28, h);
+});
+const side = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.85 });
+const bundleMats = [side, side, new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.8 }), side, side, side];
+const bundleGeo = new THREE.BoxGeometry(BL, BH, BW);
+
+function lights(scale = 1) {
+  world.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a3020, 1.1));
+  const sun = new THREE.DirectionalLight(0xfff2dd, 2.4);
+  sun.position.set(4 * scale, 8 * scale, 5 * scale); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -12 * scale, right: 12 * scale, top: 12 * scale, bottom: -12 * scale, far: 40 * scale });
+  world.add(sun);
+}
+function floor(size, color = 0x5d6470) {
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ color, roughness: 1 }));
+  f.rotation.x = -Math.PI / 2; f.receiveShadow = true; world.add(f);
+}
+// generic grey figure, 1.75 m
+function person(x, z) {
+  const m = new THREE.MeshStandardMaterial({ color: 0x9aa3b5, roughness: 0.7 });
+  const p = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.78, 8, 16), m); body.position.y = 0.98;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), m); head.position.y = 1.63;
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.6, 0.18), m); legs.position.y = 0.3;
+  for (const o of [body, head, legs]) { o.castShadow = true; p.add(o); }
+  p.position.set(x, 0, z); world.add(p); return p;
+}
+const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+let draw;
+
+if (scene === "million") {
+  lights(0.4); floor(400);
+  // 100 bundles: 2 along x, 5 along z, 10 high = 31 × 33 × 11 cm
+  const bundles = [];
+  for (let k = 0; k < 10; k++) for (let i = 0; i < 2; i++) for (let j = 0; j < 5; j++) {
+    const b = new THREE.Mesh(bundleGeo, bundleMats); b.castShadow = b.receiveShadow = true;
+    b.userData.home = new THREE.Vector3((i - 0.5) * (BL + 0.002), BH / 2 + k * BH, (j - 2) * (BW + 0.002));
+    world.add(b); bundles.push(b);
+  }
+  const man = person(0.95, -0.15);
+  const counter = label("", Object.assign({ fontSize: WIDE ? "74px" : "72px", fontWeight: 700, color: "#cdeebc", textAlign: "center" },
+    WIDE ? { left: "0", right: "0", top: "70px" } : { left: "160px", right: "160px", top: "230px" }));
+  const cap = caption();
+  credit("3D: OmniFacts (Three.js) · generic bundles, not real bills · sizes: BEP");
+  draw = (t) => {
+    const n = Math.floor(clamp((t - 0.4) / 5.2) * 100);
+    bundles.forEach((b, i) => {
+      const f = smooth(clamp((t - 0.4 - i * 0.052) / 0.35));
+      b.position.copy(b.userData.home).add(new THREE.Vector3(0, (1 - f) * 0.6, 0));
+      b.visible = f > 0;
+    });
+    counter.textContent = n >= 100 ? "$1,000,000" : fmt(n * 10000);
+    cap.textContent = t < 6.4 ? "100 bundles × $10,000 = $1 million" : "About 10 kg (22 lb) and about 11 liters";
+    cap.style.opacity = show(t, 0.6, 12.5);
+    man.visible = t > 6.0;
+    // close-up on the block, then pull back to show the person
+    const z = smooth(clamp((t - 6.0) / 3));
+    const d = (WIDE ? 0.75 : 0.95) + (WIDE ? 3.0 : 3.6) * z;
+    camera.position.set(0.25 + 0.1 * z + 0.05 * Math.sin(t * 0.4), 0.38 + 0.62 * z, d);
+    camera.lookAt(0.45 * z, 0.06 + 0.62 * z, 0);
+    renderer.render(world, camera);
+  };
+}
+
+if (scene === "pallets") {
+  lights(1.2); floor(400, 0x4f5662);
+  // a pallet of $100 million: 10,000 bundles = 1.2 × 1.0 × 0.96 m of notes on a wooden pallet
+  const faceX = canvasTex(1024, 820, (g, w, h) => {  // rows of bundle ends + white straps
+    g.fillStyle = "#c3d8b5"; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 9) { g.fillStyle = "#9fbd8e"; g.fillRect(0, y, w, 1.5); }
+    for (let x = 0; x < w; x += 136) { g.fillStyle = "#94b383"; g.fillRect(x, 0, 2, h); g.fillStyle = "#f2efe4"; g.fillRect(x + 48, 0, 38, h); }
+  });
+  const topP = canvasTex(1024, 860, (g, w, h) => {
+    g.fillStyle = "#b9d3a8"; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 133) for (let y = 0; y < h; y += 57) {
+      g.strokeStyle = "#8fb27c"; g.lineWidth = 2; g.strokeRect(x + 2, y + 2, 129, 53);
+      g.fillStyle = "#f4f1e6"; g.fillRect(x + 48, y + 2, 37, 53);
+    }
+    g.fillStyle = "#2c4a2a"; g.font = "bold 64px sans-serif"; g.textAlign = "center";
+    g.fillStyle = "rgba(244,241,230,.92)"; g.fillRect(w / 2 - 330, h / 2 - 70, 660, 130);
+    g.fillStyle = "#2c4a2a"; g.fillText("$100,000,000", w / 2, h / 2 + 22);
+  });
+  const sideM = new THREE.MeshStandardMaterial({ map: faceX, roughness: 0.85 });
+  const cash = [sideM, sideM, new THREE.MeshStandardMaterial({ map: topP, roughness: 0.85 }), sideM, sideM, sideM];
+  const wood = new THREE.MeshStandardMaterial({ color: 0x9a7348, roughness: 0.9 });
+  const pallets = [];
+  for (let i = 0; i < 10; i++) {
+    const p = new THREE.Group();
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.14, 1.0), wood); base.position.y = 0.07;
+    const stack = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.96, 1.0), cash); stack.position.y = 0.14 + 0.48;
+    for (const o of [base, stack]) { o.castShadow = o.receiveShadow = true; p.add(o); }
+    p.position.set((i % 5) * 1.35 - 2.7, 0, Math.floor(i / 5) * 1.2 - 0.6);
+    world.add(p); pallets.push(p);
+  }
+  const man = person(3.6, 0.9);
+  // generic car (4.5 × 1.8 × 1.45 m) and a simple house
+  const car = new THREE.Group();
+  const paint = new THREE.MeshStandardMaterial({ color: 0x3a6ea5, roughness: 0.4, metalness: 0.3 });
+  const lower = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.75, 1.8), paint); lower.position.y = 0.55;
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.6, 1.6), new THREE.MeshStandardMaterial({ color: 0x9fc0dc, roughness: 0.2 }));
+  cabin.position.set(-0.2, 1.2, 0);
+  car.add(lower, cabin);
+  for (const [x, z] of [[-1.45, 0.9], [1.45, 0.9], [-1.45, -0.9], [1.45, -0.9]]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 24), new THREE.MeshStandardMaterial({ color: 0x1b1d22 }));
+    w.rotation.x = Math.PI / 2; w.position.set(x, 0.34, z); car.add(w);
+  }
+  car.traverse((o) => { o.castShadow = true; });
+  car.position.set(7.2, 0, 0.3); car.rotation.y = -0.25; world.add(car);
+  const house = new THREE.Group();
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(8, 5, 7), new THREE.MeshStandardMaterial({ color: 0xd9cbb0, roughness: 0.9 }));
+  walls.position.y = 2.5;
+  const roofG = new THREE.CylinderGeometry(0.01, 5.9, 3, 4, 1); roofG.rotateY(Math.PI / 4);
+  const roof = new THREE.Mesh(roofG, new THREE.MeshStandardMaterial({ color: 0x8b4a3a, roughness: 0.8 }));
+  roof.scale.set(1.0, 1, 0.88); roof.position.y = 6.5;
+  house.add(walls, roof); house.traverse((o) => { o.castShadow = o.receiveShadow = true; });
+  house.position.set(-11.5, 0, -6); world.add(house);
+  const counter = label("", Object.assign({ fontSize: WIDE ? "72px" : "66px", fontWeight: 700, color: "#cdeebc", textAlign: "center" },
+    WIDE ? { left: "0", right: "0", top: "60px" } : { left: "160px", right: "160px", top: "230px" }));
+  const cap = caption();
+  credit("3D: OmniFacts (Three.js) · generic bundles, not real bills · sizes: BEP, uscurrency.gov");
+  draw = (t) => {
+    const n = clamp(Math.floor((t - 0.5) / 0.55) + 1, 0, 10);
+    pallets.forEach((p, i) => {
+      const f = smooth(clamp((t - 0.5 - i * 0.55) / 0.45));
+      p.visible = f > 0; p.position.y = (1 - f) * 2.5;
+    });
+    counter.textContent = fmt(n * 1e8);
+    cap.textContent = t < 6.5 ? "Each pallet: $100 million in $100 bills" : "$1 billion: about 10 tonnes of paper";
+    cap.style.opacity = show(t, 0.6, 12.5);
+    const z = smooth(clamp((t - 5.8) / 4));
+    camera.position.set(1.5 - 4.5 * z, 2.6 + 3.2 * z, (WIDE ? 6.2 : 7.5) + (WIDE ? 9 : 12) * z);
+    camera.lookAt(0.5 - 2.5 * z, 0.6 + 1.2 * z, 0);
+    renderer.render(world, camera);
+  };
+}
+
+if (scene === "count") {
+  // one bar per year of counting (1 number a second, nonstop): 31.7 years for a billion
+  world.add(new THREE.HemisphereLight(0xdfe8ff, 0x202030, 1.0));
+  const dl = new THREE.DirectionalLight(0xffffff, 2); dl.position.set(3, 6, 8); world.add(dl);
+  const YEARS = 31.7, bars = [];
+  for (let i = 0; i < 32; i++) {
+    const frac = i < 31 ? 1 : YEARS - 31;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.22 * frac, 1, 0.22),
+      new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.33 - i * 0.006, 0.45, 0.55), roughness: 0.6 }));
+    b.position.set(-3.9 + i * 0.25 + (0.22 * frac - 0.22) / 2, 0, 0);
+    world.add(b); bars.push(b);
+  }
+  const base = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.04, 0.5), new THREE.MeshStandardMaterial({ color: 0x3a4152 }));
+  base.position.y = -0.02; world.add(base);
+  const big = label("", Object.assign({ fontSize: WIDE ? "96px" : "84px", fontWeight: 700, color: "#ffffff", textAlign: "center" },
+    WIDE ? { left: "0", right: "0", top: "90px" } : { left: "160px", right: "160px", top: "240px" }));
+  const yrs = label("", Object.assign({ fontSize: WIDE ? "56px" : "52px", fontWeight: 700, color: "#ffd27a", textAlign: "center" },
+    WIDE ? { left: "0", right: "0", top: "210px" } : { left: "160px", right: "160px", top: "350px" }));
+  const cap = caption();
+  credit("3D: OmniFacts (Three.js) · 1,000,000,000 s ÷ 31,536,000 s a year (NIST)");
+  draw = (t) => {
+    // counter: real speed for 2 s, then exponentially faster up to a billion at t = 10
+    const s = t < 2.2 ? Math.floor(t) + 1 : Math.min(1e9, Math.floor(3 * Math.pow(1e9 / 3, clamp((t - 2.2) / 7.8))));
+    big.textContent = s.toLocaleString("en-US");
+    const years = s / 31536000;
+    yrs.textContent = s < 60 ? "1 number per second" : s < 86400 ? `${Math.max(1, Math.round(s / 3600))} hour${s < 5400 ? "" : "s"} of counting` : years < 1 ? `${Math.floor(s / 86400)} days of counting` : `${years.toFixed(1)} years of counting`;
+    bars.forEach((b, i) => { const h = clamp(years - i, 0, 1) * (i < 31 ? 1 : 1); b.scale.y = Math.max(h * 1.4, 0.001); b.position.y = h * 0.7; b.visible = h > 0; });
+    cap.textContent = t < 10 ? "Nonstop: no sleep, no breaks" : "A billion seconds ≈ 31.7 years";
+    cap.style.opacity = show(t, 0.4, 12.5);
+    camera.position.set(0.8 * Math.sin(t * 0.15), 2.2, WIDE ? 9.5 : 17); camera.lookAt(0, WIDE ? 1.6 : 2.2, 0);
+    renderer.render(world, camera);
+  };
+}
+
+done(draw);
+</script></body></html>

@@ -74,6 +74,7 @@ PROGRESS_TRACK = "white@0.22"
 PROGRESS_FILL = "0xFF8C1A"
 PROGRESS_TICK = "0x090D2E@0.85"
 CRF = 20
+VIDEO_SUFFIXES = (".mp4", ".webm", ".mov")
 VIDEO_FILENAME = "video_silent.mp4"
 FONTS_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"
 _STDERR_TAIL = 25  # lines of ffmpeg stderr kept in error messages
@@ -222,11 +223,31 @@ def _window(motion: str, p: str, amount: float) -> tuple[str, str, str]:
     raise ValueError(f"unknown motion {motion!r}")
 
 
+def is_clip(path: Path) -> bool:
+    """A video shot (an item's own ``local:`` clip, see ``visuals.item_clip``)."""
+    return Path(path).suffix.lower() in VIDEO_SUFFIXES
+
+
+def _shot_input(path: Path, first: int) -> tuple[str, ...]:
+    """ffmpeg input args of a shot: a still loops, a clip starts ``first`` frames in and
+    repeats if it is shorter than the shot."""
+    if is_clip(path):
+        return ("-ss", f"{first / FPS:.6f}", "-stream_loop", "-1", "-i", str(path))
+    return ("-framerate", str(FPS), "-i", str(path))
+
+
 def _shot_stream(src: str, out: str, *, frames: int, first: int, lifetime: int,
-                 motion: str, amount: float) -> str:
+                 motion: str, amount: float, clip: bool = False) -> str:
     """Still image -> ``frames`` frames of its motion, starting at frame ``first``
     of the shot's ``lifetime``. ``perspective`` maps the visible window's corners
-    to the output corners: sub-pixel smooth, no jitter."""
+    to the output corners: sub-pixel smooth, no jitter. A ``clip`` (already seeked to
+    ``first``) plays as it is: its own camera moves, no extra motion."""
+    if clip:
+        return (
+            f"[{src}]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase"
+            f":out_color_matrix=bt709:out_range=tv,crop={WIDTH}:{HEIGHT},format=yuv420p,"
+            f"setsar=1,fps={FPS},settb=1/{FPS},setpts=N,trim=end_frame={frames}[{out}]"
+        )
     p = f"((in+{first})/{max(lifetime - 1, 1)})"
     left, top, z = _window(motion, p, amount)
     right, bottom = f"({left}+W/{z})", f"({top}+H/{z})"
@@ -289,17 +310,19 @@ def chunk_job(plan: Sequence[SegmentFrames], shots: Sequence[Sequence[Shot]], in
     elements: list[tuple[str, int, str, int]] = []
     if index > 0 and shots[index - 1][-1].tail > 0:
         prev = shots[index - 1][-1]
-        i = job.add_input("-framerate", str(FPS), "-i", str(prev.image))
+        i = job.add_input(*_shot_input(prev.image, prev.frames))
         parts.append(_shot_stream(f"{i}:v", "e0", frames=prev.tail, first=prev.frames,
-                                  lifetime=prev.lifetime, motion=prev.motion, amount=amount))
+                                  lifetime=prev.lifetime, motion=prev.motion, amount=amount,
+                                  clip=is_clip(prev.image)))
         elements.append(("e0", 0, "", 0))
     own = shots[index]
     for j, shot in enumerate(own):
         label = f"e{len(elements)}"
         length = shot.frames + (shot.tail if j < len(own) - 1 else 0)
-        i = job.add_input("-framerate", str(FPS), "-i", str(shot.image))
+        i = job.add_input(*_shot_input(shot.image, 0))
         parts.append(_shot_stream(f"{i}:v", label, frames=length, first=0,
-                                  lifetime=shot.lifetime, motion=shot.motion, amount=amount))
+                                  lifetime=shot.lifetime, motion=shot.motion, amount=amount,
+                                  clip=is_clip(shot.image)))
         overlap = 0
         if elements:
             overlap = shots[index - 1][-1].tail if j == 0 else own[j - 1].tail

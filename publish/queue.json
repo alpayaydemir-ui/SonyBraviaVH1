@@ -552,6 +552,18 @@
       "added_at": "2026-12-09T09:35:31Z",
       "uploaded_at": "2026-12-09T09:35:31Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep049",
+      "status": "scheduled",
+      "publish_at": "2026-12-16T14:00:00Z",
+      "video_id": "eaUka24lkWQ",
+      "notes": "2026-12-10 playlist: eklendi | 2026-12-10 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The First Song Ever Played in Space 🎵 #Shorts",
+      "added_at": "2026-12-10T09:32:23Z",
+      "uploaded_at": "2026-12-10T09:32:23Z",
+      "attempts": 0
     }
   ]
 }

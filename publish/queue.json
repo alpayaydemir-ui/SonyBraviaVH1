@@ -564,6 +564,18 @@
       "added_at": "2026-12-10T09:32:23Z",
       "uploaded_at": "2026-12-10T09:32:23Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep050",
+      "status": "scheduled",
+      "publish_at": "2026-12-17T14:00:00Z",
+      "video_id": "WLhgyv6dwUo",
+      "notes": "2026-12-10 playlist: eklendi | 2026-12-10 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "A Royal Picture Made the Christmas Tree Famous 🎄 #Shorts",
+      "added_at": "2026-12-10T09:33:26Z",
+      "uploaded_at": "2026-12-10T09:33:26Z",
+      "attempts": 0
     }
   ]
 }

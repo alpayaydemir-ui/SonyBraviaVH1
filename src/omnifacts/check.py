@@ -295,7 +295,8 @@ def check_clips(ep: Episode, root: Path | None = None) -> list[Result]:
         return []
     from omnifacts.shorts import LOCAL_CLIPS, ShortsError, local_clip  # noqa: PLC0415
 
-    root = Path(__file__).resolve().parents[2] / LOCAL_CLIPS if root is None else root
+    if root is None:  # run from the project root (CI pip-installs the package), else the source tree
+        root = LOCAL_CLIPS if LOCAL_CLIPS.is_dir() else Path(__file__).resolve().parents[2] / LOCAL_CLIPS
     bad = []
     for rank, clip in clips:
         try:

@@ -70,6 +70,19 @@ def test_check_clips_and_item_clip(episode_dict: dict[str, Any],
     assert "missing" in results[0].message
 
 
+@needs_ffmpeg
+def test_check_clips_default_root_is_project_dir(episode_dict: dict[str, Any],
+                                                 write_episode: Callable[[Any], Path],
+                                                 tmp_path: Path,
+                                                 monkeypatch: pytest.MonkeyPatch) -> None:
+    # CI pip-installs the package, so clips are found from the working directory
+    _clip(tmp_path / "assets" / "clips", "cwd-clip")
+    episode_dict["items"][0]["clip"] = "local:cwd-clip"
+    ep = load_episode(write_episode(episode_dict))
+    monkeypatch.chdir(tmp_path)
+    assert [r.status for r in check_clips(ep)] == ["ok"]
+
+
 def test_chunk_job_clip_input_is_seeked_video(tmp_path: Path) -> None:
     keys = ["intro", "item10"]
     plan = plan_frames(keys, {"intro": 2.0, "item10": 6.0})

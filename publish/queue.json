@@ -160,7 +160,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep017",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-09T20:00:00Z",
       "video_id": "yH5j-a_6tMM",
       "notes": "2026-12-08 zamanlandı",
@@ -172,14 +172,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep018",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-11T20:00:00Z",
+      "video_id": "YLrktFHHG60",
+      "notes": "2026-12-10 zamanlandı",
       "title": "Top 10 Highest Mountains on Earth, Counted Down to Everest",
       "added_at": "2026-11-23T19:19:13Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-10T04:02:20Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -352,7 +352,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep032",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-09T23:00:00Z",
       "video_id": "P63Pn12M8w8",
       "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -484,7 +484,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep042",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-09T14:00:00Z",
       "video_id": "sZ72fsqDnT8",
       "notes": "2026-12-07 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

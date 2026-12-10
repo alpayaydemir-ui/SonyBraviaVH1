@@ -600,6 +600,18 @@
       "added_at": "2026-12-10T15:25:07Z",
       "uploaded_at": null,
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep065",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "6 Minutes of Darkness on Aug 2, 2027: No Longer Eclipse Until 2114",
+      "added_at": "2026-12-10T15:34:02Z",
+      "uploaded_at": null,
+      "attempts": 0
     }
   ]
 }

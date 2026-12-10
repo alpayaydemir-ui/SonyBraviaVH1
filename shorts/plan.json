@@ -221,6 +221,69 @@
       "rank": 7,
       "hook": "Can a volcano make its own lightning?",
       "title": "At Its Peak, Hunga Tonga Made 2,600+ Lightning Flashes a Minute #Shorts"
+    },
+    {
+      "id": "ep065-r06",
+      "parent": "ep065",
+      "rank": 6,
+      "hook": "Why will the 2027 eclipse last over six minutes?",
+      "title": "Why the August 2027 Eclipse Lasts Over 6 Minutes #Shorts",
+      "clips": [
+        "local:eclipse-align-sq",
+        "local:eclipse-sky-sq"
+      ]
+    },
+    {
+      "id": "ep066-r08",
+      "parent": "ep066",
+      "rank": 8,
+      "hook": "Could you carry a million dollars in a backpack?",
+      "title": "$1 Million in $100 Bills Fits in a Backpack #Shorts",
+      "clips": [
+        "local:money-million-sq"
+      ]
+    },
+    {
+      "id": "ep067-r02",
+      "parent": "ep067",
+      "rank": 2,
+      "hook": "What color was the Great Pyramid when it was new?",
+      "title": "The Great Pyramid Once Gleamed White #Shorts",
+      "clips": [
+        "local:pyramid-casing-sq",
+        "local:pyramid-rise-sq"
+      ]
+    },
+    {
+      "id": "ep065-r05",
+      "parent": "ep065",
+      "rank": 5,
+      "hook": "Where should you stand on August 2, 2027?",
+      "title": "Where to Stand for 6 Minutes 23 Seconds of Darkness #Shorts",
+      "clips": [
+        "local:eclipse-path-sq",
+        "local:eclipse-sky-sq"
+      ]
+    },
+    {
+      "id": "ep066-r02",
+      "parent": "ep066",
+      "rank": 2,
+      "hook": "How long would it take to count to a billion?",
+      "title": "Counting to a Billion Would Take 31.7 Years #Shorts",
+      "clips": [
+        "local:money-count-sq"
+      ]
+    },
+    {
+      "id": "ep067-r01",
+      "parent": "ep067",
+      "rank": 1,
+      "hook": "Did slaves really build the pyramids?",
+      "title": "Pyramid Builders Were Paid in Bread and Beer, Not Enslaved #Shorts",
+      "clips": [
+        "local:pyramid-rise-sq"
+      ]
     }
   ]
 }

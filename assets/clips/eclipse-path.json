@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js), NASA SVS textures",
+  "license": "Public Domain",
+  "source_url": "https://svs.gsfc.nasa.gov/3615/",
+  "duration": 12.0,
+  "made_with": "tools/three3d/render.mjs --page eclipse --scene path --size 1920x1080 --seconds 12 (Dec 2026)",
+  "texture": "Earth texture: NASA SVS 3615 (Greg Shirah, NASA/GSFC SVS), public domain",
+  "facts": "Path: NASA eclipse web site SE2027Aug02Tpath (F. Espenak, NASA/GSFC); umbra drawn ~2x wider to be visible"
+}

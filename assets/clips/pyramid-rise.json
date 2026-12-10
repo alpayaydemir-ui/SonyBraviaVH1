@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js)",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 12.0,
+  "made_with": "tools/three3d/render.mjs --page pyramid --scene rise --size 1920x1080 --seconds 12 (Dec 2026)",
+  "texture": "none (procedural; simplified model, 40 layers)",
+  "facts": "2.3 million blocks, originally 481 ft: smithsonianmag.com Ponder the Pyramids of Giza"
+}

@@ -1,0 +1,210 @@
+{
+  "id": "ep066",
+  "topic": "Money by the numbers: what a billion dollars in cash looks like",
+  "title": {
+    "en": "What Does $1 Billion Actually Look Like?",
+    "es": "¿Cómo se ve realmente mil millones de dólares?",
+    "pt": "Como é, de verdade, 1 bilhão de dólares?"
+  },
+  "description": {
+    "en": "How much space does $1 billion really take up? We stack it bundle by bundle, from one bill to ten pallets, using official numbers from the Bureau of Engraving and Printing, the U.S. Treasury, the Federal Reserve and NIST.\n\n👇 Which number surprised you most? Tell us in the comments!\n\n📚 Sources:\n10. https://www.bep.gov/currency/faqs\n9. https://www.uscurrency.gov/history/archived\n8. https://home.treasury.gov/news/press-releases/rr2748\n7. https://www.uscurrency.gov/currency-facts\n6. https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm\n5. https://www.federalreserve.gov/faqs/how-long-is-the-life-span-of-us-paper-money.htm\n4. https://www.bep.gov/currency/faqs\n3. https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm\n2. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9\n1. https://www.uscurrency.gov/currency-facts\n\n🎬 3D animations: OmniFacts (Three.js). The bundles are generic blocks, not reproductions of real banknotes. Volumes are our arithmetic from the official note size and stack data.\n\n🔔 Subscribe for a new countdown of facts you didn't know: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Money #Billion #OmniFacts",
+    "es": "¿Cuánto espacio ocupan realmente mil millones de dólares? Los apilamos fajo a fajo, de un billete a diez palés, con cifras oficiales de la Oficina de Grabado e Impresión, el Tesoro de EE. UU., la Reserva Federal y el NIST.\n\n👇 ¿Qué cifra te sorprendió más? ¡Cuéntanos en los comentarios!\n\n📚 Fuentes:\n10. https://www.bep.gov/currency/faqs\n9. https://www.uscurrency.gov/history/archived\n8. https://home.treasury.gov/news/press-releases/rr2748\n7. https://www.uscurrency.gov/currency-facts\n6. https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm\n5. https://www.federalreserve.gov/faqs/how-long-is-the-life-span-of-us-paper-money.htm\n4. https://www.bep.gov/currency/faqs\n3. https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm\n2. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9\n1. https://www.uscurrency.gov/currency-facts\n\n🎬 Animaciones 3D: OmniFacts (Three.js). Los fajos son bloques genéricos, no reproducciones de billetes reales. Los volúmenes son nuestros cálculos con el tamaño oficial del billete.\n\n🔔 Suscríbete para descubrir datos que no conocías: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Dinero #MilMillones #OmniFacts",
+    "pt": "Quanto espaço ocupa de verdade 1 bilhão de dólares? Empilhamos maço por maço, de uma nota a dez paletes, com números oficiais do Bureau of Engraving and Printing, do Tesouro dos EUA, do Federal Reserve e do NIST.\n\n👇 Qual número mais te surpreendeu? Conte nos comentários!\n\n📚 Fontes:\n10. https://www.bep.gov/currency/faqs\n9. https://www.uscurrency.gov/history/archived\n8. https://home.treasury.gov/news/press-releases/rr2748\n7. https://www.uscurrency.gov/currency-facts\n6. https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm\n5. https://www.federalreserve.gov/faqs/how-long-is-the-life-span-of-us-paper-money.htm\n4. https://www.bep.gov/currency/faqs\n3. https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm\n2. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9\n1. https://www.uscurrency.gov/currency-facts\n\n🎬 Animações 3D: OmniFacts (Three.js). Os maços são blocos genéricos, não reproduções de cédulas reais. Os volumes são nossos cálculos a partir do tamanho oficial da nota.\n\n🔔 Inscreva-se para descobrir fatos que você não conhecia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Dinheiro #Bilhao #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "what does a billion dollars look like",
+      "1 billion dollars",
+      "1 million dollars",
+      "100 dollar bill",
+      "how much does a million dollars weigh",
+      "counting to a billion",
+      "money facts",
+      "US currency",
+      "Federal Reserve",
+      "Bureau of Engraving and Printing",
+      "100000 dollar bill",
+      "billion vs million",
+      "did you know",
+      "OmniFacts"
+    ]
+  },
+  "hook": {
+    "en": "A million dollars fits in a backpack. A billion fills ten pallets. And counting to a billion would take over thirty years."
+  },
+  "intro": {
+    "en": "This is OmniFacts, where every fact is backed by real science. Today: ten facts that show what a billion dollars really looks like. Number ten."
+  },
+  "intro_image": "United States one hundred dollar bill banknote",
+  "items": [
+    {
+      "rank": 10,
+      "headline": {
+        "en": "Dollar Bills Aren't Really Paper",
+        "es": "Los billetes no son de papel",
+        "pt": "As cédulas não são de papel"
+      },
+      "text": {
+        "en": "Before we stack a billion dollars, let's look at a single bill. It isn't really paper. The Bureau of Engraving and Printing, which prints America's money, says currency paper is 75 percent cotton and 25 percent linen. So your money is mostly cotton. And it's tough. According to the bureau, it would take about 4,000 double folds, first forward and then backward, before a note tears. The bureau also says every note weighs about one gram, whatever it's worth. Remember that number. It's the key to weighing a billion."
+      },
+      "teaser": {
+        "en": "Next, the size of every bill in your wallet."
+      },
+      "source": "https://www.bep.gov/currency/faqs",
+      "image": "Gossypium hirsutum cotton plant bolls"
+    },
+    {
+      "rank": 9,
+      "headline": {
+        "en": "Every Bill Has Had One Size Since 1929",
+        "es": "Todos los billetes miden igual desde 1929",
+        "pt": "Todas as cédulas têm o mesmo tamanho desde 1929"
+      },
+      "text": {
+        "en": "Here's a number that makes the math easy. In 1929, the U.S. made all its banknotes about 30 percent smaller to cut printing costs. Before that, notes measured 7.375 by 3.125 inches. Since then, every note measures 6.14 by 2.61 inches. That's about 15.6 by 6.6 centimeters. A one-dollar bill and a hundred-dollar bill are exactly the same size. So a stack of cash takes up the same space whatever it's worth. What changes is the value packed into every slice. And that's where hundred-dollar bills win."
+      },
+      "teaser": {
+        "en": "So how heavy is a million dollars?"
+      },
+      "source": "https://www.uscurrency.gov/history/archived",
+      "image": "United States banknote 1929 series small size"
+    },
+    {
+      "rank": 8,
+      "headline": {
+        "en": "$1 Million in $100s Weighs About 22 Pounds",
+        "es": "Un millón en billetes de 100 pesa unos 10 kilos",
+        "pt": "Um milhão em notas de 100 pesa uns 10 quilos"
+      },
+      "text": {
+        "en": "Movies love the briefcase full of cash. Here's the real version. The U.S. Treasury says that in hundred-dollar bills, one million dollars weighs about 22 pounds. That's about 10 kilograms. It's ten thousand bills, packed as one hundred bundles of ten thousand dollars each. Using the official note size, the whole pile takes up only about 11 liters. That's small enough to carry in an ordinary backpack. Now make it a billion. You'd need a thousand of those backpacks, and about ten tonnes of muscle."
+      },
+      "teaser": {
+        "en": "But how tall would a billion dollars be in one stack?"
+      },
+      "source": "https://home.treasury.gov/news/press-releases/rr2748",
+      "image": "US one hundred dollar banknote Series 2025",
+      "clip": "local:money-million"
+    },
+    {
+      "rank": 7,
+      "headline": {
+        "en": "Most U.S. Cash May Live Abroad",
+        "es": "Gran parte del efectivo de EE. UU. vive fuera",
+        "pt": "Boa parte do dinheiro dos EUA vive no exterior"
+      },
+      "text": {
+        "en": "Here's something most Americans never think about. The U.S. Currency Education Program estimates that between one half and two thirds of the value of all U.S. currency in circulation is outside the United States. The same program shares another way to measure money. A stack of banknotes one mile high would contain more than 14.5 million notes. So a billion dollars in hundreds, ten million notes stacked one on top of another, would tower about seven tenths of a mile high."
+      },
+      "teaser": {
+        "en": "Next, the bill that has quietly taken over."
+      },
+      "source": "https://www.uscurrency.gov/currency-facts",
+      "image": "Federal Reserve Bank of New York building"
+    },
+    {
+      "rank": 6,
+      "headline": {
+        "en": "There Are More $100s Than $1s",
+        "es": "Hay más billetes de 100 que de 1",
+        "pt": "Há mais notas de 100 do que de 1"
+      },
+      "text": {
+        "en": "You'd think one-dollar bills would be the most common. They're not. According to the Federal Reserve, at the end of 2025 there were 19.9 billion hundred-dollar notes in circulation. One-dollar notes? Just 15.2 billion. The hundred is now the most numerous bill in America. In the Fed's table, hundreds first outnumbered ones in 2017. Out of 56.6 billion notes in total, more than one in three is a hundred. You probably don't see them every day, because many are tucked away as savings, at home and abroad."
+      },
+      "teaser": {
+        "en": "And those hundreds last surprisingly long."
+      },
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "image": "Eccles Building Federal Reserve Washington"
+    },
+    {
+      "rank": 5,
+      "headline": {
+        "en": "A $100 Bill Lasts About 24 Years",
+        "es": "Un billete de 100 dura unos 24 años",
+        "pt": "Uma nota de 100 dura uns 24 anos"
+      },
+      "text": {
+        "en": "Bills wear out, and the Federal Reserve tracks how fast. Worn notes are taken out of circulation and destroyed. Its estimates, as of May 2025, show a one-dollar bill lasts about 7.2 years. A five lasts about 5.8 years. But a hundred-dollar bill lasts about 24 years. Why the difference? The Fed explains that big bills are often used as a store of value. They sit in safes and drawers, and pass from hand to hand much less often than a five in a cash register."
+      },
+      "teaser": {
+        "en": "Next, the biggest bill America ever printed."
+      },
+      "source": "https://www.federalreserve.gov/faqs/how-long-is-the-life-span-of-us-paper-money.htm",
+      "image": "United States one hundred dollar bill 2009 series"
+    },
+    {
+      "rank": 4,
+      "headline": {
+        "en": "The $100,000 Bill Nobody Could Spend",
+        "es": "El billete de 100.000 que nadie podía gastar",
+        "pt": "A nota de 100 mil que ninguém podia gastar"
+      },
+      "text": {
+        "en": "The largest note the Bureau of Engraving and Printing ever printed was worth one hundred thousand dollars. It was the Series 1934 Gold Certificate, with Woodrow Wilson on the front. These notes were printed from December 1934 to January 1935. But you could never spend one at a store. They never appeared in general circulation, and were used only for transactions between Federal Reserve Banks. The Fed still counts about 400,000 old large notes, from 500 to 10,000 dollars, as in circulation. But our billion will be built from ordinary hundreds."
+      },
+      "teaser": {
+        "en": "Speaking of hundreds, how much are they all worth?"
+      },
+      "source": "https://www.bep.gov/currency/faqs",
+      "image": "100000 dollar gold certificate 1934 Woodrow Wilson"
+    },
+    {
+      "rank": 3,
+      "headline": {
+        "en": "$100 Bills Add Up to Almost $2 Trillion",
+        "es": "Los billetes de 100 suman casi 2 billones",
+        "pt": "As notas de 100 somam quase 2 trilhões"
+      },
+      "text": {
+        "en": "Now zoom out. The Federal Reserve says that at the end of 2025, there was about 2.39 trillion dollars in U.S. currency in circulation. Hundred-dollar bills made up almost 1.99 trillion of it. That's more than eight out of every ten dollars in cash. To picture it, take the billion we're about to build and copy it almost two thousand times. That's how much cash in hundreds is out there right now. A billion is huge. But next to all the money in circulation, it's a small pile."
+      },
+      "teaser": {
+        "en": "Before we build it, how long would it take just to count to a billion?"
+      },
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm",
+      "image": "Bureau of Engraving and Printing Washington building"
+    },
+    {
+      "rank": 2,
+      "headline": {
+        "en": "Counting to a Billion Takes 31.7 Years",
+        "es": "Contar hasta mil millones lleva 31,7 años",
+        "pt": "Contar até 1 bilhão leva 31,7 anos"
+      },
+      "text": {
+        "en": "Let's try counting to a billion. One number every second. No sleep, no meals, no breaks. A 365-day year is 31,536,000 seconds, according to the National Institute of Standards and Technology. So a billion seconds is about 31.7 years. And that's the easy version. Real numbers get long. Try saying seven hundred eighty-four million, three hundred twelve thousand, nine hundred sixty-five in one second. You can't. So counting out loud to a billion would really take much longer than thirty years."
+      },
+      "teaser": {
+        "en": "And finally, let's build the billion."
+      },
+      "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+      "image": "NIST-F1 cesium fountain atomic clock",
+      "clip": "local:money-count"
+    },
+    {
+      "rank": 1,
+      "headline": {
+        "en": "$1 Billion: Ten Tonnes on Ten Pallets",
+        "es": "Mil millones: diez toneladas en diez palés",
+        "pt": "1 bilhão: dez toneladas em dez paletes"
+      },
+      "text": {
+        "en": "Here it is. One billion dollars in hundreds is ten million bills. Each note weighs about one gram, so the whole pile weighs about ten metric tonnes. Using the official note size and that mile-high stack, it takes up about 11.5 cubic meters. Pack it onto pallets about 1.2 by 1 meter and you get ten pallets, each holding one hundred million dollars, each pile under one meter tall. Put it next to a house and it looks almost small. It would fit in a single room. But you'd need a truck to move it."
+      },
+      "source": "https://www.uscurrency.gov/currency-facts",
+      "image": "United States one hundred dollar bill banknote",
+      "clip": "local:money-pallets"
+    }
+  ],
+  "midroll_prompt": {
+    "after_rank": 5,
+    "text": {
+      "en": "Which number blew your mind so far? Tell me in the comments."
+    }
+  },
+  "outro": {
+    "en": "So remember: one billion dollars in hundred-dollar bills weighs about ten tonnes and would fill ten pallets. If that changed how you picture a billion, subscribe to OmniFacts. And don't go anywhere, watch this next."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js)",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 12.0,
+  "made_with": "tools/three3d/render.mjs --page money --scene count --size 1920x1080 --seconds 12 (Dec 2026)",
+  "texture": "none (procedural)",
+  "facts": "1e9 s / 31,536,000 s per 365-day year (NIST SP 811 App. B9) = 31.7 years"
+}

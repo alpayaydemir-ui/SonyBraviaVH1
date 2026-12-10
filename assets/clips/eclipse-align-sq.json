@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js), NASA SVS textures",
+  "license": "Public Domain",
+  "source_url": "https://svs.gsfc.nasa.gov/4720/",
+  "duration": 11.0,
+  "made_with": "tools/three3d/render.mjs --page eclipse --scene align --size 1200x1200 --seconds 11 (Dec 2026)",
+  "texture": "Earth: NASA SVS 3615; Moon: NASA SVS 4720 CGI Moon Kit; public domain",
+  "facts": "Sun ~400x bigger and ~400x farther: science.nasa.gov/eclipses/geometry; diagram not to scale"
+}

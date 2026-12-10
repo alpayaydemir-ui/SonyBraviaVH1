@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js)",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 12.0,
+  "made_with": "tools/three3d/render.mjs --page money --scene million --size 1920x1080 --seconds 12 (Dec 2026)",
+  "texture": "none (procedural; generic bundles, no real currency design)",
+  "facts": "Note 6.14x2.61 in (uscurrency.gov history), 1 g (BEP FAQ), >14.5M notes per mile-high stack (uscurrency.gov); $1M in $100s about 22 lb (Treasury rr2748)"
+}

@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js)",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 12.0,
+  "made_with": "tools/three3d/render.mjs --page pyramid --scene ramps --size 1920x1080 --seconds 12 (Dec 2026)",
+  "texture": "none (procedural; hypotheses, not proven)",
+  "facts": "Ramp hypotheses: smithsonianmag.com Monumental Shift; muon scan: scientificamerican.com"
+}

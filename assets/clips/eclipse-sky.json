@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts 3D (Three.js)",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 12.0,
+  "made_with": "tools/three3d/render.mjs --page eclipse --scene sky --size 1920x1080 --seconds 12 (Dec 2026)",
+  "texture": "none (procedural)",
+  "facts": "Greatest duration 6m23.2s at 26°49'N 31°08'E: NASA SE2027Aug02Tgoogle; Moon/Sun diameter ratio 1.079; time sped up ~49x"
+}

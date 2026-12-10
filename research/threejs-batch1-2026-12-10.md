@@ -63,7 +63,8 @@ added; the episodes sit at ~7 min (real narration + cards usually runs a bit lon
 
 ## Shorts (appended to `shorts/plan.json`, simulated with `shorts.upcoming`)
 ep065-r06 06.01.2027, ep066-r08 07.01, ep067-r02 08.01, ep065-r05 09.01, ep066-r02 10.01,
-ep067-r01 11.01 (17:00 UTC; long videos 28.12 / 30.12 / 01.01 20:00 UTC; ≤4 uploads/day).
+ep067-r01 11.01 (17:00 UTC; ≤4 uploads/day). Long videos (queue order after the ep065
+re-run): ep066 28.12, ep067 30.12, ep065 01.01, 20:00 UTC.
 
 ## Cost
 Dry-run: $0.22 + $0.21 + $0.21 + preflight $0.05 = **$0.69**.
@@ -73,3 +74,14 @@ Dry-run: $0.22 + $0.21 + $0.21 + preflight $0.05 = **$0.69**.
   topic on purpose (task asked for it) with a different source (Harvard Giza FAQ) and
   new details (workforce size, pay in bread and beer, Herodotus).
 - Two Shorts first estimated at 48–50 s (>45 s) → ep065 #5 and ep067 #2 texts trimmed.
+
+## Cloud build (10.12)
+- Run 48566566642: `check` could not find assets/clips (CI pip-installs the package) → check
+  now looks in the working directory first.
+- Run 48567981463: ep065 render failed, `xfade frame rate (1/0)` on the clip input with
+  Modal's newer ffmpeg (local 6.1 passed) → clip chain ends with `fps`. ep066/ep067 were
+  needs_review (0 pictures for #8/#5 and #7/#3) → new hints.
+- Run 48574873534: ep066 ok $0.20, ep067 ok $0.22. Run 48574877777: ep065 ok $0.02 (narration
+  cached from the failed run, $0.19), queue push conflicted → `enqueue` run 48581839295.
+- Actual cost ≈ $0.63 + preflights. Contact sheets of the built videos were not checked here
+  (videos on the Modal volume, no Modal token in this session).

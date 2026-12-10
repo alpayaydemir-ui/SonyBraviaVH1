@@ -576,6 +576,30 @@
       "added_at": "2026-12-10T09:33:26Z",
       "uploaded_at": "2026-12-10T09:33:26Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep066",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "What Does $1 Billion Actually Look Like?",
+      "added_at": "2026-12-10T15:25:06Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep067",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "How the Pyramids Were Really Built: Ramps, Boats and Bread",
+      "added_at": "2026-12-10T15:25:07Z",
+      "uploaded_at": null,
+      "attempts": 0
     }
   ]
 }

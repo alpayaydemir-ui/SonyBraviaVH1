@@ -241,12 +241,13 @@ def _shot_stream(src: str, out: str, *, frames: int, first: int, lifetime: int,
     """Still image -> ``frames`` frames of its motion, starting at frame ``first``
     of the shot's ``lifetime``. ``perspective`` maps the visible window's corners
     to the output corners: sub-pixel smooth, no jitter. A ``clip`` (already seeked to
-    ``first``) plays as it is: its own camera moves, no extra motion."""
+    ``first``) plays as it is: its own camera moves, no extra motion. It ends with ``fps``:
+    newer ffmpeg leaves setpts/trim output without a frame rate, which xfade rejects."""
     if clip:
         return (
             f"[{src}]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase"
             f":out_color_matrix=bt709:out_range=tv,crop={WIDTH}:{HEIGHT},format=yuv420p,"
-            f"setsar=1,fps={FPS},settb=1/{FPS},setpts=N,trim=end_frame={frames}[{out}]"
+            f"setsar=1,fps={FPS},settb=1/{FPS},setpts=N,trim=end_frame={frames},fps={FPS}[{out}]"
         )
     p = f"((in+{first})/{max(lifetime - 1, 1)})"
     left, top, z = _window(motion, p, amount)

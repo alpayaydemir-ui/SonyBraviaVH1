@@ -95,6 +95,8 @@ def test_chunk_job_clip_input_is_seeked_video(tmp_path: Path) -> None:
     assert job.inputs.count("-stream_loop") == 2
     assert "trim=end_frame=" in job.graph.split(";")[0]
     assert "perspective" not in job.graph.split(";")[0]
+    # xfade needs a frame rate on every input: the clip chain ends with fps
+    assert job.graph.split(";")[0].split("[")[-2].endswith(f"fps={FPS}")
 
 
 @needs_ffmpeg

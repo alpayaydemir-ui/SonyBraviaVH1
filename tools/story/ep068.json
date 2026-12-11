@@ -1,0 +1,611 @@
+{
+ "note": "The Gallows Tree / Darağacı (Bülent Ersin) — ep068 long + ep069 short, EN (OmniFacts) and TR (KeyfiZar). Build: tools/story/story.py.",
+ "mood": "neutral",
+ "seed": 68,
+ "music_db": -17.0,
+ "long": {
+  "lines": [
+   [
+    "hook",
+    [
+     "ai:a_soul1"
+    ],
+    0.9
+   ],
+   [
+    "intro",
+    [
+     "203978"
+    ],
+    0.7
+   ],
+   [
+    "title",
+    [
+     "ai:t2_tree"
+    ],
+    1.4
+   ],
+   [
+    "p1a",
+    [
+     "ai:a_tree_noon",
+     "ai:t2_tree"
+    ],
+    0.5
+   ],
+   [
+    "p1b",
+    [
+     "ai:a_noose_swing"
+    ],
+    0.5
+   ],
+   [
+    "p1c",
+    [
+     "ai:a_lawman"
+    ],
+    0.5
+   ],
+   [
+    "p1d",
+    [
+     "ai:a_window_boy"
+    ],
+    0.5
+   ],
+   [
+    "p1e",
+    [
+     "42057"
+    ],
+    0.5
+   ],
+   [
+    "p1f",
+    [
+     "107336"
+    ],
+    1.2
+   ],
+   [
+    "p2a",
+    [
+     "136783",
+     "ai:a_porch_view"
+    ],
+    0.5
+   ],
+   [
+    "p2b",
+    [
+     "ai:a_riders",
+     "306"
+    ],
+    0.5
+   ],
+   [
+    "p2c",
+    [
+     "ai:a_bound_hands"
+    ],
+    0.5
+   ],
+   [
+    "p2d",
+    [
+     "ai:a_noose_swing@1",
+     "389949"
+    ],
+    0.5
+   ],
+   [
+    "p2e",
+    [
+     "ai:a_town"
+    ],
+    0.5
+   ],
+   [
+    "p2f",
+    [
+     "389949@6",
+     "306@8"
+    ],
+    0.9
+   ],
+   [
+    "p3a",
+    [
+     "ai:a_horse_tree"
+    ],
+    0.5
+   ],
+   [
+    "p3b",
+    [
+     "ai:a_shoulder"
+    ],
+    0.5
+   ],
+   [
+    "p3c",
+    [
+     "ai:a_boots"
+    ],
+    0.5
+   ],
+   [
+    "p3d",
+    [
+     "3068"
+    ],
+    0.5
+   ],
+   [
+    "p3e",
+    [
+     "344456"
+    ],
+    0.6
+   ],
+   [
+    "p3f",
+    [
+     "ai:a_noose_swing@2"
+    ],
+    1.0
+   ],
+   [
+    "p3g",
+    [
+     "ai:a_soul1",
+     "ai:a_soul2"
+    ],
+    0.8
+   ],
+   [
+    "p3h",
+    [
+     "38921",
+     "190466"
+    ],
+    0.5
+   ],
+   [
+    "p3i",
+    [
+     "ai:a_soul2@1.5",
+     "3068@4"
+    ],
+    1.2
+   ],
+   [
+    "p4a",
+    [
+     "38618",
+     "108941"
+    ],
+    0.5
+   ],
+   [
+    "p4b",
+    [
+     "ai:a_window_tree"
+    ],
+    0.5
+   ],
+   [
+    "p4c",
+    [
+     "11721"
+    ],
+    1.0
+   ],
+   [
+    "p4d",
+    [
+     "ai:a_tree_moon",
+     "ai:a_drunk",
+     "ai:a_porch_night"
+    ],
+    0.5
+   ],
+   [
+    "p4e",
+    [
+     "ai:a_saddle_rope"
+    ],
+    0.5
+   ],
+   [
+    "p4f",
+    [
+     "7093",
+     "ai:a_tree_moon@2"
+    ],
+    0.6
+   ],
+   [
+    "p5a",
+    [
+     "11721@8",
+     "ai:a_horse_moon"
+    ],
+    0.5
+   ],
+   [
+    "p5b",
+    [
+     "ai:a_tree_moon@1",
+     "7093@10"
+    ],
+    0.5
+   ],
+   [
+    "p5c",
+    [
+     "ai:a_horse_moon"
+    ],
+    0.6
+   ],
+   [
+    "p5d",
+    [
+     "11721@16"
+    ],
+    0.6
+   ],
+   [
+    "p5e",
+    [
+     "ai:a_tree_moon@3"
+    ],
+    1.2
+   ],
+   [
+    "p5f",
+    [
+     "ai:a_rope_cut"
+    ],
+    1.4
+   ],
+   [
+    "p6a",
+    [
+     "ai:a_campfire",
+     "257593"
+    ],
+    0.5
+   ],
+   [
+    "p6b",
+    [
+     "ai:a_blanket"
+    ],
+    0.8
+   ],
+   [
+    "p7a",
+    [
+     "ai:a_cell_dawn"
+    ],
+    0.5
+   ],
+   [
+    "p7b",
+    [
+     "143419",
+     "ai:t_cell"
+    ],
+    0.5
+   ],
+   [
+    "p7c",
+    [
+     "ai:a_cell_dawn@2",
+     "ai:t_cell@2"
+    ],
+    3.0
+   ],
+   [
+    "note",
+    [
+     "ai:a_ashes"
+    ],
+    3.0
+   ],
+   [
+    "coda",
+    [
+     "30087"
+    ],
+    0.8
+   ],
+   [
+    "item03",
+    [
+     "111279"
+    ],
+    0.9
+   ],
+   [
+    "item02",
+    [
+     "ai:a_noose_swing@1.5"
+    ],
+    0.9
+   ],
+   [
+    "item01",
+    [
+     "photo:la_0"
+    ],
+    1.0
+   ],
+   [
+    "outro",
+    [
+     "38104"
+    ],
+    0.0
+   ]
+  ],
+  "tail": {
+   "en": 9.0,
+   "tr": 6.0
+  },
+  "end": {
+   "en": [
+    "Follow OmniFacts",
+    "stories, and the facts behind them"
+   ],
+   "tr": [
+    "Darağacı",
+    "Bülent Ersin"
+   ]
+  }
+ },
+ "short": {
+  "lines": {
+   "en": [
+    [
+     "hook",
+     [
+      "ai:v_tree"
+     ],
+     0.35
+    ],
+    [
+     "intro",
+     [
+      "ai:v_porch"
+     ],
+     0.35
+    ],
+    [
+     "item01",
+     [
+      "ai:v_soul",
+      "ai:v_tree_moon",
+      "ai:v_blanket",
+      "ai:v_cell",
+      "143419"
+     ],
+     0.3
+    ],
+    [
+     "outro",
+     [
+      "38104"
+     ],
+     0.0
+    ]
+   ],
+   "tr": [
+    [
+     "s1",
+     [
+      "ai:v_tree"
+     ],
+     0.4
+    ],
+    [
+     "s2",
+     [
+      "ai:v_porch"
+     ],
+     0.4
+    ],
+    [
+     "s3",
+     [
+      "ai:v_soul"
+     ],
+     0.4
+    ],
+    [
+     "s4",
+     [
+      "ai:v_tree_moon"
+     ],
+     0.4
+    ],
+    [
+     "s6",
+     [
+      "ai:v_blanket"
+     ],
+     0.4
+    ],
+    [
+     "s7",
+     [
+      "ai:v_cell",
+      "143419"
+     ],
+     0.6
+    ],
+    [
+     "end",
+     [
+      "38104"
+     ],
+     0.0
+    ]
+   ]
+  },
+  "tail": {
+   "en": 2.2,
+   "tr": 2.2
+  },
+  "end": {
+   "en": [
+    "Follow OmniFacts",
+    "for more."
+   ],
+   "tr": [
+    "Darağacı",
+    "Bülent Ersin"
+   ]
+  }
+ },
+ "dark_lines": [
+  "p7c"
+ ],
+ "cards": {
+  "en": {
+   "title": {
+    "kind": "title",
+    "text": "The Gallows Tree",
+    "sub": "a short story by Bülent Ersin"
+   },
+   "note": {
+    "kind": "note",
+    "text": "Johnny Jake “The Wild” (1810–1850). Executed by hanging. The rope he was hanged with was believed to be cursed, so it was burned, and its ashes were mixed into a sewage pit."
+   },
+   "coda": {
+    "kind": "title",
+    "text": "Could any of this be real?",
+    "sub": "The story is fiction. Some of its world was real."
+   }
+  },
+  "tr": {
+   "title": {
+    "kind": "title",
+    "text": "Darağacı",
+    "sub": "Bülent Ersin'in öyküsü"
+   },
+   "note": {
+    "kind": "note",
+    "text": "Johnny Jake “The Wild” (1810-1850). Asılarak idam edildi. Asıldığı ip lanetli olduğu kabul edildiğinden yakılıp külleri kanalizasyon çukuruna karıştırıldı."
+   },
+   "coda": {
+    "kind": "title",
+    "text": "Bunların bir kısmı gerçek olabilir mi?",
+    "sub": "Öykü kurgu. Dünyasının bir kısmı gerçekti."
+   }
+  }
+ },
+ "lower": {
+  "en": {
+   "item03": [
+    "The Hangman's Rope as a Charm",
+    "Pitt Rivers Museum, Oxford · History.com"
+   ],
+   "item02": [
+    "Why Old Hangings Were Slow",
+    "Encyclopaedia Britannica: Hanging · Gallows"
+   ],
+   "item01": [
+    "Los Angeles, October 24, 1871",
+    "Encyclopaedia Britannica · Los Angeles Public Library"
+   ]
+  },
+  "tr": {
+   "item03": [
+    "Tılsım Olarak Cellat İpi",
+    "Pitt Rivers Müzesi, Oxford · History.com"
+   ],
+   "item02": [
+    "Eski İdamlar Neden Yavaştı",
+    "Encyclopaedia Britannica: Hanging · Gallows"
+   ],
+   "item01": [
+    "Los Angeles, 24 Ekim 1871",
+    "Encyclopaedia Britannica · Los Angeles Public Library"
+   ]
+  }
+ },
+ "picks": {
+  "ai:a_soul1": "ai:a_soul1",
+  "203978": "203978",
+  "ai:t2_tree": "ai:t2_tree",
+  "ai:a_tree_noon": "ai:a_tree_noon",
+  "ai:a_noose_swing": "ai:a_noose_swing",
+  "ai:a_lawman": "ai:a_lawman",
+  "ai:a_window_boy": "ai:a_window_boy",
+  "42057": "42057",
+  "107336": "107336",
+  "136783": "136783",
+  "ai:a_porch_view": "ai:a_porch_view",
+  "ai:a_riders": "ai:a_riders",
+  "306": "306",
+  "ai:a_bound_hands": "ai:a_bound_hands",
+  "ai:a_noose_swing@1": "ai:a_noose_swing@1",
+  "389949": "389949",
+  "ai:a_town": "ai:a_town",
+  "389949@6": "389949@6",
+  "306@8": "306@8",
+  "ai:a_horse_tree": "ai:a_horse_tree",
+  "ai:a_shoulder": "ai:a_shoulder",
+  "ai:a_boots": "ai:a_boots",
+  "3068": "3068",
+  "344456": "344456",
+  "ai:a_noose_swing@2": "ai:a_noose_swing@2",
+  "ai:a_soul2": "ai:a_soul2",
+  "38921": "38921",
+  "190466": "190466",
+  "ai:a_soul2@1.5": "ai:a_soul2@1.5",
+  "3068@4": "3068@4",
+  "38618": "38618",
+  "108941": "108941",
+  "ai:a_window_tree": "ai:a_window_tree",
+  "11721": "11721",
+  "ai:a_tree_moon": "ai:a_tree_moon",
+  "ai:a_drunk": "ai:a_drunk",
+  "ai:a_porch_night": "ai:a_porch_night",
+  "ai:a_saddle_rope": "ai:a_saddle_rope",
+  "7093": "7093",
+  "ai:a_tree_moon@2": "ai:a_tree_moon@2",
+  "11721@8": "11721@8",
+  "ai:a_horse_moon": "ai:a_horse_moon",
+  "ai:a_tree_moon@1": "ai:a_tree_moon@1",
+  "7093@10": "7093@10",
+  "11721@16": "11721@16",
+  "ai:a_tree_moon@3": "ai:a_tree_moon@3",
+  "ai:a_rope_cut": "ai:a_rope_cut",
+  "ai:a_campfire": "ai:a_campfire",
+  "257593": "257593",
+  "ai:a_blanket": "ai:a_blanket",
+  "ai:a_cell_dawn": "ai:a_cell_dawn",
+  "143419": "143419",
+  "ai:t_cell": "ai:t_cell",
+  "ai:a_cell_dawn@2": "ai:a_cell_dawn@2",
+  "ai:t_cell@2": "ai:t_cell@2",
+  "ai:a_ashes": "ai:a_ashes",
+  "30087": "30087",
+  "111279": "111279",
+  "ai:a_noose_swing@1.5": "ai:a_noose_swing@1.5",
+  "107336@10": "107336@10",
+  "38104": "38104",
+  "ai:v_tree": "ai:v_tree",
+  "ai:v_porch": "ai:v_porch",
+  "ai:v_soul": "ai:v_soul",
+  "ai:v_tree_moon": "ai:v_tree_moon",
+  "ai:v_blanket": "ai:v_blanket",
+  "ai:v_cell": "ai:v_cell",
+  "photo:la_0": "photo:la_0"
+ }
+}

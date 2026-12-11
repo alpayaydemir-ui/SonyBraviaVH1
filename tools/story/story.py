@@ -41,7 +41,9 @@ def timeline(narr, out, repo_src):
     cards, lower, emph = L(C.get("cards", {})), L(C.get("lower", {})), set(L(C.get("emph", {})) or [])
     lead, extra = 0.5, (0.3 if LONG else 0.0)
     t, lines, cues = lead, [], []
-    for row in M["lines"]:
+    rows = M["lines"]
+    rows = rows.get(LANG, rows.get("en")) if isinstance(rows, dict) else rows
+    for row in rows:
         lid, keys, gap = row[0], row[1], row[2]
         if LANG in M.get("skip", {}) and lid in M["skip"][LANG]:
             continue

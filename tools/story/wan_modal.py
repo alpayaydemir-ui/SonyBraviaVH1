@@ -5,7 +5,8 @@ faceless (silhouettes, backs, hands). Runs from .github/workflows/wan-clips.yml 
 repository secrets). Weights are cached on the Modal volume ``omnifacts-wan``.
 
 usage: modal run tools/story/wan_modal.py --spec <json> --out <dir> [--only "k1 k2"]
-spec: {"style": "...appended to every prompt", "clips": [{"key", "prompt", "seed"?, "frames"?}]}
+spec: {"style": "...appended to every prompt", "clips": [{"key", "prompt", "seed"?, "frames"?, "w"?, "h"?}]}
+(w x h: 1280x704 landscape, 704x1280 vertical for Shorts)
 """
 import json
 import pathlib
@@ -45,7 +46,7 @@ def generate(clips: list[dict], style: str) -> list[dict]:
     for c in clips:
         t1 = time.time()
         prompt = f"{c['prompt'].rstrip('. ')}. {style}".strip()
-        frames = pipe(prompt=prompt, negative_prompt=NEG, height=704, width=1280,
+        frames = pipe(prompt=prompt, negative_prompt=NEG, height=int(c.get("h", 704)), width=int(c.get("w", 1280)),
                       num_frames=int(c.get("frames", 121)), guidance_scale=5.0,
                       num_inference_steps=int(c.get("steps", 50)),
                       generator=torch.Generator("cuda").manual_seed(int(c.get("seed", 42)))).frames[0]
@@ -65,11 +66,14 @@ def main(spec: str, out: str, only: str = ""):
     outdir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     total = 0.0
-    for r in generate.remote(clips, data.get("style", "")):
-        (outdir / f"{r['key']}.mp4").write_bytes(r["mp4"])
-        total += r["s"]
+    per = 7  # clips per GPU container: parallel batches, each pays ~4 min model load
+    batches = [clips[i:i + per] for i in range(0, len(clips), per)]
+    for res in generate.starmap([(b, data.get("style", "")) for b in batches]):
+        for r in res:
+            (outdir / f"{r['key']}.mp4").write_bytes(r["mp4"])
+            total += r["s"]
     wall = time.time() - t0
     line = (f"{len(clips)} clip, GPU üretim {total / 60:.1f} dk, toplam {wall / 60:.1f} dk, "
-            f"tahmini maliyet ~{wall / 3600 * USD_PER_HOUR:.2f} $ ({GPU})")
+            f"tahmini maliyet ~{(total + 240 * len(batches)) / 3600 * USD_PER_HOUR:.2f} $ ({GPU} x{len(batches)})")
     (outdir / "MALIYET.txt").write_text(line + "\n")
     print(line)

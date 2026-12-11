@@ -1,0 +1,123 @@
+{
+ "note": "The Gallows Tree (Bülent Ersin) — Wan 2.2 shots: people faceless (silhouettes, backs, hands); stock covers the rest.",
+ "style": "Dark gothic Western cinematography, 1840s American frontier, anamorphic widescreen, stark chiaroscuro shadows, muted earth tones, dusty air, 35mm film grain, realistic live-action film still in motion, haunting melancholic mood.",
+ "clips": [
+  {
+   "key": "a_tree_noon",
+   "seed": 5,
+   "prompt": "Wide shot of a massive gnarled dead tree alone on top of a barren hill under a harsh white midday sun, a thick hemp noose hanging still from a crooked branch, a small frontier town of wooden buildings far below in the valley, heat haze, wind pushing thin dust across the hill, slow dolly in"
+  },
+  {
+   "key": "a_porch_view",
+   "seed": 8,
+   "prompt": "View from the shaded wooden porch of an isolated frontier house, weathered porch railing and a rocking chair in the foreground, across the dry field a lone gnarled tree stands on a small hill with a rope hanging from it, late afternoon golden light, dust in the air, slow sideways camera move"
+  },
+  {
+   "key": "a_noose_swing",
+   "seed": 13,
+   "prompt": "Medium shot of an empty hemp noose slowly swinging in the wind from a thick crooked tree branch, deep orange sunset sky behind, long shadows, dust drifting, ominous and silent, slow push in"
+  },
+  {
+   "key": "a_soul1",
+   "seed": 21,
+   "prompt": "Silhouette of a large dead tree against a glowing orange and crimson sunset sky, a thick hemp noose rope hanging from a branch in the foreground, a clearly visible pale luminous mist rising from below and spiraling slowly upward into the rope, the glowing wisps sinking into the twisted fibers and fading, supernatural, no people visible, slow push in"
+  },
+  {
+   "key": "a_soul2",
+   "seed": 34,
+   "prompt": "Close-up of a thick twisted hemp rope hanging against a bright amber sunset sky, soft glowing white smoke-like wisps drifting upward and curling around the rope, then flowing into the fibers and vanishing, eerie ghostly light, shallow depth of field, slow motion"
+  },
+  {
+   "key": "a_riders",
+   "seed": 3,
+   "prompt": "Wide shot of three horse riders seen from behind in silhouette crossing a dusty plain toward a lone tree on a hill in the afternoon, a rope trailing from one saddle in the dust, clouds of dust kicked up, harsh sunlight, distant and ominous"
+  },
+  {
+   "key": "a_horse_tree",
+   "seed": 17,
+   "prompt": "Low angle shot beneath a huge gnarled tree at sunset, a saddled horse standing restless under a hanging noose, several men in long coats and wide-brimmed hats standing in silhouette, faces in deep shadow, crimson sky and long shadows, slow tracking shot"
+  },
+  {
+   "key": "a_porch_night",
+   "seed": 29,
+   "prompt": "Night exterior of a dark isolated wooden frontier house, a man in a long coat lying asleep on a cot on the porch in deep shadow, face not visible, a lone horse tied to the porch post, cold silver-blue moonlight on dry earth, slow low-angle push in"
+  },
+  {
+   "key": "a_tree_moon",
+   "seed": 41,
+   "prompt": "Wide shot of a massive gnarled dead tree alone on a barren hill under a bright full moon, a single noose rope swaying slightly in the night wind, cold silver-blue moonlight, thin clouds drifting past the moon, slow dolly in"
+  },
+  {
+   "key": "a_horse_moon",
+   "seed": 55,
+   "prompt": "Silhouette of a man leading a horse slowly by the reins beneath a huge dead tree at night, the man seen from behind, cold blue moonlight, stark black shadows, a taut rope rising from the horse's back into the branches, slow steady walk, chilling silence, slow tracking shot"
+  },
+  {
+   "key": "a_rope_cut",
+   "seed": 61,
+   "prompt": "Close-up of a hand holding a hunting knife cutting a short piece from a thick frayed hemp rope at night, moonlight glinting on the blade, fibers parting, dark background"
+  },
+  {
+   "key": "a_campfire",
+   "seed": 72,
+   "prompt": "Wide night shot of a small outlaw camp in the desert, silhouettes of men in hats sitting around a campfire seen from a distance, horses tied nearby, sparks rising into a starry sky, coils of rope on the ground, ominous"
+  },
+  {
+   "key": "a_blanket",
+   "seed": 77,
+   "prompt": "Close-up inside a dark frontier shelter at night, a heavy blanket woven from many thick braided hemp ropes lying beside a small flickering oil lantern, warm amber light and deep shadows, slow push in, quiet obsessive atmosphere"
+  },
+  {
+   "key": "a_cell_dawn",
+   "seed": 88,
+   "prompt": "A dark stone prison cell before dawn, empty, a narrow barred window with cold blue morning light slowly growing brighter, dust floating in the light beam, a wooden table with a small tin dish, slow zoom in"
+  },
+  {
+   "key": "a_ashes",
+   "seed": 93,
+   "prompt": "Extreme close-up of grey ashes and the last glowing embers of a burned rope in a small tin dish, a final thread of smoke rising and fading, dark background, cold blue light"
+  },
+  {
+   "key": "v_tree",
+   "seed": 7,
+   "prompt": "Vertical shot of a massive gnarled dead tree alone on top of a barren hill at dusk, a thick hemp noose hanging from its crooked branch, amber horizon under dark storm clouds, wind pushing dust, slow push in",
+   "w": 704,
+   "h": 1280
+  },
+  {
+   "key": "v_porch",
+   "seed": 8,
+   "prompt": "Vertical shot from a shaded wooden porch of an isolated frontier house, weathered railing in the foreground, a lone tree with a hanging rope on a small hill in the distance, late afternoon golden light, dust in the air",
+   "w": 704,
+   "h": 1280
+  },
+  {
+   "key": "v_soul",
+   "seed": 21,
+   "prompt": "Vertical close-up of a thick hemp noose hanging against a glowing orange sunset sky, clearly visible pale luminous mist spiraling upward into the rope and fading into the fibers, supernatural, no people",
+   "w": 704,
+   "h": 1280
+  },
+  {
+   "key": "v_tree_moon",
+   "seed": 41,
+   "prompt": "Vertical shot of a huge dead tree on a hill under a bright full moon, a single noose rope swaying in the night wind, cold silver-blue moonlight, thin clouds drifting",
+   "w": 704,
+   "h": 1280
+  },
+  {
+   "key": "v_blanket",
+   "seed": 77,
+   "prompt": "Vertical close-up of a heavy blanket woven from thick braided hemp ropes beside a small flickering oil lantern in a dark shelter, warm amber light, deep shadows",
+   "w": 704,
+   "h": 1280
+  },
+  {
+   "key": "v_cell",
+   "seed": 23,
+   "prompt": "Vertical shot inside a dark stone prison cell before dawn, a short frayed piece of hemp rope burning slowly in a small tin dish on a wooden table, thin smoke rising, cold blue light through a small barred window above",
+   "w": 704,
+   "h": 1280
+  }
+ ]
+}

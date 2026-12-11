@@ -1,0 +1,242 @@
+{
+  "episode": "ep068",
+  "lang": "tr",
+  "note": "KeyfiZar Turkish version. Story = Bülent Ersin's original, Turkish letters restored; 'zenciler' -> 'siyahlar' and the teeth stereotype phrase dropped (Alpay 11.12.2026). 'say' = TTS text.",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "On sekiz yaşında, babası ipi onun eline verdi. O akşam, ölen bir adamın ağzından bir şeyin çıkıp urgana girdiğini gördü. O günden sonra, her seferinde yeniden gördü.",
+      "say": "On sekiz yaşında, babası ipi onun eline verdi. O akşam, ölen bir adamın ağzından bir şeyin çıkıp urgana girdiğini gördü. O günden sonra, her seferinde yeniden gördü."
+    },
+    {
+      "id": "intro",
+      "text": "Bu, Bülent Ersin'in Darağacı adlı öyküsü; yazarın izniyle seslendiriyoruz. Öykü şiddet tasvirleri içeriyor. Öykünün ardından, neyin gerçek olduğuna bakacağız.",
+      "say": "Bu, Bülent Ersin'in Darağacı adlı öyküsü; yazarın izniyle seslendiriyoruz. Öykü şiddet tasvirleri içeriyor. Öykünün ardından, neyin gerçek olduğuna bakacağız."
+    },
+    {
+      "id": "title",
+      "text": "Darağacı. Bülent Ersin.",
+      "say": "Darağacı. Bülent Ersin."
+    },
+    {
+      "id": "p1a",
+      "text": "Doğduğum evin karşısındaki küçük bir tepenin üzerinde tek başına duran asırların aşındırdığı kocaman bir ağaç vardı. Tek başına bütün heybetiyle kollarını göğe doğru açmış başını geriye atmış ve göğü yırtarcasına bir şeyler yakalamaya çalışan bir adam edasıyla o tepenin üzerinde duran bu ağaç babamın kasabanın kanun düzenleyicisi olmasını takip eden yıllarda bir darağacı olarak kullanılmıştı.",
+      "say": "Doğduğum evin karşısındaki küçük bir tepenin üzerinde tek başına duran asırların aşındırdığı kocaman bir ağaç vardı. Tek başına bütün heybetiyle kollarını göğe doğru açmış başını geriye atmış ve göğü yırtarcasına bir şeyler yakalamaya çalışan bir adam edasıyla o tepenin üzerinde duran bu ağaç babamın kasabanın kanun düzenleyicisi olmasını takip eden yıllarda bir darağacı olarak kullanılmıştı."
+    },
+    {
+      "id": "p1b",
+      "text": "Bütün çocukluğum ve gençliğimin bir bölümü bu ağaçta asılan hırsızların, katillerin, tecavüzcülerin ya da belki de masumların, moraran yüzlerini izleyerek geçti. Onların o şeytan görmüşe dönen yüzlerini...",
+      "say": "Bütün çocukluğum ve gençliğimin bir bölümü bu ağaçta asılan hırsızların, katillerin, tecavüzcülerin ya da belki de masumların, moraran yüzlerini izleyerek geçti. Onların o şeytan görmüşe dönen yüzlerini..."
+    },
+    {
+      "id": "p1c",
+      "text": "Babam sert bir adamdı ve merhamet duygusu hakkında da hiç bir fikri yoktu sanırım. Muhtemelen bunu genç yaşında hayata veda edip beni yapayalnız bu evde bu darağacını izlemeye terk eden zavallı annem daha iyi biliyor olsa gerek.",
+      "say": "Babam sert bir adamdı ve merhamet duygusu hakkında da hiç bir fikri yoktu sanırım. Muhtemelen bunu genç yaşında hayata veda edip beni yapayalnız bu evde bu darağacını izlemeye terk eden zavallı annem daha iyi biliyor olsa gerek."
+    },
+    {
+      "id": "p1d",
+      "text": "Babam benim her zaman güçlü olmamı istediği için idamları izlememi istiyor ve böylece daha küçük yaşımda güçlü bir erkek olmanın ne demek olduğunu anlayacağımı düşünüyordu. O zamanlar neden hiç kimsenin bizim evimizin etrafında yerleşmediğini anlamıyordum.",
+      "say": "Babam benim her zaman güçlü olmamı istediği için idamları izlememi istiyor ve böylece daha küçük yaşımda güçlü bir erkek olmanın ne demek olduğunu anlayacağımı düşünüyordu. O zamanlar neden hiç kimsenin bizim evimizin etrafında yerleşmediğini anlamıyordum."
+    },
+    {
+      "id": "p1e",
+      "text": "Evimiz de o ağaç gibi tek başına kasabaya uzak bir yerde duruyordu. İnsanlar babamdan korktukları kadar, sanki çocukları da benden korkuyorlar ve onlar da benden uzak duruyorlardı. Benim hiç arkadaşım olmamıştı.",
+      "say": "Evimiz de o ağaç gibi tek başına kasabaya uzak bir yerde duruyordu. İnsanlar babamdan korktukları kadar, sanki çocukları da benden korkuyorlar ve onlar da benden uzak duruyorlardı. Benim hiç arkadaşım olmamıştı."
+    },
+    {
+      "id": "p1f",
+      "text": "18 yaşına kadar bu lanetli evde, lanetli bir ağaçta sallandırılan cesetleri izleyerek yaşadım ve benim, belki de babamın eliyle yazılmış hikâyem bu yaşımda başladı sanırım.",
+      "say": "on sekiz yaşına kadar bu lanetli evde, lanetli bir ağaçta sallandırılan cesetleri izleyerek yaşadım ve benim, belki de babamın eliyle yazılmış hikâyem bu yaşımda başladı sanırım."
+    },
+    {
+      "id": "p2a",
+      "text": "Bir öğleden sonraydı ve ben o zamanlar öğleden sonraları evimizin verandasında oturarak gözlerimi kapatıp kendimi başka bir dünyada hayal etmek gibi bir alışkanlık kazanmıştım. Babamın, darağacının, dilleri sarkmış cesetlerin ve bu yerin dibine batası kasabanın olmadığı bir dünya...",
+      "say": "Bir öğleden sonraydı ve ben o zamanlar öğleden sonraları evimizin verandasında oturarak gözlerimi kapatıp kendimi başka bir dünyada hayal etmek gibi bir alışkanlık kazanmıştım. Babamın, darağacının, dilleri sarkmış cesetlerin ve bu yerin dibine batası kasabanın olmadığı bir dünya..."
+    },
+    {
+      "id": "p2b",
+      "text": "İşte böyle bir öğleden sonra babam ve adamları uzak Asyalı bir adamı atlarının arkasında çekiştire çekiştire getirmelerinin gürültüsüyle döndüm gerçek dünyaya ve bu benim gözlerimi kamaştırdı. Gerçek dünya her zaman gözlerimi kamaştırmıştır benim.",
+      "say": "İşte böyle bir öğleden sonra babam ve adamları uzak Asyalı bir adamı atlarının arkasında çekiştire çekiştire getirmelerinin gürültüsüyle döndüm gerçek dünyaya ve bu benim gözlerimi kamaştırdı. Gerçek dünya her zaman gözlerimi kamaştırmıştır benim."
+    },
+    {
+      "id": "p2c",
+      "text": "Adam üstü başı parçalanmış, acılar içinde ayakta durmaya çalışıyor bir yandan ağlıyor bir yandan bir şeyler anlatmaya çalışıyordu. Sesi genelde acıdan ve korkudan olsa gerek hırıltıyla boğazında takılıp kalıyor söylediklerinden bir şey anlamak mümkün olmuyordu.",
+      "say": "Adam üstü başı parçalanmış, acılar içinde ayakta durmaya çalışıyor bir yandan ağlıyor bir yandan bir şeyler anlatmaya çalışıyordu. Sesi genelde acıdan ve korkudan olsa gerek hırıltıyla boğazında takılıp kalıyor söylediklerinden bir şey anlamak mümkün olmuyordu."
+    },
+    {
+      "id": "p2d",
+      "text": "Sanırım masumluğu üzerine kutsal bildiği her şey üzerine yeminler ediyor merhamet dileniyordu. Ama bilmediği şey babamın ve adamlarının merhamet diye bir kelimenin varlığından bile haberdar olmamalarıydı, daha önce de söylediğim gibi. Adamı ellerine bağlı kalın urgandan çekiştirerek darağacına getirdiler.",
+      "say": "Sanırım masumluğu üzerine kutsal bildiği her şey üzerine yeminler ediyor merhamet dileniyordu. Ama bilmediği şey babamın ve adamlarının merhamet diye bir kelimenin varlığından bile haberdar olmamalarıydı, daha önce de söylediğim gibi. Adamı ellerine bağlı kalın urgandan çekiştirerek darağacına getirdiler."
+    },
+    {
+      "id": "p2e",
+      "text": "Asyalılarla siyahlar hemen hemen aynı sınıf insanlardı ama Asyalıların daha aşağılık bir yanı vardı. Onlar dışarıdan gelmişlerdi. İşte bu yüzden onlara karşı anlamsız bir kin duyarlardı insanlar. Sebebini hiç anlayamadığım bir duyguydu bu.",
+      "say": "Asyalılarla siyahlar hemen hemen aynı sınıf insanlardı ama Asyalıların daha aşağılık bir yanı vardı. Onlar dışarıdan gelmişlerdi. İşte bu yüzden onlara karşı anlamsız bir kin duyarlardı insanlar. Sebebini hiç anlayamadığım bir duyguydu bu."
+    },
+    {
+      "id": "p2f",
+      "text": "Tam ağacın altında ellerindeki tüfeklerin dipçikleriyle ön dişlerini kırdıktan sonra bununla da yetinmeyip dizlerini parçaladılar adamın. Hiç bu kadar çok bayılıp daha sonra kendine getirilip tekrar işkence yapılan birini görmemiştim.",
+      "say": "Tam ağacın altında ellerindeki tüfeklerin dipçikleriyle ön dişlerini kırdıktan sonra bununla da yetinmeyip dizlerini parçaladılar adamın. Hiç bu kadar çok bayılıp daha sonra kendine getirilip tekrar işkence yapılan birini görmemiştim."
+    },
+    {
+      "id": "p3a",
+      "text": "Artık hayatla bağlantısı incecik bir ipin ucunda olan bu adamı tutup atlardan birinin üzerine oturtmuşlar ve boynuna da o kalın urganı geçirmişlerdi. İşte tam bu sırada, babam başını çevirdi ve uzaktan olanı biteni izleyen bana baktı. Soğuk bir ürpertinin ensemi yalayıp geçtiğini hissediverdim birden.",
+      "say": "Artık hayatla bağlantısı incecik bir ipin ucunda olan bu adamı tutup atlardan birinin üzerine oturtmuşlar ve boynuna da o kalın urganı geçirmişlerdi. İşte tam bu sırada, babam başını çevirdi ve uzaktan olanı biteni izleyen bana baktı. Soğuk bir ürpertinin ensemi yalayıp geçtiğini hissediverdim birden."
+    },
+    {
+      "id": "p3b",
+      "text": "Yavaşça bana doğru yürüdü ve elini omzuma koyup bana çok hoş bir hediye vermeye hazır bir baba edasıyla gözlerimin en derinine bakarak nazik ve yumuşak bir sesle ama emrettiği her halinden belli bir şekilde \"Sen yap\" dedi.",
+      "say": "Yavaşça bana doğru yürüdü ve elini omzuma koyup bana çok hoş bir hediye vermeye hazır bir baba edasıyla gözlerimin en derinine bakarak nazik ve yumuşak bir sesle ama emrettiği her halinden belli bir şekilde \"Sen yap\" dedi."
+    },
+    {
+      "id": "p3c",
+      "text": "Adamları olanı biteni izliyor ve benim nasıl davranacağımı merak ediyorlardı. Muhtemelen ve eğer babamı küçük düşürürsem annem gibi benim de çok uzun yaşamayacağım duygusuna kapılıvermiştim birden. Çaresizlik içinde yürüdüm ipin ucunda duran Asyalıya doğru.",
+      "say": "Adamları olanı biteni izliyor ve benim nasıl davranacağımı merak ediyorlardı. Muhtemelen ve eğer babamı küçük düşürürsem annem gibi benim de çok uzun yaşamayacağım duygusuna kapılıvermiştim birden. Çaresizlik içinde yürüdüm ipin ucunda duran Asyalıya doğru."
+    },
+    {
+      "id": "p3d",
+      "text": "Sadece bir an başımı kaldırıp yüzüne bakabildim. Suratı şiştiği için kapanmış olan zaten küçücük o iki gözünden sadece bir damla yaşın süzülüp yanağından aşağı kucağına düştüğünü gördüm.",
+      "say": "Sadece bir an başımı kaldırıp yüzüne bakabildim. Suratı şiştiği için kapanmış olan zaten küçücük o iki gözünden sadece bir damla yaşın süzülüp yanağından aşağı kucağına düştüğünü gördüm."
+    },
+    {
+      "id": "p3e",
+      "text": "Sonra bütün çaresizliğimle bir adım geri çekilip babamın bütün işlerinde kullandığı adamlarını yöneten Jack'in çirkin kirli suratındaki tebessüme baktım ve bütün gücümle atın kıçına bir tokat patlatıverdim.",
+      "say": "Sonra bütün çaresizliğimle bir adım geri çekilip babamın bütün işlerinde kullandığı adamlarını yöneten Cek'in çirkin kirli suratındaki tebessüme baktım ve bütün gücümle atın kıçına bir tokat patlatıverdim."
+    },
+    {
+      "id": "p3f",
+      "text": "Sadece adamın boynundan yükselen kırılma sesini duydum ve gözümün önünde sallanan bacaklarına bakakaldım kendimden geçmişçesine. Sesi asla unutmadım, bir an bile. Hâlâ kulaklarımda bir uğultu olan bu ses ne yaparsam yapayım asla gitmedi ve gittiğim her yerde benimle birlikte geldi.",
+      "say": "Sadece adamın boynundan yükselen kırılma sesini duydum ve gözümün önünde sallanan bacaklarına bakakaldım kendimden geçmişçesine. Sesi asla unutmadım, bir an bile. Hâlâ kulaklarımda bir uğultu olan bu ses ne yaparsam yapayım asla gitmedi ve gittiğim her yerde benimle birlikte geldi."
+    },
+    {
+      "id": "p3g",
+      "text": "Bir an adamın ayaklarına kapanıp ağlayıp af dileyeceğimi sandım ama tuhaf bir şey oldu. Başımı kaldırdım. Adamın yüzüne baktım ve adamın ruhunun ağzından çıkıp asıldığı urgana girdiğini gördüm.",
+      "say": "Bir an adamın ayaklarına kapanıp ağlayıp af dileyeceğimi sandım ama tuhaf bir şey oldu. Başımı kaldırdım. Adamın yüzüne baktım ve adamın ruhunun ağzından çıkıp asıldığı urgana girdiğini gördüm."
+    },
+    {
+      "id": "p3h",
+      "text": "\"Hey Jack\" dedim. \"Benim gördüğümü gördün mü? Ruhunu gördün mü?\" dedim. Heyecandan kendimden geçmişçesine. Ama Jack çoktan yüzünü gün batımında kaymaya başlamış güneşe doğru çevirmiş, sanki dostlar arasında bir söyleşinin tadını çıkarıyor gibiydi.",
+      "say": "\"Hey Cek,\" dedim. \"Benim gördüğümü gördün mü? Ruhunu gördün mü?\" dedim. Heyecandan kendimden geçmişçesine. Ama Jack çoktan yüzünü gün batımında kaymaya başlamış güneşe doğru çevirmiş, sanki dostlar arasında bir söyleşinin tadını çıkarıyor gibiydi."
+    },
+    {
+      "id": "p3i",
+      "text": "\"Ruhu mu\" dedi. \"Böyle köpeklerin ruhu olmaz aptal\" dedi. Ama vardı. Yemin ederim Jack gibi bir köpeğin bile ruhu vardı ve ben onu da gördüm ipe girmesine yardımcı olurken. Artık asılan her adamın ruhunun yavaşça çıkıp asıldıkları iplere girmesini izlemeye başlamıştım o günden sonra.",
+      "say": "\"Ruhu mu\" dedi. \"Böyle köpeklerin ruhu olmaz aptal\" dedi. Ama vardı. Yemin ederim Cek gibi bir köpeğin bile ruhu vardı ve ben onu da gördüm ipe girmesine yardımcı olurken. Artık asılan her adamın ruhunun yavaşça çıkıp asıldıkları iplere girmesini izlemeye başlamıştım o günden sonra."
+    },
+    {
+      "id": "p4a",
+      "text": "Bir gece babamın kullandığı purolardan, ki asla onlara dokunmama izin vermezdi, birini izinsiz alıp odamda içmeye başladım. Babam nasıl ben gündüzleri orada olmayı seviyorsam o da akşamları verandada uzanmayı ve uyumayı severdi. Bu yüzden onun beni fark etmeyeceğine çok emindim.",
+      "say": "Bir gece babamın kullandığı purolardan, ki asla onlara dokunmama izin vermezdi, birini izinsiz alıp odamda içmeye başladım. Babam nasıl ben gündüzleri orada olmayı seviyorsam o da akşamları verandada uzanmayı ve uyumayı severdi. Bu yüzden onun beni fark etmeyeceğine çok emindim."
+    },
+    {
+      "id": "p4b",
+      "text": "Ama anlamlandıramadığım bir şekilde babam odama geldi ve beni odamda ondan \"çaldığım\" purosuyla yakalayınca öfkeden deliye döndü. Bir eliyle saçlarımı tuttu, ötekiyle sert bir tokat patlattı suratıma ve penceremden ağacı göstererek \"Seni de orada sallandırmalıyım belki de!\" diye tehditler savurdu.",
+      "say": "Ama anlamlandıramadığım bir şekilde babam odama geldi ve beni odamda ondan \"çaldığım\" purosuyla yakalayınca öfkeden deliye döndü. Bir eliyle saçlarımı tuttu, ötekiyle sert bir tokat patlattı suratıma ve penceremden ağacı göstererek \"Seni de orada sallandırmalıyım belki de!\" diye tehditler savurdu."
+    },
+    {
+      "id": "p4c",
+      "text": "İşte o zaman içimdeki şeytan \"Belki de ben seni sallandırmalıyım\" diye fısıldadı.",
+      "say": "İşte o zaman içimdeki şeytan \"Belki de ben seni sallandırmalıyım\" diye fısıldadı."
+    },
+    {
+      "id": "p4d",
+      "text": "Ertesi gece aynı saatlerde babam verandada uyurken tepeye koştum ve ağaca bir urgan hazırladım. Jack ve ötekiler her akşam sızana kadar içerler, sonra sabah babamın tekmeleriyle uyanırlardı. Hepsinin sızmasını bekledikten sonra doğruca babamın uyuduğuna emin olduğum verandaya gittim.",
+      "say": "Ertesi gece aynı saatlerde babam verandada uyurken tepeye koştum ve ağaca bir urgan hazırladım. Cek ve ötekiler her akşam sızana kadar içerler, sonra sabah babamın tekmeleriyle uyanırlardı. Hepsinin sızmasını bekledikten sonra doğruca babamın uyuduğuna emin olduğum verandaya gittim."
+    },
+    {
+      "id": "p4e",
+      "text": "Atlardan birinin ardına bir ip ve ipin öteki ucunu da babamın ayaklarına geçirdim. Hâlâ hissetmemişti olanı biteni ve derince uyuyordu. Sonra ata binip bir anda mahmuzladım.",
+      "say": "Atlardan birinin ardına bir ip ve ipin öteki ucunu da babamın ayaklarına geçirdim. Hâlâ hissetmemişti olanı biteni ve derince uyuyordu. Sonra ata binip bir anda mahmuzladım."
+    },
+    {
+      "id": "p4f",
+      "text": "Yerde sürüklenmenin etkisiyle bir anda uyansa da bağıramamıştı ve bağırsa bile etrafta sesini duyurabileceği kimse yoktu. Sürüklendiği için ve başını çarptığından belki de, bayılmıştı. Kendine geldiğinde, kendini bir atın üzerinde elleri arkadan bağlanmış ve boynunda bir urganla buluverdi.",
+      "say": "Yerde sürüklenmenin etkisiyle bir anda uyansa da bağıramamıştı ve bağırsa bile etrafta sesini duyurabileceği kimse yoktu. Sürüklendiği için ve başını çarptığından belki de, bayılmıştı. Kendine geldiğinde, kendini bir atın üzerinde elleri arkadan bağlanmış ve boynunda bir urganla buluverdi."
+    },
+    {
+      "id": "p5a",
+      "text": "\"Ne yapıyorsun seni aptal\" dedi. Çok sakindim. Sadece yavaşça yanına yürüyüp elimi dizine koydum ve \"Senin istediğin şeyi yapacağım baba\" dedim, \"çok güçlü bir erkek olacağım.\" İşte o zaman ay ışığının aydınlattığı yüzündeki çaresizliği ve gözlerindeki korkuyu okuyuverdim. Herkesin korktuğu adam benden korkuyordu şimdi.",
+      "say": "\"Ne yapıyorsun seni aptal\" dedi. Çok sakindim. Sadece yavaşça yanına yürüyüp elimi dizine koydum ve \"Senin istediğin şeyi yapacağım baba\" dedim, \"çok güçlü bir erkek olacağım.\" İşte o zaman ay ışığının aydınlattığı yüzündeki çaresizliği ve gözlerindeki korkuyu okuyuverdim. Herkesin korktuğu adam benden korkuyordu şimdi."
+    },
+    {
+      "id": "p5b",
+      "text": "Sonra atın arkasına doğru yürüdüm ve bütün gücümle bir tokat patlatacakken içimden bir şey \"Hayır, böyle değil\" diye fısıldayıverdi. Daha yavaşça olmalıydı. Babam onu bırakmamı ve bırakırsam beni affedeceğini, geçen akşamki olayı da affettiğini ve daha hatırlayamadığım buna benzer şeyler söylüyordu.",
+      "say": "Sonra atın arkasına doğru yürüdüm ve bütün gücümle bir tokat patlatacakken içimden bir şey \"Hayır, böyle değil\" diye fısıldayıverdi. Daha yavaşça olmalıydı. Babam onu bırakmamı ve bırakırsam beni affedeceğini, geçen akşamki olayı da affettiğini ve daha hatırlayamadığım buna benzer şeyler söylüyordu."
+    },
+    {
+      "id": "p5c",
+      "text": "Ben sakince gezintiye çıkmış gibi atın dizginlerini tutmak için ilerledim ve yavaş yavaş atı yürütmeye başladım. Onu yavaşça asmak, böylece boynunun kırılıp hemen ölmesini görmek istemiyordum. Yavaşça gelmeliydi ölüm ona ve ben de yavaşça izlemeliydim bütün bu seremoniyi.",
+      "say": "Ben sakince gezintiye çıkmış gibi atın dizginlerini tutmak için ilerledim ve yavaş yavaş atı yürütmeye başladım. Onu yavaşça asmak, böylece boynunun kırılıp hemen ölmesini görmek istemiyordum. Yavaşça gelmeliydi ölüm ona ve ben de yavaşça izlemeliydim bütün bu seremoniyi."
+    },
+    {
+      "id": "p5d",
+      "text": "Ne de olsa babamdı benim. Bir an durdum ve attan düşmek üzere olan babama baktım. Son bir umutla \"Yapmayacağını biliyordum\" dedi, iyice geriye gitmiş başını çeken urganın yüzünden güçlükle oynatabildiği çenesiyle.",
+      "say": "Ne de olsa babamdı benim. Bir an durdum ve attan düşmek üzere olan babama baktım. Son bir umutla \"Yapmayacağını biliyordum\" dedi, iyice geriye gitmiş başını çeken urganın yüzünden güçlükle oynatabildiği çenesiyle."
+    },
+    {
+      "id": "p5e",
+      "text": "\"Hayır\" dedim yumuşak, şefkat dolu bir sesle. \"Sadece seni yanımdan hiç ayırmayacağımı bilmeni istedim.\" Ve yavaşça asılmasını sağladım.",
+      "say": "\"Hayır\" dedim yumuşak, şefkat dolu bir sesle. \"Sadece seni yanımdan hiç ayırmayacağımı bilmeni istedim.\" Ve yavaşça asılmasını sağladım."
+    },
+    {
+      "id": "p5f",
+      "text": "Boynu kırılmadığı için uzun süre hırıltılarla ölmemeye çalıştıysa da ruhunu ipe göndermesi çok da zaman almadı. Hemen ipin bir parçasını kesip cebime koydum ve oradan kaçtım.",
+      "say": "Boynu kırılmadığı için uzun süre hırıltılarla ölmemeye çalıştıysa da ruhunu ipe göndermesi çok da zaman almadı. Hemen ipin bir parçasını kesip cebime koydum ve oradan kaçtım."
+    },
+    {
+      "id": "p6a",
+      "text": "Daha sonraki yıllarda çeşitli çeteler kurdum ve çeşitli çetelere katıldım. Birçok akrabamın, arkadaşlarımın ve sevgililerimin, yanımdan ayrılmasını hiç istemediklerimin ve nefret ettiklerimin ruhunu iplere gönderdim.",
+      "say": "Daha sonraki yıllarda çeşitli çeteler kurdum ve çeşitli çetelere katıldım. Birçok akrabamın, arkadaşlarımın ve sevgililerimin, yanımdan ayrılmasını hiç istemediklerimin ve nefret ettiklerimin ruhunu iplere gönderdim."
+    },
+    {
+      "id": "p6b",
+      "text": "O iplerden kendime hamak ya da battaniye yaptım. Onların içinde kendimi huzurlu hissediyor ve o düşlediğim başka dünyada gezindiğim hissine kapılıyordum. Huzur dolu bir dünya.",
+      "say": "O iplerden kendime hamak ya da battaniye yaptım. Onların içinde kendimi huzurlu hissediyor ve o düşlediğim başka dünyada gezindiğim hissine kapılıyordum. Huzur dolu bir dünya."
+    },
+    {
+      "id": "p7a",
+      "text": "Bugün yakalanmış olmam kanunun bir başarısı değildir. Birçok defa kendi ruhumu da o iplerden birine göndermek istedim ama buna sanırım cesaret edemedim. Ve tek yolu teslim olmakta buldum. Battaniyemi aldılar. Hamak ise kim bilir nerede kaldı.",
+      "say": "Bugün yakalanmış olmam kanunun bir başarısı değildir. Birçok defa kendi ruhumu da o iplerden birine göndermek istedim ama buna sanırım cesaret edemedim. Ve tek yolu teslim olmakta buldum. Battaniyemi aldılar. Hamak ise kim bilir nerede kaldı."
+    },
+    {
+      "id": "p7b",
+      "text": "Bir tek babamın ruhunu taşıdığım ipin bende kalmasına izin verdiler ve ben hâlâ her gece o ipin bir parçasını yakıyor ve onun cezasını çekmesini sağlıyorum.",
+      "say": "Bir tek babamın ruhunu taşıdığım ipin bende kalmasına izin verdiler ve ben hâlâ her gece o ipin bir parçasını yakıyor ve onun cezasını çekmesini sağlıyorum."
+    },
+    {
+      "id": "p7c",
+      "text": "Sanırım geri kalan bütün kısmını da bu gece yakacağım çünkü artık çok vaktim yok. Yarın şafakla birlikte beni de iplerden birine gönderecekler ve belki bir anlamda ben de ölümsüzleşeceğim.",
+      "say": "Sanırım geri kalan bütün kısmını da bu gece yakacağım çünkü artık çok vaktim yok. Yarın şafakla birlikte beni de iplerden birine gönderecekler ve belki bir anlamda ben de ölümsüzleşeceğim."
+    },
+    {
+      "id": "note",
+      "text": "Johnny Jake The Wild (1810-1850) Asılarak idam edildi. Asıldığı ip lanetli olduğu kabul edildiğinden yakılıp külleri kanalizasyon çukuruna karıştırıldı.",
+      "say": "Conni Ceyk, Vayld , bin sekiz yüz on, bin sekiz yüz elli. Asılarak idam edildi. Asıldığı ip lanetli olduğu kabul edildiğinden yakılıp külleri kanalizasyon çukuruna karıştırıldı."
+    },
+    {
+      "id": "coda",
+      "text": "Bunların bir kısmı gerçek olabilir mi?",
+      "say": "Bunların bir kısmı gerçek olabilir mi?"
+    },
+    {
+      "id": "item03",
+      "text": "Öykü kurgu. Ama ipin ölüden bir şey taşıdığı fikri eski. On dokuzuncu yüzyıl İngiltere'sinde cellatlar iplerinin parçalarını baş ve boğaz ağrısına çare diye satar, kumarbazlar onları şans için cebinde taşırdı. Bu tılsımların örnekleri bugün müzelerde duruyor. Bu bir halk inancıydı, kanıt değil. Ama insanlar ipte bir güç kaldığına gerçekten inanıyordu.",
+      "say": "Öykü kurgu. Ama ipin ölüden bir şey taşıdığı fikri eski. On dokuzuncu yüzyıl İngiltere'sinde cellatlar iplerinin parçalarını baş ve boğaz ağrısına çare diye satar, kumarbazlar onları şans için cebinde taşırdı. Bu tılsımların örnekleri bugün müzelerde duruyor. Bu bir halk inancıydı, kanıt değil. Ama insanlar ipte bir güç kaldığına gerçekten inanıyordu."
+    },
+    {
+      "id": "item02",
+      "text": "Öyküde, babasının boynu kırılmasın diye atı yavaşça yürütüyor. Bu ayrıntı ürkütücü biçimde gerçekçi. Yüzyıllar boyunca asılanların çoğu hiç düşürülmezdi. Yukarı çekilir ya da öylece sallandırılır, boğularak, yavaşça ölürlerdi. Sonraki darağaçlarında, boynu kırıp ölümü çok daha hızlı getirmesi için kapaklı düşüş kullanıldı.",
+      "say": "Öyküde, babasının boynu kırılmasın diye atı yavaşça yürütüyor. Bu ayrıntı ürkütücü biçimde gerçekçi. Yüzyıllar boyunca asılanların çoğu hiç düşürülmezdi. Yukarı çekilir ya da öylece sallandırılır, boğularak, yavaşça ölürlerdi. Sonraki darağaçlarında, boynu kırıp ölümü çok daha hızlı getirmesi için kapaklı düşüş kullanıldı."
+    },
+    {
+      "id": "item01",
+      "text": "Ve anlatıcının hiç anlayamadığı o nefret de gerçekti. 24 Ekim 1871'de, beş yüz kadar kişilik bir kalabalık Los Angeles'ın Çin mahallesine saldırdı. En az on sekiz Çinli erkek ve genç öldürüldü, çoğu asılarak. Olay, Amerikan tarihinin en büyük toplu linçlerinden biri olarak anılıyor.",
+      "say": "Ve anlatıcının hiç anlayamadığı o nefret de gerçekti. yirmi dört Ekim bin sekiz yüz yetmiş birde, beş yüz kadar kişilik bir kalabalık Los Ancılıs'ın Çin mahallesine saldırdı. En az on sekiz Çinli erkek ve genç öldürüldü, çoğu asılarak. Olay, Amerikan tarihinin en büyük toplu linçlerinden biri olarak anılıyor."
+    },
+    {
+      "id": "outro",
+      "text": "Bülent Ersin'in Darağacı öyküsünü dinlediniz. Sizce o ip gerçekte neyi taşıyordu? Yorumlarda yazın. Bir sonraki öyküde görüşmek üzere.",
+      "say": "Bülent Ersin'in Darağacı öyküsünü dinlediniz. Sizce o ip gerçekte neyi taşıyordu? Yorumlarda yazın. Bir sonraki öyküde görüşmek üzere."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "episode": "ep069",
+  "lang": "tr",
+  "note": "KeyfiZar short: dış ses satırları Bülent Ersin'in kendi 7 sahnelik paketinden (5. sahne finali açmasın diye yok).",
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Tepedeki o yaşlı ağaç, göğü yırtar gibi uzanırdı... Babamın kasabasında darağacıydı.",
+      "say": "Tepedeki o yaşlı ağaç, göğü yırtar gibi uzanırdı... Babamın kasabasında darağacıydı."
+    },
+    {
+      "id": "s2",
+      "text": "Çocukluğum sallanan cesetleri izleyerek geçti. Gözlerimi kapatıp başka bir dünya hayal ederdim.",
+      "say": "Çocukluğum sallanan cesetleri izleyerek geçti. Gözlerimi kapatıp başka bir dünya hayal ederdim."
+    },
+    {
+      "id": "s3",
+      "text": "On sekizimde ipi bana çektirdi. O an gördüm... Ruhunun ağzından çıkıp urgana girdiğini.",
+      "say": "On sekizimde ipi bana çektirdi. O an gördüm... Ruhunun ağzından çıkıp urgana girdiğini."
+    },
+    {
+      "id": "s4",
+      "text": "Bir gece aynı ağacı bana gösterdi. İçimdeki ses fısıldadı: Belki de ben seni sallandırmalıyım.",
+      "say": "Bir gece aynı ağacı bana gösterdi. İçimdeki ses fısıldadı: Belki de ben seni sallandırmalıyım."
+    },
+    {
+      "id": "s6",
+      "text": "Yıllarca aldığım ruhların iplerinden battaniye ördüm. Huzuru sadece onların içinde buldum.",
+      "say": "Yıllarca aldığım ruhların iplerinden battaniye ördüm. Huzuru sadece onların içinde buldum."
+    },
+    {
+      "id": "s7",
+      "text": "Şimdi elimde sadece babamın ipi kaldı. Bu gece onu yakıyorum... Şafakta sıra bende.",
+      "say": "Şimdi elimde sadece babamın ipi kaldı. Bu gece onu yakıyorum... Şafakta sıra bende."
+    },
+    {
+      "id": "end",
+      "text": "Darağacı. Bülent Ersin. Öykünün tamamı kanalımızda.",
+      "say": "Darağacı. Bülent Ersin. Öykünün tamamı kanalımızda."
+    }
+  ]
+}

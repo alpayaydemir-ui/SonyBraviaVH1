@@ -60,6 +60,18 @@
       "added_at": "2026-12-10T05:44:06Z",
       "uploaded_at": "2026-12-10T05:44:06Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep008-r05",
+      "status": "scheduled",
+      "publish_at": "2026-12-12T17:00:00Z",
+      "video_id": "TrAoec0YMCU",
+      "notes": "2026-12-11 Short, ana video khB5LkBq_QQ",
+      "title": "Everest Isn't the Tallest Mountain on Earth #Shorts",
+      "added_at": "2026-12-11T07:38:12Z",
+      "uploaded_at": "2026-12-11T07:38:12Z",
+      "attempts": 0
     }
   ]
 }

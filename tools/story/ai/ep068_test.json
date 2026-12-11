@@ -1,9 +1,21 @@
 {
-  "note": "Darağacı (Bülent Ersin) — Wan 2.2 deneme: üç zor sahne.",
-  "style": "Dark gothic Western cinematography, 1840s American frontier, anamorphic widescreen, stark chiaroscuro shadows, muted earth tones, dusty air, 35mm film grain, realistic live-action film still in motion, haunting melancholic mood.",
-  "clips": [
-    {"key": "t_tree", "seed": 7, "prompt": "Wide shot of a massive gnarled dead tree standing alone on top of a barren hill at dusk, a thick hemp noose hanging still from its crooked lowest branch, a tiny distant frontier town far below, amber horizon under dark storm clouds, wind slowly pushing dust across the hill, slow dolly in"},
-    {"key": "t_soul", "seed": 11, "prompt": "Close-up of a thick taut hemp noose rope hanging from a tree branch against a deep crimson sunset sky, faint pale ghostly wisps of mist slowly drifting upward and curling into the twisted rope fibers, then fading into the rope, eerie silent supernatural moment, no people visible, slow push in"},
-    {"key": "t_cell", "seed": 23, "prompt": "Inside a dark stone prison cell before dawn, a short frayed piece of old hemp rope burning slowly in a small tin dish on a rough wooden table, thin smoke rising, a single candle beside it, cold blue morning light seeping through a small barred window, slow zoom in"}
-  ]
+ "note": "Darağacı (Bülent Ersin) — Wan 2.2 deneme: üç zor sahne.",
+ "style": "Gothic Western film, 1840s American frontier, anamorphic widescreen, well exposed with clearly visible details in the landscape and the sky, soft natural light, muted earth tones with warm highlights, dusty air, 35mm film grain, realistic live-action footage, melancholic mood.",
+ "clips": [
+  {
+   "key": "t_tree",
+   "seed": 7,
+   "prompt": "Wide shot of a massive gnarled dead tree standing alone on top of a barren hill at golden hour, a thick hemp noose hanging still from its crooked lowest branch, a tiny distant frontier town far below, amber horizon under dramatic clouds lit by the low sun, wind slowly pushing dust across the hill, slow dolly in"
+  },
+  {
+   "key": "t_soul",
+   "seed": 11,
+   "prompt": "Close-up of a thick taut hemp noose rope hanging from a tree branch against a deep crimson sunset sky, faint pale ghostly wisps of mist slowly drifting upward and curling into the twisted rope fibers, then fading into the rope, eerie silent supernatural moment, no people visible, slow push in"
+  },
+  {
+   "key": "t_cell",
+   "seed": 23,
+   "prompt": "Inside a dark stone prison cell before dawn, a short frayed piece of old hemp rope burning slowly in a small tin dish on a rough wooden table, thin smoke rising, a single candle beside it, cold blue morning light seeping through a small barred window, slow zoom in"
+  }
+ ]
 }

@@ -1,0 +1,21 @@
+{
+ "note": "Deneme 2: daha aydınlık ağaç + iki ruh denemesi.",
+ "style": "Gothic Western film, 1840s American frontier, anamorphic widescreen, well exposed with clearly visible details in the landscape and the sky, soft natural light, muted earth tones with warm highlights, dusty air, 35mm film grain, realistic live-action footage, melancholic mood.",
+ "clips": [
+  {
+   "key": "t2_tree",
+   "seed": 7,
+   "prompt": "Wide shot of a massive gnarled dead tree standing alone on top of a barren hill in late afternoon golden light, a thick hemp noose hanging from its crooked branch, a small frontier town of wooden buildings clearly visible in the valley below, dramatic clouds lit by the low sun, wind pushing dust across the hill, slow dolly in"
+  },
+  {
+   "key": "a_soul1",
+   "seed": 21,
+   "prompt": "Silhouette of a large dead tree against a glowing orange and crimson sunset sky, a thick hemp noose rope hanging from a branch in the foreground, a clearly visible pale luminous mist rising from below and spiraling slowly upward into the rope, the glowing wisps sinking into the twisted fibers and fading, supernatural, no people visible, slow push in"
+  },
+  {
+   "key": "a_soul2",
+   "seed": 34,
+   "prompt": "Close-up of a thick twisted hemp rope hanging against a bright amber sunset sky, soft glowing white smoke-like wisps drifting upward and curling around the rope, then flowing into the fibers and vanishing, eerie ghostly light, shallow depth of field, slow motion"
+  }
+ ]
+}

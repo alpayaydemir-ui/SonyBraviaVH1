@@ -130,7 +130,7 @@ def render(out_dir, clips, fonts, out_mp4):
     shots[0]["start"] = 0.0
     for i, s in enumerate(shots):
         s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else DUR
-    grade = C.get("grade", "eq=saturation=0.72:contrast=1.08:brightness=-0.04,colorbalance=rs=0.04:rm=0.03:bs=-0.02:bh=0.03")
+    grade = C.get("grade", "eq=saturation=0.78:contrast=1.04:brightness=0.02:gamma=1.08,colorbalance=rs=0.04:rm=0.03:bs=-0.02:bh=0.03")
     segs = []
     for i, s in enumerate(shots):
         need = s["end"] - s["start"] + (XF if i + 1 < len(shots) else 0)
@@ -275,7 +275,7 @@ def render(out_dir, clips, fonts, out_mp4):
         chain.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]")
         prev = f"[x{i}]"
     post = [f"{prev}trim=0:{DUR:.3f},setpts=PTS-STARTPTS", "fade=t=in:st=0:d=1.2",
-            f"fade=t=out:st={DUR - 0.6:.2f}:d=0.6", "noise=alls=7:allf=t", "vignette=angle=PI/4.5"]
+            f"fade=t=out:st={DUR - 0.6:.2f}:d=0.6", "noise=alls=7:allf=t", "vignette=angle=PI/6"]
     if LONG:
         post.append(f"drawbox=x=0:y=0:w={W}:h={BAR}:color=black:t=fill,drawbox=x=0:y={H - BAR}:w={W}:h={BAR}:color=black:t=fill")
     post.append(f"ass={ass}:fontsdir={fonts}")

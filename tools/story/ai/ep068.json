@@ -1,6 +1,6 @@
 {
  "note": "The Gallows Tree (Bülent Ersin) — Wan 2.2 shots: people faceless (silhouettes, backs, hands); stock covers the rest.",
- "style": "Dark gothic Western cinematography, 1840s American frontier, anamorphic widescreen, stark chiaroscuro shadows, muted earth tones, dusty air, 35mm film grain, realistic live-action film still in motion, haunting melancholic mood.",
+ "style": "Gothic Western film, 1840s American frontier, anamorphic widescreen, well exposed with clearly visible details in the landscape and the sky, soft natural light, muted earth tones with warm highlights, dusty air, 35mm film grain, realistic live-action footage, melancholic mood.",
  "clips": [
   {
    "key": "a_tree_noon",
@@ -80,7 +80,7 @@
   {
    "key": "v_tree",
    "seed": 7,
-   "prompt": "Vertical shot of a massive gnarled dead tree alone on top of a barren hill at dusk, a thick hemp noose hanging from its crooked branch, amber horizon under dark storm clouds, wind pushing dust, slow push in",
+   "prompt": "Vertical shot of a massive gnarled dead tree alone on top of a barren hill at golden hour, a thick hemp noose hanging from its crooked branch, amber horizon under dramatic clouds lit by the low sun, wind pushing dust, slow push in",
    "w": 704,
    "h": 1280
   },

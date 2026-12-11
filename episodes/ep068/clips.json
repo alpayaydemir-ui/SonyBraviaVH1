@@ -1,0 +1,157 @@
+{
+  "episode": "ep068",
+  "note": "Stock-video search plan for The Gallows Tree (Pixabay). AI-only shots live in tools/story/ai/ep068.json.",
+  "queries": {
+    "hook": [
+      "noose rope",
+      "hanging rope tree"
+    ],
+    "intro": [
+      "oil lantern dark",
+      "lantern night"
+    ],
+    "p1a": [
+      "dead tree hill",
+      "lone tree silhouette sunset"
+    ],
+    "p1b": [
+      "rope swinging",
+      "gallows"
+    ],
+    "p1c": [
+      "cowboy silhouette",
+      "cowboy hat"
+    ],
+    "p1d": [
+      "boy window",
+      "child alone sad"
+    ],
+    "p1e": [
+      "old farmhouse prairie",
+      "abandoned house field"
+    ],
+    "p1f": [
+      "storm clouds prairie",
+      "dark clouds timelapse"
+    ],
+    "p2a": [
+      "rocking chair porch",
+      "wooden porch"
+    ],
+    "p2b": [
+      "cowboys riding",
+      "horses riders dust"
+    ],
+    "p2c": [
+      "tied hands rope",
+      "dust horses"
+    ],
+    "p2e": [
+      "western town",
+      "old west street"
+    ],
+    "p2f": [
+      "rifle",
+      "dust wind desert"
+    ],
+    "p3a": [
+      "horse sunset",
+      "horse saddle"
+    ],
+    "p3b": [
+      "hand on shoulder",
+      "cowboy boots walking"
+    ],
+    "p3d": [
+      "tear drop",
+      "water drop slow motion"
+    ],
+    "p3e": [
+      "horse running away",
+      "horse gallop"
+    ],
+    "p3f": [
+      "rope swaying",
+      "creaking rope"
+    ],
+    "p3h": [
+      "sunset desert",
+      "sun setting horizon"
+    ],
+    "p3i": [
+      "smoke dark background",
+      "fog night"
+    ],
+    "p4a": [
+      "cigar smoke",
+      "candle dark room"
+    ],
+    "p4b": [
+      "window night tree",
+      "night window"
+    ],
+    "p4d": [
+      "full moon tree",
+      "whiskey bottle",
+      "full moon night"
+    ],
+    "p4e": [
+      "horse night",
+      "spurs boots",
+      "rope knot"
+    ],
+    "p4f": [
+      "horse galloping night",
+      "horse dust"
+    ],
+    "p5a": [
+      "moonlight clouds",
+      "horse moonlight"
+    ],
+    "p5c": [
+      "horse reins",
+      "horse walking slowly"
+    ],
+    "p5f": [
+      "knife cutting rope",
+      "rope"
+    ],
+    "p6a": [
+      "riders silhouette sunset",
+      "campfire night"
+    ],
+    "p6b": [
+      "hammock",
+      "woven blanket",
+      "campfire"
+    ],
+    "p7a": [
+      "prison bars",
+      "jail cell"
+    ],
+    "p7b": [
+      "candle flame",
+      "burning rope"
+    ],
+    "p7c": [
+      "window bars light",
+      "dawn sky"
+    ],
+    "note": [
+      "ashes",
+      "embers dark"
+    ],
+    "coda": [
+      "old photographs",
+      "vintage map"
+    ],
+    "item03": [
+      "old rope",
+      "antique"
+    ],
+    "outro": [
+      "tree silhouette sunset",
+      "lone tree night"
+    ]
+  }
+}

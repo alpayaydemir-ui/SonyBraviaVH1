@@ -1,0 +1,37 @@
+{
+  "episode": "ep068",
+  "lang": "tr",
+  "note": "Yeniden üretim: p4d runner'ı düşürdüğü için cümle cümle (p4d_a/b/c, yerelde birleştirilir).",
+  "lines": [
+    {
+      "id": "p3i",
+      "text": "\"Ruhu mu\" dedi. \"Böyle köpeklerin ruhu olmaz aptal\" dedi. Ama vardı. Yemin ederim Jack gibi bir köpeğin bile ruhu vardı ve ben onu da gördüm ipe girmesine yardımcı olurken. Artık asılan her adamın ruhunun yavaşça çıkıp asıldıkları iplere girmesini izlemeye başlamıştım o günden sonra.",
+      "say": "\"Ruhu mu\" dedi. \"Böyle köpeklerin ruhu olmaz aptal\" dedi. Ama vardı, yemin ederim; Cek gibi bir köpeğin bile ruhu vardı ve ben onu da gördüm ipe girmesine yardımcı olurken. Artık asılan her adamın ruhunun yavaşça çıkıp asıldıkları iplere girmesini izlemeye başlamıştım o günden sonra."
+    },
+    {
+      "id": "p1c",
+      "text": "Babam sert bir adamdı ve merhamet duygusu hakkında da hiç bir fikri yoktu sanırım. Muhtemelen bunu genç yaşında hayata veda edip beni yapayalnız bu evde bu darağacını izlemeye terk eden zavallı annem daha iyi biliyor olsa gerek.",
+      "say": "Babam sert bir adamdı ve merhamet duygusu hakkında da, sanırım, hiç bir fikri yoktu. Muhtemelen bunu genç yaşında hayata veda edip beni yapayalnız bu evde bu darağacını izlemeye terk eden zavallı annem daha iyi biliyor olsa gerek."
+    },
+    {
+      "id": "item01",
+      "text": "Ve anlatıcının hiç anlayamadığı o nefret de gerçekti. 24 Ekim 1871'de, beş yüz kadar kişilik bir kalabalık Los Angeles'ın Çin mahallesine saldırdı. En az on sekiz Çinli erkek ve genç öldürüldü, çoğu asılarak. Olay, Amerikan tarihinin en büyük toplu linçlerinden biri olarak anılıyor.",
+      "say": "Ve anlatıcının hiç anlayamadığı o nefret de gerçekti. yirmi dört Ekim bin sekiz yüz yetmiş birde, beş yüz kadar kişilik bir kalabalık Los Ancılıs'ın Çin mahallesine saldırdı. En az on sekiz Çinli erkek ve genç öldürüldü; çoğu asıldı. Olay, Amerikan tarihinin en büyük toplu linçlerinden biri olarak anılıyor."
+    },
+    {
+      "id": "p4d_a",
+      "text": "Ertesi gece aynı saatlerde babam verandada uyurken tepeye koştum ve ağaca bir urgan hazırladım.",
+      "say": "Ertesi gece aynı saatlerde babam verandada uyurken tepeye koştum ve ağaca bir urgan hazırladım."
+    },
+    {
+      "id": "p4d_b",
+      "text": "Jack ve ötekiler her akşam sızana kadar içerler, sonra sabah babamın tekmeleriyle uyanırlardı.",
+      "say": "Cek ve ötekiler her akşam sızana kadar içerler, sonra sabah babamın tekmeleriyle uyanırlardı."
+    },
+    {
+      "id": "p4d_c",
+      "text": "Hepsinin sızmasını bekledikten sonra doğruca babamın uyuduğuna emin olduğum verandaya gittim.",
+      "say": "Hepsinin sızmasını bekledikten sonra doğruca babamın uyuduğuna emin olduğum verandaya gittim."
+    }
+  ]
+}

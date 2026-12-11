@@ -624,6 +624,18 @@
       "added_at": "2026-12-11T09:32:15Z",
       "uploaded_at": "2026-12-11T09:32:15Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep052",
+      "status": "scheduled",
+      "publish_at": "2026-12-19T14:00:00Z",
+      "video_id": "JTSPArxiMx0",
+      "notes": "2026-12-11 playlist: eklendi | 2026-12-11 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Earth Is Closest to the Sun in January ☀️ #Shorts",
+      "added_at": "2026-12-11T09:33:17Z",
+      "uploaded_at": "2026-12-11T09:33:17Z",
+      "attempts": 0
     }
   ]
 }

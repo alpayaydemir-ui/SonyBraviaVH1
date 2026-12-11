@@ -18,16 +18,6 @@
    "prompt": "Medium shot of an empty hemp noose slowly swinging in the wind from a thick crooked tree branch, deep orange sunset sky behind, long shadows, dust drifting, ominous and silent, slow push in"
   },
   {
-   "key": "a_soul1",
-   "seed": 21,
-   "prompt": "Silhouette of a large dead tree against a glowing orange and crimson sunset sky, a thick hemp noose rope hanging from a branch in the foreground, a clearly visible pale luminous mist rising from below and spiraling slowly upward into the rope, the glowing wisps sinking into the twisted fibers and fading, supernatural, no people visible, slow push in"
-  },
-  {
-   "key": "a_soul2",
-   "seed": 34,
-   "prompt": "Close-up of a thick twisted hemp rope hanging against a bright amber sunset sky, soft glowing white smoke-like wisps drifting upward and curling around the rope, then flowing into the fibers and vanishing, eerie ghostly light, shallow depth of field, slow motion"
-  },
-  {
    "key": "a_riders",
    "seed": 3,
    "prompt": "Wide shot of three horse riders seen from behind in silhouette crossing a dusty plain toward a lone tree on a hill in the afternoon, a rope trailing from one saddle in the dust, clouds of dust kicked up, harsh sunlight, distant and ominous"
@@ -118,6 +108,51 @@
    "prompt": "Vertical shot inside a dark stone prison cell before dawn, a short frayed piece of hemp rope burning slowly in a small tin dish on a wooden table, thin smoke rising, cold blue light through a small barred window above",
    "w": 704,
    "h": 1280
+  },
+  {
+   "key": "a_lawman",
+   "seed": 101,
+   "prompt": "A stern frontier lawman seen from behind, wide-brimmed dark hat and long dark duster coat, gun belt, standing on the porch of a wooden house looking across a dry field toward a lone tree on a hill, late afternoon light, face not visible, slow push in"
+  },
+  {
+   "key": "a_window_boy",
+   "seed": 102,
+   "prompt": "A young boy seen from behind standing at the window of a dim wooden room, looking out at a lone gnarled tree on a hill in the distance, warm afternoon light through dusty glass, face not visible, quiet and lonely"
+  },
+  {
+   "key": "a_bound_hands",
+   "seed": 103,
+   "prompt": "Close-up of a man's dirty hands bound together with a thick hemp rope, being pulled forward across dusty ground, torn sleeves, harsh afternoon sunlight, dust rising, no face visible"
+  },
+  {
+   "key": "a_town",
+   "seed": 104,
+   "prompt": "Wide shot of a small 1840s frontier town main street, weathered wooden buildings and boardwalks, a few distant figures in hats, dust blowing across the street, late afternoon light, the lone tree visible on a hill beyond the town"
+  },
+  {
+   "key": "a_shoulder",
+   "seed": 105,
+   "prompt": "Over-the-shoulder shot from behind of a young man in a worn brown coat, an older man's hand in a leather glove resting on his shoulder, both facing a tree on a hill at sunset, faces not visible, long shadows"
+  },
+  {
+   "key": "a_boots",
+   "seed": 106,
+   "prompt": "Low angle close-up of dusty worn leather boots walking slowly across dry cracked earth toward the base of a large tree at sunset, long shadows, dust drifting"
+  },
+  {
+   "key": "a_window_tree",
+   "seed": 107,
+   "prompt": "View through the window of a dark bedroom at night, a single candle on the sill, outside a lone gnarled tree on a hill under bright moonlight, a rope hanging from its branch, cold blue light, slow push in"
+  },
+  {
+   "key": "a_drunk",
+   "seed": 108,
+   "prompt": "Interior of a dim frontier bunkhouse at night, empty whiskey bottles and tin cups on a rough wooden table, an oil lantern burning low, several men asleep in shadow on bunks in the background, faces not visible"
+  },
+  {
+   "key": "a_saddle_rope",
+   "seed": 109,
+   "prompt": "Close-up of a coiled hemp rope being tied to a saddle horn on a horse at night, gloved hands working the knot, cold moonlight, the horse shifting restlessly"
   }
  ]
 }

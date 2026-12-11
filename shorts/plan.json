@@ -96,35 +96,50 @@
       "parent": "ep006",
       "rank": 2,
       "hook": "Can a frog freeze solid and live?",
-      "title": "This Frog Freezes Solid, Then Hops Away in Spring #Shorts"
+      "title": "This Frog Freezes Solid, Then Hops Away in Spring #Shorts",
+      "clips": [
+        "local:ep006-r02-lemo"
+      ]
     },
     {
       "id": "ep007-r10",
       "parent": "ep007",
       "rank": 10,
       "hook": "Why did America ban sliced bread?",
-      "title": "The Year America Banned Sliced Bread #Shorts"
+      "title": "The Year America Banned Sliced Bread #Shorts",
+      "clips": [
+        "local:ep007-r10-lemo"
+      ]
     },
     {
       "id": "ep004-r01",
       "parent": "ep004",
       "rank": 1,
       "hook": "Which moon hides more water than Earth?",
-      "title": "Europa's Hidden Ocean May Hold Twice Earth's Seawater #Shorts"
+      "title": "Europa's Hidden Ocean May Hold Twice Earth's Seawater #Shorts",
+      "clips": [
+        "local:ep004-r01-lemo"
+      ]
     },
     {
       "id": "ep003-r07",
       "parent": "ep003",
       "rank": 7,
       "hook": "What fish has a see-through head?",
-      "title": "Meet the Fish With a Transparent Head #Shorts"
+      "title": "Meet the Fish With a Transparent Head #Shorts",
+      "clips": [
+        "local:ep003-r07-lemo"
+      ]
     },
     {
       "id": "ep011-r02",
       "parent": "ep011",
       "rank": 2,
       "hook": "Could a planet float in a bathtub?",
-      "title": "Why NASA Says Saturn Could Float in a Bathtub #Shorts"
+      "title": "Why NASA Says Saturn Could Float in a Bathtub #Shorts",
+      "clips": [
+        "local:ep011-r02-lemo"
+      ]
     },
     {
       "id": "ep005-r09",

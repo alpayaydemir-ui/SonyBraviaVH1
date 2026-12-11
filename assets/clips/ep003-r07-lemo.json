@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts animation",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 47.4,
+  "frame": "full",
+  "style": "Lemo-Opuscar 91 Security X-ray (style rules read, code our own)",
+  "made_with": "tools/lemo: prep.py --film ep003-r07 --short ep003-r07 --mode clip; render.sh WORK - OUT 32 720x1280"
+}

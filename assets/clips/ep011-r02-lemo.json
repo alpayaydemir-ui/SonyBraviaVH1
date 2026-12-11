@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts animation",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 46.5,
+  "frame": "full",
+  "style": "Lemo-Opuscar 40 Bauhaus Shapes (style rules read, code our own)",
+  "made_with": "tools/lemo: prep.py --film ep011-r02 --short ep011-r02 --mode clip; render.sh WORK - OUT 32 720x1280"
+}

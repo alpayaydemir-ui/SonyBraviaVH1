@@ -76,14 +76,20 @@
       "parent": "ep013",
       "rank": 10,
       "hook": "Can a volcano grow hair?",
-      "title": "Golden 'Hair' Made of Volcanic Glass? It's Real #Shorts"
+      "title": "Golden 'Hair' Made of Volcanic Glass? It's Real #Shorts",
+      "clips": [
+        "local:ep013-r10-lemo"
+      ]
     },
     {
       "id": "ep010-r01",
       "parent": "ep010",
       "rank": 1,
       "hook": "Is this one animal, or thousands?",
-      "title": "One Animal or Thousands? A 154-Foot Living Chain #Shorts"
+      "title": "One Animal or Thousands? A 154-Foot Living Chain #Shorts",
+      "clips": [
+        "local:ep010-r01-lemo"
+      ]
     },
     {
       "id": "ep006-r02",

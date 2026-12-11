@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts animation",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 51.8,
+  "frame": "full",
+  "style": "Lemo-Opuscar 77 Neon Tubes (style rules read, code our own)",
+  "made_with": "tools/lemo: prep.py --film ep010-r01 --short ep010-r01 --mode clip; render.sh WORK - OUT 32 720x1280"
+}

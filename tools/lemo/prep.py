@@ -57,7 +57,12 @@ FONTS = {  # file name in the page -> path in github.com/google/fonts (all OFL)
     "chakra.ttf": "ofl/chakrapetch/ChakraPetch-SemiBold.ttf",
     "orbitron.ttf": "ofl/orbitron/Orbitron[wght].ttf",
     "spacegrotesk.ttf": "ofl/spacegrotesk/SpaceGrotesk[wght].ttf",
+    "jost.ttf": "ofl/jost/Jost[wght].ttf",
+    "bricolage.ttf": "ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
     "newsreader.ttf": "ofl/newsreader/Newsreader[opsz,wght].ttf",
+    "architects.ttf": "ofl/architectsdaughter/ArchitectsDaughter-Regular.ttf",
+    "b612.ttf": "ofl/b612/B612-Regular.ttf",
+    "klee.ttf": "ofl/kleeone/KleeOne-SemiBold.ttf",
 }
 
 

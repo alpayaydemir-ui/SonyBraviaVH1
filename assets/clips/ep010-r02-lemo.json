@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts animation",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 47.1,
+  "frame": "full",
+  "style": "Lemo-Opuscar 72 1-bit Dither (style rules read, code our own)",
+  "made_with": "tools/lemo: prep.py --film ep010-r02 --short ep010-r02 --mode clip; render.sh WORK - OUT 32 720x1280"
+}

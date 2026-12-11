@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts animation",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 43.5,
+  "frame": "full",
+  "style": "Lemo-Opuscar 92 Radar Sweep Documentary (style rules read, code our own)",
+  "made_with": "tools/lemo: prep.py --film ep008-r06 --short ep008-r06 --mode clip; render.sh WORK - OUT 32 720x1280"
+}

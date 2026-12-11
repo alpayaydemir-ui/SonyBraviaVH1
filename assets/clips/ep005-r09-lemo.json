@@ -1,0 +1,9 @@
+{
+  "author": "OmniFacts animation",
+  "license": "Own work",
+  "source_url": "https://www.youtube.com/@OmniFacts_1907",
+  "duration": 44.1,
+  "frame": "full",
+  "style": "Lemo-Opuscar 50 Pen Plotter (style rules read, code our own)",
+  "made_with": "tools/lemo: prep.py --film ep005-r09 --short ep005-r09 --mode clip; render.sh WORK - OUT 32 720x1280"
+}

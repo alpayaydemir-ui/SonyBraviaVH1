@@ -146,14 +146,20 @@
       "parent": "ep005",
       "rank": 9,
       "hook": "Do identical twins share fingerprints?",
-      "title": "Identical Twins Don't Share Fingerprints #Shorts"
+      "title": "Identical Twins Don't Share Fingerprints #Shorts",
+      "clips": [
+        "local:ep005-r09-lemo"
+      ]
     },
     {
       "id": "ep008-r06",
       "parent": "ep008",
       "rank": 6,
       "hook": "Where is the loneliest spot in the ocean?",
-      "title": "Point Nemo Is 2,688 km From the Nearest Shore #Shorts"
+      "title": "Point Nemo Is 2,688 km From the Nearest Shore #Shorts",
+      "clips": [
+        "local:ep008-r06-lemo"
+      ]
     },
     {
       "id": "ep013-r09",
@@ -167,14 +173,20 @@
       "parent": "ep010",
       "rank": 2,
       "hook": "What took scientists a century to film?",
-      "title": "A Century Later, a Colossal Squid Was Filmed Alive #Shorts"
+      "title": "A Century Later, a Colossal Squid Was Filmed Alive #Shorts",
+      "clips": [
+        "local:ep010-r02-lemo"
+      ]
     },
     {
       "id": "ep012-r10",
       "parent": "ep012",
       "rank": 10,
       "hook": "Did Stegosaurus have two brains?",
-      "title": "Did Stegosaurus Really Have a Second Brain? #Shorts"
+      "title": "Did Stegosaurus Really Have a Second Brain? #Shorts",
+      "clips": [
+        "local:ep012-r10-lemo"
+      ]
     },
     {
       "id": "ep006-r04",

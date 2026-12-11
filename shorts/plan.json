@@ -166,7 +166,10 @@
       "parent": "ep013",
       "rank": 9,
       "hook": "Can lava come out black and turn white?",
-      "title": "Earth's Coolest Lava Comes Out Black, Then Turns White #Shorts"
+      "title": "Earth's Coolest Lava Comes Out Black, Then Turns White #Shorts",
+      "clips": [
+        "local:ep013-r09-lemo"
+      ]
     },
     {
       "id": "ep010-r02",

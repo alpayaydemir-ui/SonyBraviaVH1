@@ -364,7 +364,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep033",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-10T23:00:00Z",
       "video_id": "-R3BaSjhG2s",
       "notes": "2026-12-04 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -460,7 +460,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep043",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-10T14:00:00Z",
       "video_id": "G5rMTFtkUBA",
       "notes": "2026-12-07 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -580,14 +580,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep066",
-      "status": "queued",
+      "status": "scheduled",
       "publish_at": "2026-12-13T20:00:00Z",
-      "video_id": null,
-      "notes": "",
+      "video_id": "hffOpARRCUI",
+      "notes": "2026-12-11 zamanlandı",
       "title": "What Does $1 Billion Actually Look Like?",
       "added_at": "2026-12-10T15:25:06Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-11T06:31:43Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",

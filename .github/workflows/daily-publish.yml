@@ -88,7 +88,12 @@ jobs:
           git fetch --quiet --depth 1 origin "refs/heads/media/$EPISODE"
           mkdir -p "$RUNNER_TEMP/media"
           git archive FETCH_HEAD "media/$EPISODE" | tar -x -C "$RUNNER_TEMP/media"
-          ls -l "$RUNNER_TEMP/media/media/$EPISODE"
+          # Videos over GitHub's 100 MB file limit come split (split -b 90M video.mp4 video.mp4.part-)
+          dir="$RUNNER_TEMP/media/media/$EPISODE"
+          if compgen -G "$dir/video.mp4.part-*" > /dev/null; then
+            cat "$dir"/video.mp4.part-* > "$dir/video.mp4" && rm "$dir"/video.mp4.part-*
+          fi
+          ls -l "$dir"
 
       - name: Schedule ${{ env.MODE }}
         env:

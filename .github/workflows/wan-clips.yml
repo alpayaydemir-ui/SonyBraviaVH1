@@ -1,0 +1,62 @@
+name: AI clips (Wan 2.2 on Modal)
+
+# Short AI shots for story videos that stock footage cannot give. Open-weight Wan 2.2 TI2V-5B
+# (Apache-2.0) on a Modal H100; GPU time only (Alpay's approval 11.12.2026: "Modal da kullanabiliriz").
+# Output mp4s + MALIYET.txt -> branch clips/<ep>-ai (delete with cleanup-branches.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Bölüm (ör. ep068)"
+        type: string
+        required: true
+      spec:
+        description: "İstem dosyası (depo kökünden, .json)"
+        type: string
+        required: true
+      only:
+        description: "Yalnız bu anahtarlar (boşlukla; boş = hepsi)"
+        type: string
+        required: false
+      branch:
+        description: "Çıktı dalı (boş = clips/<ep>-ai)"
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  wan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      EP: ${{ inputs.episode }}
+      SPEC: ${{ inputs.spec }}
+      ONLY: ${{ inputs.only }}
+      BR: ${{ inputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate on Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || ! [[ "$SPEC" =~ ^[A-Za-z0-9_./-]+\.json$ ]] || [ ! -f "$SPEC" ]; then
+            echo "::error::geçersiz girdi"; exit 1
+          fi
+          pip install -q modal
+          modal run tools/story/wan_modal.py --spec "$SPEC" --out "$RUNNER_TEMP/out" --only "$ONLY"
+      - name: Push to clips/<ep>-ai
+        run: |
+          cd "$RUNNER_TEMP/out" && ls -la
+          BR="${BR:-clips/$EP-ai}"
+          git init -q -b "$BR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "wan clips $EP"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"

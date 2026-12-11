@@ -323,6 +323,29 @@ def test_local_clip_is_validated_and_credited(tmp_path: Path) -> None:
         assert (not problems) == ok, (name, problems)
 
 
+def test_full_frame_local_clip_on_every_shot_in_step(tmp_path: Path) -> None:
+    """Lemo-style 9:16 films (tools/lemo, json "frame": "full"): every shot is the clip,
+    at the Short's own time (looped past its end), rendered full frame 1080x1920."""
+    clip = tmp_path / "lemo.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=360x640:d=5:r=30",
+                    "-pix_fmt", "yuv420p", str(clip)], check=True)
+    (tmp_path / "lemo.json").write_text(json.dumps(
+        {"author": "OmniFacts", "license": "Own work", "source_url": "https://x",
+         "frame": "full"}))
+    c = shorts.local_clip("lemo", tmp_path)
+    assert c.full and c.duration == pytest.approx(5, abs=0.1)
+    pic = type("Pic", (), {"path": tmp_path / "p.jpg", "credit_line": "Image: NASA"})()
+    shots = shorts.assign_shots([0.0, 2.5, 4.0, 7.5], [pic], [c], variant=2)
+    assert all(sh.clip and sh.full for sh, _ in shots)
+    assert [sh.offset for sh, _ in shots] == pytest.approx([0.0, 2.5, 4.0])
+    shots2 = shorts.assign_shots([0.0, 6.0, 7.0], [pic], [c])
+    assert shots2[1][0].offset == pytest.approx(1.0, abs=0.1)  # 6.0 s looped on a 5 s clip
+    args = shorts.shot_args(shots[0][0], 30, tmp_path / "s.mp4")
+    subprocess.run(args, check=True)
+    assert (shorts.probe(tmp_path / "s.mp4")["width"], shorts.probe(tmp_path / "s.mp4")["height"]) \
+        == (1080, 1920)
+
+
 def test_real_local_clips_exist() -> None:
     for s in shorts.load_plan(ROOT / "shorts" / "plan.json"):
         for c in s.clips:

@@ -603,6 +603,9 @@ class Clip:
     license: str
     source_url: str
     duration: float
+    # our own 9:16 footage (local clip json "frame": "full", e.g. tools/lemo): shown full
+    # frame on every shot, in step with the Short's timeline, instead of the panned square
+    full: bool = False
 
     @property
     def credit_line(self) -> str:
@@ -619,6 +622,7 @@ class Shot:
     clip: bool = False
     offset: float = 0.0  # seconds into the clip
     move: int = 0
+    full: bool = False  # 9:16 footage over the whole frame (Clip.full)
 
 
 # zoompan moves (z, x) for pictures: in, out, pan right, pan left
@@ -637,6 +641,15 @@ def shot_args(sh: Shot, frames: int, out: Path) -> list[str]:
     fwd, back = f"t/{sec:.3f}", f"(1-t/{sec:.3f})"
     p, q = (fwd, back) if sh.move % 2 else (back, fwd)  # background and square: opposite
     drift = f"crop={W}:{H}:x='(iw-ow)*{p}':y='(ih-oh)/2'"
+    if sh.clip and sh.full:
+        src = ["-stream_loop", "-1", "-ss", f"{sh.offset:.3f}", "-t", f"{sec + 0.5:.3f}",
+               "-i", str(sh.path)]
+        graph = (f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
+                 f"crop={W}:{H},setsar=1,trim=end_frame={frames},setpts=PTS-STARTPTS,"
+                 "format=yuv420p[v]")
+        return ["ffmpeg", "-v", "error", "-y", *src, "-filter_complex", graph, "-map", "[v]",
+                "-an", "-c:v", "libx264", "-threads", "4", "-preset", "veryfast", "-crf", "12",
+                "-r", str(FPS), str(out)]
     if sh.clip:
         src = ["-stream_loop", "-1", "-ss", f"{sh.offset:.2f}", "-t", f"{sec + 0.5:.3f}",
                "-i", str(sh.path)]
@@ -791,7 +804,7 @@ CLIP_MAX_BYTES = 90 * 1024 * 1024
 
 def _clip_from_meta(path: Path, meta: Mapping[str, Any]) -> Clip:
     return Clip(path, str(meta["title"]), str(meta["author"]), str(meta["license"]),
-                str(meta["source_url"]), float(meta["duration"]))
+                str(meta["source_url"]), float(meta["duration"]), meta.get("frame") == "full")
 
 
 def _media_seconds(path: Path) -> float:
@@ -887,10 +900,16 @@ def assign_shots(bounds: Sequence[float], pictures: Sequence[Any], clips: Sequen
     another camera move / another part of the clip."""
     out: list[tuple[Shot, str]] = []
     k_clip = k_pic = 0
+    full = bool(clips) and all(c.full for c in clips)
     for i, (a, b) in enumerate(zip(bounds, bounds[1:])):
         sec = b - a
         move = i + variant
-        if clips and i % 2 == 0:
+        if full:  # our own 9:16 film: every shot, the clip time = the Short's time
+            clip = clips[0]
+            offset = a % clip.duration if clip.duration > 0 else 0.0
+            out.append((Shot(clip.path, sec, True, round(offset, 3), move, True),
+                        clip.credit_line))
+        elif clips and i % 2 == 0:
             clip = clips[(k_clip + variant) % len(clips)]
             span = max(0.0, clip.duration - sec - 0.5)
             offset = (1.5 + 7.3 * (k_clip // len(clips)) + 2.9 * variant) % span if span else 0.0
@@ -963,10 +982,11 @@ def render_short(spec: Mapping[str, Any], episode: Any, *, parent_tts: Path, lin
     render_video([s for s, _ in shots], audio, ass, fonts, video, tmp / "shots")
     (out / upload.CAPTIONS_FILE).write_text(srt_text(parts), encoding="utf-8")
     used_pics = [p for p in sets if any(s.path == p.path for s, _ in shots)]
-    credits = credits_section(used_pics, "en")
+    credits = credits_section(used_pics, "en") if used_pics else ""  # full-frame film: none
     used_clips = [c for c in footage if any(s.path == c.path for s, _ in shots)]
     if used_clips:
-        credits += "\n\nVideo credits:\n" + "\n".join(dict.fromkeys(
+        credits += ("\n\n" if credits else "") + "Video credits:\n"
+        credits += "\n".join(dict.fromkeys(
             f"• {c.author} ({c.license}): {c.source_url}" for c in used_clips))
     (out / CREDITS_FILE).write_text(credits, encoding="utf-8")
     stats = probe(video)

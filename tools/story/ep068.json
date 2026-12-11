@@ -139,7 +139,7 @@
    [
     "p3d",
     [
-     "3068"
+     "190466"
     ],
     0.5
    ],
@@ -177,7 +177,7 @@
     "p3i",
     [
      "ai:a_soul2@1.5",
-     "3068@4"
+     "ai:a_soul1@2"
     ],
     1.2
    ],
@@ -222,7 +222,7 @@
    [
     "p4f",
     [
-     "7093",
+     "ai:a_saddle_rope@2",
      "ai:a_tree_moon@2"
     ],
     0.6
@@ -239,7 +239,7 @@
     "p5b",
     [
      "ai:a_tree_moon@1",
-     "7093@10"
+     "11721@20"
     ],
     0.5
    ],
@@ -606,6 +606,9 @@
   "ai:v_tree_moon": "ai:v_tree_moon",
   "ai:v_blanket": "ai:v_blanket",
   "ai:v_cell": "ai:v_cell",
-  "photo:la_0": "photo:la_0"
+  "photo:la_0": "photo:la_0",
+  "ai:a_soul1@2": "ai:a_soul1@2",
+  "ai:a_saddle_rope@2": "ai:a_saddle_rope@2",
+  "11721@20": "11721@20"
  }
 }

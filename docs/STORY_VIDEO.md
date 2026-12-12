@@ -34,6 +34,12 @@ izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, b
    `tools/story/build_clips[_tr].py` (klipler + ASS katmanı; `picks.json`: anahtar → Pixabay id,
    `id@1.8` = klibe 1,8 sn'den başla, `photo:ad` = durağan görsel; `STORY_PHOTOS` klasörü).
    EN: 2 geçişli ~1700k (≤95 MB). TR: `icerik-uretim/araclar/bitir.py --imza 0` (marka.py yolu: `/home/user/bist-tarama`).
+   **Yeni (Darağacı, ep068):** tek yapılandırma dosyalı `tools/story/story.py` (`tools/story/ep068.json` örnek):
+   `story.py timeline <cfg> long|short en|tr <ses_klasörü> <çıktı> src` → `story.py render <cfg> <mod> <dil> <çıktı> <klipler> <fontlar> <out.mp4>`.
+   Seçim sözdizimi: Pixabay id, `id@sn`, `ai:anahtar` (`<klipler>/ai/anahtar.mp4`), `photo:ad`. Satır listesi dile göre (`{"en":[…],"tr":[…]}`) olabilir.
+   Render anahtarları yapılandırmadan okur (timeline.json'dan değil); seçim değişince yalnız render yeter.
+   **AI klip (Wan 2.2 TI2V-5B, Apache-2.0):** `wan-clips.yml` (`spec=tools/story/ai/epNNN.json`) → Modal H100, klip başı ~190 sn ≈ 0,21 $
+   (1280x704 / 704x1280, 5 sn). Stil satırında "well exposed, clearly visible details" olmazsa sahneler çok karanlık çıkar. Yüzsüz insan.
 5. **QC:** loudness −14, `blackdetect` (bilinçli karartmalar: morg sonrası ve not öncesi), not sahnesine bir kare.
 6. **Yayın**
    - EN: `media/epNNN` dalı + `daily-publish.yml upload-file at=…`.
@@ -48,6 +54,12 @@ izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, b
   Dikey kırpmada kenardaki konu kaybolur (mum).
 - **Ağ:** `SonyBraviaVH1` bulut ortamında açık hostlar: www.nhs.uk, pmc.ncbi.nlm.nih.gov, ki.se, commons/upload/thumb.wikimedia.org.
   Pexels yeni anahtar vermiyor; Pixabay anahtarı depo sırrı `PIXABAY_API_KEY`.
+- **Actions faturası kilitliyse** (Aralık 2026: "recent account payments have failed"): TR XTTS'i yerelde çalıştır —
+  python3.11 venv (torch PyPI'dan; download.pytorch.org kapalı), `BelgeselSesi.wav` Drive "İçerik Üretim"den,
+  açık olması gereken hostlar: huggingface.co, cdn-lfs.hf.co, us.aws.cdn.hf.co (+ `HF_HUB_DISABLE_XET=1`). CPU'da satır başı 2–4 dk.
+  Uzun satır çökerse cümle cümle böl (p4d_a/b/c) ve 0,75 sn araya koyup birleştir.
+- **100 MB sınırı (EN):** `split -b 90M video.mp4 video.mp4.part-`; `daily-publish` parçaları birleştirir.
+  TR uzun: `bitir.py` 85 MB'a sıkıştırır → girdiyi önce 720p + hafif `hqdn3d`'ye indir.
 - **Sürümler:** XTTS: torch 2.5.1 + transformers 4.46.2 (daha yenisi import hatası) + `six`.
 
 ## Açık işler (05.12.2026)

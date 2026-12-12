@@ -50,7 +50,10 @@ def generate(clips: list[dict], style: str) -> list[dict]:
 
     import numpy as np
     from PIL import Image
-    i2v = WanImageToVideoPipeline.from_pipe(pipe) if any(c.get("cont") for c in clips) else None
+    print(f"GPU: {torch.cuda.get_device_name(0)}", flush=True)
+    i2v = None  # built only when a continuation clip comes up (keeps plain clips on the fast path)
+    saved = pathlib.Path("/cache/out")
+    saved.mkdir(parents=True, exist_ok=True)
     done, last = [], {}
     for c in clips:
         t1 = time.time()
@@ -60,6 +63,11 @@ def generate(clips: list[dict], style: str) -> list[dict]:
                     num_inference_steps=int(c.get("steps", 50)),
                     generator=torch.Generator("cuda").manual_seed(int(c.get("seed", 42))))
         if c.get("cont"):
+            if i2v is None:
+                i2v = WanImageToVideoPipeline.from_pretrained(MODEL, vae=pipe.vae, text_encoder=pipe.text_encoder,
+                                                              tokenizer=pipe.tokenizer, transformer=pipe.transformer,
+                                                              scheduler=pipe.scheduler, torch_dtype=torch.bfloat16)
+                i2v.to("cuda")
             frames = i2v(image=last[c["cont"]], **args).frames[0]
         else:
             frames = pipe(**args).frames[0]
@@ -67,6 +75,8 @@ def generate(clips: list[dict], style: str) -> list[dict]:
         path = f"/tmp/{c['key']}.mp4"
         export_to_video(frames, path, fps=24)
         done.append({"key": c["key"], "mp4": pathlib.Path(path).read_bytes(), "s": time.time() - t1})
+        (saved / f"{c['key']}.mp4").write_bytes(done[-1]["mp4"])  # survives a cancelled run
+        vol.commit()
         if c.get("cont"):  # one continuous take: A + B without B's first (repeated) frame
             ab = f"/tmp/{c['cont']}_ab.mp4"
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"/tmp/{c['cont']}.mp4", "-i", path,

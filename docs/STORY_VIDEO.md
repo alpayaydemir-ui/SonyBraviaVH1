@@ -54,7 +54,7 @@ izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, b
   Dikey kırpmada kenardaki konu kaybolur (mum).
 - **Ağ:** `SonyBraviaVH1` bulut ortamında açık hostlar: www.nhs.uk, pmc.ncbi.nlm.nih.gov, ki.se, commons/upload/thumb.wikimedia.org.
   Pexels yeni anahtar vermiyor; Pixabay anahtarı depo sırrı `PIXABAY_API_KEY`.
-- **Actions faturası kilitliyse** (Aralık 2026: "recent account payments have failed"): TR XTTS'i yerelde çalıştır —
+- **Actions kotası** (Aralık 2026): özel depoda ücretsiz 2000 dk/ay, XTTS tek başına 1789 dk yedi → "recent account payments have failed". Çözüm: depo 12.12.2026'da **herkese açık** yapıldı (Actions sınırsız/ücretsiz). Sır/anahtar asla depoya yazılmaz; `pull_request_target` tetikleyicisi eklenmez. Yedek yol: TR XTTS'i yerelde çalıştır —
   python3.11 venv (torch PyPI'dan; download.pytorch.org kapalı), `BelgeselSesi.wav` Drive "İçerik Üretim"den,
   açık olması gereken hostlar: huggingface.co, cdn-lfs.hf.co, us.aws.cdn.hf.co (+ `HF_HUB_DISABLE_XET=1`). CPU'da satır başı 2–4 dk.
   Uzun satır çökerse cümle cümle böl (p4d_a/b/c) ve 0,75 sn araya koyup birleştir.

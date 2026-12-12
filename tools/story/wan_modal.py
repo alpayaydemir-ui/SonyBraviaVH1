@@ -5,8 +5,12 @@ faceless (silhouettes, backs, hands). Runs from .github/workflows/wan-clips.yml 
 repository secrets). Weights are cached on the Modal volume ``omnifacts-wan``.
 
 usage: modal run tools/story/wan_modal.py --spec <json> --out <dir> [--only "k1 k2"]
-spec: {"style": "...appended to every prompt", "clips": [{"key", "prompt", "seed"?, "frames"?, "w"?, "h"?}]}
+spec: {"style": "...appended to every prompt", "chars"?: {"NAME": "fixed description"},
+       "clips": [{"key", "prompt", "seed"?, "frames"?, "w"?, "h"?, "cont"?}]}
 (w x h: 1280x704 landscape, 704x1280 vertical for Shorts)
+chars: "{NAME}" in a prompt expands to the same wording every time (costume continuity).
+cont:  image-to-video from the last frame of clip <cont> (same batch); also writes <cont>_ab.mp4,
+       the two clips joined into one continuous 10 s take.
 """
 import json
 import pathlib
@@ -34,7 +38,7 @@ image = (modal.Image.debian_slim(python_version="3.11")
 @app.function(image=image, gpu=GPU, volumes={"/cache": vol}, timeout=3 * 3600)
 def generate(clips: list[dict], style: str) -> list[dict]:
     import torch
-    from diffusers import AutoencoderKLWan, WanPipeline
+    from diffusers import AutoencoderKLWan, WanImageToVideoPipeline, WanPipeline
     from diffusers.utils import export_to_video
 
     t0 = time.time()
@@ -42,17 +46,33 @@ def generate(clips: list[dict], style: str) -> list[dict]:
     pipe = WanPipeline.from_pretrained(MODEL, vae=vae, torch_dtype=torch.bfloat16).to("cuda")
     vol.commit()
     print(f"model ready in {time.time() - t0:.0f} s", flush=True)
-    done = []
+    import subprocess
+
+    import numpy as np
+    from PIL import Image
+    i2v = WanImageToVideoPipeline.from_pipe(pipe) if any(c.get("cont") for c in clips) else None
+    done, last = [], {}
     for c in clips:
         t1 = time.time()
         prompt = f"{c['prompt'].rstrip('. ')}. {style}".strip()
-        frames = pipe(prompt=prompt, negative_prompt=NEG, height=int(c.get("h", 704)), width=int(c.get("w", 1280)),
-                      num_frames=int(c.get("frames", 121)), guidance_scale=5.0,
-                      num_inference_steps=int(c.get("steps", 50)),
-                      generator=torch.Generator("cuda").manual_seed(int(c.get("seed", 42)))).frames[0]
+        args = dict(prompt=prompt, negative_prompt=NEG, height=int(c.get("h", 704)), width=int(c.get("w", 1280)),
+                    num_frames=int(c.get("frames", 121)), guidance_scale=5.0,
+                    num_inference_steps=int(c.get("steps", 50)),
+                    generator=torch.Generator("cuda").manual_seed(int(c.get("seed", 42))))
+        if c.get("cont"):
+            frames = i2v(image=last[c["cont"]], **args).frames[0]
+        else:
+            frames = pipe(**args).frames[0]
+        last[c["key"]] = Image.fromarray((np.clip(frames[-1], 0, 1) * 255).astype("uint8"))
         path = f"/tmp/{c['key']}.mp4"
         export_to_video(frames, path, fps=24)
         done.append({"key": c["key"], "mp4": pathlib.Path(path).read_bytes(), "s": time.time() - t1})
+        if c.get("cont"):  # one continuous take: A + B without B's first (repeated) frame
+            ab = f"/tmp/{c['cont']}_ab.mp4"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"/tmp/{c['cont']}.mp4", "-i", path,
+                            "-filter_complex", "[1]trim=start_frame=1,setpts=PTS-STARTPTS[b];[0][b]concat=n=2:v=1",
+                            "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", ab], check=True)
+            done.append({"key": f"{c['cont']}_ab", "mp4": pathlib.Path(ab).read_bytes(), "s": 0.0})
         print(f"{c['key']}: {time.time() - t1:.0f} s", flush=True)
     return done
 
@@ -61,13 +81,38 @@ def generate(clips: list[dict], style: str) -> list[dict]:
 def main(spec: str, out: str, only: str = ""):
     data = json.loads(pathlib.Path(spec).read_text())
     keys = only.split()
-    clips = [c for c in data["clips"] if not keys or c["key"] in keys]
+    chars = data.get("chars", {})
+    clips = []
+    for c in data["clips"]:
+        if keys and c["key"] not in keys:
+            continue
+        c = dict(c)
+        for name, desc in chars.items():
+            c["prompt"] = c["prompt"].replace("{" + name + "}", desc)
+        clips.append(c)
+    have = {c["key"] for c in clips}
+    for c in clips:
+        if c.get("cont") and c["cont"] not in have:
+            raise SystemExit(f"{c['key']}: cont={c['cont']} must be in the same run")
     outdir = pathlib.Path(out)
     outdir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     total = 0.0
     per = 7  # clips per GPU container: parallel batches, each pays ~4 min model load
-    batches = [clips[i:i + per] for i in range(0, len(clips), per)]
+    groups = []  # a clip and its continuations stay together, in order, in one container
+    for c in clips:
+        if c.get("cont"):
+            next(g for g in groups if any(x["key"] == c["cont"] for x in g)).append(c)
+        else:
+            groups.append([c])
+    batches, cur = [], []
+    for g in groups:
+        if cur and len(cur) + len(g) > per:
+            batches.append(cur)
+            cur = []
+        cur += g
+    if cur:
+        batches.append(cur)
     for res in generate.starmap([(b, data.get("style", "")) for b in batches]):
         for r in res:
             (outdir / f"{r['key']}.mp4").write_bytes(r["mp4"])

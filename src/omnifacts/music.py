@@ -28,8 +28,8 @@ from typing import Literal
 
 from omnifacts.episode import Episode
 
-Mood = Literal["space", "ocean", "neutral"]
-MOODS: tuple[Mood, ...] = ("space", "ocean", "neutral")
+Mood = Literal["space", "ocean", "neutral", "gothic"]
+MOODS: tuple[Mood, ...] = ("space", "ocean", "neutral", "gothic")
 
 SAMPLE_RATE = 48_000
 CHANNELS = 2
@@ -97,6 +97,14 @@ _PALETTES: dict[Mood, _Palette] = {
         lowpass=1400.0,
         echo="0.8:0.5:120|260|510:0.3|0.2|0.1",
         noise=0.05,
+    ),
+    # E minor 7 drone, low and dusty (story videos: gothic / western); chosen explicitly, never auto
+    "gothic": _Palette(
+        notes=(41.20, 82.41, 123.47, 164.81, 196.00, 246.94, 293.66),
+        shimmer=(739.99, 987.77),
+        lowpass=650.0,
+        echo="0.8:0.6:220|450|900:0.35|0.25|0.15",
+        noise=0.035,
     ),
     # C major 7 / add9, warm and neutral
     "neutral": _Palette(

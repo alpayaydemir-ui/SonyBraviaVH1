@@ -32,6 +32,98 @@ def dur(p) -> float:
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                           "-of", "csv=p=0", str(p)]).decode())
 
+AMB = {  # synthesized ambiences (no licence questions); mono expressions -> stereo, 48 kHz
+    "wind": "anoisesrc=color=pink:amplitude=0.5:seed={seed}:sample_rate=48000:d={d},"
+            "bandpass=f=420:t=h:w=500,volume=eval=frame:volume='0.25+0.75*pow(0.5+0.5*sin(2*PI*t/9.7+{seed})*sin(2*PI*t/23.3),2)'",
+    "night": "aevalsrc='0.5*sin(2*PI*4650*t)*gt(sin(2*PI*29*t),0)*gt(sin(2*PI*1.37*t+{seed}),0.35)"
+             "+0.35*sin(2*PI*4380*t)*gt(sin(2*PI*33*t),0)*gt(sin(2*PI*1.11*t+1.7),0.5)':s=48000:d={d},highpass=f=3000",
+    "fire": "anoisesrc=color=white:amplitude=1:seed={seed}:sample_rate=48000:d={d},"
+            "volume=eval=frame:volume='if(lt(random(1),0.035),1,0.02)',highpass=f=900,lowpass=f=6000",
+    "heart": "aevalsrc='(exp(-30*mod(t,1.05))+0.7*exp(-30*mod(t-0.28,1.05))*gt(mod(t,1.05),0.28))"
+             "*sin(2*PI*52*t)':s=48000:d={d},lowpass=f=120",
+    "drip": "aevalsrc='gt(mod(t,3.7),3.6)*exp(-60*(mod(t,3.7)-3.6))*sin(2*PI*(1400-3000*(mod(t,3.7)-3.6))*t)':s=48000:d={d},"
+            "aecho=0.8:0.7:60|130:0.4|0.25",
+}
+
+
+def ambience(lines, total, out_wav, spec):
+    """spec: [[from_line, to_line, kind, level_db], ...]: each region is rendered, measured and set to a mean
+    level of level_db (e.g. -36), with 2 s fades; returns one stereo stem."""
+    start = {ln["id"]: ln["start"] for ln in lines}
+    stop = {ln["id"]: ln["start"] + ln["dur"] for ln in lines}
+    parts = []
+    for i, (a, b, kind, level) in enumerate(spec):
+        if a not in start or b not in stop:
+            continue
+        t0, t1 = max(start[a] - 1.0, 0), min(stop[b] + 2.5, total)
+        d = t1 - t0
+        part = out_wav.with_name(f"amb_{i:02d}.wav")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-filter_complex",
+                        AMB[kind].format(seed=i + 3, d=f"{d:.3f}") + ",aformat=channel_layouts=mono[o]",
+                        "-map", "[o]", "-ar", "48000", str(part)], check=True)
+        det = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(part), "-af", "volumedetect", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        mean = float(det.split("mean_volume:")[1].split("dB")[0])
+        parts.append((part, t0, d, level - mean))
+    if not parts:
+        return None
+    ins, filt = [], []
+    for k, (part, t0, d, gain) in enumerate(parts):
+        ins += ["-i", str(part)]
+        ms = int(t0 * 1000)
+        filt.append(f"[{k}]pan=stereo|c0=c0|c1=c0,volume={gain:.2f}dB,afade=t=in:d=2,"
+                    f"afade=t=out:st={d - 2:.3f}:d=2,adelay={ms}|{ms}[m{k}]")
+    filt.append("".join(f"[m{k}]" for k in range(len(parts))) +
+                f"amix=inputs={len(parts)}:normalize=0,apad,atrim=0:{total:.3f}[out]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ins, "-filter_complex", ";".join(filt), "-map", "[out]",
+                    "-ar", "48000", "-ac", "2", str(out_wav)], check=True)
+    for part, *_ in parts:
+        part.unlink()
+    return out_wav
+
+
+def pace(src, cues, mult, out_wav):
+    """Dramatic pauses: at each sentence boundary make the silence ~0.75 s (? ! 0.85, … 1.0, comma 0.35) x mult.
+    Measures the silence already there (Edge has little, XTTS joins sentences with 0.75 s) and only adds the rest.
+    Returns the shifted cues."""
+    import numpy as np
+    sr = 48000
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32)
+    hop = sr // 100
+    rms = np.sqrt(np.convolve(x ** 2, np.ones(hop) / hop, mode="same")[::hop] + 1e-12)
+    db = 20 * np.log10(rms)
+    quiet = db < max(db.max() - 38, -60)
+    pieces, new_cues, last, added = [], [], 0, 0.0
+    for k, (a, b, txt) in enumerate(cues):
+        if k > 0:
+            prev = cues[k - 1][2].rstrip('"”’ ')
+            want = 1.0 if prev.endswith(("…", "...")) else 0.85 if prev.endswith(("?", "!")) else \
+                0.75 if prev.endswith((".", ":", ";")) else 0.35
+            want *= mult
+            c = int(a * 100)
+            lo, hi = max(c - 35, 0), min(c + 35, len(db) - 1)
+            q = lo + int(np.argmin(db[lo:hi + 1])) if hi > lo else c
+            s0 = q
+            while s0 > 0 and quiet[s0 - 1]:
+                s0 -= 1
+            s1 = q
+            while s1 < len(quiet) - 1 and quiet[s1 + 1]:
+                s1 += 1
+            have = (s1 - s0 + 1) / 100
+            cut = (s0 + s1) // 2 * hop
+            pad = max(0.0, want - have)
+            pieces += [x[last:cut], np.zeros(int(pad * sr), dtype=np.float32)]
+            last = cut
+            added += pad
+        new_cues.append([a + added, b + added, txt])
+    pieces.append(x[last:])
+    y = np.concatenate(pieces)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                    str(out_wav)], input=y.tobytes(), check=True)
+    return new_cues
+
 
 def timeline(narr, out, repo_src):
     sys.path.insert(0, repo_src)
@@ -48,8 +140,14 @@ def timeline(narr, out, repo_src):
         if LANG in M.get("skip", {}) and lid in M["skip"][LANG]:
             continue
         audio = next(p for p in (narr / f"{lid}.mp3", narr / f"{lid}.wav") if p.exists())
-        d = dur(audio)
         meta = json.loads((narr / f"{lid}.json").read_text())
+        pz = C.get("pauses")
+        if pz and LONG and lid not in (cards or {}) and len(meta["cues"]) > 1:
+            (out / "paced").mkdir(exist_ok=True)
+            paced = out / "paced" / f"{lid}.wav"
+            meta["cues"] = pace(audio, meta["cues"], L(pz).get(lid, 1.0) if isinstance(L(pz), dict) else 1.0, paced)
+            audio = paced
+        d = dur(audio)
         ln = {"id": lid, "start": t, "dur": d, "file": str(audio), "keys": keys}
         if cards and lid in cards:
             ln["card"] = dict(cards[lid], start=t, end=t + d + gap)
@@ -99,9 +197,16 @@ def timeline(narr, out, repo_src):
                 f"amix=inputs={len(lines)}:normalize=0,apad,atrim=0:{end:.3f}[out]")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(filt),
                     "-map", "[out]", "-ar", "48000", str(out / "voice.wav")], check=True)
+    fx = L(C.get("voice_fx", ""))  # e.g. warmth EQ + gentle compression + small room
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out / "voice.wav"), "-af",
-                    "loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000", str(out / "voice_norm.wav")], check=True)
+                    (fx + "," if fx else "") + "loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000",
+                    str(out / "voice_norm.wav")], check=True)
     bed = music.make_ambient(end, out / "bed.wav", mood=C.get("mood", "neutral"), seed=C.get("seed", 1))
+    if C.get("ambience") and LONG and ambience(lines, end, out / "amb.wav", C["ambience"]):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(bed), "-i", str(out / "amb.wav"),
+                        "-filter_complex", "[0][1]amix=inputs=2:normalize=0:duration=first[o]", "-map", "[o]",
+                        str(out / "bed_amb.wav")], check=True)
+        bed = out / "bed_amb.wav"
     music.mix_music(out / "voice_norm.wav", bed, out / "mix.wav", music_db=C.get("music_db", -17.0))
     print(f"{MODE}/{LANG}: {end:.1f} s, {len(lines)} lines, {len(subs)} subtitle chunks")
 
@@ -160,7 +265,18 @@ def render(out_dir, clips, fonts, out_mp4):
         ai = pk.startswith("ai:")
         clip = clips / "ai" / f"{pk[3:]}.mp4" if ai else clips / f"{pk}.mp4"
         cd = dur(clip) - float(ss or 0)
-        slow = min(max(need / cd, 1.0), 1.8 if ai else 1.6) if cd < need else 1.0
+        cap = 1.8 if ai else 1.6
+        if cd * cap < need:  # never jump back to the start: play forward then backward (boomerang)
+            pp = work / f"pp_{pk.replace(':', '_')}_{ss or 0}.mp4"
+            if not pp.exists():
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *(["-ss", ss] if ss else []), "-i", str(clip),
+                                "-an", "-filter_complex", "[0]split[f][r0];[r0]reverse,trim=start_frame=1,"
+                                "setpts=PTS-STARTPTS[r];[f][r]concat=n=2:v=1", "-c:v", "libx264", "-crf", "12",
+                                "-pix_fmt", "yuv420p", str(pp)], check=True)
+            clip, ss, cd = pp, "", 2 * cd
+            if cd * cap < need:
+                print(f"LOOP {s['line']} {s['key']}: {need:.1f} s > {cd * cap:.1f} s", flush=True)
+        slow = min(max(need / cd, 1.0), cap) if cd < need else 1.0
         vf = [f"setpts={slow:.3f}*PTS", f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos",
               f"crop={W}:{H}", "fps=30", grade, f"trim=0:{need:.3f}", "setpts=PTS-STARTPTS"] + tail_vf
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-stream_loop", "-1", *(["-ss", ss] if ss else []),

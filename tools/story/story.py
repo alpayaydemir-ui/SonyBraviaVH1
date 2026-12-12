@@ -117,9 +117,13 @@ def render(out_dir, clips, fonts, out_mp4):
     work = out_mp4.parent / f"work_{MODE}_{LANG}"
     work.mkdir(parents=True, exist_ok=True)
     dark_lines, dark_keys = set(C.get("dark_lines", [])), set(C.get("dark_keys", []))
+    rows = M["lines"]
+    rows = rows.get(LANG, rows.get("en")) if isinstance(rows, dict) else rows
+    cfg_keys = {r[0]: r[1] for r in rows}
     shots = []
     for ln in tl["lines"]:
-        keys, n = ln["keys"], len(ln["keys"])
+        keys = cfg_keys.get(ln["id"], ln["keys"])  # config wins: re-picking clips needs no new timeline
+        n = len(keys)
         line_subs = [s for s in tl["subs"] if ln["start"] - 0.01 <= s["start"] < ln["start"] + ln["dur"]]
         sent = [s["start"] for i, s in enumerate(line_subs)
                 if i == 0 or line_subs[i - 1]["text"].rstrip().endswith((".", "?", "!", "”", "\"", "…"))]

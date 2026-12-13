@@ -72,6 +72,18 @@
       "added_at": "2026-12-11T07:38:12Z",
       "uploaded_at": "2026-12-11T07:38:12Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep012-r01",
+      "status": "scheduled",
+      "publish_at": "2026-12-14T17:00:00Z",
+      "video_id": "dT5XHUWv0dE",
+      "notes": "2026-12-13 Short, ana video VeKDq57kWWw",
+      "title": "The Pigeon on Your Street Is a Living Dinosaur #Shorts",
+      "added_at": "2026-12-13T05:57:55Z",
+      "uploaded_at": "2026-12-13T05:57:55Z",
+      "attempts": 0
     }
   ]
 }

@@ -696,6 +696,18 @@
       "added_at": "2026-12-13T08:04:34Z",
       "uploaded_at": null,
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep055",
+      "status": "scheduled",
+      "publish_at": "2026-12-22T14:00:00Z",
+      "video_id": "Z84BoKrJRcs",
+      "notes": "2026-12-13 playlist: eklendi | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Your Real Odds of a White Christmas ⛄ #Shorts",
+      "added_at": "2026-12-13T15:35:08Z",
+      "uploaded_at": "2026-12-13T15:35:08Z",
+      "attempts": 0
     }
   ]
 }

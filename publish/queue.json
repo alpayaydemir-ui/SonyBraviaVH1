@@ -708,6 +708,18 @@
       "added_at": "2026-12-13T15:35:08Z",
       "uploaded_at": "2026-12-13T15:35:08Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep056",
+      "status": "scheduled",
+      "publish_at": "2026-12-23T14:00:00Z",
+      "video_id": "_Xvfa9lPBLw",
+      "notes": "2026-12-13 playlist: eklendi | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "London's Christmas Tree Is a Thank-You From Norway 🎄 #Shorts",
+      "added_at": "2026-12-13T15:36:16Z",
+      "uploaded_at": "2026-12-13T15:36:16Z",
+      "attempts": 0
     }
   ]
 }

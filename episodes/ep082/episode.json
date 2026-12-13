@@ -31,7 +31,7 @@
     "en": "The year's first meteor shower is also one of its shortest. Blink and you miss the peak."
   },
   "intro": {
-    "en": "Meet the Quadrantids, peaking on the night of January 3rd into the 4th."
+    "en": "Meet the Quadrantids, peaking the night of January 3rd into the 4th."
   },
   "items": [
     {
@@ -40,7 +40,7 @@
         "en": "The Quadrantid Meteor Shower"
       },
       "text": {
-        "en": "Their peak lasts only a few hours. Their source is unusual too: not a comet, but asteroid 2003 EH1, which may be a dead comet. The name comes from Quadrans Muralis, a constellation that no longer exists. Under perfect skies NASA says sixty to two hundred an hour, but dark-sky averages are closer to twenty-five. The Moon is a thin crescent. Watch from the Northern Hemisphere, before dawn."
+        "en": "The peak lasts only a few hours. Their source is not a comet, but asteroid 2003 EH1, which may be a dead comet. The name comes from Quadrans Muralis, a constellation that no longer exists. Perfect skies can bring sixty to two hundred an hour, but dark-sky averages are closer to twenty-five. The Moon is a thin crescent. Northern Hemisphere viewers, look before dawn."
       },
       "source": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/"
     }

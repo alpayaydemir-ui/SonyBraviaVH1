@@ -648,6 +648,18 @@
       "added_at": "2026-12-13T06:03:06Z",
       "uploaded_at": "2026-12-13T06:03:06Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep054",
+      "status": "scheduled",
+      "publish_at": "2026-12-21T14:00:00Z",
+      "video_id": "Qukp7QbPLE0",
+      "notes": "2026-12-13 playlist: eklendi | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Why Today Is the Longest Night of the Year 🌙 #Shorts",
+      "added_at": "2026-12-13T06:04:07Z",
+      "uploaded_at": "2026-12-13T06:04:07Z",
+      "attempts": 0
     }
   ]
 }

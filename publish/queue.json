@@ -172,7 +172,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep018",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-11T20:00:00Z",
       "video_id": "YLrktFHHG60",
       "notes": "2026-12-10 zamanlandı",
@@ -184,14 +184,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep019",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-14T20:00:00Z",
+      "video_id": "njTxRaP2pbw",
+      "notes": "2026-12-13 zamanlandı",
       "title": "Top 10 Craziest World Records That Sound Fake (But Are Real)",
       "added_at": "2026-11-23T19:19:14Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-13T05:09:41Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -376,7 +376,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep034",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-11T23:00:00Z",
       "video_id": "HODAS73dCxE",
       "notes": "2026-12-05 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -388,7 +388,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep035",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-12T23:00:00Z",
       "video_id": "H_bcUM4fR7U",
       "notes": "2026-12-05 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -472,7 +472,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep044",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-11T14:00:00Z",
       "video_id": "bjoH6gY79Tg",
       "notes": "2026-12-07 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -532,7 +532,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep045",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-12T14:00:00Z",
       "video_id": "6QUyCkFSDHY",
       "notes": "2026-12-09 playlist: eklendi | 2026-12-09 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

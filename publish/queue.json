@@ -660,6 +660,42 @@
       "added_at": "2026-12-13T06:04:07Z",
       "uploaded_at": "2026-12-13T06:04:07Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep070",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "Hotter Above Than Below: 10 Strange Truths About Our Sun",
+      "added_at": "2026-12-13T08:04:32Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep071",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "Is a Coral Reef an Animal, a Plant or a Rock?",
+      "added_at": "2026-12-13T08:04:33Z",
+      "uploaded_at": null,
+      "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep072",
+      "status": "queued",
+      "publish_at": null,
+      "video_id": null,
+      "notes": "",
+      "title": "Nonstop for 11 Days: The Birds That Break Flight Records",
+      "added_at": "2026-12-13T08:04:34Z",
+      "uploaded_at": null,
+      "attempts": 0
     }
   ]
 }

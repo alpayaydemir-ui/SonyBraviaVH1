@@ -636,6 +636,18 @@
       "added_at": "2026-12-11T09:33:17Z",
       "uploaded_at": "2026-12-11T09:33:17Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep053",
+      "status": "scheduled",
+      "publish_at": "2026-12-20T14:00:00Z",
+      "video_id": "IzA7zkhlIUg",
+      "notes": "2026-12-13 playlist: eklendi | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The Candy Cane Story Is Probably a Legend 🍬 #Shorts",
+      "added_at": "2026-12-13T06:03:06Z",
+      "uploaded_at": "2026-12-13T06:03:06Z",
+      "attempts": 0
     }
   ]
 }

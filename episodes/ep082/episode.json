@@ -1,0 +1,51 @@
+{
+  "id": "ep082",
+  "topic": "Space: Quadrantid meteor shower 2027",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "2027's First Meteor Shower Lasts Only Hours ☄️ #Shorts",
+    "es": "La primera lluvia de meteoros de 2027 dura horas ☄️ #Shorts",
+    "pt": "A primeira chuva de meteoros de 2027 dura horas ☄️ #Shorts"
+  },
+  "description": {
+    "en": "The Quadrantids peak on the night of January 3–4, 2027, and the peak lasts only a few hours. Their source is asteroid 2003 EH1, possibly a dead comet, and their name comes from Quadrans Muralis, a constellation that no longer exists. Best from the Northern Hemisphere before dawn; the Moon is a thin waning crescent. Will you be watching?\n\n📚 Sources:\nhttps://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/\nhttps://www.amsmeteors.org/calendar/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for a new fact every day: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #DidYouKnow #OmniFacts",
+    "es": "Las Cuadrántidas alcanzan su máximo la noche del 3 al 4 de enero de 2027, y el pico dura solo unas horas. Su origen es el asteroide 2003 EH1, quizá un cometa muerto, y su nombre viene de Quadrans Muralis, una constelación que ya no existe. Mejor desde el hemisferio norte antes del amanecer; la Luna será una fina menguante. ¿Vas a mirar?\n\n📚 Fuentes:\nhttps://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/\nhttps://www.amsmeteors.org/calendar/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para un dato nuevo cada día: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #SabíasQue #OmniFacts",
+    "pt": "As Quadrântidas atingem o pico na noite de 3 para 4 de janeiro de 2027, e o pico dura só algumas horas. Sua origem é o asteroide 2003 EH1, talvez um cometa morto, e o nome vem de Quadrans Muralis, uma constelação que não existe mais. Melhor no hemisfério norte antes do amanhecer; a Lua será um fino crescente minguante. Você vai olhar?\n\n📚 Fontes:\nhttps://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/\nhttps://www.amsmeteors.org/calendar/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para um fato novo todo dia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #VocêSabia #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "quadrantids",
+      "quadrantids 2027",
+      "meteor shower",
+      "meteor shower january 2027",
+      "shooting stars",
+      "stargazing",
+      "astronomy",
+      "space facts",
+      "night sky",
+      "did you know"
+    ]
+  },
+  "hook": {
+    "en": "The year's first meteor shower is also one of its shortest. Blink and you miss the peak."
+  },
+  "intro": {
+    "en": "Meet the Quadrantids, peaking on the night of January 3rd into the 4th."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The Quadrantid Meteor Shower"
+      },
+      "text": {
+        "en": "Their peak lasts only a few hours. Their source is unusual too: not a comet, but asteroid 2003 EH1, which may be a dead comet. The name comes from Quadrans Muralis, a constellation that no longer exists. Under perfect skies NASA says sixty to two hundred an hour, but dark-sky averages are closer to twenty-five. The Moon is a thin crescent. Watch from the Northern Hemisphere, before dawn."
+      },
+      "source": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/"
+    }
+  ],
+  "outro": {
+    "en": "Follow OmniFacts for more sky events."
+  }
+}

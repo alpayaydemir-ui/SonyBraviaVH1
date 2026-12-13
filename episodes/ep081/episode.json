@@ -1,0 +1,51 @@
+{
+  "id": "ep081",
+  "topic": "History: why the new year starts on January 1",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The New Year Used to Start in March 📅 #Shorts",
+    "es": "El Año Nuevo empezaba en marzo 📅 #Shorts",
+    "pt": "O Ano Novo começava em março 📅 #Shorts"
+  },
+  "description": {
+    "en": "Rome's oldest calendar had 10 months and a 304-day year that began in March, named for Mars. Around the reign of King Numa Pompilius, January (for Janus, god of beginnings) and February were added. In 45 BC, Julius Caesar's calendar started the year on January 1, the day Rome's consuls took office. Would you rather celebrate New Year in spring?\n\n📚 Sources:\nhttps://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for a new fact every day: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #DidYouKnow #OmniFacts",
+    "es": "El calendario romano más antiguo tenía 10 meses y un año de 304 días que empezaba en marzo, por Marte. Hacia el reinado de Numa Pompilio se añadieron enero (por Jano, dios de los comienzos) y febrero. En el 45 a. C., el calendario de Julio César fijó el inicio del año el 1 de enero, cuando asumían los cónsules. ¿Preferirías celebrar el Año Nuevo en primavera?\n\n📚 Fuentes:\nhttps://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para un dato nuevo cada día: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #SabíasQue #OmniFacts",
+    "pt": "O calendário romano mais antigo tinha 10 meses e um ano de 304 dias que começava em março, em homenagem a Marte. Por volta do reinado de Numa Pompílio, janeiro (de Jano, deus dos começos) e fevereiro foram acrescentados. Em 45 a.C., o calendário de Júlio César fixou o início do ano em 1º de janeiro, dia da posse dos cônsules. Você preferiria comemorar o Ano Novo na primavera?\n\n📚 Fontes:\nhttps://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para um fato novo todo dia: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #VocêSabia #OmniFacts"
+  },
+  "tags": {
+    "en": [
+      "new year history",
+      "why is new year on january 1",
+      "january janus",
+      "julius caesar calendar",
+      "julian calendar",
+      "roman calendar",
+      "new years eve facts",
+      "history facts",
+      "did you know",
+      "calendar history"
+    ]
+  },
+  "hook": {
+    "en": "Why does the year start in the dead of winter? It didn't always."
+  },
+  "intro": {
+    "en": "Rome's oldest calendar had just ten months, and the year began in March."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Why New Year Is on January 1"
+      },
+      "text": {
+        "en": "That 304-day year began with Martius, named for Mars. Around the reign of Rome's second king, Numa Pompilius, two winter months were added: Ianuarius, for Janus, the god of beginnings and transitions, and Februarius. Then, in 45 BC, Julius Caesar's new calendar started the year on January 1st, the day Rome's two consuls took office. Christians later celebrated on various feast days, but January 1st won in the end."
+      },
+      "source": "https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why"
+    }
+  ],
+  "outro": {
+    "en": "Happy almost New Year! Follow OmniFacts for a fact every day."
+  }
+}

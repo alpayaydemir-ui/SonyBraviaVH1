@@ -61,7 +61,7 @@ QUOTA_TZ = ZoneInfo("America/Los_Angeles")  # YouTube quota resets at Pacific mi
 MIN_LEAD_DAYS = 1  # never schedule for today: at least one day to review
 MAX_LEAD_DAYS = 2  # upload only when the slot is at most this many days ahead
 MAX_DAILY_UPLOADS = 1  # per channel
-LONG_WEEKDAYS: tuple[int, ...] = (0, 2, 4)  # long-form days: Monday, Wednesday, Friday (NY)
+LONG_WEEKDAYS: tuple[int, ...] = (2, 6)  # long-form days: Wednesday, Sunday (NY); Sun = 3D slot
 EPISODES_DIR = Path("episodes")
 
 _EP_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
@@ -192,7 +192,7 @@ def taken_days(queue: Queue, channel: str) -> set[date]:
 
 def next_slot(queue: Queue, channel: str, now: datetime,
               *, lead_days: int = MIN_LEAD_DAYS, skip: Iterable[date] = ()) -> datetime:
-    """First free long-form day (Mon/Wed/Fri, New York) ≥ today + ``lead_days``, 15:00."""
+    """First free long-form day (Wed/Sun, New York) ≥ today + ``lead_days``, 15:00."""
     taken = taken_days(queue, channel) | set(skip)
     day = now.astimezone(PUBLISH_TZ).date() + timedelta(days=lead_days)
     while day in taken or day.weekday() not in LONG_WEEKDAYS:  # module global: tests patch it
@@ -202,7 +202,7 @@ def next_slot(queue: Queue, channel: str, now: datetime,
 
 def too_early(slot: datetime, now: datetime) -> bool:
     """The daily run waits until the slot is at most ``MAX_LEAD_DAYS`` New York days away
-    (Sat → Mon, Mon → Wed, Wed → Fri; the next day is the retry)."""
+    (Mon → Wed, Fri → Sun; the next day is the retry)."""
     days = (slot.astimezone(PUBLISH_TZ).date() - now.astimezone(PUBLISH_TZ).date()).days
     return days > MAX_LEAD_DAYS
 
@@ -717,7 +717,7 @@ def _tr_line(when: datetime | None) -> str:
 
 def _projected(queue: Queue, channel: str, now: datetime) -> dict[str, datetime]:
     """Estimated slots of the queued items: a fixed ``publish_at`` as is, the others each to
-    the next free long-form day (Mon/Wed/Fri)."""
+    the next free long-form day (Wed/Sun)."""
     taken: set[date] = set()
     out: dict[str, datetime] = {}
     run_day = now
@@ -773,8 +773,8 @@ def render_preview(queue: Queue, now: datetime, *, days: int = 7, markdown: bool
     queued = sum(1 for i in queue.items if i.status == "queued")
     lines += [
         "",
-        f"Kuyrukta bekleyen: {queued} bölüm. Uzun videolar haftada 3 gün (Pazartesi, "
-        "Çarşamba, Cuma) 15:00 New York saatinde (TR 22:00/23:00) kendiliğinden yayınlanır; "
+        f"Kuyrukta bekleyen: {queued} bölüm. Uzun videolar haftada 2 gün (Çarşamba, "
+        "Pazar) 15:00 New York saatinde (TR 22:00/23:00) kendiliğinden yayınlanır; "
         "her biri yayından 1–2 gün önce yüklenir.",
         "Durdurmak için: GitHub → Actions → Daily publish → Run workflow → mode: hold, "
         "episode: epNNN (ya da: gh workflow run daily-publish.yml -f mode=hold -f episode=epNNN). "

@@ -8,7 +8,7 @@ episodes/epNNN/episode.json push edilir
        └─ publish/queue.json'a "queued" olarak eklenir (bot commit'i)
 
 Her gün ~13:00 UTC (TR 16:00) — Daily publish iş akışı:
-  schedule run → sıradaki uzun video günü (Pzt/Çar/Cum) en fazla 2 gün sonraysa:
+  schedule run → sıradaki uzun video günü (Çar/Paz) en fazla 2 gün sonraysa:
               sıradaki "queued" bölümün build'i Modal'dan indirilir
               → YouTube'a GİZLİ (private) yüklenir, publishAt = o gün 15:00 New York
               → "scheduled" olur, queue.json commit edilir
@@ -22,9 +22,11 @@ olarak açılır (GitHub sana e-posta gönderir). Beğenmediğin videoyu yayınd
 Her pazartesi ~14:00 UTC: haftalık analiz raporu issue'su (aşağıda).
 ```
 
-- **Uzun videolar haftada 3 gün: Pazartesi, Çarşamba, Cuma** (`schedule.LONG_WEEKDAYS`).
+- **Uzun videolar haftada 2 gün: Çarşamba ve Pazar** (`schedule.LONG_WEEKDAYS`; Alpay kararı
+  13.12.2026, Pazar = Three.js/3D yuvası; boşalan emek deyim ve tanıtım short'larına,
+  `research/strateji.md`).
   Günlük iş her gün çalışır ama yalnızca sıradaki uzun video günü en fazla 2 gün
-  sonraysa yükler (Cmt → Pzt, Pzt → Çar, Çar → Cum); ertesi gün yedek denemedir.
+  sonraysa yükler (Pzt → Çar, Cum → Paz); ertesi gün yedek denemedir.
   Kanal başına günde en fazla 1 uzun video yüklenir; yayın her zaman **en erken ertesi gün**.
 - Yayın saati: **15:00 America/New_York** — yaz saatinde TR 22:00, kışın TR 23:00 (yaz/kış saati geçişleri otomatik hesaplanır).
 - Başlığı `#Shorts` ile biten kuyruk kayıtları (ör. `upload-file` ile giden deyim
@@ -143,11 +145,11 @@ OmniFacts yayın takvimi — 18 Kasım Çarşamba → 24 Kasım Salı
 
 ### Kuyruktaki bir bölüme sabit gün vermek (`publish_at`)
 
-Pzt/Çar/Cum dışında bir güne (ör. hafta sonu) koymak için `publish/queue.json`'da `queued`
+Çar/Paz dışında bir güne koymak için `publish/queue.json`'da `queued`
 duran kayda elle `"publish_at": "2026-12-13T20:00:00Z"` (UTC, 15:00 New York) yaz, ayrı
 commit'le push et. Günlük iş (13:00 UTC) o gün en fazla 2 gün kalınca bölümü sıranın önüne
 alıp o saate zamanlar; o gün başka uzun video yüklemez (günde 1). Sabit gün, diğer bölümlerin
-gün seçiminde dolu sayılır; diğerleri Pzt/Çar/Cum sırasına devam eder. Tarih kaçmışsa
+gün seçiminde dolu sayılır; diğerleri Çar/Paz sırasına devam eder. Tarih kaçmışsa
 (≤ 15 dk) alan silinir, bölüm normal sıraya döner. `hold` sabit tarihi de siler.
 
 ### Bir videoyu durdurmak (hold) ve geri almak (release)

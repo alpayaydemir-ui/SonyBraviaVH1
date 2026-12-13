@@ -229,7 +229,7 @@ konuşma hızı dakikada 150 kelime, GPU'da sentez gerçek zamanlı (1 sn ses = 
 | 10 dk | 12 dk | 16,5 dk | ≈0,28 |
 | 15 dk | 17 dk | 24 dk | ≈0,40 |
 
-3 bölümlük haftalık parti (Pzt/Çar/Cum) tahminen **≈0,7–0,9 $**, ayda **≈3–4 $** tutar;
+2 bölümlük haftalık parti (Çar/Paz, 13.12.2026'dan beri) tahminen **≈0,5–0,6 $**, ayda **≈2–2,5 $** tutar;
 Shorts (haftada 7, `docs/PUBLISH.md` "Shorts") haftada ≈0,1 $ ekler. İlk partide
 imaj kurulumu (birkaç dakika CPU) ve model indirmesi için birkaç sent daha eklenir. Volume
 depolaması şu an ücretsiz kotanın içindedir.

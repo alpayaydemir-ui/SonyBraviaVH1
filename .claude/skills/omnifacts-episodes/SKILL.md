@@ -5,7 +5,7 @@ description: Write a batch of OmniFacts "Top 10 / Did you know?" episodes (episo
 
 # OmniFacts episode batch
 
-Goal: write N new episodes (default **3 = one week**: long videos go out Mon/Wed/Fri,
+Goal: write N new episodes (default **2 = one week**: long videos go out Wed/Sun,
 docs/PUBLISH.md; Shorts are cut from them automatically, `shorts/plan.json`) that pass
 the checker, with every fact verified on the web. No paid tools. **Never invent
 a source, a number or a quote.** If you can't verify a fact, drop it.

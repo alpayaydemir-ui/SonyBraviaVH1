@@ -1,4 +1,4 @@
-# DURUM — kanal yönetimi özeti (son güncelleme 10.12.2026)
+# DURUM — kanal yönetimi özeti (son güncelleme 13.12.2026)
 
 Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `CLAUDE.md`, `docs/PUBLISH.md`.
 
@@ -17,7 +17,7 @@ Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `C
 
 ## OmniFacts (İngilizce, @OmniFacts_1907)
 - **Yayın düzeni (UTC):**
-  - Uzun video Pzt/Çar/Cum 20:00.
+  - Uzun video Çar + Paz 20:00 (13.12'den beri; Pazar = Three.js/3D yuvası).
   - Otomatik Shorts her gün 17:00 (uzun bölümlerden; `shorts/plan.json`, `shorts.yml`, kayıt `publish/shorts.json`). İlki ep006-r01, 07.12.
   - İkinci short saati 23:00: hukuk serisi ep030–ep036, 07–13.12.
 - **Kota:** YouTube günde ≤4 yükleme (1600 birim/yükleme, 10k/gün; sıfırlanma 08:00 UTC).
@@ -31,10 +31,10 @@ Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `C
 - **Advent Calendar (08–31.12, 14:00 UTC):** 24 short, ep041–ep064 (Gün N = ep(040+N), tarih N+7 Aralık), dış üretim. Not: `research/advent-2026-12-07.md`.
   - Oynatma listesi otomatik (08.12): `"playlist"` alanı ep041–ep064'te; yükleme sonrası eklenir, eskiler `daily-publish` `mode=playlist-sync` ile (`docs/PUBLISH.md`). Liste: https://www.youtube.com/playlist?list=PLML9rtKlaN9A (elle sıralı değil → API sıra veremiyor; Studio’da “Yayın tarihi (eskiden yeniye)” önerilir).
   - Yüklendi: ep041–ep044, ep047, ep048. Kalanların videosu `media/epNNN` dallarında; günde en çok 2 `upload-file`, sırayla (bir iş bitmeden ikincisi gönderilmez: `publish-queue` grubunda bekleyen iş yenisiyle iptal olur).
-- **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:00 UTC, Sonnet. Depoyu kendisi bağlar, 3 uzun bölüm yazar, gündem ve mevsim adımı var, başlık kalıbı tekrar etmez.
+- **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:00 UTC, Sonnet. Depoyu kendisi bağlar, 2 uzun + 4 short yazar, `research/strateji.md`'yi günceller, gündem ve mevsim adımı var, başlık kalıbı tekrar etmez.
 - **Büyüme planı (29.11):**
   - Önce short.
-  - Uzun video haftada 3.
+  - Uzun video haftada 2 (13.12, Alpay kararı).
   - Seri ve oynatma listeleri.
   - Kalıp başlık yasak (YouTube Temmuz 2026 tekrarlayan içerik kuralı).
   - Hedef: Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
@@ -44,6 +44,7 @@ Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `C
 - **ep001/ep002 (09.12):** ep001 hiç yayınlanmamıştı → yeni uzun video olarak yeniden yazıldı ("Underwater Waterfalls, Lakes and Mountains: 10 Ocean Secrets", ses `N`), push ile Modal build + kuyruk (ep040'tan sonra). ep002 yayında (bH3kzzsB0iM): yalnız #6 görsel ipucu + `"build": "external"` (yeniden build/yükleme yok). Eski ep001 test fixture'ı: `tests/fixtures/ep001`. Not: `research/ep001-ep002-refresh-2026-12-09.md`.
 - **Three.js parti 1 (10.12):** ep065 tutulma / ep066 $1 milyar / ep067 piramitler, her birinde 3 adet 3B klip (uzun bölümde `item.clip: "local:<ad>"`, yeni), build edildi ve kuyrukta (sabit gün: ep066 13.12, ep067 20.12, ep065 27.12); 6 short plan.json sonunda (06–11.01.2027). Not: `research/threejs-batch1-2026-12-10.md`.
 - **Uzun video 10 dk + sabit gün (10.12):** `check` hedefi 5–10 dk (sert sınır 10, item 60–137 kelime; skill güncel, ep065–067 yeniden render yok). Kuyrukta `queued` kayda elle `publish_at` = sabit gün (`docs/PUBLISH.md`); ep066 13.12, ep067 20.12, ep065 27.12 Pazar 20:00 UTC, Pzt/Çar/Cum sırası (ep019→ep001, sonra haftalık rutin 28.12/30.12/01.01) aynen.
+- **Yeni düzen + strateji (13.12):** analiz #6/#8'e göre (izlenmenin %95,7'si Shorts, deyim short'ları ~1,2–1,4k, uzun video ort. ~8) uzun video Çar+Paz'a indi (`schedule.LONG_WEEKDAYS`); deyim serisi "Idiom Origins" haftada 3–4, 23:00 UTC (ep073–080, #8–15, 15–31.12; oynatma listesi alanı var) + gündem short'u ep081 (29.12) ve ep082 (02.01). Yaşayan strateji ve konu havuzu: `research/strateji.md`; parti notu ve yükleme planı: `research/idioms-2026-12-13.md`. **Videoları henüz render edilmedi/yüklenmedi** (media dalı + `upload-file --at` gerekli).
 - **Three.js (06.12, Alpay onayı):** `tools/three3d/` ile 3B klip → plan.json'da `"local:<ad>"` klip. İlk: ep011-r09 Venüs (09.12). Yeni uzay sahnesi `venus.html`'e eklenir. ep011-r09'da (09.12) kendi Three.js 3D klibimiz var (`local:` klipler, `tools/three3d`, 06.12 denemesi).
 
 ## KeyfiZar (Türkçe; depolar keyfizar-cell/icerik-uretim özel, keyfizar-cell/bist-tarama herkese açık)

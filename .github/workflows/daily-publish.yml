@@ -1,5 +1,5 @@
 # Scheduled publishing of the long videos (docs/PUBLISH.md).
-#   - every day ~13:00 UTC: if the next free long-form day (Mon/Wed/Fri, 15:00
+#   - every day ~13:00 UTC: if the next free long-form day (Wed/Sun, 15:00
 #     America/New_York) is at most 2 days away, upload the next queued episode privately
 #     with that publishAt (≥ 1 day review window); otherwise nothing (Shorts: shorts.yml)
 #   - every Monday: open an issue with the Turkish preview of the coming 7 days (+ Shorts)

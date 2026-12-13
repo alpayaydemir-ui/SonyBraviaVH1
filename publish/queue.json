@@ -720,6 +720,18 @@
       "added_at": "2026-12-13T15:36:16Z",
       "uploaded_at": "2026-12-13T15:36:16Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep073",
+      "status": "scheduled",
+      "publish_at": "2026-12-15T23:00:00Z",
+      "video_id": "MFocmmfyUMo",
+      "notes": "2026-12-13 playlist: hata (UploadError) | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Why Is a Useless Gift Called a 'White Elephant'? 🐘 #Shorts",
+      "added_at": "2026-12-13T16:55:21Z",
+      "uploaded_at": "2026-12-13T16:55:21Z",
+      "attempts": 0
     }
   ]
 }

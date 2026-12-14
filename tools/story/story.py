@@ -5,7 +5,7 @@
     python -I tools/story/story.py plan     <cfg.json> <long|short> <en|tr> <out_dir> <clips_dir>   (footage check, free)
 
 timeline: places each narration line (<narr_dir>/<id>.mp3|wav + <id>.json cues) on the timeline, writes
-          <out_dir>/<mode>_<lang>/timeline.json and mix.wav (voice at -16 LUFS + synth ambient bed).
+          <out_dir>/<mode>_<lang>/timeline.json and mix.wav (voice at -16 LUFS + film score cues or synth ambient bed, + ambience).
 render:   cuts the picks (Pixabay id, "id@1.8" = start 1.8 s in, "ai:key" = Wan clip from <clips_dir>/ai,
           "photo:name" = still from $STORY_PHOTOS) to the shots, crossfades, grades, burns the ASS overlay.
 Config (tools/story/epNNN.json): see ep068.json. The older build_story*.py / build_clips*.py are the ep028
@@ -80,6 +80,36 @@ def ambience(lines, total, out_wav, spec):
                     "-ar", "48000", "-ac", "2", str(out_wav)], check=True)
     for part, *_ in parts:
         part.unlink()
+    return out_wav
+
+
+def score(lines, total, out_wav, spec):
+    """Film score: spec {"dir": cue folder ($STORY_SCORE overrides), "xf": crossfade s,
+    "cues": [[from_line, file, gain_db], ...]}. Each cue starts 1 s before its first line and runs into the
+    next cue's start with an xf-second crossfade; every cue is set to -20 LUFS + gain_db first, so mix_music
+    only scales the whole score. A cue shorter than its region fades out at its own end (no looping)."""
+    start = {ln["id"]: ln["start"] for ln in lines}
+    folder = pathlib.Path(os.environ.get("STORY_SCORE", spec.get("dir", ".")))
+    xf = float(spec.get("xf", 4.0))
+    cues = [(start[a], f, g) for a, f, g in spec["cues"] if a in start]
+    ins, filt = [], []
+    for k, (t, f, gain) in enumerate(cues):
+        t0 = max(t - 1.0, 0.0) if k else 0.0
+        t1 = min(cues[k + 1][0] - 1.0 + xf, total) if k + 1 < len(cues) else total
+        path = folder / f
+        full = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                              "-of", "csv=p=0", str(path)]).decode())
+        d = min(t1 - t0, full)
+        g = -20.0 + gain - music.measure_loudness(path)
+        fin = 0.05 if k == 0 else xf
+        ins += ["-i", str(path)]
+        ms = int(t0 * 1000)
+        filt.append(f"[{k}]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{d:.3f},volume={g:.2f}dB,"
+                    f"afade=t=in:d={fin},afade=t=out:st={max(d - xf, 0):.3f}:d={min(xf, d):.3f},adelay={ms}|{ms}[s{k}]")
+    filt.append("".join(f"[s{k}]" for k in range(len(cues))) +
+                f"amix=inputs={len(cues)}:normalize=0,apad,atrim=0:{total:.3f}[out]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ins, "-filter_complex", ";".join(filt), "-map", "[out]",
+                    "-ar", "48000", "-ac", "2", str(out_wav)], check=True)
     return out_wav
 
 
@@ -202,13 +232,17 @@ def timeline(narr, out, repo_src):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out / "voice.wav"), "-af",
                     (fx + "," if fx else "") + "loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000",
                     str(out / "voice_norm.wav")], check=True)
-    bed = music.make_ambient(end, out / "bed.wav", mood=C.get("mood", "neutral"), seed=C.get("seed", 1))
+    if C.get("score") and LONG:  # composed cues per story section instead of the synth drone
+        bed = score(lines, end, out / "score.wav", C["score"])
+    else:
+        bed = music.make_ambient(end, out / "bed.wav", mood=C.get("mood", "neutral"), seed=C.get("seed", 1))
     if C.get("ambience") and LONG and ambience(lines, end, out / "amb.wav", C["ambience"]):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(bed), "-i", str(out / "amb.wav"),
                         "-filter_complex", "[0][1]amix=inputs=2:normalize=0:duration=first[o]", "-map", "[o]",
                         str(out / "bed_amb.wav")], check=True)
         bed = out / "bed_amb.wav"
-    music.mix_music(out / "voice_norm.wav", bed, out / "mix.wav", music_db=C.get("music_db", -17.0))
+    mdb = C["score"].get("music_db", -15.0) if C.get("score") and LONG else C.get("music_db", -17.0)
+    music.mix_music(out / "voice_norm.wav", bed, out / "mix.wav", music_db=mdb)
     print(f"{MODE}/{LANG}: {end:.1f} s, {len(lines)} lines, {len(subs)} subtitle chunks")
 
 

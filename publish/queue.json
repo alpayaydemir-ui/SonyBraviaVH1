@@ -756,6 +756,18 @@
       "added_at": "2026-12-14T09:32:13Z",
       "uploaded_at": "2026-12-14T09:32:13Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep058",
+      "status": "scheduled",
+      "publish_at": "2026-12-25T14:00:00Z",
+      "video_id": "r55ISSIiU0Q",
+      "notes": "2026-12-14 playlist: eklendi | 2026-12-14 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Rudolph Was Almost Named Reginald 🦌 #Shorts",
+      "added_at": "2026-12-14T09:33:19Z",
+      "uploaded_at": "2026-12-14T09:33:19Z",
+      "attempts": 0
     }
   ]
 }

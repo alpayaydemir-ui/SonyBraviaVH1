@@ -68,8 +68,8 @@
     "p1e",
     [
      "42057",
-     "ai:b_kids_turn",
-     "ai:b_boy_stones"
+     "ai:b_boy_stones",
+     "ai:b_boy_watch@2"
     ],
     0.5
    ],
@@ -171,7 +171,7 @@
     [
      "344456",
      "ai:b_jack_grin",
-     "ai:b_slap"
+     "ai:a_horse_tree@2"
     ],
     0.6
    ],
@@ -222,8 +222,8 @@
    [
     "p4b",
     [
+     "ai:b_cigar@2",
      "ai:b_shadow_strike",
-     "ai:b_point_window",
      "ai:a_window_tree"
     ],
     0.5
@@ -330,8 +330,8 @@
    [
     "p7a",
     [
-     "ai:b_surrender",
      "ai:b_cell",
+     "ai:b_hammock@2",
      "ai:a_cell_dawn"
     ],
     0.5
@@ -717,7 +717,11 @@
   "ai:b_tree_arms@2": "ai:b_tree_arms@2",
   "ai:a_horse_moon@1": "ai:a_horse_moon@1",
   "ai:b_rope_taut@1": "ai:b_rope_taut@1",
-  "ai:b_burn_rope@2": "ai:b_burn_rope@2"
+  "ai:b_burn_rope@2": "ai:b_burn_rope@2",
+  "ai:b_boy_watch@2": "ai:b_boy_watch@2",
+  "ai:a_horse_tree@2": "ai:a_horse_tree@2",
+  "ai:b_cigar@2": "ai:b_cigar@2",
+  "ai:b_hammock@2": "ai:b_hammock@2"
  },
  "pauses": {
   "hook": 1.8,

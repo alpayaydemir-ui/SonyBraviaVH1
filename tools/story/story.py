@@ -88,6 +88,7 @@ def score(lines, total, out_wav, spec):
     "cues": [[from_line, file, gain_db], ...]}. Each cue starts 1 s before its first line and runs into the
     next cue's start with an xf-second crossfade; every cue is set to -20 LUFS + gain_db first, so mix_music
     only scales the whole score. A cue shorter than its region fades out at its own end (no looping)."""
+    from omnifacts import music
     start = {ln["id"]: ln["start"] for ln in lines}
     folder = pathlib.Path(os.environ.get("STORY_SCORE", spec.get("dir", ".")))
     xf = float(spec.get("xf", 4.0))

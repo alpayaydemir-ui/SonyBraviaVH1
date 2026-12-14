@@ -1570,5 +1570,68 @@
    ],
    0.0
   ]
- ]
+ ],
+ "score": {
+  "note": "ACE-Step v1 3.5B cues (Apache-2.0), tools/story/ai/ep068_music.json -> branch clips/ep068-music; dir via $STORY_SCORE",
+  "dir": "score",
+  "xf": 4.0,
+  "music_db": -15.0,
+  "cues": [
+   [
+    "hook",
+    "m01_open_29.flac",
+    0
+   ],
+   [
+    "p1a",
+    "m02_child_29.flac",
+    -1
+   ],
+   [
+    "p2a",
+    "m03_prisoner_11.flac",
+    0
+   ],
+   [
+    "p3e",
+    "m04_hanging_29.flac",
+    2
+   ],
+   [
+    "p3h",
+    "m05_souls_29.flac",
+    1
+   ],
+   [
+    "p4a",
+    "m06_cigar_11.flac",
+    -1
+   ],
+   [
+    "p4d",
+    "m07_revenge_29.flac",
+    2
+   ],
+   [
+    "p6a",
+    "m08_cell_11.flac",
+    0
+   ],
+   [
+    "note",
+    "m09_coda_11.flac",
+    -3
+   ],
+   [
+    "item03",
+    "m10_facts_11.flac",
+    -4
+   ],
+   [
+    "outro",
+    "m11_outro_29.flac",
+    0
+   ]
+  ]
+ }
 }

@@ -179,7 +179,7 @@
     "p3f",
     [
      "ai:b_swing_ab",
-     "ai:a_noose_swing@2"
+     "ai:a_noose_swing"
     ],
     1.0
    ],
@@ -206,7 +206,8 @@
     [
      "ai:a_soul2@1.5",
      "ai:b_ropes_glow",
-     "ai:b_tree_arms@2"
+     "ai:b_youth_lookup@1",
+     "ai:b_tree_arms"
     ],
     1.2
    ],
@@ -380,7 +381,8 @@
     "item02",
     [
      "ai:b_gallows",
-     "ai:a_noose_swing@1.5"
+     "ai:a_noose_swing",
+     "ai:b_rope_taut"
     ],
     0.9
    ],
@@ -721,7 +723,10 @@
   "ai:b_boy_watch@2": "ai:b_boy_watch@2",
   "ai:a_horse_tree@2": "ai:a_horse_tree@2",
   "ai:b_cigar@2": "ai:b_cigar@2",
-  "ai:b_hammock@2": "ai:b_hammock@2"
+  "ai:b_hammock@2": "ai:b_hammock@2",
+  "ai:b_youth_lookup@1": "ai:b_youth_lookup@1",
+  "ai:b_charm@2": "ai:b_charm@2",
+  "ai:b_rope_taut@2": "ai:b_rope_taut@2"
  },
  "pauses": {
   "hook": 1.8,

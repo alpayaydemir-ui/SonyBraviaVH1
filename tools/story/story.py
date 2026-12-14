@@ -264,7 +264,11 @@ def render(out_dir, clips, fonts, out_mp4):
         pk, _, ss = pk.partition("@")
         ai = pk.startswith("ai:")
         clip = clips / "ai" / f"{pk[3:]}.mp4" if ai else clips / f"{pk}.mp4"
-        cd = dur(clip) - float(ss or 0)
+        full = dur(clip)
+        if ss and float(ss) > full - 3:  # start offset past (or at) the clip's end: use its last seconds
+            print(f"WARN {s['key']}: @{ss} > clip {full:.1f} s", flush=True)
+            ss = f"{max(0.0, full - 6):.2f}"
+        cd = full - float(ss or 0)
         cap = 1.8 if ai else 1.6
         if cd * cap < need:  # never jump back to the start: play forward then backward (boomerang)
             pp = work / f"pp_{pk.replace(':', '_')}_{ss or 0}.mp4"
@@ -279,9 +283,13 @@ def render(out_dir, clips, fonts, out_mp4):
         slow = min(max(need / cd, 1.0), cap) if cd < need else 1.0
         vf = [f"setpts={slow:.3f}*PTS", f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos",
               f"crop={W}:{H}", "fps=30", grade, f"trim=0:{need:.3f}", "setpts=PTS-STARTPTS"] + tail_vf
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-stream_loop", "-1", *(["-ss", ss] if ss else []),
-                        "-i", str(clip), "-an", "-vf", ",".join(vf), "-t", f"{need:.3f}", "-c:v", "libx264",
-                        "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(seg)], check=True)
+        stamp = json.dumps([str(clip), ss, vf, f"{need:.3f}"])  # same inputs -> reuse the segment
+        key_file = seg.with_suffix(".key")
+        if not (seg.exists() and key_file.exists() and key_file.read_text() == stamp):
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-stream_loop", "-1", *(["-ss", ss] if ss else []),
+                            "-i", str(clip), "-an", "-vf", ",".join(vf), "-t", f"{need:.3f}", "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(seg)], check=True)
+            key_file.write_text(stamp)
         s["credit"] = "AI (Wan 2.2)" if ai else f"{cmeta[pk + '.mp4']['author']} / Pixabay"
         segs.append((seg, need))
 

@@ -20,7 +20,7 @@ USD_PER_HOUR = 1.95  # Modal L40S list price, for the cost line only
 
 app = modal.App("omnifacts-music")
 vol = modal.Volume.from_name("omnifacts-wan", create_if_missing=True)
-image = (modal.Image.debian_slim(python_version="3.10")
+image = (modal.Image.debian_slim(python_version="3.11")
          .apt_install("git", "ffmpeg", "libsndfile1")
          .pip_install("torch==2.6.0", "torchaudio==2.6.0", "torchvision==0.21.0", "hf_transfer")
          .pip_install(f"git+https://github.com/ace-step/ACE-Step.git@{ACE_COMMIT}")

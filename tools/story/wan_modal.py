@@ -91,6 +91,13 @@ def generate(clips: list[dict], style: str) -> list[dict]:
     return done
 
 
+@app.function(image=modal.Image.debian_slim(python_version="3.11"), volumes={"/cache": vol}, timeout=600)
+def fetch_saved(keys: list[str]) -> dict:
+    """Clips an earlier (cancelled or failed) run already saved on the volume: no GPU, no model load."""
+    saved = pathlib.Path("/cache/out")
+    return {k: (saved / f"{k}.mp4").read_bytes() for k in keys if (saved / f"{k}.mp4").exists()}
+
+
 @app.local_entrypoint()
 def main(spec: str, out: str, only: str = ""):
     data = json.loads(pathlib.Path(spec).read_text())
@@ -112,6 +119,15 @@ def main(spec: str, out: str, only: str = ""):
             raise SystemExit(f"{c['key']}: cont={c['cont']} must be in the same run")
     outdir = pathlib.Path(out)
     outdir.mkdir(parents=True, exist_ok=True)
+    # resume: clips with an init image (no in-run chain) that the volume already holds are not generated again
+    solo = [c["key"] for c in clips if not c.get("cont") and not any(x.get("cont") == c["key"] for x in clips)]
+    for k, mp4 in fetch_saved.remote(solo).items():
+        (outdir / f"{k}.mp4").write_bytes(mp4)
+        print(f"{k}: from volume", flush=True)
+    clips = [c for c in clips if not (outdir / f"{c['key']}.mp4").exists()]
+    if not clips:
+        (outdir / "MALIYET.txt").write_text("all clips from volume, no GPU\n")
+        return
     t0 = time.time()
     total = 0.0
     per = 7  # clips per GPU container: parallel batches, each pays ~4 min model load

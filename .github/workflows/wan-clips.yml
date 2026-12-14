@@ -23,6 +23,15 @@ on:
         description: "Çıktı dalı (boş = clips/<ep>-ai)"
         type: string
         required: false
+      script:
+        description: "wan = video klip (Wan 2.2), music = film müziği (ACE-Step, Apache-2.0)"
+        type: choice
+        options: [wan, music]
+        default: wan
+      frames:
+        description: "Başlangıç karelerinin dalı (istemdeki init: frames/... yolları için; boş = yok)"
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -36,6 +45,8 @@ jobs:
       SPEC: ${{ inputs.spec }}
       ONLY: ${{ inputs.only }}
       BR: ${{ inputs.branch }}
+      SCRIPT: ${{ inputs.script }}
+      FRAMES: ${{ inputs.frames }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,8 +60,17 @@ jobs:
           if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || ! [[ "$SPEC" =~ ^[A-Za-z0-9_./-]+\.json$ ]] || [ ! -f "$SPEC" ]; then
             echo "::error::geçersiz girdi"; exit 1
           fi
+          if [ -n "$FRAMES" ]; then
+            [[ "$FRAMES" =~ ^clips/ep[0-9]{3}-[a-z0-9-]+$ ]] || { echo "::error::geçersiz frames dalı"; exit 1; }
+            git fetch -q --depth 1 origin "refs/heads/$FRAMES" && git archive FETCH_HEAD frames | tar -x
+          fi
+          case "${SCRIPT:-wan}" in
+            wan)   PY=tools/story/wan_modal.py ;;
+            music) PY=tools/story/music_modal.py ;;
+            *) echo "::error::geçersiz script"; exit 1 ;;
+          esac
           pip install -q modal
-          modal run tools/story/wan_modal.py --spec "$SPEC" --out "$RUNNER_TEMP/out" --only "$ONLY"
+          modal run "$PY" --spec "$SPEC" --out "$RUNNER_TEMP/out" --only "$ONLY"
       - name: Push to clips/<ep>-ai
         run: |
           cd "$RUNNER_TEMP/out" && ls -la

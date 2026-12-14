@@ -11,6 +11,8 @@ spec: {"style": "...appended to every prompt", "chars"?: {"NAME": "fixed descrip
 chars: "{NAME}" in a prompt expands to the same wording every time (costume continuity).
 cont:  image-to-video from the last frame of clip <cont> (same batch); also writes <cont>_ab.mp4,
        the two clips joined into one continuous 10 s take.
+init:  image-to-video from a still on disk (e.g. "frames/ep068/a_tree_noon.jpg", the last frame of an
+       earlier clip: the workflow's `frames` input fetches it); the caller joins the two takes.
 """
 import json
 import pathlib
@@ -62,13 +64,15 @@ def generate(clips: list[dict], style: str) -> list[dict]:
                     num_frames=int(c.get("frames", 121)), guidance_scale=5.0,
                     num_inference_steps=int(c.get("steps", 50)),
                     generator=torch.Generator("cuda").manual_seed(int(c.get("seed", 42))))
-        if c.get("cont"):
+        if c.get("cont") or c.get("init_bytes"):
             if i2v is None:
                 i2v = WanImageToVideoPipeline.from_pretrained(MODEL, vae=pipe.vae, text_encoder=pipe.text_encoder,
                                                               tokenizer=pipe.tokenizer, transformer=pipe.transformer,
                                                               scheduler=pipe.scheduler, torch_dtype=torch.bfloat16)
                 i2v.to("cuda")
-            frames = i2v(image=last[c["cont"]], **args).frames[0]
+            import io
+            start = last[c["cont"]] if c.get("cont") else Image.open(io.BytesIO(c["init_bytes"])).convert("RGB")
+            frames = i2v(image=start, **args).frames[0]
         else:
             frames = pipe(**args).frames[0]
         last[c["key"]] = Image.fromarray((np.clip(frames[-1], 0, 1) * 255).astype("uint8"))
@@ -97,6 +101,8 @@ def main(spec: str, out: str, only: str = ""):
         if keys and c["key"] not in keys:
             continue
         c = dict(c)
+        if c.get("init"):
+            c["init_bytes"] = pathlib.Path(c.pop("init")).read_bytes()
         for name, desc in chars.items():
             c["prompt"] = c["prompt"].replace("{" + name + "}", desc)
         clips.append(c)

@@ -2,6 +2,7 @@
 
     python -I tools/story/story.py timeline <cfg.json> <long|short> <en|tr> <narr_dir> <out_dir> <repo_src>
     python -I tools/story/story.py render   <cfg.json> <long|short> <en|tr> <out_dir> <clips_dir> <fonts_dir> <out.mp4>
+    python -I tools/story/story.py plan     <cfg.json> <long|short> <en|tr> <out_dir> <clips_dir>   (footage check, free)
 
 timeline: places each narration line (<narr_dir>/<id>.mp3|wav + <id>.json cues) on the timeline, writes
           <out_dir>/<mode>_<lang>/timeline.json and mix.wav (voice at -16 LUFS + synth ambient bed).
@@ -211,6 +212,59 @@ def timeline(narr, out, repo_src):
     print(f"{MODE}/{LANG}: {end:.1f} s, {len(lines)} lines, {len(subs)} subtitle chunks")
 
 
+SLOW_CAP = {"ai": 1.8, "stock": 1.6}
+
+
+def capacity(pk, clips, photos):
+    """Seconds a pick can fill without repeating (clip length after the offset x slow-motion cap)."""
+    if pk.startswith("photo:"):
+        return 1e9
+    pk, _, ss = pk.partition("@")
+    ai = pk.startswith("ai:")
+    clip = clips / "ai" / f"{pk[3:]}.mp4" if ai else clips / f"{pk}.mp4"
+    full = dur(clip)
+    ss = float(ss or 0)
+    if ss > full - 3:
+        ss = max(0.0, full - 6)
+    return (full - ss) * SLOW_CAP["ai" if ai else "stock"]
+
+
+def plan_shots(tl, cfg_keys, picks, clips, photos, xf=1.0):
+    """Split every line among its picks in proportion to what each clip can fill, cutting on subtitle starts."""
+    shots = []
+    for ln in tl["lines"]:
+        keys = cfg_keys.get(ln["id"], ln["keys"])
+        caps = [capacity(str(picks[k] if isinstance(picks[k], str) else picks[k][MODE]), clips, photos) for k in keys]
+        a, d = ln["start"], ln["dur"]
+        cuts = sorted({sub["start"] - 0.15 for sub in tl["subs"] if a + 1.5 < sub["start"] < a + d - 1.5})
+        total = sum(min(c, d * 3) for c in caps)
+        starts, acc = [a], a
+        for c in caps[:-1]:
+            acc += d * min(c, d * 3) / total
+            near = min(cuts, key=lambda t: abs(t - acc)) if cuts else acc
+            starts.append(near if abs(near - acc) < 2.5 and near > starts[-1] + 2 else acc)
+        shots += [{"key": k, "start": st, "line": ln["id"], "cap": c} for k, st, c in zip(keys, starts, caps)]
+    shots[0]["start"] = 0.0
+    for i, sh in enumerate(shots):
+        sh["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else tl["duration"]
+        sh["need"] = sh["end"] - sh["start"] + (xf if i + 1 < len(shots) else 0)
+    return shots
+
+
+def plan(out_dir, clips):
+    out_dir, clips = pathlib.Path(out_dir), pathlib.Path(clips)
+    tl = json.loads((out_dir / f"{MODE}_{LANG}" / "timeline.json").read_text())
+    rows = M["lines"]
+    rows = rows.get(LANG, rows.get("en")) if isinstance(rows, dict) else rows
+    photos = pathlib.Path(os.environ.get("STORY_PHOTOS", clips / "photos"))
+    shots = plan_shots(tl, {r[0]: r[1] for r in rows}, C["picks"], clips, photos)
+    short = [sh for sh in shots if sh["need"] > sh["cap"] + 0.05]
+    for sh in short:
+        print(f"SHORT {sh['line']:7} {sh['key']:26} need {sh['need']:5.1f} s > {sh['cap']:5.1f} s "
+              f"(t={sh['start']:.0f})")
+    print(f"{MODE}/{LANG}: {len(shots)} shots, {len(short)} too short, longest {max(sh['need'] for sh in shots):.1f} s")
+
+
 def render(out_dir, clips, fonts, out_mp4):
     out_dir, clips, fonts, out_mp4 = map(pathlib.Path, (out_dir, clips, fonts, out_mp4))
     tl = json.loads((out_dir / f"{MODE}_{LANG}" / "timeline.json").read_text())
@@ -225,22 +279,7 @@ def render(out_dir, clips, fonts, out_mp4):
     rows = M["lines"]
     rows = rows.get(LANG, rows.get("en")) if isinstance(rows, dict) else rows
     cfg_keys = {r[0]: r[1] for r in rows}
-    shots = []
-    for ln in tl["lines"]:
-        keys = cfg_keys.get(ln["id"], ln["keys"])  # config wins: re-picking clips needs no new timeline
-        n = len(keys)
-        line_subs = [s for s in tl["subs"] if ln["start"] - 0.01 <= s["start"] < ln["start"] + ln["dur"]]
-        sent = [s["start"] for i, s in enumerate(line_subs)
-                if i == 0 or line_subs[i - 1]["text"].rstrip().endswith((".", "?", "!", "”", "\"", "…"))]
-        if n > 1 and len(sent) >= n:
-            idx = [round(i * len(sent) / n) for i in range(n)]
-            starts = [ln["start"]] + [sent[k] - 0.15 for k in idx[1:]]
-        else:
-            starts = [ln["start"] + i * ln["dur"] / n for i in range(n)]
-        shots += [{"key": k, "start": st, "line": ln["id"]} for k, st in zip(keys, starts)]
-    shots[0]["start"] = 0.0
-    for i, s in enumerate(shots):
-        s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else DUR
+    shots = plan_shots(tl, cfg_keys, picks, clips, photos)
     grade = C.get("grade", "eq=saturation=0.78:contrast=1.04:brightness=0.02:gamma=1.08,colorbalance=rs=0.04:rm=0.03:bs=-0.02:bh=0.03")
     segs = []
     for i, s in enumerate(shots):
@@ -270,18 +309,12 @@ def render(out_dir, clips, fonts, out_mp4):
             ss = f"{max(0.0, full - 6):.2f}"
         cd = full - float(ss or 0)
         cap = 1.8 if ai else 1.6
-        if cd * cap < need:  # never jump back to the start: play forward then backward (boomerang)
-            pp = work / f"pp_{pk.replace(':', '_')}_{ss or 0}.mp4"
-            if not pp.exists():
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *(["-ss", ss] if ss else []), "-i", str(clip),
-                                "-an", "-filter_complex", "[0]split[f][r0];[r0]reverse,trim=start_frame=1,"
-                                "setpts=PTS-STARTPTS[r];[f][r]concat=n=2:v=1", "-c:v", "libx264", "-crf", "12",
-                                "-pix_fmt", "yuv420p", str(pp)], check=True)
-            clip, ss, cd = pp, "", 2 * cd
-            if cd * cap < need:
-                print(f"LOOP {s['line']} {s['key']}: {need:.1f} s > {cd * cap:.1f} s", flush=True)
+        if cd * cap < need:  # never loop or play backwards: stretch a little more and warn (plan should prevent it)
+            print(f"SHORT {s['line']} {s['key']}: {need:.1f} s > {cd * cap:.1f} s", flush=True)
+            cap = min(need / cd, 2.4)
         slow = min(max(need / cd, 1.0), cap) if cd < need else 1.0
-        vf = [f"setpts={slow:.3f}*PTS", f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos",
+        smooth = ["minterpolate=fps=30:mi_mode=blend"] if slow > 1.15 else ["fps=30"]  # soft slow-motion, no judder
+        vf = [f"setpts={slow:.3f}*PTS", *smooth, f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos",
               f"crop={W}:{H}", "fps=30", grade, f"trim=0:{need:.3f}", "setpts=PTS-STARTPTS"] + tail_vf
         stamp = json.dumps([str(clip), ss, vf, f"{need:.3f}"])  # same inputs -> reuse the segment
         key_file = seg.with_suffix(".key")
@@ -420,5 +453,7 @@ def render(out_dir, clips, fonts, out_mp4):
 
 if CMD == "timeline":
     timeline(*sys.argv[5:8])
+elif CMD == "plan":  # plan <cfg> <mode> <lang> <out_dir> <clips_dir>: which shots lack footage
+    plan(*sys.argv[5:7])
 else:
     render(*sys.argv[5:9])

@@ -1,0 +1,406 @@
+{
+ "note": "5 s image-to-video continuations from the last frame of each ep068 AI clip in use (joined locally into 10 s takes, no looping or reverse play)",
+ "style": "Gothic Western film, 1840s American frontier, anamorphic widescreen, well exposed with clearly visible details, soft natural light, muted earth tones with warm highlights, dusty air, 35mm film grain, realistic live-action footage, cinematic composition, melancholic mood.",
+ "clips": [
+  {
+   "key": "a_ashes_c",
+   "seed": 700,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_ashes.jpg",
+   "prompt": "Extreme close-up of grey ashes and the last glowing embers of a burned rope in a small tin dish, a final thread of smoke rising and fading, dark background, cold blue light, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_blanket_c",
+   "seed": 701,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_blanket.jpg",
+   "prompt": "Close-up inside a dark frontier shelter at night, a heavy blanket woven from many thick braided hemp ropes lying beside a small flickering oil lantern, warm amber light and deep shadows, slow push in, quiet obsessive atmosphere, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_bound_hands_c",
+   "seed": 703,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_bound_hands.jpg",
+   "prompt": "Close-up of a man's dirty hands bound together with a thick hemp rope, being pulled forward across dusty ground, torn sleeves, harsh afternoon sunlight, dust rising, no face visible, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_cell_dawn_c",
+   "seed": 705,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_cell_dawn.jpg",
+   "prompt": "A dark stone prison cell before dawn, empty, a narrow barred window with cold blue morning light slowly growing brighter, dust floating in the light beam, a wooden table with a small tin dish, slow zoom in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_drunk_c",
+   "seed": 706,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_drunk.jpg",
+   "prompt": "Interior of a dim frontier bunkhouse at night, empty whiskey bottles and tin cups on a rough wooden table, an oil lantern burning low, several men asleep in shadow on bunks in the background, faces not visible, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_horse_moon_c",
+   "seed": 707,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_horse_moon.jpg",
+   "prompt": "Silhouette of a man leading a horse slowly by the reins beneath a huge dead tree at night, the man seen from behind, cold blue moonlight, stark black shadows, a taut rope rising from the horse's back into the branches, slow steady walk, chilling silence, slow tracking shot, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_horse_tree_c",
+   "seed": 708,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_horse_tree.jpg",
+   "prompt": "Low angle shot beneath a huge gnarled tree at sunset, a saddled horse standing restless under a hanging noose, several men in long coats and wide-brimmed hats standing in silhouette, faces in deep shadow, crimson sky and long shadows, slow tracking shot, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_noose_swing_c",
+   "seed": 710,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_noose_swing.jpg",
+   "prompt": "Medium shot of an empty hemp noose slowly swinging in the wind from a thick crooked tree branch, deep orange sunset sky behind, long shadows, dust drifting, ominous and silent, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_porch_night_c",
+   "seed": 711,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_porch_night.jpg",
+   "prompt": "Night exterior of a dark isolated wooden frontier house, a man in a long coat lying asleep on a cot on the porch in deep shadow, face not visible, a lone horse tied to the porch post, cold silver-blue moonlight on dry earth, slow low-angle push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_rope_cut_c",
+   "seed": 714,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_rope_cut.jpg",
+   "prompt": "Close-up of a hand holding a hunting knife cutting a short piece from a thick frayed hemp rope at night, moonlight glinting on the blade, fibers parting, dark background, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_saddle_rope_c",
+   "seed": 715,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_saddle_rope.jpg",
+   "prompt": "Close-up of a coiled hemp rope being tied to a saddle horn on a horse at night, gloved hands working the knot, cold moonlight, the horse shifting restlessly, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_shoulder_c",
+   "seed": 716,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_shoulder.jpg",
+   "prompt": "Over-the-shoulder shot from behind of a young man in a worn brown coat, an older man's hand in a leather glove resting on his shoulder, both facing a tree on a hill at sunset, faces not visible, long shadows, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_soul1_c",
+   "seed": 717,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_soul1.jpg",
+   "prompt": "Silhouette of a large dead tree against a glowing orange and crimson sunset sky, a thick hemp noose rope hanging from a branch in the foreground, a clearly visible pale luminous mist rising from below and spiraling slowly upward into the rope, the glowing wisps sinking into the twisted fibers and fading, supernatural, no people visible, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_soul2_c",
+   "seed": 718,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_soul2.jpg",
+   "prompt": "Close-up of a thick twisted hemp rope hanging against a bright amber sunset sky, soft glowing white smoke-like wisps drifting upward and curling around the rope, then flowing into the fibers and vanishing, eerie ghostly light, shallow depth of field, slow motion, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_town_c",
+   "seed": 719,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_town.jpg",
+   "prompt": "Wide shot of a small 1840s frontier town main street, weathered wooden buildings and boardwalks, a few distant figures in hats, dust blowing across the street, late afternoon light, the lone tree visible on a hill beyond the town, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_tree_moon_c",
+   "seed": 720,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_tree_moon.jpg",
+   "prompt": "Wide shot of a massive gnarled dead tree alone on a barren hill under a bright full moon, a single noose rope swaying slightly in the night wind, cold silver-blue moonlight, thin clouds drifting past the moon, slow dolly in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_tree_noon_c",
+   "seed": 721,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_tree_noon.jpg",
+   "prompt": "Wide shot of a massive gnarled dead tree alone on top of a barren hill under a harsh white midday sun, a thick hemp noose hanging still from a crooked branch, a small frontier town of wooden buildings far below in the valley, heat haze, wind pushing thin dust across the hill, slow dolly in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_window_boy_c",
+   "seed": 722,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_window_boy.jpg",
+   "prompt": "A young boy seen from behind standing at the window of a dim wooden room, looking out at a lone gnarled tree on a hill in the distance, warm afternoon light through dusty glass, face not visible, quiet and lonely, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "a_window_tree_c",
+   "seed": 723,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/a_window_tree.jpg",
+   "prompt": "View through the window of a dark bedroom at night, a single candle on the sill, outside a lone gnarled tree on a hill under bright moonlight, a rope hanging from its branch, cold blue light, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_behind_horse_c",
+   "seed": 725,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_behind_horse.jpg",
+   "prompt": "a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots stands behind a horse under a massive gnarled ancient dead tree alone on a small barren hill at night with his hand raised, hesitating, seen from the side, full moon, the rope taut above the rider, wind, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_boy_watch_c",
+   "seed": 727,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_boy_watch.jpg",
+   "prompt": "a thin twelve-year-old frontier boy with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots sits alone on the steps of an isolated weathered wooden frontier house with a long covered porch and a rocking chair, seen from behind, hugging his knees and staring across the field toward a massive gnarled ancient dead tree alone on a small barren hill on the hill, late afternoon light, wind moving the grass, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_burn_rope_c",
+   "seed": 728,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_burn_rope.jpg",
+   "prompt": "Close-up in a dark stone jail cell: a hand holds the frayed end of an old hemp rope over a candle flame, the rope catches fire and glows, embers drifting upward, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_camp_edge_c",
+   "seed": 729,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_camp_edge.jpg",
+   "prompt": "A small camp of canvas tents and a cooking fire at the far edge of a frontier town, Chinese laborers in simple cotton clothes resting quietly in the evening, lantern light, wide shot, smoke rising, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_cell_c",
+   "seed": 731,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_cell.jpg",
+   "prompt": "a gaunt man in his late thirties with long dark hair and a short dark beard, wearing a long black coat over a pale cream shirt sits on a bench in a small stone jail cell, seen from the side, pale light falling through a barred window, dust in the light beam, very still, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_charm_c",
+   "seed": 732,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_charm.jpg",
+   "prompt": "An antique small cloth pouch and a short piece of old frayed hemp rope lying on a worn wooden table beside a candle, Victorian era, museum still life, slow push in, warm candlelight, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_cigar_c",
+   "seed": 733,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_cigar.jpg",
+   "prompt": "a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots in a small dim bedroom lit by an oil lamp lights a cigar with a match, the flare lighting his face from below, smoke curling up, a window behind him showing a moonlit hill, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_empty_land_c",
+   "seed": 735,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_empty_land.jpg",
+   "prompt": "Aerial wide shot of an isolated weathered wooden frontier house with a long covered porch and a rocking chair standing completely alone on empty dry plains, a massive gnarled ancient dead tree alone on a small barren hill on a small hill across from it, the tiny town far away on the horizon, long shadows, slow drift, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_father_horse_c",
+   "seed": 737,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_father_horse.jpg",
+   "prompt": "a tall heavyset frontier sheriff in his fifties with a thick grey beard, black wide-brimmed hat, long dark brown duster coat, grey waistcoat with a tin star badge and a gun belt without his hat sits on a horse under a massive gnarled ancient dead tree alone on a small barren hill at night, hands tied behind his back, a rope from the branch around his neck, large full moon behind, silhouette with moonlight on his grey beard, wide shot, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_father_porch_c",
+   "seed": 738,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_father_porch.jpg",
+   "prompt": "a tall heavyset frontier sheriff in his fifties with a thick grey beard, black wide-brimmed hat, long dark brown duster coat, grey waistcoat with a tin star badge and a gun belt stands on the porch of an isolated weathered wooden frontier house with a long covered porch and a rocking chair, wide-brimmed hat shading his eyes, slowly cleaning a rifle with a rag, medium shot from the side, hard afternoon light, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_father_sleep_c",
+   "seed": 739,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_father_sleep.jpg",
+   "prompt": "a tall heavyset frontier sheriff in his fifties with a thick grey beard, black wide-brimmed hat, long dark brown duster coat, grey waistcoat with a tin star badge and a gun belt asleep in the rocking chair on the porch of an isolated weathered wooden frontier house with a long covered porch and a rocking chair at night, his hat tipped down over his face, a lantern glowing beside him, moths around the light, crickets, very still, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_father_turn_c",
+   "seed": 740,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_father_turn.jpg",
+   "prompt": "a tall heavyset frontier sheriff in his fifties with a thick grey beard, black wide-brimmed hat, long dark brown duster coat, grey waistcoat with a tin star badge and a gun belt under a massive gnarled ancient dead tree alone on a small barren hill slowly turns his head and looks toward the camera from a distance, hat brim shadowing his eyes, sunset backlight, wind moving his duster coat, medium wide shot, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_gallows_c",
+   "seed": 741,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_gallows.jpg",
+   "prompt": "An old wooden scaffold gallows with a trapdoor in an empty stone prison yard under an overcast sky, a single rope hanging, crows on the wall, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_grave_c",
+   "seed": 743,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_grave.jpg",
+   "prompt": "A small lonely grave with a weathered wooden cross beside an isolated weathered wooden frontier house with a long covered porch and a rocking chair, dry wildflowers trembling in the wind, a faded blue bonnet ribbon tied to the cross, soft overcast light, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_hammock_c",
+   "seed": 744,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_hammock.jpg",
+   "prompt": "A hammock woven from many old frayed hemp nooses hangs between two dead trees at dusk, swaying gently in the wind, a ragged rope blanket draped over it, eerie calm, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_hand_knee_c",
+   "seed": 745,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_hand_knee.jpg",
+   "prompt": "Close-up in moonlight: the hand of a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots rests gently on the knee of a man sitting on a horse, the man's tied hands visible behind his back, blue night light, very still, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_hook_hands_c",
+   "seed": 747,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_hook_hands.jpg",
+   "prompt": "Close-up of the gloved hands of a tall heavyset frontier sheriff in his fifties with a thick grey beard, black wide-brimmed hat, long dark brown duster coat, grey waistcoat with a tin star badge and a gun belt placing a coiled thick hemp rope into the open bare hands of a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots, sunset light, dust in the air, shallow depth of field, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_prisoner_horse_c",
+   "seed": 751,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_prisoner_horse.jpg",
+   "prompt": "Wide backlit shot: a Chinese laborer in a torn pale blue cotton tunic and loose dark trousers, with a long black queue braid, his wrists bound in front of him with thick rope slumped on a horse under a massive gnarled ancient dead tree alone on a small barren hill, a thick rope running from a branch to his neck, deputies on foot around him, silhouettes against an orange sunset sky, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_prisoner_knees_c",
+   "seed": 752,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_prisoner_knees.jpg",
+   "prompt": "Low shot of the bound hands of a Chinese laborer in a torn pale blue cotton tunic and loose dark trousers, with a long black queue braid, his wrists bound in front of him with thick rope pressing into the dry dirt as he falls to his knees, horse hooves stamping nearby, dust rising, harsh sunlight, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_rifle_raise_c",
+   "seed": 753,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_rifle_raise.jpg",
+   "prompt": "Far wide silhouette under a massive gnarled ancient dead tree alone on a small barren hill against a blazing low sun: deputies raise their rifles butt-first above a kneeling figure, dust in the air, the moment frozen, no detail of faces, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_rope_brazier_c",
+   "seed": 754,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_rope_brazier.jpg",
+   "prompt": "A coil of old hemp rope burning in an iron brazier at night, flames and sparks rising, smoke drifting, dark background, slow push in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_rope_taut_c",
+   "seed": 755,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_rope_taut.jpg",
+   "prompt": "Silhouette against a huge full moon: a rope tied to a branch of a massive gnarled ancient dead tree alone on a small barren hill pulls taut and trembles, the dark shape of a rider's head tilted back below it, very slow, eerie, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_run_hill_c",
+   "seed": 757,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_run_hill.jpg",
+   "prompt": "a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots runs up the moonlit barren hill toward a massive gnarled ancient dead tree alone on a small barren hill carrying a coiled rope over his shoulder, seen from behind, blue moonlight, wind in the grass, wide shot, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_run_night_c",
+   "seed": 758,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_run_night.jpg",
+   "prompt": "a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots runs away across the moonlit plain clutching a short piece of rope, seen from behind, the dead tree on the hill behind him, wide shot, wind, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_shadow_strike_c",
+   "seed": 759,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_shadow_strike.jpg",
+   "prompt": "On a lamp-lit wooden bedroom wall, the large shadow of a man grabs the shadow of a smaller young man by the hair and raises his other hand, the oil lamp swinging, the shadows moving, dramatic, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_tree_arms_c",
+   "seed": 763,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_tree_arms.jpg",
+   "prompt": "Low angle looking up at a massive gnarled ancient dead tree alone on a small barren hill, its bare twisted branches flung open to the sky like arms, grey clouds racing overhead, a single noose hanging still, slow tilt up, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_youth_flinch_c",
+   "seed": 764,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_youth_flinch.jpg",
+   "prompt": "a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots grips the porch rail of an isolated weathered wooden frontier house with a long covered porch and a rocking chair with both hands and turns his head away, seen from behind and the side, in the far distance figures crowd under a massive gnarled ancient dead tree alone on a small barren hill, harsh late sun, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_youth_lookup_c",
+   "seed": 765,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_youth_lookup.jpg",
+   "prompt": "a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots standing under a massive gnarled ancient dead tree alone on a small barren hill slowly raises his head and looks up in awe, a faint pale glowing mist drifting upward in front of him, golden sunset light on his face, medium shot from a low angle, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "b_youth_walk_c",
+   "seed": 768,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/b_youth_walk.jpg",
+   "prompt": "a lean eighteen-year-old young man with shaggy dark brown hair, wearing a pale cream linen shirt with rolled sleeves, brown suspenders, dark wool trousers and worn brown boots walks slowly up the barren hill toward a massive gnarled ancient dead tree alone on a small barren hill, seen from behind, hands hanging at his sides, a man on a horse under the tree waiting, sunset light, wind, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "t2_tree_c",
+   "seed": 769,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/t2_tree.jpg",
+   "prompt": "Wide shot of a massive gnarled dead tree standing alone on top of a barren hill in late afternoon golden light, a thick hemp noose hanging from its crooked branch, a small frontier town of wooden buildings clearly visible in the valley below, dramatic clouds lit by the low sun, wind pushing dust across the hill, slow dolly in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  },
+  {
+   "key": "t_cell_c",
+   "seed": 770,
+   "w": 1280,
+   "h": 704,
+   "init": "frames/ep068/t_cell.jpg",
+   "prompt": "Inside a dark stone prison cell before dawn, a short frayed piece of old hemp rope burning slowly in a small tin dish on a rough wooden table, thin smoke rising, a single candle beside it, cold blue morning light seeping through a small barred window, slow zoom in, the same shot continues seamlessly with the same subjects, the same light and the same slow camera movement"
+  }
+ ]
+}

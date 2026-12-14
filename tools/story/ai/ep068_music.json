@@ -1,0 +1,137 @@
+{
+ "style": "cinematic film score, instrumental, no vocals, high quality, wide stereo, 60 bpm",
+ "cues": [
+  {
+   "key": "m01_open_11",
+   "prompt": "dark ambient western, lonely reverb acoustic guitar harmonics, low cello drone, desolate prairie wind, haunting, slow, minor key",
+   "dur": 45,
+   "seed": 11
+  },
+  {
+   "key": "m01_open_29",
+   "prompt": "dark ambient western, lonely reverb acoustic guitar harmonics, low cello drone, desolate prairie wind, haunting, slow, minor key",
+   "dur": 45,
+   "seed": 29
+  },
+  {
+   "key": "m02_child_11",
+   "prompt": "melancholic fingerpicked nylon guitar, E minor, soft harmonica, nostalgic, gentle, sparse, americana folk lament",
+   "dur": 125,
+   "seed": 11
+  },
+  {
+   "key": "m02_child_29",
+   "prompt": "melancholic fingerpicked nylon guitar, E minor, soft harmonica, nostalgic, gentle, sparse, americana folk lament",
+   "dur": 125,
+   "seed": 29
+  },
+  {
+   "key": "m03_prisoner_11",
+   "prompt": "slow building tension, brooding low strings ostinato, distant tom drums like a heartbeat, ominous western, dark, suspense",
+   "dur": 200,
+   "seed": 11
+  },
+  {
+   "key": "m03_prisoner_29",
+   "prompt": "slow building tension, brooding low strings ostinato, distant tom drums like a heartbeat, ominous western, dark, suspense",
+   "dur": 200,
+   "seed": 29
+  },
+  {
+   "key": "m04_hanging_11",
+   "prompt": "tragic orchestral climax, tremolo strings, timpani hits, dissonant low brass, dramatic, grief, slow",
+   "dur": 65,
+   "seed": 11
+  },
+  {
+   "key": "m04_hanging_29",
+   "prompt": "tragic orchestral climax, tremolo strings, timpani hits, dissonant low brass, dramatic, grief, slow",
+   "dur": 65,
+   "seed": 29
+  },
+  {
+   "key": "m05_souls_11",
+   "prompt": "ethereal wordless choir pad, otherworldly, glassy shimmering strings, cathedral reverb, ghostly, slow, haunting",
+   "dur": 60,
+   "seed": 11
+  },
+  {
+   "key": "m05_souls_29",
+   "prompt": "ethereal wordless choir pad, otherworldly, glassy shimmering strings, cathedral reverb, ghostly, slow, haunting",
+   "dur": 60,
+   "seed": 29
+  },
+  {
+   "key": "m06_cigar_11",
+   "prompt": "dark uneasy ambient, low drone, creaking col legno strings, sparse detuned piano notes, unsettling, horror",
+   "dur": 62,
+   "seed": 11
+  },
+  {
+   "key": "m06_cigar_29",
+   "prompt": "dark uneasy ambient, low drone, creaking col legno strings, sparse detuned piano notes, unsettling, horror",
+   "dur": 62,
+   "seed": 29
+  },
+  {
+   "key": "m07_revenge_11",
+   "prompt": "dark driving western, pulsing low strings, tremolo violins, war drums, rising suspense, relentless, cinematic thriller",
+   "dur": 180,
+   "seed": 11
+  },
+  {
+   "key": "m07_revenge_29",
+   "prompt": "dark driving western, pulsing low strings, tremolo violins, war drums, rising suspense, relentless, cinematic thriller",
+   "dur": 180,
+   "seed": 29
+  },
+  {
+   "key": "m08_cell_11",
+   "prompt": "sorrowful solo cello and slow piano, mournful elegy, tender, grief, minor key",
+   "dur": 90,
+   "seed": 11
+  },
+  {
+   "key": "m08_cell_29",
+   "prompt": "sorrowful solo cello and slow piano, mournful elegy, tender, grief, minor key",
+   "dur": 90,
+   "seed": 29
+  },
+  {
+   "key": "m09_coda_11",
+   "prompt": "very sparse dark ambient drone, single distant piano notes, fragile, quiet, haunting, silence",
+   "dur": 30,
+   "seed": 11
+  },
+  {
+   "key": "m09_coda_29",
+   "prompt": "very sparse dark ambient drone, single distant piano notes, fragile, quiet, haunting, silence",
+   "dur": 30,
+   "seed": 29
+  },
+  {
+   "key": "m10_facts_11",
+   "prompt": "dark documentary underscore, subtle low pulse, mysterious, minimal piano and strings, curious, restrained",
+   "dur": 95,
+   "seed": 11
+  },
+  {
+   "key": "m10_facts_29",
+   "prompt": "dark documentary underscore, subtle low pulse, mysterious, minimal piano and strings, curious, restrained",
+   "dur": 95,
+   "seed": 29
+  },
+  {
+   "key": "m11_outro_11",
+   "prompt": "lonely reverb acoustic guitar, slow western lament, low cello, melancholic ending, resolution, fade out",
+   "dur": 45,
+   "seed": 11
+  },
+  {
+   "key": "m11_outro_29",
+   "prompt": "lonely reverb acoustic guitar, slow western lament, low cello, melancholic ending, resolution, fade out",
+   "dur": 45,
+   "seed": 29
+  }
+ ]
+}

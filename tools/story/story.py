@@ -242,7 +242,8 @@ def timeline(narr, out, repo_src):
                         "-filter_complex", "[0][1]amix=inputs=2:normalize=0:duration=first[o]", "-map", "[o]",
                         str(out / "bed_amb.wav")], check=True)
         bed = out / "bed_amb.wav"
-    mdb = C["score"].get("music_db", -15.0) if C.get("score") and LONG else C.get("music_db", -17.0)
+    sc = C.get("score") or {}
+    mdb = sc.get(f"music_db_{LANG}", sc.get("music_db", -15.0)) if sc and LONG else C.get("music_db", -17.0)
     music.mix_music(out / "voice_norm.wav", bed, out / "mix.wav", music_db=mdb)
     print(f"{MODE}/{LANG}: {end:.1f} s, {len(lines)} lines, {len(subs)} subtitle chunks")
 

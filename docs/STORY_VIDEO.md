@@ -40,6 +40,14 @@ izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, b
    Render anahtarları yapılandırmadan okur (timeline.json'dan değil); seçim değişince yalnız render yeter.
    **AI klip (Wan 2.2 TI2V-5B, Apache-2.0):** `wan-clips.yml` (`spec=tools/story/ai/epNNN.json`) → Modal H100, klip başı ~190 sn ≈ 0,21 $
    (1280x704 / 704x1280, 5 sn). Stil satırında "well exposed, clearly visible details" olmazsa sahneler çok karanlık çıkar. Yüzsüz insan.
+   **Önce `story.py plan <cfg>`** (bedava): her çekimin klip kapasitesini sayar; `SHORT` = klip satıra yetmiyor.
+   Geri oynatma (boomerang) yok; ağır çekim sınırı AI 1,5×, stok 1,6× (1,15× üstü minterpolate).
+   Kısa AI klibi uzatmak: son kare (`-sseof -0.3`) → `clips/epNNN-frames` dalı → spec'te `"init":"frames/…jpg"` +
+   `wan-clips.yml frames=<dal>` (I2V devamı, ~0,21 $/klip) → iki klibi `trim=start_frame=1` ile birleştir (`anahtar_x`, 10 sn).
+   Yarıda kalan Wan işi yeniden çalıştırılınca bitmiş klipler volume'dan GPU'suz gelir (`fetch_saved`).
+   **Film müziği (ACE-Step 3.5B, Apache-2.0):** `wan-clips.yml script=music spec=tools/story/ai/epNNN_music.json` → Modal L40S,
+   22 parça ≈ 0,19 $. Yapılandırmada `score` bloğu: `[satır_id, dosya.flac, kazanç_dB]`, `music_db` / `music_db_tr`
+   (TR'de anlatım daha az duraklı → +2 dB). Bölüm başı 2 tohum üret, zarf/spektrograma bakıp seç.
 5. **QC:** loudness −14, `blackdetect` (bilinçli karartmalar: morg sonrası ve not öncesi), not sahnesine bir kare.
 6. **Yayın**
    - EN: `media/epNNN` dalı + `daily-publish.yml upload-file at=…`.
@@ -60,8 +68,13 @@ izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, b
   Uzun satır çökerse cümle cümle böl (p4d_a/b/c) ve 0,75 sn araya koyup birleştir.
 - **100 MB sınırı (EN):** `split -b 90M video.mp4 video.mp4.part-`; `daily-publish` parçaları birleştirir.
   TR uzun: `bitir.py` 85 MB'a sıkıştırır → girdiyi önce 720p + hafif `hqdn3d`'ye indir.
+- **Modal harcama sınırı:** "workspace disabled" / "exceeded its spend limit" bakiye değil çalışma alanı sınırı → Alpay Modal'da yükseltir. Modal 1.7 Python 3.10 imajı kabul etmiyor (3.11).
+- **İş akışı tetikleme:** `gh workflow run` GraphQL kapalı olduğu için çalışmaz → `gh api repos/…/actions/workflows/X.yml/dispatches -f ref=main -f 'inputs[k]=v'`.
+  İki `upload-file` art arda tetiklenirse ikincisi iptal olur (concurrency) → birincisi bitince yeniden tetikle.
 - **Sürümler:** XTTS: torch 2.5.1 + transformers 4.46.2 (daha yenisi import hatası) + `six`.
 
-## Açık işler (05.12.2026)
+## Açık işler (15.12.2026)
+- Darağacı v4 zamanlandı: EN _VkttoCrnYE (16.12 20:00Z), short A0XiBp1I-7Q (22:00Z); TR 2eeFkHGDh4Y + short luYtb3UbdsM.
+
 - Studio'dan eski EN video **YwT-gUkuUWU**'yu sil (yerine 21wJkZbWOv0 geldi).
 - TR (ewt3Mp0u-7o) yeniden denetlenmemiş satırları bir kez dinle: title, p1a–p5b, item02/03.

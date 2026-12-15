@@ -768,6 +768,18 @@
       "added_at": "2026-12-14T09:33:19Z",
       "uploaded_at": "2026-12-14T09:33:19Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep059",
+      "status": "scheduled",
+      "publish_at": "2026-12-26T14:00:00Z",
+      "video_id": "S1YezSuezd4",
+      "notes": "2026-12-15 playlist: eklendi | 2026-12-15 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Kwanzaa: 7 Days, 7 Principles, 7 Candles 🕯️ #Shorts",
+      "added_at": "2026-12-15T09:32:06Z",
+      "uploaded_at": "2026-12-15T09:32:06Z",
+      "attempts": 0
     }
   ]
 }

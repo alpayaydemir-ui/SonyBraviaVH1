@@ -804,6 +804,18 @@
       "added_at": "2026-12-15T11:59:42Z",
       "uploaded_at": "2026-12-15T11:59:42Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep069",
+      "status": "scheduled",
+      "publish_at": "2026-12-16T22:00:00Z",
+      "video_id": "A0XiBp1I-7Q",
+      "notes": "2026-12-15 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "He Saw a Soul Enter the Noose #Shorts",
+      "added_at": "2026-12-15T12:03:30Z",
+      "uploaded_at": "2026-12-15T12:03:30Z",
+      "attempts": 0
     }
   ]
 }

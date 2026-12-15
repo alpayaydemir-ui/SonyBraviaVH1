@@ -792,6 +792,18 @@
       "added_at": "2026-12-15T09:33:50Z",
       "uploaded_at": "2026-12-15T09:33:50Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep068",
+      "status": "scheduled",
+      "publish_at": "2026-12-16T20:00:00Z",
+      "video_id": "_VkttoCrnYE",
+      "notes": "2026-12-15 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The Gallows Tree: He Saw Souls Enter the Noose",
+      "added_at": "2026-12-15T11:59:42Z",
+      "uploaded_at": "2026-12-15T11:59:42Z",
+      "attempts": 0
     }
   ]
 }

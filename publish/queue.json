@@ -780,6 +780,18 @@
       "added_at": "2026-12-15T09:32:06Z",
       "uploaded_at": "2026-12-15T09:32:06Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep060",
+      "status": "scheduled",
+      "publish_at": "2026-12-27T14:00:00Z",
+      "video_id": "mUVV-Tr8e6M",
+      "notes": "2026-12-15 playlist: eklendi | 2026-12-15 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Snow Isn't Actually White ❄️ #Shorts",
+      "added_at": "2026-12-15T09:33:50Z",
+      "uploaded_at": "2026-12-15T09:33:50Z",
+      "attempts": 0
     }
   ]
 }

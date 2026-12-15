@@ -248,7 +248,7 @@ def timeline(narr, out, repo_src):
     print(f"{MODE}/{LANG}: {end:.1f} s, {len(lines)} lines, {len(subs)} subtitle chunks")
 
 
-SLOW_CAP = {"ai": 1.8, "stock": 1.6}
+SLOW_CAP = {"ai": 1.5, "stock": 1.6}
 
 
 def capacity(pk, clips, photos):

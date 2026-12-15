@@ -184,7 +184,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep019",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-14T20:00:00Z",
       "video_id": "njTxRaP2pbw",
       "notes": "2026-12-13 zamanlandı",
@@ -316,14 +316,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep037",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-16T20:00:00Z",
+      "video_id": "PBBnLfdlv-o",
+      "notes": "2026-12-15 zamanlandı",
       "title": "We Fact-Checked 10 'Dumb' US Laws. Most Are Myths",
       "added_at": "2026-12-04T13:53:52Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-15T10:44:17Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -496,7 +496,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep047",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-14T14:00:00Z",
       "video_id": "6mvL0prxOzA",
       "notes": "2026-12-08 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

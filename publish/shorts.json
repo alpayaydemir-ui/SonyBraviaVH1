@@ -108,6 +108,18 @@
       "added_at": "2026-12-15T12:01:40Z",
       "uploaded_at": "2026-12-15T12:01:40Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep010-r01",
+      "status": "scheduled",
+      "publish_at": "2026-12-17T17:00:00Z",
+      "video_id": "kMTTRTMy4D8",
+      "notes": "2026-12-16 Short, ana video m_Dj8KrKCI4",
+      "title": "One Animal or Thousands? A 154-Foot Living Chain #Shorts",
+      "added_at": "2026-12-16T07:23:58Z",
+      "uploaded_at": "2026-12-16T07:23:58Z",
+      "attempts": 0
     }
   ]
 }

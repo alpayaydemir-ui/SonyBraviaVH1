@@ -840,6 +840,18 @@
       "added_at": "2026-12-16T11:02:58Z",
       "uploaded_at": "2026-12-16T11:02:58Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep130",
+      "status": "scheduled",
+      "publish_at": "2026-12-17T01:00:00Z",
+      "video_id": "yEl3pwh4EUc",
+      "notes": "2026-12-16 playlist: hata (UploadError) | 2026-12-16 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Only 1% Get 5/5: Internet History Quiz 🧠 #Shorts",
+      "added_at": "2026-12-16T15:44:45Z",
+      "uploaded_at": "2026-12-16T15:44:45Z",
+      "attempts": 0
     }
   ]
 }

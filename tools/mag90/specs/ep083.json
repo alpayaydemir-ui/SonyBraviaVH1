@@ -1,0 +1,42 @@
+{
+  "id": "ep083",
+  "kind": "quiz",
+  "issue": 1,
+  "kicker": "MONEY",
+  "topic": "90s quiz: prices and paychecks of the 1990s",
+  "headline": "90s Money Quiz",
+  "hook_screen": "COULD YOU LIVE ON A 1996 PAYCHECK?",
+  "hook": "Could you live on a 1996 paycheck? Keep score!",
+  "intro": "90s Magazine Quiz, issue one. Five questions.",
+  "qs": [
+    {"q": "In 1996, the minimum wage rose to what?", "show": "1996: the US minimum wage rose to...", "opts": ["$3.35", "$4.75", "$6.50"], "ok": 1,
+     "a": "Four seventy-five an hour.", "note": "per hour, Oct 1996 · US Dept. of Labor"},
+    {"q": "A new house in 1995? Median price?", "show": "Median price of a new US house, 1995?", "opts": ["$83,000", "$133,000", "$233,000"], "ok": 1,
+     "a": "About a hundred thirty-three thousand.", "note": "new houses sold in 1995 · US Census Bureau"},
+    {"q": "A Tamagotchi in 1997 cost about?", "show": "A Tamagotchi in 1997 cost about...", "opts": ["$5", "$15", "$50"], "ok": 1,
+     "a": "Around fifteen to seventeen dollars.", "note": "US launch, May 1997 · Smithsonian"},
+    {"q": "Yearly tuition at a public four-year college, 1995?", "show": "Yearly tuition, public 4-year college, 1995-96?", "opts": ["$950", "$2,848", "$9,872"], "ok": 1,
+     "a": "About twenty-eight hundred dollars.", "note": "tuition + fees · NCES (2023-24: $9,872)"},
+    {"q": "And today's federal minimum wage?", "show": "And the federal minimum wage today?", "opts": ["$7.25", "$12.00", "$15.00"], "ok": 0,
+     "a": "Still seven twenty-five. Since 2009.", "note": "unchanged since July 24, 2009 · US Dept. of Labor"}
+  ],
+  "cta": "Comment your score out of five!",
+  "source": "https://www.dol.gov/agencies/whd/minimum-wage/history",
+  "sources": [
+    "https://www.dol.gov/agencies/whd/minimum-wage/history",
+    "https://www.census.gov/construction/nrs/txt/c25_9512.txt",
+    "https://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/",
+    "https://nces.ed.gov/programs/digest/d24/tables/dt24_330.10.asp"
+  ],
+  "title": {
+    "en": "Could You Survive on a 1996 Paycheck? 💸 90s Money Quiz #Shorts",
+    "es": "¿Sobrevivirías con un sueldo de 1996? 💸 Quiz de dinero de los 90 #Shorts",
+    "pt": "Você sobreviveria com um salário de 1996? 💸 Quiz de dinheiro dos anos 90 #Shorts"
+  },
+  "blurb": {
+    "en": "Five real 1990s prices: the 1996 minimum wage, a new house, a Tamagotchi, college tuition, and today's wage. Every answer comes from official data. What did you score out of 5?",
+    "es": "Cinco precios reales de los 90: el salario mínimo de 1996, una casa nueva, un Tamagotchi, la matrícula universitaria y el salario de hoy. Cada respuesta viene de datos oficiales. ¿Cuántas acertaste de 5?",
+    "pt": "Cinco preços reais dos anos 90: o salário mínimo de 1996, uma casa nova, um Tamagotchi, a mensalidade da faculdade e o salário de hoje. Cada resposta vem de dados oficiais. Quantas você acertou de 5?"
+  },
+  "tags": ["90s", "90s nostalgia", "90s prices", "minimum wage 1996", "then vs now", "90s quiz", "nostalgia quiz", "retro", "money facts", "trivia"]
+}

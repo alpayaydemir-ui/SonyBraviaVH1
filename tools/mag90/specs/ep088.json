@@ -1,0 +1,36 @@
+{
+  "id": "ep088",
+  "kind": "tvn",
+  "issue": 6,
+  "kicker": "MARS ROVERS",
+  "topic": "Then vs now: NASA Mars rovers, Sojourner 1997 vs Perseverance",
+  "headline": "Mars Rovers: 1997 vs Now",
+  "hook_screen": "THE FIRST MARS ROVER WEIGHED 23 POUNDS",
+  "hook": "NASA's first Mars rover weighed just twenty-three pounds. Guess how heavy today's is!",
+  "intro": "90s Magazine Quiz, issue six. Mars rovers, then versus now.",
+  "years": ["SOJOURNER 1997", "PERSEVERANCE 2021"],
+  "pairs": [
+    {"label": "MASS", "then": "10.5 kg", "now": "1,025 kg", "mult": "x98", "say": "Mass: Sojourner, ten and a half kilograms. Perseverance? One thousand twenty-five."},
+    {"label": "LENGTH", "then": "65 cm", "now": "3 m", "mult": "CAR-SIZED", "say": "Length: Sojourner, sixty-five centimeters. Perseverance, three meters, about the size of a car."},
+    {"label": "SOJOURNER: PLAN vs REALITY", "then": "1 week", "now": "83 days", "years": ["PLANNED", "ACTUAL"], "mult": "x12", "say": "And Sojourner was built to last one week. It kept going for eighty-three days."}
+  ],
+  "footnote": "Sojourner: NASA/JPL · Perseverance: NASA",
+  "cta": "Did you guess the weight? Comment your score out of three!",
+  "source": "https://www-robotics.jpl.nasa.gov/what-we-do/flight-projects/pathfinder/",
+  "sources": [
+    "https://www-robotics.jpl.nasa.gov/what-we-do/flight-projects/pathfinder/",
+    "https://www.nasa.gov/history/25-years-ago-mars-pathfinder-launches-to-mars-to-deploy-sojourner-the-first-planetary-rover/",
+    "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/"
+  ],
+  "title": {
+    "en": "NASA's First Mars Rover Weighed 23 Pounds 🚀 1997 vs Now #Shorts",
+    "es": "El primer rover de la NASA en Marte pesaba 10 kg 🚀 1997 vs hoy #Shorts",
+    "pt": "O primeiro rover da NASA em Marte pesava 10 kg 🚀 1997 vs hoje #Shorts"
+  },
+  "blurb": {
+    "en": "Sojourner, the first rover on Mars, landed in 1997: 10.5 kg and 65 cm long. Perseverance weighs 1,025 kg and is car-sized. Sojourner was built for one week and lasted 83 days. Did you guess right?",
+    "es": "Sojourner, el primer rover en Marte, llegó en 1997: 10,5 kg y 65 cm de largo. Perseverance pesa 1025 kg y tiene el tamaño de un auto. Sojourner se diseñó para una semana y duró 83 días. ¿Acertaste?",
+    "pt": "Sojourner, o primeiro rover em Marte, pousou em 1997: 10,5 kg e 65 cm de comprimento. Perseverance pesa 1.025 kg e tem o tamanho de um carro. Sojourner foi feito para uma semana e durou 83 dias. Você acertou?"
+  },
+  "tags": ["90s", "then vs now", "mars rover", "sojourner", "perseverance rover", "mars pathfinder", "nasa", "space facts", "nostalgia", "trivia"]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ep092",
+  "topic": "Then vs now: the fastest supercomputer of the 1990s vs 2025",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The World's Fastest Computer in 1996 vs 2025 ⚡ 1.8 Million Times Faster #Shorts",
+    "es": "La computadora más rápida de 1996 vs 2025 ⚡ #Shorts",
+    "pt": "O computador mais rápido de 1996 vs 2025 ⚡ #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #10 · Sandia's ASCI Red was the first computer to break one teraflop, in December 1996. In 2025, Lawrence Livermore's El Capitan ran at 1.809 exaflops: about 1.8 million times the speed of that first teraflop. Did you guess it?\n\n📚 Sources:\nhttps://newsreleases.sandia.gov/releases/2006/asci-red-decom.html\nhttps://www.sandia.gov/labnews/2024/10/31/sandias-heritage-in-advanced-simulation-and-computing/\nhttps://www.llnl.gov/article/53596/el-capitan-retains-title-worlds-fastest-supercomputer-latest-top500\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #10 · ASCI Red, de Sandia, fue la primera computadora en superar un teraflop, en diciembre de 1996. En 2025, El Capitan, de Lawrence Livermore, alcanzó 1,809 exaflops: unas 1,8 millones de veces más. ¿Lo adivinaste?\n\n📚 Fuentes:\nhttps://newsreleases.sandia.gov/releases/2006/asci-red-decom.html\nhttps://www.sandia.gov/labnews/2024/10/31/sandias-heritage-in-advanced-simulation-and-computing/\nhttps://www.llnl.gov/article/53596/el-capitan-retains-title-worlds-fastest-supercomputer-latest-top500\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #10 · O ASCI Red, da Sandia, foi o primeiro computador a passar de um teraflop, em dezembro de 1996. Em 2025, o El Capitan, de Lawrence Livermore, chegou a 1,809 exaflops: cerca de 1,8 milhão de vezes mais. Você acertou?\n\n📚 Fontes:\nhttps://newsreleases.sandia.gov/releases/2006/asci-red-decom.html\nhttps://www.sandia.gov/labnews/2024/10/31/sandias-heritage-in-advanced-simulation-and-computing/\nhttps://www.llnl.gov/article/53596/el-capitan-retains-title-worlds-fastest-supercomputer-latest-top500\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "then vs now",
+      "supercomputer",
+      "asci red",
+      "el capitan",
+      "teraflop",
+      "exascale",
+      "computer history",
+      "nostalgia",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "In 1996, a computer first did a trillion calculations a second. Guess how fast the record is now!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue ten. Supercomputers, then versus now."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Supercomputers: 1996 vs 2025"
+      },
+      "text": {
+        "en": "Speed: ASCI Red broke one teraflop in December 1996. El Capitan, the fastest in 2025? One point eight exaflops. That's about one point eight million times faster. Back then, ASCI Red topped the world speed list seven times in a row."
+      },
+      "source": "https://newsreleases.sandia.gov/releases/2006/asci-red-decom.html"
+    }
+  ],
+  "outro": {
+    "en": "Did you guess it? Comment your score out of three!"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ep087",
+  "kind": "quiz",
+  "issue": 5,
+  "kicker": "SPACE",
+  "topic": "90s quiz: space history of the 1990s",
+  "headline": "90s Space Quiz",
+  "hook_screen": "WHY WERE HUBBLE'S FIRST PHOTOS BLURRY?",
+  "hook": "Hubble's first photos came out blurry. Do you know why? Five space questions!",
+  "intro": "90s Magazine Quiz, issue five. Keep score.",
+  "qs": [
+    {"q": "What year did Hubble launch?", "show": "The Hubble Space Telescope launched in...", "opts": ["1986", "1990", "1999"], "ok": 1,
+     "a": "Nineteen ninety.", "note": "launched April 1990 · NASA"},
+    {"q": "Why were its first images blurry?", "show": "Why were Hubble's first images blurry?", "opts": ["Dirty lens", "Mirror ground too flat", "Wrong orbit"], "ok": 1,
+     "a": "Its mirror edge was too flat. Astronauts fixed it in 1993.", "note": "off by 2.2 microns, fixed Dec 1993 · NASA"},
+    {"q": "Mars Pathfinder landed on which famous date?", "show": "Mars Pathfinder landed on...", "opts": ["July 4, 1997", "Dec 25, 1996", "Jan 1, 2000"], "ok": 0,
+     "a": "July fourth, 1997.", "note": "with the Sojourner rover · NASA"},
+    {"q": "How old was John Glenn when he flew again in 1998?", "show": "John Glenn returned to orbit in 1998, aged...", "opts": ["61", "77", "90"], "ok": 1,
+     "a": "Seventy-seven, the oldest person to orbit Earth.", "note": "STS-95, Oct 29, 1998 · NASA"},
+    {"q": "The first piece of the space station launched when?", "show": "The first space station module launched in...", "opts": ["1984", "1998", "2011"], "ok": 1,
+     "a": "November 1998. It was called Zarya.", "note": "Nov 20, 1998 · NASA"}
+  ],
+  "cta": "Comment your score out of five!",
+  "source": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+  "sources": [
+    "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+    "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/",
+    "https://www.nasa.gov/history/25-years-ago-mars-pathfinder-launches-to-mars-to-deploy-sojourner-the-first-planetary-rover/",
+    "https://www.nasa.gov/history/25-years-ago-sts-95-john-glenn-returns-to-space/",
+    "https://www.nasa.gov/international-space-station/zarya-module/"
+  ],
+  "title": {
+    "en": "Why Were Hubble's First Photos Blurry? 🔭 90s Space Quiz #Shorts",
+    "es": "¿Por qué las primeras fotos del Hubble salieron borrosas? 🔭 #Shorts",
+    "pt": "Por que as primeiras fotos do Hubble saíram borradas? 🔭 #Shorts"
+  },
+  "blurb": {
+    "en": "Five questions about space in the 1990s: Hubble's launch and its flawed mirror, the Mars Pathfinder landing, John Glenn's return to orbit at 77, and the first space station module. All answers from NASA. Comment your score out of 5!",
+    "es": "Cinco preguntas sobre el espacio en los 90: el lanzamiento del Hubble y su espejo defectuoso, el aterrizaje de Mars Pathfinder, el regreso de John Glenn a la órbita a los 77 y el primer módulo de la estación espacial. Respuestas de la NASA. ¡Comenta tu puntuación de 5!",
+    "pt": "Cinco perguntas sobre o espaço nos anos 90: o lançamento do Hubble e seu espelho defeituoso, o pouso da Mars Pathfinder, a volta de John Glenn à órbita aos 77 e o primeiro módulo da estação espacial. Respostas da NASA. Comente sua nota de 5!"
+  },
+  "tags": ["90s", "space quiz", "hubble", "hubble mirror", "mars pathfinder", "john glenn", "space history", "nostalgia", "nasa", "trivia"]
+}

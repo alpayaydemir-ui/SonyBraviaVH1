@@ -1,0 +1,52 @@
+{
+  "id": "ep087",
+  "topic": "90s quiz: space history of the 1990s",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Why Were Hubble's First Photos Blurry? 🔭 90s Space Quiz #Shorts",
+    "es": "¿Por qué las primeras fotos del Hubble salieron borrosas? 🔭 #Shorts",
+    "pt": "Por que as primeiras fotos do Hubble saíram borradas? 🔭 #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #5 · Five questions about space in the 1990s: Hubble's launch and its flawed mirror, the Mars Pathfinder landing, John Glenn's return to orbit at 77, and the first space station module. All answers from NASA. Comment your score out of 5!\n\n📚 Sources:\nhttps://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/\nhttps://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/\nhttps://www.nasa.gov/history/25-years-ago-mars-pathfinder-launches-to-mars-to-deploy-sojourner-the-first-planetary-rover/\nhttps://www.nasa.gov/history/25-years-ago-sts-95-john-glenn-returns-to-space/\nhttps://www.nasa.gov/international-space-station/zarya-module/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #5 · Cinco preguntas sobre el espacio en los 90: el lanzamiento del Hubble y su espejo defectuoso, el aterrizaje de Mars Pathfinder, el regreso de John Glenn a la órbita a los 77 y el primer módulo de la estación espacial. Respuestas de la NASA. ¡Comenta tu puntuación de 5!\n\n📚 Fuentes:\nhttps://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/\nhttps://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/\nhttps://www.nasa.gov/history/25-years-ago-mars-pathfinder-launches-to-mars-to-deploy-sojourner-the-first-planetary-rover/\nhttps://www.nasa.gov/history/25-years-ago-sts-95-john-glenn-returns-to-space/\nhttps://www.nasa.gov/international-space-station/zarya-module/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #5 · Cinco perguntas sobre o espaço nos anos 90: o lançamento do Hubble e seu espelho defeituoso, o pouso da Mars Pathfinder, a volta de John Glenn à órbita aos 77 e o primeiro módulo da estação espacial. Respostas da NASA. Comente sua nota de 5!\n\n📚 Fontes:\nhttps://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/\nhttps://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/\nhttps://www.nasa.gov/history/25-years-ago-mars-pathfinder-launches-to-mars-to-deploy-sojourner-the-first-planetary-rover/\nhttps://www.nasa.gov/history/25-years-ago-sts-95-john-glenn-returns-to-space/\nhttps://www.nasa.gov/international-space-station/zarya-module/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "space quiz",
+      "hubble",
+      "hubble mirror",
+      "mars pathfinder",
+      "john glenn",
+      "space history",
+      "nostalgia",
+      "nasa",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "Hubble's first photos came out blurry. Do you know why? Five space questions!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue five. Keep score."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "90s Space Quiz"
+      },
+      "text": {
+        "en": "What year did Hubble launch? Nineteen ninety. Why were its first images blurry? Its mirror edge was too flat. Astronauts fixed it in 1993. Mars Pathfinder landed on which famous date? July fourth, 1997. How old was John Glenn when he flew again in 1998? Seventy-seven, the oldest person to orbit Earth. The first piece of the space station launched when? November 1998. It was called Zarya."
+      },
+      "source": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score out of five!"
+  }
+}

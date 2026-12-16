@@ -1,0 +1,40 @@
+{
+  "id": "ep084",
+  "kind": "tvn",
+  "issue": 2,
+  "kicker": "GROCERIES",
+  "topic": "Then vs now: US grocery prices 1995 vs 2026",
+  "headline": "Grocery Prices: 1995 vs 2026",
+  "hook_screen": "A DOZEN EGGS FOR $1.04?",
+  "hook": "A dozen eggs for about a dollar? That was 1995. Guess today's price before it lands!",
+  "intro": "90s Magazine Quiz, issue two. Then versus now.",
+  "years": ["NOV 1995", "NOV 2026"],
+  "pairs": [
+    {"label": "EGGS, DOZEN", "then": "$1.04", "now": "$2.30", "mult": "x2.2", "say": "Eggs, a dozen: a dollar four in 1995. Today? Two thirty."},
+    {"label": "WHITE BREAD, LB", "then": "$0.82", "now": "$1.88", "mult": "x2.3", "say": "White bread, a pound: eighty-two cents. Now, a dollar eighty-eight."},
+    {"label": "WHOLE MILK, GALLON", "then": "$2.49", "now": "$4.19", "mult": "x1.7", "say": "Whole milk, a gallon: two forty-nine. Now, four nineteen."},
+    {"label": "GROUND BEEF, LB", "then": "$1.37", "now": "$6.76", "mult": "x4.9", "say": "Ground beef, a pound: a dollar thirty-seven. Now, six seventy-six!"},
+    {"label": "GAS, GALLON", "then": "$1.10", "now": "$3.95", "mult": "x3.6", "say": "Regular gas, a gallon: a dollar ten. Now, three ninety-five."}
+  ],
+  "footnote": "US city average prices, November 1995 vs November 2026 · BLS",
+  "cta": "How many did you guess? Comment your score out of five!",
+  "source": "https://data.bls.gov/timeseries/APU0000708111",
+  "sources": [
+    "https://data.bls.gov/timeseries/APU0000708111",
+    "https://data.bls.gov/timeseries/APU0000702111",
+    "https://data.bls.gov/timeseries/APU0000709112",
+    "https://data.bls.gov/timeseries/APU0000703112",
+    "https://data.bls.gov/timeseries/APU000074714"
+  ],
+  "title": {
+    "en": "Eggs, Milk, Gas: 1995 Prices vs Today 🛒 Guess Before It Lands #Shorts",
+    "es": "Huevos, leche, gasolina: precios de 1995 vs hoy 🛒 Adivina antes #Shorts",
+    "pt": "Ovos, leite, gasolina: preços de 1995 vs hoje 🛒 Adivinhe antes #Shorts"
+  },
+  "blurb": {
+    "en": "Five grocery-run prices, November 1995 vs November 2026, from US Bureau of Labor Statistics city averages. Ground beef rose almost five times. How many 'now' prices did you guess?",
+    "es": "Cinco precios del súper, noviembre de 1995 vs noviembre de 2026, según los promedios urbanos de la Oficina de Estadísticas Laborales de EE. UU. La carne molida subió casi cinco veces. ¿Cuántos precios de hoy adivinaste?",
+    "pt": "Cinco preços de supermercado, novembro de 1995 vs novembro de 2026, segundo as médias urbanas do Escritório de Estatísticas do Trabalho dos EUA. A carne moída subiu quase cinco vezes. Quantos preços de hoje você acertou?"
+  },
+  "tags": ["90s", "90s prices", "then vs now", "grocery prices", "price of eggs", "inflation", "1995", "nostalgia", "retro", "trivia"]
+}

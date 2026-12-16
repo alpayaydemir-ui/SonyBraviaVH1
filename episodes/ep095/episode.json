@@ -1,0 +1,52 @@
+{
+  "id": "ep095",
+  "topic": "90s quiz: comets, eruptions and El Nino in the 1990s",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "In 1994, a Comet Smashed Into a Planet ☄️ 90s Sky Quiz #Shorts",
+    "es": "En 1994, un cometa se estrelló contra un planeta ☄️ Quiz del cielo #Shorts",
+    "pt": "Em 1994, um cometa colidiu com um planeta ☄️ Quiz do céu #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #13 · Five 90s sky and Earth events: Comet Shoemaker-Levy 9 hitting Jupiter, its impact force, Hale-Bopp's 18 months of naked-eye fame, Pinatubo's global chill and the record 1997-98 El Niño. Answers from NASA and NOAA. Comment your score out of 5!\n\n📚 Sources:\nhttps://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/\nhttps://science.nasa.gov/solar-system/comets/c-1995-o1-hale-bopp/\nhttps://science.nasa.gov/earth/earth-observatory/global-effects-of-mount-pinatubo-1510/\nhttps://www.pmel.noaa.gov/elnino/faq/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #13 · Cinco sucesos del cielo y la Tierra en los 90: el cometa Shoemaker-Levy 9 contra Júpiter, la fuerza de su impacto, los 18 meses de fama de Hale-Bopp, el enfriamiento por el Pinatubo y El Niño récord de 1997-98. Respuestas de la NASA y la NOAA. ¡Comenta tu puntuación de 5!\n\n📚 Fuentes:\nhttps://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/\nhttps://science.nasa.gov/solar-system/comets/c-1995-o1-hale-bopp/\nhttps://science.nasa.gov/earth/earth-observatory/global-effects-of-mount-pinatubo-1510/\nhttps://www.pmel.noaa.gov/elnino/faq/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #13 · Cinco eventos do céu e da Terra nos anos 90: o cometa Shoemaker-Levy 9 atingindo Júpiter, a força do impacto, os 18 meses de fama do Hale-Bopp, o resfriamento do Pinatubo e o El Niño recorde de 1997-98. Respostas da NASA e da NOAA. Comente sua nota de 5!\n\n📚 Fontes:\nhttps://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/\nhttps://science.nasa.gov/solar-system/comets/c-1995-o1-hale-bopp/\nhttps://science.nasa.gov/earth/earth-observatory/global-effects-of-mount-pinatubo-1510/\nhttps://www.pmel.noaa.gov/elnino/faq/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "shoemaker levy 9",
+      "hale bopp",
+      "pinatubo",
+      "el nino",
+      "comet",
+      "space quiz",
+      "nostalgia",
+      "earth science",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "In 1994, a comet broke apart and smashed into a planet. Which one? Five sky questions!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue thirteen."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "90s Sky and Earth Quiz"
+      },
+      "text": {
+        "en": "In July 1994, Comet Shoemaker-Levy 9 crashed into? Jupiter, in more than twenty pieces. Its impact force matched how many atomic bombs? Three hundred million. Comet Hale-Bopp stayed visible to the naked eye for about? Eighteen months, in 1996 and 1997. After Pinatubo erupted in 1991, Earth cooled by about? About zero point six degrees Celsius. El Nino hit record strength in 1997. Its name means? The Little One, in Spanish."
+      },
+      "source": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score out of five!"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ep090",
+  "kind": "tvn",
+  "issue": 8,
+  "kicker": "HOME TECH",
+  "topic": "Then vs now: computers, internet and phone minutes at home, 1990s vs later",
+  "headline": "Home Tech: 1997 vs Now",
+  "hook_screen": "1997: MOST US HOMES HAD NO COMPUTER",
+  "hook": "In 1997, most American homes had no computer. Guess the number now!",
+  "intro": "90s Magazine Quiz, issue eight. Home tech, then versus now.",
+  "years": ["1997", "2021"],
+  "pairs": [
+    {"label": "HOMES WITH A COMPUTER", "then": "36.6%", "now": "95%", "mult": "x2.6", "say": "Homes with a computer: thirty-seven percent in 1997. By 2021? Ninety-five."},
+    {"label": "HOMES ONLINE", "then": "18%", "now": "90%", "mult": "x5", "say": "Homes online: eighteen percent in 1997. By twenty twenty-one, ninety percent had broadband."},
+    {"label": "ONE CELL-PHONE MINUTE", "then": "43¢", "now": "7¢", "years": ["1995", "2007"], "mult": "-85%", "say": "And one cell-phone minute: forty-three cents in 1995. By 2007, about seven cents."}
+  ],
+  "footnote": "US Census Bureau (1997 internet: via computer) · FCC",
+  "cta": "How many did you guess? Comment your score out of three!",
+  "source": "https://www.census.gov/content/dam/Census/library/publications/1999/demo/p20-522.pdf",
+  "sources": [
+    "https://www.census.gov/content/dam/Census/library/publications/1999/demo/p20-522.pdf",
+    "https://www.census.gov/content/dam/Census/library/publications/2001/demo/p23-207.pdf",
+    "https://www2.census.gov/library/publications/2024/demo/acs-56.pdf",
+    "https://transition.fcc.gov/fcc-moving-forward-report.pdf"
+  ],
+  "title": {
+    "en": "In 1997, Most US Homes Had No Computer 🖥️ Then vs Now #Shorts",
+    "es": "En 1997, la mayoría de hogares de EE. UU. no tenía computadora 🖥️ #Shorts",
+    "pt": "Em 1997, a maioria das casas dos EUA não tinha computador 🖥️ #Shorts"
+  },
+  "blurb": {
+    "en": "Home tech then vs now from the US Census Bureau and the FCC: computers in 36.6% of homes in 1997 vs 95% in 2021, internet 18% vs 90% broadband, and a cell-phone minute that fell from 43 cents to 7. How many did you guess?",
+    "es": "Tecnología en casa, antes y ahora, según el Censo de EE. UU. y la FCC: computadoras en el 36,6% de los hogares en 1997 vs 95% en 2021, internet 18% vs 90% con banda ancha, y un minuto de celular que bajó de 43 a 7 centavos. ¿Cuántos adivinaste?",
+    "pt": "Tecnologia em casa, antes e agora, segundo o Censo dos EUA e a FCC: computadores em 36,6% das casas em 1997 vs 95% em 2021, internet 18% vs 90% com banda larga, e um minuto de celular que caiu de 43 para 7 centavos. Quantos você acertou?"
+  },
+  "tags": ["90s", "then vs now", "90s technology", "home computer", "dial up internet", "cell phone history", "census", "nostalgia", "tech history", "trivia"]
+}

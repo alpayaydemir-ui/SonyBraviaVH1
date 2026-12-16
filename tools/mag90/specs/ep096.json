@@ -1,0 +1,35 @@
+{
+  "id": "ep096",
+  "kind": "tvn",
+  "issue": 14,
+  "kicker": "NEW CARS",
+  "topic": "Then vs now: the average new US vehicle, model year 1995 vs 2024",
+  "headline": "New Cars: 1995 vs 2024",
+  "hook_screen": "1995: 10 SECONDS TO 60 MPH",
+  "hook": "In 1995, the average new car took ten seconds to hit sixty. Guess today's time!",
+  "intro": "90s Magazine Quiz, issue fourteen. New cars, then versus now.",
+  "years": ["1995 MODELS", "2024 MODELS"],
+  "pairs": [
+    {"label": "0 TO 60 MPH", "then": "10.1 s", "now": "7.5 s", "mult": "FASTER", "say": "Zero to sixty: ten point one seconds for 1995 models. For twenty twenty-four? Seven point five."},
+    {"label": "HORSEPOWER", "then": "158 hp", "now": "258 hp", "mult": "+100", "say": "Horsepower: one fifty-eight. Now, two fifty-eight."},
+    {"label": "FUEL ECONOMY", "then": "20.5 mpg", "now": "27.2 mpg", "mult": "+33%", "say": "Fuel economy: twenty and a half miles per gallon. Now, twenty-seven."},
+    {"label": "SHARE THAT ARE CARS", "then": "63.5%", "now": "34.3%", "mult": "SUVs WIN", "say": "And cars were sixty-four percent of new vehicles. Now, thirty-four. Trucks and SUVs took over."}
+  ],
+  "footnote": "Average new US vehicle by model year · EPA Automotive Trends Report",
+  "cta": "How many did you guess? Comment your score out of four!",
+  "source": "https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf",
+  "sources": [
+    "https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf"
+  ],
+  "title": {
+    "en": "1995 Cars vs 2024 Cars: 0-60, Horsepower, MPG 🚗 Guess the Numbers #Shorts",
+    "es": "Autos de 1995 vs 2024: 0-100, caballos y consumo 🚗 #Shorts",
+    "pt": "Carros de 1995 vs 2024: 0-100, potência e consumo 🚗 #Shorts"
+  },
+  "blurb": {
+    "en": "The average new US vehicle, model year 1995 vs 2024, from the EPA Automotive Trends Report: 0-60 in 10.1 s vs 7.5 s, 158 vs 258 horsepower, 20.5 vs 27.2 mpg, and cars fell from 63.5% to 34.3% of sales. How many did you guess?",
+    "es": "El vehículo nuevo promedio de EE. UU., modelo 1995 vs 2024, según el informe de tendencias de la EPA: de 0 a 60 mph en 10,1 s vs 7,5 s, 158 vs 258 caballos, 20,5 vs 27,2 mpg, y los autos bajaron del 63,5% al 34,3% de las ventas. ¿Cuántos adivinaste?",
+    "pt": "O veículo novo médio dos EUA, modelo 1995 vs 2024, segundo o relatório de tendências da EPA: de 0 a 60 mph em 10,1 s vs 7,5 s, 158 vs 258 cavalos, 20,5 vs 27,2 mpg, e os carros caíram de 63,5% para 34,3% das vendas. Quantos você acertou?"
+  },
+  "tags": ["90s", "then vs now", "90s cars", "car horsepower", "fuel economy", "0 to 60", "suv", "epa", "nostalgia", "trivia"]
+}

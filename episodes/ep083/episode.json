@@ -1,0 +1,52 @@
+{
+  "id": "ep083",
+  "topic": "90s quiz: prices and paychecks of the 1990s",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Could You Survive on a 1996 Paycheck? 💸 90s Money Quiz #Shorts",
+    "es": "¿Sobrevivirías con un sueldo de 1996? 💸 Quiz de dinero de los 90 #Shorts",
+    "pt": "Você sobreviveria com um salário de 1996? 💸 Quiz de dinheiro dos anos 90 #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #1 · Five real 1990s prices: the 1996 minimum wage, a new house, a Tamagotchi, college tuition, and today's wage. Every answer comes from official data. What did you score out of 5?\n\n📚 Sources:\nhttps://www.dol.gov/agencies/whd/minimum-wage/history\nhttps://www.census.gov/construction/nrs/txt/c25_9512.txt\nhttps://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/\nhttps://nces.ed.gov/programs/digest/d24/tables/dt24_330.10.asp\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #1 · Cinco precios reales de los 90: el salario mínimo de 1996, una casa nueva, un Tamagotchi, la matrícula universitaria y el salario de hoy. Cada respuesta viene de datos oficiales. ¿Cuántas acertaste de 5?\n\n📚 Fuentes:\nhttps://www.dol.gov/agencies/whd/minimum-wage/history\nhttps://www.census.gov/construction/nrs/txt/c25_9512.txt\nhttps://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/\nhttps://nces.ed.gov/programs/digest/d24/tables/dt24_330.10.asp\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #1 · Cinco preços reais dos anos 90: o salário mínimo de 1996, uma casa nova, um Tamagotchi, a mensalidade da faculdade e o salário de hoje. Cada resposta vem de dados oficiais. Quantas você acertou de 5?\n\n📚 Fontes:\nhttps://www.dol.gov/agencies/whd/minimum-wage/history\nhttps://www.census.gov/construction/nrs/txt/c25_9512.txt\nhttps://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/\nhttps://nces.ed.gov/programs/digest/d24/tables/dt24_330.10.asp\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "90s nostalgia",
+      "90s prices",
+      "minimum wage 1996",
+      "then vs now",
+      "90s quiz",
+      "nostalgia quiz",
+      "retro",
+      "money facts",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "Could you live on a 1996 paycheck? Keep score!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue one. Five questions."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "90s Money Quiz"
+      },
+      "text": {
+        "en": "In 1996, the minimum wage rose to what? Four seventy-five an hour. A new house in 1995? Median price? About a hundred thirty-three thousand. A Tamagotchi in 1997 cost about? Around fifteen to seventeen dollars. Yearly tuition at a public four-year college, 1995? About twenty-eight hundred dollars. And today's federal minimum wage? Still seven twenty-five. Since 2009."
+      },
+      "source": "https://www.dol.gov/agencies/whd/minimum-wage/history"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score out of five!"
+  }
+}

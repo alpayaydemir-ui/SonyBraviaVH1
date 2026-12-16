@@ -1,0 +1,52 @@
+{
+  "id": "ep089",
+  "topic": "90s quiz: the early internet and the web",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "How Many Websites Existed in 1993? 💾 90s Internet Quiz #Shorts",
+    "es": "¿Cuántos sitios web existían en 1993? 💾 Quiz de internet de los 90 #Shorts",
+    "pt": "Quantos sites existiam em 1993? 💾 Quiz de internet dos anos 90 #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #7 · The early web in five questions: how many websites existed in 1993, the coffee pot webcam, Google's first name, when google.com was registered, and how many US homes were online in 1997. Comment your score out of 5!\n\n📚 Sources:\nhttps://www.mit.edu/~mkgray/net/printable/web-growth-summary.html\nhttps://www.cl.cam.ac.uk/coffee/qsf/timeline.html\nhttps://graphics.stanford.edu/~dk/google_name_origin.html\nhttps://www.census.gov/content/dam/Census/library/publications/2001/demo/p23-207.pdf\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #7 · La web temprana en cinco preguntas: cuántos sitios había en 1993, la webcam de la cafetera, el primer nombre de Google, cuándo se registró google.com y cuántos hogares de EE. UU. tenían internet en 1997. ¡Comenta tu puntuación de 5!\n\n📚 Fuentes:\nhttps://www.mit.edu/~mkgray/net/printable/web-growth-summary.html\nhttps://www.cl.cam.ac.uk/coffee/qsf/timeline.html\nhttps://graphics.stanford.edu/~dk/google_name_origin.html\nhttps://www.census.gov/content/dam/Census/library/publications/2001/demo/p23-207.pdf\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #7 · A web antiga em cinco perguntas: quantos sites existiam em 1993, a webcam da cafeteira, o primeiro nome do Google, quando google.com foi registrado e quantas casas dos EUA tinham internet em 1997. Comente sua nota de 5!\n\n📚 Fontes:\nhttps://www.mit.edu/~mkgray/net/printable/web-growth-summary.html\nhttps://www.cl.cam.ac.uk/coffee/qsf/timeline.html\nhttps://graphics.stanford.edu/~dk/google_name_origin.html\nhttps://www.census.gov/content/dam/Census/library/publications/2001/demo/p23-207.pdf\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "90s internet",
+      "internet history",
+      "first webcam",
+      "google history",
+      "backrub",
+      "90s quiz",
+      "nostalgia",
+      "tech history",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "In June 1993, how many websites existed? Five internet questions. Keep score!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue seven."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "90s Internet Quiz"
+      },
+      "text": {
+        "en": "How many websites were there in June 1993? About one hundred thirty! A famous early webcam at Cambridge watched what? A coffee pot! It went on the web in 1993. Google's original name was? BackRub, for its back links. Google dot com was registered in which year? 1997, on September fifteenth. In 1997, what share of US homes had internet access? Eighteen percent."
+      },
+      "source": "https://www.mit.edu/~mkgray/net/printable/web-growth-summary.html"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score out of five!"
+  }
+}

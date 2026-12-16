@@ -1,0 +1,52 @@
+{
+  "id": "ep093",
+  "topic": "90s quiz: science firsts of the 1990s",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Famous Cloned Sheep Was Named After a Singer 🐑 90s Science Quiz #Shorts",
+    "es": "La oveja clonada más famosa lleva el nombre de una cantante 🐑 #Shorts",
+    "pt": "A ovelha clonada mais famosa tem nome de cantora 🐑 #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #11 · Five science firsts of the 1990s: Dolly the sheep (and the singer she was named after), the 277 attempts it took, the first planet found around a Sun-like star, and the Human Genome Project. Comment your score out of 5!\n\n📚 Sources:\nhttps://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996\nhttps://science.nasa.gov/universe/exoplanets/nobel-winners-changed-our-understanding-with-exoplanet-discovery/\nhttps://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #11 · Cinco hitos científicos de los 90: la oveja Dolly (y la cantante que le dio su nombre), los 277 intentos que hicieron falta, el primer planeta hallado alrededor de una estrella como el Sol y el Proyecto Genoma Humano. ¡Comenta tu puntuación de 5!\n\n📚 Fuentes:\nhttps://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996\nhttps://science.nasa.gov/universe/exoplanets/nobel-winners-changed-our-understanding-with-exoplanet-discovery/\nhttps://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #11 · Cinco marcos científicos dos anos 90: a ovelha Dolly (e a cantora que deu seu nome), as 277 tentativas necessárias, o primeiro planeta achado ao redor de uma estrela como o Sol e o Projeto Genoma Humano. Comente sua nota de 5!\n\n📚 Fontes:\nhttps://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996\nhttps://science.nasa.gov/universe/exoplanets/nobel-winners-changed-our-understanding-with-exoplanet-discovery/\nhttps://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "dolly the sheep",
+      "cloning",
+      "science history",
+      "exoplanet",
+      "51 pegasi b",
+      "human genome project",
+      "90s quiz",
+      "nostalgia",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "The world's most famous sheep was named after a country singer. Five science questions!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue eleven. Keep score."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "90s Science Quiz"
+      },
+      "text": {
+        "en": "Dolly the cloned sheep was born in? 1996, in Scotland. Dolly was named after? Country singer Dolly Parton. How many attempts did it take to get Dolly? Two hundred seventy-seven. In 1995, the first planet around a sun-like star was found. Its year lasts? About four days! The Human Genome Project began in 1990. It finished in? 2003, two years early."
+      },
+      "source": "https://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score out of five!"
+  }
+}

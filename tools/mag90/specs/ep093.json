@@ -1,0 +1,41 @@
+{
+  "id": "ep093",
+  "kind": "quiz",
+  "issue": 11,
+  "kicker": "SCIENCE",
+  "topic": "90s quiz: science firsts of the 1990s",
+  "headline": "90s Science Quiz",
+  "hook_screen": "THE MOST FAMOUS SHEEP WAS NAMED AFTER A SINGER",
+  "hook": "The world's most famous sheep was named after a country singer. Five science questions!",
+  "intro": "90s Magazine Quiz, issue eleven. Keep score.",
+  "qs": [
+    {"q": "Dolly the cloned sheep was born in?", "show": "Dolly the cloned sheep was born in...", "opts": ["1986", "1996", "2006"], "ok": 1,
+     "a": "1996, in Scotland.", "note": "July 5, 1996, Roslin Institute · Univ. of Edinburgh"},
+    {"q": "Dolly was named after?", "show": "Dolly was named after...", "opts": ["A scientist's cat", "Dolly Parton", "A Scottish queen"], "ok": 1,
+     "a": "Country singer Dolly Parton.", "note": "Univ. of Edinburgh"},
+    {"q": "How many attempts did it take to get Dolly?", "show": "Attempts it took to get one live Dolly?", "opts": ["3", "27", "277"], "ok": 2,
+     "a": "Two hundred seventy-seven.", "note": "the only live lamb from 277 · Univ. of Edinburgh"},
+    {"q": "In 1995, the first planet around a sun-like star was found. Its year lasts?", "show": "1995: first planet around a Sun-like star. Its year lasts...", "opts": ["4 days", "4 months", "4 years"], "ok": 0,
+     "a": "About four days!", "note": "51 Pegasi b, Nobel Prize 2019 · NASA"},
+    {"q": "The Human Genome Project began in 1990. It finished in?", "show": "The Human Genome Project (begun 1990) finished in...", "opts": ["1995", "2003", "2015"], "ok": 1,
+     "a": "2003, two years early.", "note": "ahead of its 2005 target · NIH genome.gov"}
+  ],
+  "cta": "Comment your score out of five!",
+  "source": "https://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996",
+  "sources": [
+    "https://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996",
+    "https://science.nasa.gov/universe/exoplanets/nobel-winners-changed-our-understanding-with-exoplanet-discovery/",
+    "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project"
+  ],
+  "title": {
+    "en": "The Famous Cloned Sheep Was Named After a Singer 🐑 90s Science Quiz #Shorts",
+    "es": "La oveja clonada más famosa lleva el nombre de una cantante 🐑 #Shorts",
+    "pt": "A ovelha clonada mais famosa tem nome de cantora 🐑 #Shorts"
+  },
+  "blurb": {
+    "en": "Five science firsts of the 1990s: Dolly the sheep (and the singer she was named after), the 277 attempts it took, the first planet found around a Sun-like star, and the Human Genome Project. Comment your score out of 5!",
+    "es": "Cinco hitos científicos de los 90: la oveja Dolly (y la cantante que le dio su nombre), los 277 intentos que hicieron falta, el primer planeta hallado alrededor de una estrella como el Sol y el Proyecto Genoma Humano. ¡Comenta tu puntuación de 5!",
+    "pt": "Cinco marcos científicos dos anos 90: a ovelha Dolly (e a cantora que deu seu nome), as 277 tentativas necessárias, o primeiro planeta achado ao redor de uma estrela como o Sol e o Projeto Genoma Humano. Comente sua nota de 5!"
+  },
+  "tags": ["90s", "dolly the sheep", "cloning", "science history", "exoplanet", "51 pegasi b", "human genome project", "90s quiz", "nostalgia", "trivia"]
+}

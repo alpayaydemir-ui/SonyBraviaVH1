@@ -1,0 +1,36 @@
+{
+  "id": "ep086",
+  "kind": "tvn",
+  "issue": 4,
+  "kicker": "DATING",
+  "topic": "Then vs now: how couples met in 1995 vs today",
+  "headline": "How Couples Met: 1995 vs Now",
+  "hook_screen": "1995: ONLY 2% MET ONLINE",
+  "hook": "In 1995, just two percent of couples met online. Guess the number now!",
+  "intro": "90s Magazine Quiz, issue four. Dating, then versus now.",
+  "years": ["1995", "2017"],
+  "pairs": [
+    {"label": "MET ONLINE", "then": "2%", "now": "39%", "mult": "x19", "say": "Met online: two percent of couples in 1995. By 2017? Thirty-nine percent."},
+    {"label": "MET THROUGH FRIENDS", "then": "33%", "now": "20%", "mult": "DOWN", "say": "Met through friends: thirty-three percent. Down to twenty."},
+    {"label": "MET AT A BAR OR RESTAURANT", "then": "19%", "now": "27%", "mult": "UP", "say": "Met at a bar or restaurant: nineteen, up to twenty-seven."},
+    {"label": "MEDIAN AGE, FIRST MARRIAGE", "then": "M 26.9 · W 24.5", "now": "M 30.5 · W 28.6", "years": ["1995", "2026"], "mult": "+4 YRS", "say": "Median age at first marriage? Mid-twenties in 1995. In twenty twenty-six, about thirty for men, twenty-nine for women."}
+  ],
+  "footnote": "US heterosexual couples, Stanford HCMST · marriage age: US Census MS-2",
+  "cta": "How many did you guess? Comment your score out of four!",
+  "source": "https://web.stanford.edu/~mrosenfe/Rosenfeld_et_al_Disintermediating_Friends.pdf",
+  "sources": [
+    "https://web.stanford.edu/~mrosenfe/Rosenfeld_et_al_Disintermediating_Friends.pdf",
+    "https://www.census.gov/data/tables/time-series/demo/families/marital.html"
+  ],
+  "title": {
+    "en": "How Couples Met in 1995 vs Now 💘 The Online Number Is Wild #Shorts",
+    "es": "Cómo se conocían las parejas en 1995 vs hoy 💘 #Shorts",
+    "pt": "Como os casais se conheciam em 1995 vs hoje 💘 #Shorts"
+  },
+  "blurb": {
+    "en": "Real survey data, not magazine advice: Stanford's How Couples Meet and Stay Together study (US heterosexual couples, 1995 vs 2017) and Census marriage ages. Online went from 2% to 39%. How did your parents meet?",
+    "es": "Datos reales de encuestas, no consejos de revista: el estudio de Stanford How Couples Meet and Stay Together (parejas heterosexuales de EE. UU., 1995 vs 2017) y la edad de matrimonio del Censo. En línea pasó del 2% al 39%. ¿Cómo se conocieron tus padres?",
+    "pt": "Dados reais de pesquisa, não conselhos de revista: o estudo de Stanford How Couples Meet and Stay Together (casais heterossexuais dos EUA, 1995 vs 2017) e a idade de casamento do Censo. Online foi de 2% para 39%. Como seus pais se conheceram?"
+  },
+  "tags": ["90s", "then vs now", "how couples meet", "online dating", "dating statistics", "90s dating", "marriage age", "nostalgia", "relationship facts", "trivia"]
+}

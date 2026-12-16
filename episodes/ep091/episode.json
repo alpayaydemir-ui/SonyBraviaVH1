@@ -1,0 +1,52 @@
+{
+  "id": "ep091",
+  "topic": "90s quiz: the stories behind 1990s toys and games",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "What Does 'Tamagotchi' Actually Mean? 🥚 90s Toys Quiz #Shorts",
+    "es": "¿Qué significa realmente 'Tamagotchi'? 🥚 Quiz de juguetes de los 90 #Shorts",
+    "pt": "O que 'Tamagotchi' realmente significa? 🥚 Quiz de brinquedos dos anos 90 #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #9 · The real stories behind 90s toys: what the name Tamagotchi means and how long one lived, the NASA engineer behind the Super Soaker, and the bug collector who created Pokémon. Comment your score out of 5!\n\n📚 Sources:\nhttps://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/\nhttps://www.nasa.gov/news-release/super-soaker-inventor-describes-keys-to-tech-success-at-upcoming-lecture/\nhttps://www.smithsonianmag.com/smithsonian-institution/nintendo-released-its-first-pokemon-games-30-years-ago-heres-how-the-beloved-catchable-pocket-monsters-became-the-worlds-biggest-media-franchise-180988271/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #9 · Las historias reales detrás de los juguetes de los 90: qué significa Tamagotchi y cuánto vivía uno, el ingeniero de la NASA detrás de la Super Soaker y el coleccionista de insectos que creó Pokémon. ¡Comenta tu puntuación de 5!\n\n📚 Fuentes:\nhttps://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/\nhttps://www.nasa.gov/news-release/super-soaker-inventor-describes-keys-to-tech-success-at-upcoming-lecture/\nhttps://www.smithsonianmag.com/smithsonian-institution/nintendo-released-its-first-pokemon-games-30-years-ago-heres-how-the-beloved-catchable-pocket-monsters-became-the-worlds-biggest-media-franchise-180988271/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #9 · As histórias reais por trás dos brinquedos dos anos 90: o que significa Tamagotchi e quanto tempo um vivia, o engenheiro da NASA por trás da Super Soaker e o colecionador de insetos que criou Pokémon. Comente sua nota de 5!\n\n📚 Fontes:\nhttps://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/\nhttps://www.nasa.gov/news-release/super-soaker-inventor-describes-keys-to-tech-success-at-upcoming-lecture/\nhttps://www.smithsonianmag.com/smithsonian-institution/nintendo-released-its-first-pokemon-games-30-years-ago-heres-how-the-beloved-catchable-pocket-monsters-became-the-worlds-biggest-media-franchise-180988271/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s toys",
+      "tamagotchi",
+      "super soaker",
+      "pokemon history",
+      "90s",
+      "toy history",
+      "90s quiz",
+      "nostalgia",
+      "retro",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "Your Tamagotchi's name was hiding a secret. Five toy questions. Keep score!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue nine."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "90s Toys Quiz"
+      },
+      "text": {
+        "en": "Tamagotchi blends two Japanese words. Egg plus? Watch! Tamago and uotchi. A well cared-for Tamagotchi lived about how long? About twelve days. The Super Soaker's inventor also worked for? NASA's Jet Propulsion Laboratory. Pokemon's creator was inspired by collecting? Bugs! He loved catching insects. The very first Pokemon games came out in Japan in? 1996, on the Game Boy."
+      },
+      "source": "https://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score out of five!"
+  }
+}

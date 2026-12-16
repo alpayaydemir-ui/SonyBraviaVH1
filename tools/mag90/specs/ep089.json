@@ -1,0 +1,42 @@
+{
+  "id": "ep089",
+  "kind": "quiz",
+  "issue": 7,
+  "kicker": "INTERNET",
+  "topic": "90s quiz: the early internet and the web",
+  "headline": "90s Internet Quiz",
+  "hook_screen": "HOW MANY WEBSITES EXISTED IN 1993?",
+  "hook": "In June 1993, how many websites existed? Five internet questions. Keep score!",
+  "intro": "90s Magazine Quiz, issue seven.",
+  "qs": [
+    {"q": "How many websites were there in June 1993?", "show": "Websites on Earth in June 1993?", "opts": ["130", "13,000", "1.3 million"], "ok": 0,
+     "a": "About one hundred thirty!", "note": "counted by MIT's Matthew Gray · mit.edu"},
+    {"q": "A famous early webcam at Cambridge watched what?", "show": "A famous early webcam at Cambridge watched...", "opts": ["A fish tank", "A coffee pot", "A traffic light"], "ok": 1,
+     "a": "A coffee pot! It went on the web in 1993.", "note": "Trojan Room coffee pot · University of Cambridge"},
+    {"q": "Google's original name was?", "show": "Google's original name?", "opts": ["BackRub", "Yahoo", "Googleplex"], "ok": 0,
+     "a": "BackRub, for its back links.", "note": "a Stanford research project · stanford.edu"},
+    {"q": "Google dot com was registered in which year?", "show": "google.com was registered in...", "opts": ["1991", "1997", "2001"], "ok": 1,
+     "a": "1997, on September fifteenth.", "note": "Sept 15, 1997 · stanford.edu"},
+    {"q": "In 1997, what share of US homes had internet access?", "show": "US homes with internet access, 1997?", "opts": ["2%", "18%", "50%"], "ok": 1,
+     "a": "Eighteen percent.", "note": "first year it was measured · US Census Bureau"}
+  ],
+  "cta": "Comment your score out of five!",
+  "source": "https://www.mit.edu/~mkgray/net/printable/web-growth-summary.html",
+  "sources": [
+    "https://www.mit.edu/~mkgray/net/printable/web-growth-summary.html",
+    "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html",
+    "https://graphics.stanford.edu/~dk/google_name_origin.html",
+    "https://www.census.gov/content/dam/Census/library/publications/2001/demo/p23-207.pdf"
+  ],
+  "title": {
+    "en": "How Many Websites Existed in 1993? 💾 90s Internet Quiz #Shorts",
+    "es": "¿Cuántos sitios web existían en 1993? 💾 Quiz de internet de los 90 #Shorts",
+    "pt": "Quantos sites existiam em 1993? 💾 Quiz de internet dos anos 90 #Shorts"
+  },
+  "blurb": {
+    "en": "The early web in five questions: how many websites existed in 1993, the coffee pot webcam, Google's first name, when google.com was registered, and how many US homes were online in 1997. Comment your score out of 5!",
+    "es": "La web temprana en cinco preguntas: cuántos sitios había en 1993, la webcam de la cafetera, el primer nombre de Google, cuándo se registró google.com y cuántos hogares de EE. UU. tenían internet en 1997. ¡Comenta tu puntuación de 5!",
+    "pt": "A web antiga em cinco perguntas: quantos sites existiam em 1993, a webcam da cafeteira, o primeiro nome do Google, quando google.com foi registrado e quantas casas dos EUA tinham internet em 1997. Comente sua nota de 5!"
+  },
+  "tags": ["90s", "90s internet", "internet history", "first webcam", "google history", "backrub", "90s quiz", "nostalgia", "tech history", "trivia"]
+}

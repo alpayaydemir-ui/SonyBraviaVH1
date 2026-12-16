@@ -1,0 +1,52 @@
+{
+  "id": "ep096",
+  "topic": "Then vs now: the average new US vehicle, model year 1995 vs 2024",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "1995 Cars vs 2024 Cars: 0-60, Horsepower, MPG 🚗 Guess the Numbers #Shorts",
+    "es": "Autos de 1995 vs 2024: 0-100, caballos y consumo 🚗 #Shorts",
+    "pt": "Carros de 1995 vs 2024: 0-100, potência e consumo 🚗 #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #14 · The average new US vehicle, model year 1995 vs 2024, from the EPA Automotive Trends Report: 0-60 in 10.1 s vs 7.5 s, 158 vs 258 horsepower, 20.5 vs 27.2 mpg, and cars fell from 63.5% to 34.3% of sales. How many did you guess?\n\n📚 Sources:\nhttps://www.epa.gov/system/files/documents/2026-02/420r26001.pdf\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #14 · El vehículo nuevo promedio de EE. UU., modelo 1995 vs 2024, según el informe de tendencias de la EPA: de 0 a 60 mph en 10,1 s vs 7,5 s, 158 vs 258 caballos, 20,5 vs 27,2 mpg, y los autos bajaron del 63,5% al 34,3% de las ventas. ¿Cuántos adivinaste?\n\n📚 Fuentes:\nhttps://www.epa.gov/system/files/documents/2026-02/420r26001.pdf\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #14 · O veículo novo médio dos EUA, modelo 1995 vs 2024, segundo o relatório de tendências da EPA: de 0 a 60 mph em 10,1 s vs 7,5 s, 158 vs 258 cavalos, 20,5 vs 27,2 mpg, e os carros caíram de 63,5% para 34,3% das vendas. Quantos você acertou?\n\n📚 Fontes:\nhttps://www.epa.gov/system/files/documents/2026-02/420r26001.pdf\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "then vs now",
+      "90s cars",
+      "car horsepower",
+      "fuel economy",
+      "0 to 60",
+      "suv",
+      "epa",
+      "nostalgia",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "In 1995, the average new car took ten seconds to hit sixty. Guess today's time!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue fourteen. New cars, then versus now."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "New Cars: 1995 vs 2024"
+      },
+      "text": {
+        "en": "Zero to sixty: ten point one seconds for 1995 models. For twenty twenty-four? Seven point five. Horsepower: one fifty-eight. Now, two fifty-eight. Fuel economy: twenty and a half miles per gallon. Now, twenty-seven. And cars were sixty-four percent of new vehicles. Now, thirty-four. Trucks and SUVs took over."
+      },
+      "source": "https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf"
+    }
+  ],
+  "outro": {
+    "en": "How many did you guess? Comment your score out of four!"
+  }
+}

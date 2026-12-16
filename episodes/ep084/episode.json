@@ -1,0 +1,52 @@
+{
+  "id": "ep084",
+  "topic": "Then vs now: US grocery prices 1995 vs 2026",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Eggs, Milk, Gas: 1995 Prices vs Today 🛒 Guess Before It Lands #Shorts",
+    "es": "Huevos, leche, gasolina: precios de 1995 vs hoy 🛒 Adivina antes #Shorts",
+    "pt": "Ovos, leite, gasolina: preços de 1995 vs hoje 🛒 Adivinhe antes #Shorts"
+  },
+  "description": {
+    "en": "90s Magazine Quiz #2 · Five grocery-run prices, November 1995 vs November 2026, from US Bureau of Labor Statistics city averages. Ground beef rose almost five times. How many 'now' prices did you guess?\n\n📚 Sources:\nhttps://data.bls.gov/timeseries/APU0000708111\nhttps://data.bls.gov/timeseries/APU0000702111\nhttps://data.bls.gov/timeseries/APU0000709112\nhttps://data.bls.gov/timeseries/APU0000703112\nhttps://data.bls.gov/timeseries/APU000074714\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next issue: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "es": "90s Magazine Quiz #2 · Cinco precios del súper, noviembre de 1995 vs noviembre de 2026, según los promedios urbanos de la Oficina de Estadísticas Laborales de EE. UU. La carne molida subió casi cinco veces. ¿Cuántos precios de hoy adivinaste?\n\n📚 Fuentes:\nhttps://data.bls.gov/timeseries/APU0000708111\nhttps://data.bls.gov/timeseries/APU0000702111\nhttps://data.bls.gov/timeseries/APU0000709112\nhttps://data.bls.gov/timeseries/APU0000703112\nhttps://data.bls.gov/timeseries/APU000074714\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para el próximo número: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts",
+    "pt": "90s Magazine Quiz #2 · Cinco preços de supermercado, novembro de 1995 vs novembro de 2026, segundo as médias urbanas do Escritório de Estatísticas do Trabalho dos EUA. A carne moída subiu quase cinco vezes. Quantos preços de hoje você acertou?\n\n📚 Fontes:\nhttps://data.bls.gov/timeseries/APU0000708111\nhttps://data.bls.gov/timeseries/APU0000702111\nhttps://data.bls.gov/timeseries/APU0000709112\nhttps://data.bls.gov/timeseries/APU0000703112\nhttps://data.bls.gov/timeseries/APU000074714\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima edição: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#90s #nostalgia #quiz #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s",
+      "90s prices",
+      "then vs now",
+      "grocery prices",
+      "price of eggs",
+      "inflation",
+      "1995",
+      "nostalgia",
+      "retro",
+      "trivia"
+    ]
+  },
+  "playlist": "90s Magazine Quiz: Retro Facts, Then vs Now",
+  "hook": {
+    "en": "A dozen eggs for about a dollar? That was 1995. Guess today's price before it lands!"
+  },
+  "intro": {
+    "en": "90s Magazine Quiz, issue two. Then versus now."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Grocery Prices: 1995 vs 2026"
+      },
+      "text": {
+        "en": "Eggs, a dozen: a dollar four in 1995. Today? Two thirty. White bread, a pound: eighty-two cents. Now, a dollar eighty-eight. Whole milk, a gallon: two forty-nine. Now, four nineteen. Ground beef, a pound: a dollar thirty-seven. Now, six seventy-six! Regular gas, a gallon: a dollar ten. Now, three ninety-five."
+      },
+      "source": "https://data.bls.gov/timeseries/APU0000708111"
+    }
+  ],
+  "outro": {
+    "en": "How many did you guess? Comment your score out of five!"
+  }
+}

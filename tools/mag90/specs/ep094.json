@@ -1,0 +1,35 @@
+{
+  "id": "ep094",
+  "kind": "tvn",
+  "issue": 12,
+  "kicker": "TELESCOPES",
+  "topic": "Then vs now: the Hubble Space Telescope (1990) vs the Webb telescope",
+  "headline": "Hubble 1990 vs Webb",
+  "hook_screen": "HUBBLE'S MIRROR: 2.4 METERS. WEBB'S?",
+  "hook": "Hubble launched in 1990 with a mirror two point four meters wide. Guess Webb's!",
+  "intro": "90s Magazine Quiz, issue twelve. Space telescopes, then versus now.",
+  "years": ["HUBBLE 1990", "WEBB"],
+  "pairs": [
+    {"label": "MAIN MIRROR", "then": "2.4 m", "now": "6.5 m", "mult": "x2.7", "say": "Main mirror: Hubble, two point four meters. Webb? Six point five."},
+    {"label": "LIGHT-COLLECTING AREA", "then": "1x", "now": "6x+", "mult": "6x MORE", "say": "So Webb collects more than six times as much light."},
+    {"label": "DISTANCE FROM EARTH", "then": "483 km", "now": "1.5 million km", "mult": "FAR OUT", "say": "Hubble orbits about four hundred eighty kilometers up. Webb sits one and a half million kilometers away."},
+    {"label": "LONGEST WAVELENGTH", "then": "2.5 microns", "now": "28.5 microns", "mult": "INFRARED", "say": "Hubble sees light out to two and a half microns. Webb, to twenty-eight and a half."}
+  ],
+  "footnote": "NASA: Hubble vs. Webb",
+  "cta": "How many did you guess? Comment your score out of four!",
+  "source": "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/",
+  "sources": [
+    "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/"
+  ],
+  "title": {
+    "en": "Hubble (1990) vs Webb: Guess the Mirror Size 🔭 Then vs Now #Shorts",
+    "es": "Hubble (1990) vs Webb: adivina el tamaño del espejo 🔭 #Shorts",
+    "pt": "Hubble (1990) vs Webb: adivinhe o tamanho do espelho 🔭 #Shorts"
+  },
+  "blurb": {
+    "en": "Hubble launched in 1990 with a 2.4-meter mirror and orbits about 483 km up. Webb's mirror is 6.5 meters, collects more than six times the light, and works 1.5 million km from Earth. All numbers from NASA. How many did you guess?",
+    "es": "El Hubble despegó en 1990 con un espejo de 2,4 metros y orbita a unos 483 km. El espejo del Webb mide 6,5 metros, capta más de seis veces la luz y trabaja a 1,5 millones de km de la Tierra. Datos de la NASA. ¿Cuántos adivinaste?",
+    "pt": "O Hubble foi lançado em 1990 com um espelho de 2,4 metros e orbita a cerca de 483 km. O espelho do Webb tem 6,5 metros, capta mais de seis vezes a luz e trabalha a 1,5 milhão de km da Terra. Dados da NASA. Quantos você acertou?"
+  },
+  "tags": ["90s", "then vs now", "hubble", "james webb space telescope", "hubble vs webb", "telescope", "nasa", "space facts", "nostalgia", "trivia"]
+}

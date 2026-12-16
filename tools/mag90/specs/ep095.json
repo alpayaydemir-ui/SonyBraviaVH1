@@ -1,0 +1,42 @@
+{
+  "id": "ep095",
+  "kind": "quiz",
+  "issue": 13,
+  "kicker": "SKY + EARTH",
+  "topic": "90s quiz: comets, eruptions and El Nino in the 1990s",
+  "headline": "90s Sky and Earth Quiz",
+  "hook_screen": "1994: A COMET SMASHED INTO A PLANET",
+  "hook": "In 1994, a comet broke apart and smashed into a planet. Which one? Five sky questions!",
+  "intro": "90s Magazine Quiz, issue thirteen.",
+  "qs": [
+    {"q": "In July 1994, Comet Shoemaker-Levy 9 crashed into?", "show": "July 1994: Comet Shoemaker-Levy 9 hit...", "opts": ["Mars", "Jupiter", "The Moon"], "ok": 1,
+     "a": "Jupiter, in more than twenty pieces.", "note": "July 16-22, 1994 · NASA"},
+    {"q": "Its impact force matched how many atomic bombs?", "show": "The impacts hit with the force of...", "opts": ["3,000 A-bombs", "3 million", "300 million"], "ok": 2,
+     "a": "Three hundred million.", "note": "NASA estimate"},
+    {"q": "Comet Hale-Bopp stayed visible to the naked eye for about?", "show": "Comet Hale-Bopp was visible to the naked eye for...", "opts": ["18 days", "18 weeks", "18 months"], "ok": 2,
+     "a": "Eighteen months, in 1996 and 1997.", "note": "NASA"},
+    {"q": "After Pinatubo erupted in 1991, Earth cooled by about?", "show": "After Pinatubo (1991), Earth cooled by about...", "opts": ["0.06°C", "0.6°C", "6°C"], "ok": 1,
+     "a": "About zero point six degrees Celsius.", "note": "over the next 15 months · NASA Earth Observatory"},
+    {"q": "El Nino hit record strength in 1997. Its name means?", "show": "El Niño (record-strong in 1997-98) means...", "opts": ["The Little One", "The Storm", "Warm Water"], "ok": 0,
+     "a": "The Little One, in Spanish.", "note": "strongest on record at that time · NOAA"}
+  ],
+  "cta": "Comment your score out of five!",
+  "source": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/",
+  "sources": [
+    "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/",
+    "https://science.nasa.gov/solar-system/comets/c-1995-o1-hale-bopp/",
+    "https://science.nasa.gov/earth/earth-observatory/global-effects-of-mount-pinatubo-1510/",
+    "https://www.pmel.noaa.gov/elnino/faq/"
+  ],
+  "title": {
+    "en": "In 1994, a Comet Smashed Into a Planet ☄️ 90s Sky Quiz #Shorts",
+    "es": "En 1994, un cometa se estrelló contra un planeta ☄️ Quiz del cielo #Shorts",
+    "pt": "Em 1994, um cometa colidiu com um planeta ☄️ Quiz do céu #Shorts"
+  },
+  "blurb": {
+    "en": "Five 90s sky and Earth events: Comet Shoemaker-Levy 9 hitting Jupiter, its impact force, Hale-Bopp's 18 months of naked-eye fame, Pinatubo's global chill and the record 1997-98 El Niño. Answers from NASA and NOAA. Comment your score out of 5!",
+    "es": "Cinco sucesos del cielo y la Tierra en los 90: el cometa Shoemaker-Levy 9 contra Júpiter, la fuerza de su impacto, los 18 meses de fama de Hale-Bopp, el enfriamiento por el Pinatubo y El Niño récord de 1997-98. Respuestas de la NASA y la NOAA. ¡Comenta tu puntuación de 5!",
+    "pt": "Cinco eventos do céu e da Terra nos anos 90: o cometa Shoemaker-Levy 9 atingindo Júpiter, a força do impacto, os 18 meses de fama do Hale-Bopp, o resfriamento do Pinatubo e o El Niño recorde de 1997-98. Respostas da NASA e da NOAA. Comente sua nota de 5!"
+  },
+  "tags": ["90s", "shoemaker levy 9", "hale bopp", "pinatubo", "el nino", "comet", "space quiz", "nostalgia", "earth science", "trivia"]
+}

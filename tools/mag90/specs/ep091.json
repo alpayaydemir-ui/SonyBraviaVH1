@@ -1,0 +1,41 @@
+{
+  "id": "ep091",
+  "kind": "quiz",
+  "issue": 9,
+  "kicker": "TOYS",
+  "topic": "90s quiz: the stories behind 1990s toys and games",
+  "headline": "90s Toys Quiz",
+  "hook_screen": "WHAT DOES TAMAGOTCHI MEAN?",
+  "hook": "Your Tamagotchi's name was hiding a secret. Five toy questions. Keep score!",
+  "intro": "90s Magazine Quiz, issue nine.",
+  "qs": [
+    {"q": "Tamagotchi blends two Japanese words. Egg plus?", "show": "TAMAGOTCHI = egg + ...", "opts": ["Watch", "Friend", "Cat"], "ok": 0,
+     "a": "Watch! Tamago and uotchi.", "note": "tamago (egg) + uotchi (watch) · Smithsonian"},
+    {"q": "A well cared-for Tamagotchi lived about how long?", "show": "A well cared-for Tamagotchi lived about...", "opts": ["12 days", "12 weeks", "12 months"], "ok": 0,
+     "a": "About twelve days.", "note": "average lifespan · Smithsonian"},
+    {"q": "The Super Soaker's inventor also worked for?", "show": "The Super Soaker's inventor worked for...", "opts": ["NASA", "Disney", "Nintendo"], "ok": 0,
+     "a": "NASA's Jet Propulsion Laboratory.", "note": "Lonnie Johnson, JPL engineer · NASA"},
+    {"q": "Pokemon's creator was inspired by collecting?", "show": "Pokémon's creator loved collecting...", "opts": ["Stamps", "Bugs", "Coins"], "ok": 1,
+     "a": "Bugs! He loved catching insects.", "note": "Satoshi Tajiri · Smithsonian"},
+    {"q": "The very first Pokemon games came out in Japan in?", "show": "The first Pokémon games came out in Japan in...", "opts": ["1990", "1996", "1999"], "ok": 1,
+     "a": "1996, on the Game Boy.", "note": "Feb 27, 1996 · Smithsonian"}
+  ],
+  "cta": "Comment your score out of five!",
+  "source": "https://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/",
+  "sources": [
+    "https://www.smithsonianmag.com/innovation/keeping-tamagotchi-alive-180979264/",
+    "https://www.nasa.gov/news-release/super-soaker-inventor-describes-keys-to-tech-success-at-upcoming-lecture/",
+    "https://www.smithsonianmag.com/smithsonian-institution/nintendo-released-its-first-pokemon-games-30-years-ago-heres-how-the-beloved-catchable-pocket-monsters-became-the-worlds-biggest-media-franchise-180988271/"
+  ],
+  "title": {
+    "en": "What Does 'Tamagotchi' Actually Mean? 🥚 90s Toys Quiz #Shorts",
+    "es": "¿Qué significa realmente 'Tamagotchi'? 🥚 Quiz de juguetes de los 90 #Shorts",
+    "pt": "O que 'Tamagotchi' realmente significa? 🥚 Quiz de brinquedos dos anos 90 #Shorts"
+  },
+  "blurb": {
+    "en": "The real stories behind 90s toys: what the name Tamagotchi means and how long one lived, the NASA engineer behind the Super Soaker, and the bug collector who created Pokémon. Comment your score out of 5!",
+    "es": "Las historias reales detrás de los juguetes de los 90: qué significa Tamagotchi y cuánto vivía uno, el ingeniero de la NASA detrás de la Super Soaker y el coleccionista de insectos que creó Pokémon. ¡Comenta tu puntuación de 5!",
+    "pt": "As histórias reais por trás dos brinquedos dos anos 90: o que significa Tamagotchi e quanto tempo um vivia, o engenheiro da NASA por trás da Super Soaker e o colecionador de insetos que criou Pokémon. Comente sua nota de 5!"
+  },
+  "tags": ["90s toys", "tamagotchi", "super soaker", "pokemon history", "90s", "toy history", "90s quiz", "nostalgia", "retro", "trivia"]
+}

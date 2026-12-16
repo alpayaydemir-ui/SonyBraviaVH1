@@ -508,7 +508,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep048",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-15T14:00:00Z",
       "video_id": "LB8YXnlLz4E",
       "notes": "2026-12-08 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -724,7 +724,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep073",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-15T23:00:00Z",
       "video_id": "MFocmmfyUMo",
       "notes": "2026-12-13 playlist: hata (UploadError) | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

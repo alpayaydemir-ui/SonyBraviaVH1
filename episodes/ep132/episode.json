@@ -1,0 +1,52 @@
+{
+  "id": "ep132",
+  "topic": "Tech name origin: Bluetooth and King Harald",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Your Earbuds Are Named After a Viking King 👑 #Shorts",
+    "es": "Tus auriculares llevan el nombre de un rey vikingo 👑 #Shorts",
+    "pt": "Seus fones têm o nome de um rei viking 👑 #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #3 · Bluetooth is named after Harald Bluetooth, the 10th-century king who united Denmark and Norway. Engineer Jim Kardach suggested it as a code name in 1996, and the logo joins Harald's initials in runes. Tag a friend who never knew!\n\n📚 Sources:\nhttps://www.smithsonianmag.com/smart-news/why-is-it-called-bluetooth-hint-vikings-16270647/\nhttps://www.bluetooth.com/about-us/bluetooth-origin/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #bluetooth #techfacts",
+    "es": "Only Real Ones Know #3 · Bluetooth lleva el nombre de Harald Bluetooth, el rey del siglo X que unió Dinamarca y Noruega. El ingeniero Jim Kardach lo propuso como nombre en clave en 1996, y el logo une sus iniciales en runas. ¡Etiqueta a quien no lo sabía!\n\n📚 Fuentes:\nhttps://www.smithsonianmag.com/smart-news/why-is-it-called-bluetooth-hint-vikings-16270647/\nhttps://www.bluetooth.com/about-us/bluetooth-origin/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #bluetooth #techfacts",
+    "pt": "Only Real Ones Know #3 · Bluetooth tem o nome de Harald Bluetooth, o rei do século X que uniu Dinamarca e Noruega. O engenheiro Jim Kardach o sugeriu como codinome em 1996, e o logo une as iniciais dele em runas. Marque quem não sabia!\n\n📚 Fontes:\nhttps://www.smithsonianmag.com/smart-news/why-is-it-called-bluetooth-hint-vikings-16270647/\nhttps://www.bluetooth.com/about-us/bluetooth-origin/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #bluetooth #techfacts"
+  },
+  "tags": {
+    "en": [
+      "bluetooth",
+      "bluetooth name origin",
+      "harald bluetooth",
+      "viking king",
+      "bluetooth logo",
+      "tech history",
+      "phone facts",
+      "did you know",
+      "name origins",
+      "runes"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "Your earbuds are named after a Viking king. Seriously."
+  },
+  "intro": {
+    "en": "Harald Bluetooth was a Danish king who united Denmark and Norway in the 900s."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Bluetooth"
+      },
+      "text": {
+        "en": "In 1996, engineer Jim Kardach pitched his name as a code name, because the tech would unite devices. The logo? Harald's initials, H and B, in old Nordic runes. And the name was only meant to be a placeholder. It stuck."
+      },
+      "source": "https://www.smithsonianmag.com/smart-news/why-is-it-called-bluetooth-hint-vikings-16270647/"
+    }
+  ],
+  "outro": {
+    "en": "Tag a friend who never knew, and follow for more phone secrets!"
+  }
+}

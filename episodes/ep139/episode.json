@@ -1,0 +1,52 @@
+{
+  "id": "ep139",
+  "topic": "Tech comparison: Apollo Guidance Computer vs a phone",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Apollo's Computer Had Less Memory Than a Song 🚀 #Shorts",
+    "es": "Apolo: menos memoria que una canción 🚀 #Shorts",
+    "pt": "PC da Apollo: menos memória que uma música 🚀 #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #10 · The Apollo Guidance Computer had about 4 KB of working memory and 72 KB of fixed memory, ran at about 1 MHz and weighed about 70 pounds. It still helped land astronauts on the Moon. What is the oldest tech you still use?\n\n📚 Sources:\nhttps://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #apollo #space",
+    "es": "Only Real Ones Know #10 · La computadora de guiado del Apolo tenía unos 4 KB de memoria de trabajo y 72 KB de memoria fija, funcionaba a 1 MHz y pesaba unas 70 libras. Aun así ayudó a llevar astronautas a la Luna. ¿Cuál es la tecnología más vieja que usas?\n\n📚 Fuentes:\nhttps://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #apollo #space",
+    "pt": "Only Real Ones Know #10 · O computador de guiagem da Apollo tinha uns 4 KB de memória de trabalho e 72 KB de memória fixa, rodava a 1 MHz e pesava umas 70 libras. Mesmo assim ajudou a levar astronautas à Lua. Qual a tecnologia mais velha que você usa?\n\n📚 Fontes:\nhttps://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #apollo #space"
+  },
+  "tags": {
+    "en": [
+      "apollo guidance computer",
+      "apollo computer",
+      "moon landing",
+      "nasa history",
+      "computer memory",
+      "phone vs apollo",
+      "space facts",
+      "tech history",
+      "did you know",
+      "science shorts"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "The computer that guided Apollo to the Moon had less memory than one song on your phone."
+  },
+  "intro": {
+    "en": "Its working memory was about 4 kilobytes. Its fixed memory, about 72."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Apollo Guidance Computer"
+      },
+      "text": {
+        "en": "It ran at 1 megahertz and weighed about 70 pounds. A phone with 8 gigabytes of RAM has about 2 million times more working memory. And that little computer still helped land astronauts on the Moon."
+      },
+      "source": "https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html"
+    }
+  ],
+  "outro": {
+    "en": "Comment the oldest tech you still use, and follow!"
+  }
+}

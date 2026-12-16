@@ -1,0 +1,52 @@
+{
+  "id": "ep137",
+  "topic": "Phone science: GPS and relativity",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Your Phone's Map Needs Einstein 🛰️ #Shorts",
+    "es": "El mapa de tu móvil necesita a Einstein 🛰️ #Shorts",
+    "pt": "O mapa do seu celular precisa de Einstein 🛰️ #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #8 · GPS satellite clocks run about 7 microseconds a day slow because of their speed and about 45 fast because of weaker gravity: 38 microseconds a day in total. Light travels about 11 km in that time, so GPS corrects for relativity.\n\n📚 Sources:\nhttps://www.astronomy.ohio-state.edu/thompson.1847/1144/gps.pdf\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #physics #gps",
+    "es": "Only Real Ones Know #8 · Los relojes de los satélites GPS atrasan unos 7 microsegundos al día por su velocidad y adelantan unos 45 por la menor gravedad: 38 microsegundos al día. La luz recorre unos 11 km en ese tiempo, así que el GPS corrige la relatividad.\n\n📚 Fuentes:\nhttps://www.astronomy.ohio-state.edu/thompson.1847/1144/gps.pdf\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #physics #gps",
+    "pt": "Only Real Ones Know #8 · Os relógios dos satélites GPS atrasam uns 7 microssegundos por dia pela velocidade e adiantam uns 45 pela gravidade menor: 38 microssegundos por dia. A luz percorre uns 11 km nesse tempo, então o GPS corrige a relatividade.\n\n📚 Fontes:\nhttps://www.astronomy.ohio-state.edu/thompson.1847/1144/gps.pdf\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #physics #gps"
+  },
+  "tags": {
+    "en": [
+      "gps relativity",
+      "einstein gps",
+      "how gps works",
+      "relativity",
+      "atomic clocks",
+      "phone facts",
+      "physics facts",
+      "science shorts",
+      "did you know",
+      "einstein"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "Your phone's map only works because Einstein was right."
+  },
+  "intro": {
+    "en": "GPS satellites carry atomic clocks about 20,000 kilometers up."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "GPS and Einstein"
+      },
+      "text": {
+        "en": "Their speed makes those clocks run slow by about 7 microseconds a day. Weaker gravity up there makes them run fast by about 45. Net result: 38 millionths of a second a day. Light travels about 11 kilometers in that time. So the system corrects for relativity, or your blue dot would quickly drift away."
+      },
+      "source": "https://www.astronomy.ohio-state.edu/thompson.1847/1144/gps.pdf"
+    }
+  ],
+  "outro": {
+    "en": "Did you know? Follow for more phone secrets!"
+  }
+}

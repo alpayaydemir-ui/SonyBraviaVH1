@@ -1,0 +1,52 @@
+{
+  "id": "ep130",
+  "topic": "Quiz: internet history firsts",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Only 1% Get 5/5: Internet History Quiz 🧠 #Shorts",
+    "es": "Solo el 1% acierta 5/5: historia de internet 🧠 #Shorts",
+    "pt": "Só 1% acerta 5/5: história da internet 🧠 #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #1 · Five questions on internet firsts: Google's first name, the first text message, the first YouTube video, the 1999 emoji set and YouTube vs the iPhone. Keep score and comment yours!\n\n📚 Sources:\nhttps://www.smithsonianmag.com/innovation/text-messaging-took-over-way-we-talk-180985964/\nhttps://graphics.stanford.edu/~dk/google_name_origin.html\nhttps://www.moma.org/collection/works/196070\nhttps://time.com/72892/the-first-youtube-video-was-uploaded-9-years-ago-today/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #quiz #internethistory",
+    "es": "Only Real Ones Know #1 · Cinco preguntas sobre los primeros pasos de internet: el primer nombre de Google, el primer SMS, el primer video de YouTube, los emoji de 1999 y YouTube contra el iPhone. ¡Comenta tu puntuación!\n\n📚 Fuentes:\nhttps://www.smithsonianmag.com/innovation/text-messaging-took-over-way-we-talk-180985964/\nhttps://graphics.stanford.edu/~dk/google_name_origin.html\nhttps://www.moma.org/collection/works/196070\nhttps://time.com/72892/the-first-youtube-video-was-uploaded-9-years-ago-today/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #quiz #internethistory",
+    "pt": "Only Real Ones Know #1 · Cinco perguntas sobre as estreias da internet: o primeiro nome do Google, o primeiro SMS, o primeiro vídeo do YouTube, os emoji de 1999 e YouTube contra o iPhone. Comente sua pontuação!\n\n📚 Fontes:\nhttps://www.smithsonianmag.com/innovation/text-messaging-took-over-way-we-talk-180985964/\nhttps://graphics.stanford.edu/~dk/google_name_origin.html\nhttps://www.moma.org/collection/works/196070\nhttps://time.com/72892/the-first-youtube-video-was-uploaded-9-years-ago-today/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #quiz #internethistory"
+  },
+  "tags": {
+    "en": [
+      "internet quiz",
+      "internet history",
+      "trivia quiz",
+      "gen z quiz",
+      "first text message",
+      "first youtube video",
+      "google backrub",
+      "emoji history",
+      "only 1 percent",
+      "tech trivia"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "Only 1% get 5 out of 5. Internet history quiz. Keep score!"
+  },
+  "intro": {
+    "en": "One. What was Google called first? It was BackRub!"
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Internet History Quiz"
+      },
+      "text": {
+        "en": "Two. What did the first text message ever say? Merry Christmas, back in 1992. Three. Where was the first YouTube video filmed? At the zoo, in 2005. Four. How many emoji were in Japan's famous 1999 set? 176. Five. Which came first, YouTube or the iPhone? YouTube, by two years."
+      },
+      "source": "https://www.smithsonianmag.com/innovation/text-messaging-took-over-way-we-talk-180985964/"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score, and follow for round two!"
+  }
+}

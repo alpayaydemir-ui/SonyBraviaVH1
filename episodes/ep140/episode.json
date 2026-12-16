@@ -1,0 +1,52 @@
+{
+  "id": "ep140",
+  "topic": "Quiz: the year 2016",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "2016 Is Back: Only Real Ones Get 5/5 ✨ #Shorts",
+    "es": "Vuelve 2016: solo los de verdad aciertan 5/5 ✨ #Shorts",
+    "pt": "2016 voltou: só os de verdade acertam 5/5 ✨ #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #11 · Five questions on 2016: Pokémon GO, Juno at Jupiter, gravitational waves, the element named after Tennessee and the first Olympics in South America. Comment your score!\n\n📚 Sources:\nhttps://science.nasa.gov/mission/juno/\nhttps://www.ligo.caltech.edu/news/ligo20160211\nhttps://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/\nhttps://pokemongo.com/post/launch?hl=en\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #2016 #quiz",
+    "es": "Only Real Ones Know #11 · Cinco preguntas sobre 2016: Pokémon GO, Juno en Júpiter, las ondas gravitacionales, el elemento con nombre de Tennessee y los primeros Juegos Olímpicos en Sudamérica. ¡Comenta tu puntuación!\n\n📚 Fuentes:\nhttps://science.nasa.gov/mission/juno/\nhttps://www.ligo.caltech.edu/news/ligo20160211\nhttps://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/\nhttps://pokemongo.com/post/launch?hl=en\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #2016 #quiz",
+    "pt": "Only Real Ones Know #11 · Cinco perguntas sobre 2016: Pokémon GO, Juno em Júpiter, ondas gravitacionais, o elemento com nome do Tennessee e a primeira Olimpíada na América do Sul. Comente sua pontuação!\n\n📚 Fontes:\nhttps://science.nasa.gov/mission/juno/\nhttps://www.ligo.caltech.edu/news/ligo20160211\nhttps://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/\nhttps://pokemongo.com/post/launch?hl=en\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #2016 #quiz"
+  },
+  "tags": {
+    "en": [
+      "2016 quiz",
+      "2016 nostalgia",
+      "2026 is the new 2016",
+      "pokemon go",
+      "juno jupiter",
+      "gravitational waves",
+      "tennessine",
+      "rio 2016",
+      "trivia quiz",
+      "gen z quiz"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "2016 is back. Only real ones get 5 out of 5!"
+  },
+  "intro": {
+    "en": "One. Pokemon GO launched in which month? It was July."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "2016 Quiz"
+      },
+      "text": {
+        "en": "Two. On July 4, NASA's Juno reached which planet? It was Jupiter! Three. Scientists announced the first detection of ripples in space-time. What are they called? Gravitational waves. Four. Which American state got a chemical element named after it? Tennessee. Say hi to tennessine. Five. Rio hosted the first Olympics on which continent? It was South America."
+      },
+      "source": "https://science.nasa.gov/mission/juno/"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score, and follow for more!"
+  }
+}

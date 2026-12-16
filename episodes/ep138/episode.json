@@ -1,0 +1,52 @@
+{
+  "id": "ep138",
+  "topic": "Texting science: periods in text messages",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Does a Period in a Text Sound Mad? 📱 #Shorts",
+    "es": "¿Un punto en un mensaje suena enfadado? 📱 #Shorts",
+    "pt": "Ponto final no texto parece raiva? 📱 #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #9 · In a 2015 Binghamton University study, 126 students rated one-word text replies ending in a period as less sincere. On handwritten notes the period made no difference. The lead researcher called it a small, early study. Team period or no period?\n\n📚 Sources:\nhttps://discovere.binghamton.edu/research-in-the-news/klin-6587.html\nhttps://www.npr.org/sections/alltechconsidered/2015/12/20/459485722/you-should-watch-the-way-you-punctuate-your-text-messages-period\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #texting #psychology",
+    "es": "Only Real Ones Know #9 · En un estudio de 2015 de la Universidad de Binghamton, 126 estudiantes vieron menos sinceras las respuestas de una palabra con punto. En notas escritas a mano no hubo diferencia. El investigador lo llamó un estudio pequeño e inicial. ¿Con punto o sin punto?\n\n📚 Fuentes:\nhttps://discovere.binghamton.edu/research-in-the-news/klin-6587.html\nhttps://www.npr.org/sections/alltechconsidered/2015/12/20/459485722/you-should-watch-the-way-you-punctuate-your-text-messages-period\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #texting #psychology",
+    "pt": "Only Real Ones Know #9 · Num estudo de 2015 da Universidade de Binghamton, 126 estudantes acharam menos sinceras as respostas de uma palavra com ponto final. Em bilhetes à mão não houve diferença. O pesquisador chamou de estudo pequeno e inicial. Com ponto ou sem ponto?\n\n📚 Fontes:\nhttps://discovere.binghamton.edu/research-in-the-news/klin-6587.html\nhttps://www.npr.org/sections/alltechconsidered/2015/12/20/459485722/you-should-watch-the-way-you-punctuate-your-text-messages-period\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #texting #psychology"
+  },
+  "tags": {
+    "en": [
+      "period in texts",
+      "texting etiquette",
+      "texting science",
+      "gen z texting",
+      "text message",
+      "binghamton study",
+      "psychology facts",
+      "phone facts",
+      "did you know",
+      "vibe check"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "Does ending a text with a period sound mad? Scientists tested it."
+  },
+  "intro": {
+    "en": "In 2015, Binghamton University researchers had 126 students rate short replies."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The Text Period"
+      },
+      "text": {
+        "en": "One-word texts like okay seemed less sincere with a period than without one. On handwritten notes, the period made no difference. The lead researcher called it a small, early study. But the vibe check is real."
+      },
+      "source": "https://discovere.binghamton.edu/research-in-the-news/klin-6587.html"
+    }
+  ],
+  "outro": {
+    "en": "Team period or team no period? Comment, and follow!"
+  }
+}

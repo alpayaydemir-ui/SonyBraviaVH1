@@ -1,0 +1,52 @@
+{
+  "id": "ep133",
+  "topic": "Internet debate: GIF or JIF pronunciation",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "GIF or JIF? The Creator Settled It 🤔 #Shorts",
+    "es": "¿GIF o JIF? Su creador lo dejó claro 🤔 #Shorts",
+    "pt": "GIF ou JIF? O criador decidiu 🤔 #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #4 · Steve Wilhite created the GIF format in 1987 and said it is pronounced with a soft G, like JIF. He repeated it at the 2013 Webby Awards. Merriam-Webster accepts both pronunciations. Team G or Team J?\n\n📚 Sources:\nhttps://www.merriam-webster.com/wordplay/is-gif-pronounced-jiff-or-giff\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #gif #internetculture",
+    "es": "Only Real Ones Know #4 · Steve Wilhite creó el formato GIF en 1987 y dijo que se pronuncia con G suave, como JIF. Lo repitió en los Webby Awards de 2013. Merriam-Webster acepta ambas pronunciaciones. ¿Team G o Team J?\n\n📚 Fuentes:\nhttps://www.merriam-webster.com/wordplay/is-gif-pronounced-jiff-or-giff\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #gif #internetculture",
+    "pt": "Only Real Ones Know #4 · Steve Wilhite criou o formato GIF em 1987 e disse que se pronuncia com G suave, como JIF. Ele repetiu isso no Webby Awards de 2013. O Merriam-Webster aceita as duas pronúncias. Time G ou Time J?\n\n📚 Fontes:\nhttps://www.merriam-webster.com/wordplay/is-gif-pronounced-jiff-or-giff\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #gif #internetculture"
+  },
+  "tags": {
+    "en": [
+      "gif or jif",
+      "gif pronunciation",
+      "how to pronounce gif",
+      "steve wilhite",
+      "internet debate",
+      "gif history",
+      "webby awards",
+      "tech trivia",
+      "did you know",
+      "internet culture"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "GIF or JIF? The internet has argued about this for years."
+  },
+  "intro": {
+    "en": "The man who created the format in 1987, Steve Wilhite, said it's JIF, with a soft G."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "GIF or JIF"
+      },
+      "text": {
+        "en": "At the 2013 Webby Awards, he showed a GIF that said: it's pronounced JIF, not GIF. Hard G fans say the G stands for graphics. And the dictionary? It accepts both. So the creator says JIF, and the dictionary says you're both right."
+      },
+      "source": "https://www.merriam-webster.com/wordplay/is-gif-pronounced-jiff-or-giff"
+    }
+  ],
+  "outro": {
+    "en": "Team G or Team J? Comment below, and follow!"
+  }
+}

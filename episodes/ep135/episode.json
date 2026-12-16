@@ -1,0 +1,52 @@
+{
+  "id": "ep135",
+  "topic": "Quiz: video game history",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Only Real Gamers Get 5/5: Game History Quiz 🎮 #Shorts",
+    "es": "Solo los gamers de verdad aciertan 5/5 🎮 #Shorts",
+    "pt": "Só gamers de verdade acertam 5/5 🎮 #Shorts"
+  },
+  "description": {
+    "en": "Only Real Ones Know #6 · Five questions on game history: Pong, Pac-Man's name, Mario's first name, where Tetris was made and the first game to sell 300 million copies. Comment your score!\n\n📚 Sources:\nhttps://www.scientificamerican.com/blog/news-blog/tetris-hits-25-years-of-geometric-d-2009-06-02/\nhttps://www.smithsonianmag.com/innovation/why-players-around-world-gobbled-up-pac-man-180974902/\nhttps://americanhistory.si.edu/collections/object-groups/the-father-of-the-video-game-the-ralph-baer-prototypes-and-electronic-games/video-game-history\nhttps://www.guinnessworldrecords.com/world-records/best-selling-videogame\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #gaming #quiz",
+    "es": "Only Real Ones Know #6 · Cinco preguntas de historia de los videojuegos: Pong, el nombre de Pac-Man, el primer nombre de Mario, dónde nació Tetris y el primer juego en vender 300 millones. ¡Comenta tu puntuación!\n\n📚 Fuentes:\nhttps://www.scientificamerican.com/blog/news-blog/tetris-hits-25-years-of-geometric-d-2009-06-02/\nhttps://www.smithsonianmag.com/innovation/why-players-around-world-gobbled-up-pac-man-180974902/\nhttps://americanhistory.si.edu/collections/object-groups/the-father-of-the-video-game-the-ralph-baer-prototypes-and-electronic-games/video-game-history\nhttps://www.guinnessworldrecords.com/world-records/best-selling-videogame\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #gaming #quiz",
+    "pt": "Only Real Ones Know #6 · Cinco perguntas de história dos games: Pong, o nome do Pac-Man, o primeiro nome do Mario, onde nasceu o Tetris e o primeiro jogo a vender 300 milhões. Comente sua pontuação!\n\n📚 Fontes:\nhttps://www.scientificamerican.com/blog/news-blog/tetris-hits-25-years-of-geometric-d-2009-06-02/\nhttps://www.smithsonianmag.com/innovation/why-players-around-world-gobbled-up-pac-man-180974902/\nhttps://americanhistory.si.edu/collections/object-groups/the-father-of-the-video-game-the-ralph-baer-prototypes-and-electronic-games/video-game-history\nhttps://www.guinnessworldrecords.com/world-records/best-selling-videogame\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #gaming #quiz"
+  },
+  "tags": {
+    "en": [
+      "gaming quiz",
+      "video game history",
+      "gamer quiz",
+      "pong",
+      "pac-man",
+      "jumpman mario",
+      "tetris",
+      "minecraft",
+      "trivia quiz",
+      "gen z quiz"
+    ]
+  },
+  "playlist": "Only Real Ones Know: Gen Z Quiz & Internet Facts",
+  "hook": {
+    "en": "Only real gamers get 5 out of 5. Keep score!"
+  },
+  "intro": {
+    "en": "One. What year did Pong come out? 1972."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Game History Quiz"
+      },
+      "text": {
+        "en": "Two. Pac-Man's name comes from paku paku. What is that? Japanese for the sound of eating. Three. What was Mario called before he was Mario? He was Jumpman! Four. In which city was Tetris first made? Moscow, in 1984. Five. Which game was first to sell 300 million copies? It was Minecraft."
+      },
+      "source": "https://www.scientificamerican.com/blog/news-blog/tetris-hits-25-years-of-geometric-d-2009-06-02/"
+    }
+  ],
+  "outro": {
+    "en": "Comment your score, and follow for the next round!"
+  }
+}

@@ -828,6 +828,18 @@
       "added_at": "2026-12-16T11:01:50Z",
       "uploaded_at": "2026-12-16T11:01:50Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep062",
+      "status": "scheduled",
+      "publish_at": "2026-12-29T14:00:00Z",
+      "video_id": "gSJnMmWU0aQ",
+      "notes": "2026-12-16 playlist: eklendi | 2026-12-16 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Do You Really Lose Most Heat Through Your Head? 🧢 #Shorts",
+      "added_at": "2026-12-16T11:02:58Z",
+      "uploaded_at": "2026-12-16T11:02:58Z",
+      "attempts": 0
     }
   ]
 }

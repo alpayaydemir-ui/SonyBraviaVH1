@@ -316,7 +316,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep037",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-16T20:00:00Z",
       "video_id": "PBBnLfdlv-o",
       "notes": "2026-12-15 zamanlandı",
@@ -556,7 +556,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep049",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-16T14:00:00Z",
       "video_id": "eaUka24lkWQ",
       "notes": "2026-12-10 playlist: eklendi | 2026-12-10 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -796,7 +796,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep068",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-16T20:00:00Z",
       "video_id": "_VkttoCrnYE",
       "notes": "2026-12-15 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

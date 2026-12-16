@@ -120,6 +120,18 @@
       "added_at": "2026-12-16T07:23:58Z",
       "uploaded_at": "2026-12-16T07:23:58Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep006-r02",
+      "status": "scheduled",
+      "publish_at": "2026-12-18T17:00:00Z",
+      "video_id": "zMT-WPkPgIM",
+      "notes": "2026-12-16 Short, ana video k2ZnWfoYKS0",
+      "title": "This Frog Freezes Solid, Then Hops Away in Spring #Shorts",
+      "added_at": "2026-12-16T22:38:28Z",
+      "uploaded_at": "2026-12-16T22:38:28Z",
+      "attempts": 0
     }
   ]
 }

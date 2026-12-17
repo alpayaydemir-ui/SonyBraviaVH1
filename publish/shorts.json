@@ -132,6 +132,18 @@
       "added_at": "2026-12-16T22:38:28Z",
       "uploaded_at": "2026-12-16T22:38:28Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep007-r10",
+      "status": "scheduled",
+      "publish_at": "2026-12-19T17:00:00Z",
+      "video_id": "d32K0toFDUo",
+      "notes": "2026-12-17 Short, ana video 2QQ73iIsoKk",
+      "title": "The Year America Banned Sliced Bread #Shorts",
+      "added_at": "2026-12-17T19:45:08Z",
+      "uploaded_at": "2026-12-17T19:45:08Z",
+      "attempts": 0
     }
   ]
 }

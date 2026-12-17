@@ -61,10 +61,15 @@ Kaynak: https://lemomo-ai.github.io/lemo-opuscar/ (github.com/lemomo-ai/lemo-opu
 - **Lisans:** ürettiğimiz filmler bizim (ticari dahil). Kod MIT; `STYLE.md`/docs CC BY-NC → okunup uygulanır, **depoya kopyalanmaz**.
 - **Yasak:** ✦ işaretli 3 ücretli stil (Manga Panels, Text Flash Cuts, Comic History) onaysız kullanılmaz.
 - **Takip:** kullanılan stil (Lemo no + ad) `episode.json` açıklamasına değil, `research/` notuna ve commit mesajına yazılır. Aynı stil art arda iki videoda kullanılmaz. Şimdiye kadar: 62 Sci-Fi Sitcom Toon (ep020).
+- **Kanal ayrımı (Alpay kararı 17.12.2026):** iki kanalın short'ları birbirinin kopyası gibi görünüyordu. Lemo kategorileri bölündü. Numaralar Lemo sırasıdır (KeyfiZar `stiller.md` no = Lemo no + 8).
+  - **OmniFacts:** Graphic & Type, Line Diagrams, Games, Screens & Interfaces, Light & Lines, 3D & Miniature, Instruments & Evidence, Data & Maps = **Lemo 36–51, 58–61, 67–99**.
+  - **KeyfiZar'ın (burada kullanılmaz):** Edit & Documentary, Painting, Sketch & Board, Traditional Crafts, Print, Cartoons, Film & Tape = Lemo 1–35, 52–57, 62–66. Yalnız Alpay açıkça isterse.
+  - Konu ayrımı: OmniFacts küresel/İngilizce (internet, bilim, ABD/dünya karşılaştırması); Türkiye'ye özgü konu ve görünüm (optik form, Türk deyimi) KeyfiZar'ındır.
+- **Manim (17.12.2026):** ManimCE (MIT) bilim/karşılaştırma/veri short'ları için OmniFacts'in ikinci kodla film motoru. Şablon ve kurulum: `tools/manim/README.md`. LaTeX kurulmaz; sayılar `Text` ile yazılır.
 - Ortam: `fonts.gstatic.com` kapalıysa yazı tipleri raw.githubusercontent.com'dan; tarayıcı /opt/pw-browsers.
 
 ## 4c. Kanallar arası skill paylaşımı (Alpay kararı 04.12.2026)
-KeyfiZar için kullandığımız skill ve araçlar OmniFacts'te, OmniFacts'inkiler KeyfiZar'da **her zaman, ayrıca onay sormadan** kullanılabilir.
+KeyfiZar için kullandığımız skill ve araçlar OmniFacts'te, OmniFacts'inkiler KeyfiZar'da **her zaman, ayrıca onay sormadan** kullanılabilir. İstisna: Lemo stil kategorileri ve görünüm şablonları kanala aittir (4b kanal ayrımı; KeyfiZar'ın optik form anket şablonu burada kullanılmaz, OmniFacts'in mag90 dergi görünümü KeyfiZar'da kullanılmaz).
 - **KeyfiZar tarafı:** herkese açık `keyfizar-cell/bist-tarama` deposunun `.claude/skills/` klasöründe:
   - `cinematic-film` ve betikleri: `kalite_kontrol.py`, `ses_duzen.py`, `render.py`, `marka.py`;
   - `hyperframes*`, `media-use`;

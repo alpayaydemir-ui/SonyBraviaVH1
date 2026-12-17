@@ -1,4 +1,4 @@
-# DURUM — kanal yönetimi özeti (son güncelleme 13.12.2026)
+# DURUM — kanal yönetimi özeti (son güncelleme 17.12.2026)
 
 Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `CLAUDE.md`, `docs/PUBLISH.md`.
 
@@ -10,6 +10,7 @@ Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `C
   - Sır yazdırılmaz.
 - **Bitiş özeti:** her aşama 5 satırlık Türkçe özetle biter.
 - **Kanallar arası skill paylaşımı serbest:** KeyfiZar ↔ OmniFacts (`CLAUDE.md` 4c). Lemo-Opuscar gerektiğinde kullanılır (4b).
+- **Kanal ayrımı (17.12):** shortlar birbirine benzemesin diye Lemo kategorileri bölündü (OmniFacts: Lemo 36–51, 58–61, 67–99) ve OmniFacts'e Manim motoru eklendi (`tools/manim/`). Konu: OmniFacts küresel/İngilizce, Türkiye'ye özgü olan KeyfiZar'ın. Ayrıntı `CLAUDE.md` 4b, araştırma `research/video-araclari-2026-12-17.md`.
 - **Kredi tasarrufu:**
   - Alt oturum yalnız büyük üretim işlerinde açılır; görev tek mesajda, kendi başına anlaşılır yazılır.
   - Uzun işler arka planda, tek bildirimle beklenir.

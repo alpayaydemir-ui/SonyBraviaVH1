@@ -852,6 +852,18 @@
       "added_at": "2026-12-16T15:44:45Z",
       "uploaded_at": "2026-12-16T15:44:45Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep063",
+      "status": "scheduled",
+      "publish_at": "2026-12-30T14:00:00Z",
+      "video_id": "tL87EjM91pc",
+      "notes": "2026-12-17 playlist: eklendi | 2026-12-17 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Why Japan's Temple Bells Ring 108 Times 🔔 #Shorts",
+      "added_at": "2026-12-17T09:32:36Z",
+      "uploaded_at": "2026-12-17T09:32:36Z",
+      "attempts": 0
     }
   ]
 }

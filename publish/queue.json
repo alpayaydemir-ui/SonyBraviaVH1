@@ -864,6 +864,18 @@
       "added_at": "2026-12-17T09:32:36Z",
       "uploaded_at": "2026-12-17T09:32:36Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep064",
+      "status": "scheduled",
+      "publish_at": "2026-12-31T14:00:00Z",
+      "video_id": "AtE6dUsa1EQ",
+      "notes": "2026-12-17 playlist: eklendi | 2026-12-17 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "How a 700-Pound Ball Became New Year's Eve 🎆 #Shorts",
+      "added_at": "2026-12-17T09:34:54Z",
+      "uploaded_at": "2026-12-17T09:34:54Z",
+      "attempts": 0
     }
   ]
 }

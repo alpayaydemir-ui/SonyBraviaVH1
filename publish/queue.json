@@ -876,6 +876,18 @@
       "added_at": "2026-12-17T09:34:54Z",
       "uploaded_at": "2026-12-17T09:34:54Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep131",
+      "status": "scheduled",
+      "publish_at": "2026-12-18T01:00:00Z",
+      "video_id": "b3ARj4diq14",
+      "notes": "2026-12-17 playlist: eklendi | 2026-12-17 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Where Did 'Rizz' Come From? 😎 #Shorts",
+      "added_at": "2026-12-17T09:42:05Z",
+      "uploaded_at": "2026-12-17T09:42:05Z",
+      "attempts": 0
     }
   ]
 }

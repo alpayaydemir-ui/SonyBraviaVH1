@@ -912,6 +912,18 @@
       "added_at": "2026-12-18T10:14:08Z",
       "uploaded_at": "2026-12-18T10:14:08Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep076",
+      "status": "scheduled",
+      "publish_at": "2026-12-21T23:00:00Z",
+      "video_id": "75dkJrUGY8U",
+      "notes": "2026-12-18 playlist: eklendi | 2026-12-18 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "'Break the Ice' Started With Real Ice 🧊 #Shorts",
+      "added_at": "2026-12-18T10:16:36Z",
+      "uploaded_at": "2026-12-18T10:16:36Z",
+      "attempts": 0
     }
   ]
 }

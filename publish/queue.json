@@ -592,14 +592,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep067",
-      "status": "queued",
+      "status": "failed",
       "publish_at": "2026-12-20T20:00:00Z",
       "video_id": null,
-      "notes": "",
+      "notes": "2026-12-18 doğrulama hataları:",
       "title": "How the Pyramids Were Really Built: Ramps, Boats and Bread",
       "added_at": "2026-12-10T15:25:07Z",
       "uploaded_at": null,
-      "attempts": 0
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -616,7 +616,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep051",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-18T14:00:00Z",
       "video_id": "-bDqRq0EjgU",
       "notes": "2026-12-11 playlist: eklendi | 2026-12-11 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -736,7 +736,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep074",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-17T23:00:00Z",
       "video_id": "JF9iD3EUC_E",
       "notes": "2026-12-13 playlist: eklendi | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -880,7 +880,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep131",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-18T01:00:00Z",
       "video_id": "b3ARj4diq14",
       "notes": "2026-12-17 playlist: eklendi | 2026-12-17 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

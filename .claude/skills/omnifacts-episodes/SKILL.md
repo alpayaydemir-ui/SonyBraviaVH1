@@ -31,8 +31,15 @@ Read first: `episodes/ep003/episode.json` (reference episode),
      "Title patterns" and "title ideas". Only then the web (WebSearch, standard first).
    - Write the chosen calendar hook into the batch note in `research/`.
 3. Choose N topics. Rules:
-   - Theme rotation across batches: space, ocean, human body, animals, history,
-     Earth. Ocean and space perform best: **at least 1 per 3** is ocean or space.
+   - **Series blocks (Alpay, 18.12.2026; `research/strateji.md` §3b):** every 10 videos
+     are one series, the next 10 another; shorts and long videos are counted separately.
+     Write all of this week's shorts (and long episodes) from the **active block** in the
+     §3b counter table; when a block reaches 10/10, move to the next series in its "Plan"
+     column. Never two science blocks in a row; at least 2 of every 3 blocks are
+     non-science (history, places, mysteries, inventions, money, everyday origins, mind
+     tricks, idioms). Update the counter table in the same commit. At most 1 seasonal
+     short per week outside the block (not counted). Long series must be photo-showable
+     (rule below); shorts are code-drawn, so any series works.
    - No topic, title or fact (item headline) already used in `episodes/`.
      A new angle on an old theme is fine (ep001 ocean facts → ep003 deep-sea creatures).
    - **Titles and thumbnails must vary** (YouTube's July 2026 inauthentic /

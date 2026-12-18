@@ -45,10 +45,59 @@ Kaynak: analiz raporu issue #6/#8 (30.11–06.12).
 ## 3. İçerik direkleri
 | Direk | Pay | Biçim | Not |
 |---|---|---|---|
-| **Idiom Origins** (deyim kökeni) | haftada 3–4 short | 30–40 sn, efsane ↔ gerçek | Ana büyüme motoru. Hayvan, mevsim ve "mit çürütme" öncelikli |
+| **Seri blokları** (Bölüm 3b) | haftada 3–4 short | 30–40 sn | 10'arlı bloklar; Idiom Origins (S1) bunlardan biri, en iyi performanslı seri olarak sık geri döner (araya ≥3 blok) |
 | **Uzun video tanıtımı** | uzun bölüm başına 2–4 short | otomatik kesim (17:00) + related video | Açıklamada uzun video bağlantısı var. Studio'da related video elle |
 | **Gündem / mevsim gerçeği** | haftada 1–2 short | 30–40 sn | Takvim olayı (meteor yağmuru, bayram, yıl dönümü); yayın olaydan 1–2 gün önce |
 | **Uzun video** | haftada 2 (Çar + Paz) | 5–10 dk | Pazar = Three.js/3D yuvası |
+
+## 3b. Seri blokları (Alpay kararı 18.12.2026)
+Kanal yalnız bilim kanalı değil: her 10 video bir tür, sonraki 10 başka tür. Shorts ve uzun videolar ayrı sayılır.
+
+**Kurallar**
+- **Blok = aynı serinin art arda 10 videosu.** Haftalık rutinin bütün short'ları (uzun videoları) o haftanın
+  aktif bloğundan yazılır. Blok 10'a ulaşınca sıradaki seriye geçilir; yarım blok sonraki haftaya devam eder.
+- **Çeşitlilik:** art arda iki blok bilim olamaz; her 3 bloktan en az 2'si bilim dışıdır. Bir seri, araya en az
+  3 başka blok girmeden geri dönmez.
+- **Sıradaki blok** aşağıdaki "Plan" sırasıdır. Haftalık analiz bir seriyi öne çekebilir ya da geri itebilir (en çok
+  izlenen/abone getiren seri öne), ama kurallar bozulmaz. Değişiklik "Haftalık güncelleme"ye gerekçesiyle yazılır.
+- **Gündem short'u** (mevsim, gökyüzü olayı, bayram) blok dışında, sayılmadan, haftada en çok 1 yazılır.
+- **Özel günlük seriler** (Advent, 90s Magazine Quiz, Only Real Ones Know gibi ayrı oturumda yapılan 14'lük
+  seriler) bu sayaca girmez. Ama aynı konu, aynı hafta bloklarda tekrar edilmez.
+- **Seri kimliği** Bölüm 4'teki gibi: konuşulan açılış ("<Seri>, part N."), açıklamanın ilk satırı ("<Seri> #N ·"),
+  oynatma listesi (adı aşağıda), kapanışta bir sonraki bölümün duyurusu. Blok bitince kapanış yeni seriyi duyurur.
+- **Hep geçerli:** konu küresel ve İngilizcedir (Türkiye'ye özgü konu KeyfiZar'ındır, `CLAUDE.md` 4b). Siyaset,
+  din tartışması, trajedi istismarı, alkol, kumar yoktur; efsane "myth/legend" diye etiketlenir.
+- **Uzun videolar fotoğrafla üretilir** (Modal klasik hattı): uzun seri yalnız fotoğrafla gösterilebilen konudan
+  seçilir (doğa, uzay, kalıntı, eser, yer, hayvan; SKILL 1.3). Short'lar kodla çizilir; her konu olabilir.
+
+**Short serileri** (playlist adı · tür · örnek konular)
+| Kod | Seri / oynatma listesi | Tür | Örnek konular |
+|---|---|---|---|
+| S1 | Idiom Origins: Where English Sayings Really Come From | dil | Bölüm 6 havuzu |
+| S2 | Wait, That Really Happened? (Strange History) | tarih | Büyük Emu Savaşı, 1518 dans salgını, Londra bira seli 1814, Boston pekmez seli 1919 |
+| S3 | Why Is It Like That? (Everyday Origins) | gündelik hayat | kurşun kalem neden sarı, QWERTY, berber direği, kot pantolon perçini, haftanın neden 7 gün olduğu |
+| S4 | Places That Shouldn't Exist | yerler | tek kişilik kasaba (Monowi), Baarle sınırı, Whittier tek bina kasaba, Point Roberts |
+| S5 | Lost & Unsolved | gizem | Roanoke, Mary Celeste, Voynich el yazması, Antikythera mekanizması |
+| S6 | Accidental Inventions | icat | mikrodalga, Post-it, penisilin, Slinky, patates cipsi efsanesi |
+| S7 | Money Mysteries | para | $ işaretinin kökeni, en pahalı yazım hataları, Yap taşı paraları, pizza ile alınan Bitcoin |
+| S8 | Animal Superpowers | bilim · hayvan | tardigrad, ahtapot, mantis karidesi |
+| S9 | Space & Ocean in 30 Seconds | bilim | gezegen, derin deniz tuhaflıkları |
+| S10 | Mind Tricks (Why Your Brain Does That) | insan davranışı | déjà vu, kulak kurdu şarkı, Baader-Meinhof, esneme bulaşıcılığı |
+
+**Uzun video serileri** (fotoğrafla gösterilebilir olmalı)
+| Kod | Seri | Tür |
+|---|---|---|
+| L1 | Ocean & Space | bilim |
+| L2 | History's Mysteries (kalıntılar, eserler, kayıp şehirler) | tarih/gizem |
+| L3 | Wonders & Strange Places (doğal ve insan yapımı harikalar) | yerler |
+| L4 | Animal Kingdom | bilim · hayvan |
+| L5 | Records & Extremes (dünya rekorları, en büyük/en eski) | rekor |
+
+**Sayaç ve plan** (rutin her hafta günceller; "n/10" = bu blokta yazılan bölüm sayısı)
+| Biçim | Aktif blok | İlk bölüm | Durum | Plan (sıradaki bloklar) |
+|---|---|---|---|---|
+| Short | S1 Idiom Origins | ep073 | 8/10 (ep073–080) | S2 → S4 → S8 → S3 → S5 → S6 → S10 → S7 → S9 → S1 |
+| Uzun | L2 History's Mysteries | (sıradaki uzun) | 0/10 | L3 → L1 → L5 → L4 → L2 |
 
 ## 4. Başlık ve kanca kuralları
 - **Başlık ailesi değişir, seri kimliği sabit kalır.** Seri kimliği şu dört yerde durur:

@@ -96,8 +96,8 @@ Kanal yalnız bilim kanalı değil: her 10 video bir tür, sonraki 10 başka tü
 **Sayaç ve plan** (rutin her hafta günceller; "n/10" = bu blokta yazılan bölüm sayısı)
 | Biçim | Aktif blok | İlk bölüm | Durum | Plan (sıradaki bloklar) |
 |---|---|---|---|---|
-| Short | S1 Idiom Origins | ep073 | 8/10 (ep073–080) | S2 → S4 → S8 → S3 → S5 → S6 → S10 → S7 → S9 → S1 |
-| Uzun | L2 History's Mysteries | (sıradaki uzun) | 0/10 | L3 → L1 → L5 → L4 → L2 |
+| Short | S1 Idiom Origins | ep073 | 8/10 (ep073–080) | S10 → S3 → S8 → S6 → S2 → S7 → S9 → S4 → S5 → S1 (Alpay 18.12: gençlere yakın seriler önce) |
+| Uzun | L5 Records & Extremes | (sıradaki uzun) | 0/10 | L2 → L1 → L3 → L5 → L4 (Alpay 18.12: rekorlar önce; L4 kural gereği L1'den 3 blok sonra) |
 
 ## 4. Başlık ve kanca kuralları
 - **Başlık ailesi değişir, seri kimliği sabit kalır.** Seri kimliği şu dört yerde durur:

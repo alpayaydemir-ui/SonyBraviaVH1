@@ -144,6 +144,18 @@
       "added_at": "2026-12-17T19:45:08Z",
       "uploaded_at": "2026-12-17T19:45:08Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep004-r01",
+      "status": "scheduled",
+      "publish_at": "2026-12-20T17:00:00Z",
+      "video_id": "2U_Z5YIFvDI",
+      "notes": "2026-12-18 Short, ana video nmKuXq8CWIs",
+      "title": "Europa's Hidden Ocean May Hold Twice Earth's Seawater #Shorts",
+      "added_at": "2026-12-18T19:45:32Z",
+      "uploaded_at": "2026-12-18T19:45:32Z",
+      "attempts": 0
     }
   ]
 }

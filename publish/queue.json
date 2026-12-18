@@ -900,6 +900,18 @@
       "added_at": "2026-12-18T09:41:54Z",
       "uploaded_at": "2026-12-18T09:41:54Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep075",
+      "status": "scheduled",
+      "publish_at": "2026-12-19T23:00:00Z",
+      "video_id": "g0BOWNoi4mo",
+      "notes": "2026-12-18 playlist: eklendi | 2026-12-18 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "A 200-Year-Old Play Explains 'Old Chestnut' 🌰 #Shorts",
+      "added_at": "2026-12-18T10:14:08Z",
+      "uploaded_at": "2026-12-18T10:14:08Z",
+      "attempts": 0
     }
   ]
 }

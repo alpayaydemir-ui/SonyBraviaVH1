@@ -888,6 +888,18 @@
       "added_at": "2026-12-17T09:42:05Z",
       "uploaded_at": "2026-12-17T09:42:05Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep132",
+      "status": "scheduled",
+      "publish_at": "2026-12-19T01:00:00Z",
+      "video_id": "JAmRqHNmN7M",
+      "notes": "2026-12-18 playlist: eklendi | 2026-12-18 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Your Earbuds Are Named After a Viking King 👑 #Shorts",
+      "added_at": "2026-12-18T09:41:54Z",
+      "uploaded_at": "2026-12-18T09:41:54Z",
+      "attempts": 0
     }
   ]
 }

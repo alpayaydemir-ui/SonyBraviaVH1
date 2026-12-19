@@ -156,6 +156,18 @@
       "added_at": "2026-12-18T19:45:32Z",
       "uploaded_at": "2026-12-18T19:45:32Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep003-r07",
+      "status": "scheduled",
+      "publish_at": "2026-12-21T17:00:00Z",
+      "video_id": "Ed1yk-LXbWc",
+      "notes": "2026-12-19 Short, ana video 3NRl49HZTGQ",
+      "title": "Meet the Fish With a Transparent Head #Shorts",
+      "added_at": "2026-12-19T19:07:13Z",
+      "uploaded_at": "2026-12-19T19:07:13Z",
+      "attempts": 0
     }
   ]
 }

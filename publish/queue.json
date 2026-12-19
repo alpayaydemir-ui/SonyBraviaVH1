@@ -412,14 +412,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep038",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-20T20:00:00Z",
+      "video_id": "xmQ3NZYhgi4",
+      "notes": "2026-12-19 zamanlandı",
       "title": "A Woman Hit by a Meteorite, and 9 More Space-Rock Stories",
       "added_at": "2026-12-07T20:26:38Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-19T17:31:09Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -628,7 +628,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep052",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-19T14:00:00Z",
       "video_id": "JTSPArxiMx0",
       "notes": "2026-12-11 playlist: eklendi | 2026-12-11 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -892,7 +892,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep132",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-19T01:00:00Z",
       "video_id": "JAmRqHNmN7M",
       "notes": "2026-12-18 playlist: eklendi | 2026-12-18 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -928,7 +928,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep083",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-19T11:00:00Z",
       "video_id": "hFDPqMyA9MU",
       "notes": "2026-12-19 playlist: hata (UploadError) | 2026-12-19 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

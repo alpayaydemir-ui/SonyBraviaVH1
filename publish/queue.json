@@ -936,6 +936,18 @@
       "added_at": "2026-12-19T09:42:15Z",
       "uploaded_at": "2026-12-19T09:42:15Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep133",
+      "status": "scheduled",
+      "publish_at": "2026-12-20T01:00:00Z",
+      "video_id": "vDUActQnnDc",
+      "notes": "2026-12-19 playlist: eklendi | 2026-12-19 dosyadan yüklendi (upload-file) (thumbnail: failed: thumbnails.set başarısız: HTTP 403 forbidden: The thumbnail can't be set for the specified video. The request might not be properly authorized.; caption: skipped: dosya yok)",
+      "title": "GIF or JIF? The Creator Settled It 🤔 #Shorts",
+      "added_at": "2026-12-19T09:44:02Z",
+      "uploaded_at": "2026-12-19T09:44:02Z",
+      "attempts": 0
     }
   ]
 }

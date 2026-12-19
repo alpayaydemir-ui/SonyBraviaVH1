@@ -948,6 +948,18 @@
       "added_at": "2026-12-19T09:44:02Z",
       "uploaded_at": "2026-12-19T09:44:02Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep084",
+      "status": "scheduled",
+      "publish_at": "2026-12-20T11:00:00Z",
+      "video_id": "jRtGSls_Lk4",
+      "notes": "2026-12-19 playlist: eklendi | 2026-12-19 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Eggs, Milk, Gas: 1995 Prices vs Today 🛒 Guess Before It Lands #Shorts",
+      "added_at": "2026-12-19T09:45:42Z",
+      "uploaded_at": "2026-12-19T09:45:42Z",
+      "attempts": 0
     }
   ]
 }

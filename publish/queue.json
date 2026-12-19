@@ -924,6 +924,18 @@
       "added_at": "2026-12-18T10:16:36Z",
       "uploaded_at": "2026-12-18T10:16:36Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep083",
+      "status": "scheduled",
+      "publish_at": "2026-12-19T11:00:00Z",
+      "video_id": "hFDPqMyA9MU",
+      "notes": "2026-12-19 playlist: hata (UploadError) | 2026-12-19 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Could You Survive on a 1996 Paycheck? 💸 90s Money Quiz #Shorts",
+      "added_at": "2026-12-19T09:42:15Z",
+      "uploaded_at": "2026-12-19T09:42:15Z",
+      "attempts": 0
     }
   ]
 }

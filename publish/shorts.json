@@ -168,6 +168,18 @@
       "added_at": "2026-12-19T19:07:13Z",
       "uploaded_at": "2026-12-19T19:07:13Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep011-r02",
+      "status": "scheduled",
+      "publish_at": "2026-12-22T17:00:00Z",
+      "video_id": "QzC8cwQy_lU",
+      "notes": "2026-12-20 Short, ana video mKdQ3HBRMlE",
+      "title": "Why NASA Says Saturn Could Float in a Bathtub #Shorts",
+      "added_at": "2026-12-20T19:20:11Z",
+      "uploaded_at": "2026-12-20T19:20:11Z",
+      "attempts": 0
     }
   ]
 }

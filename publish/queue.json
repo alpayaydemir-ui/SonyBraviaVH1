@@ -640,7 +640,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep053",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-20T14:00:00Z",
       "video_id": "IzA7zkhlIUg",
       "notes": "2026-12-13 playlist: eklendi | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -904,7 +904,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep075",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-19T23:00:00Z",
       "video_id": "g0BOWNoi4mo",
       "notes": "2026-12-18 playlist: eklendi | 2026-12-18 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -940,7 +940,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep133",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-20T01:00:00Z",
       "video_id": "vDUActQnnDc",
       "notes": "2026-12-19 playlist: eklendi | 2026-12-19 dosyadan yüklendi (upload-file) (thumbnail: failed: thumbnails.set başarısız: HTTP 403 forbidden: The thumbnail can't be set for the specified video. The request might not be properly authorized.; caption: skipped: dosya yok)",
@@ -952,7 +952,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep084",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-20T11:00:00Z",
       "video_id": "jRtGSls_Lk4",
       "notes": "2026-12-19 playlist: eklendi | 2026-12-19 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

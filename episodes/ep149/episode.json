@@ -1,0 +1,52 @@
+{
+  "id": "ep149",
+  "topic": "Mind trick: déjà vu, why a new place feels familiar",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Déjà Vu Might Be a Layout Your Brain Recognized 🌀 #Shorts",
+    "es": "El déjà vu podría ser una distribución que tu cerebro reconoció 🌀 #Shorts",
+    "pt": "O déjà vu pode ser um layout que seu cérebro reconheceu 🌀 #Shorts"
+  },
+  "description": {
+    "en": "Mind Tricks #2 · In a virtual reality study, déjà vu most often happened when a new scene had the same spatial layout as one people had seen before, without them consciously noticing the resemblance. It's one explanation, and researchers say others may be true as well. When did you last feel déjà vu? Tell us!\n\n📚 Sources:\nhttps://www.scientificamerican.com/article/deja-vu-found-originate-similar-scenes/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next part of the series: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psychology #brain",
+    "es": "Mind Tricks #2 · En un estudio de realidad virtual, el déjà vu ocurría más a menudo cuando una escena nueva tenía la misma distribución espacial que otra vista antes, sin que la gente notara conscientemente el parecido. Es una explicación, y los investigadores dicen que otras también podrían ser ciertas. ¿Cuándo fue tu último déjà vu? ¡Cuéntanos!\n\n📚 Fuentes:\nhttps://www.scientificamerican.com/article/deja-vu-found-originate-similar-scenes/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para la siguiente parte de la serie: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psicología #cerebro",
+    "pt": "Mind Tricks #2 · Em um estudo de realidade virtual, o déjà vu ocorria com mais frequência quando uma cena nova tinha a mesma disposição espacial de outra vista antes, sem que as pessoas notassem conscientemente a semelhança. É uma explicação, e os pesquisadores dizem que outras também podem ser verdadeiras. Quando foi seu último déjà vu? Conte!\n\n📚 Fontes:\nhttps://www.scientificamerican.com/article/deja-vu-found-originate-similar-scenes/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima parte da série: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psicologia #cérebro"
+  },
+  "tags": {
+    "en": [
+      "deja vu",
+      "deja vu explained",
+      "what causes deja vu",
+      "deja vu psychology",
+      "virtual reality study",
+      "anne cleary",
+      "mind tricks",
+      "brain facts",
+      "psychology facts",
+      "memory"
+    ]
+  },
+  "playlist": "Mind Tricks (Why Your Brain Does That)",
+  "hook": {
+    "en": "Ever walked into a new place that felt strangely familiar? Scientists built one in a video game."
+  },
+  "intro": {
+    "en": "Mind Tricks, part two. Déjà vu, explained by a virtual village."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Déjà Vu"
+      },
+      "text": {
+        "en": "Psychologist Anne Cleary's team had college students wear head-mounted displays and tour a virtual village built in The Sims 2. Some scenes were paired so objects sat in the same positions. Déjà vu most often happened when a new scene matched an earlier scene's layout, without people consciously noticing. Other explanations aren't ruled out. But your brain may feel familiarity without finding the memory."
+      },
+      "source": "https://www.scientificamerican.com/article/deja-vu-found-originate-similar-scenes/"
+    }
+  ],
+  "outro": {
+    "en": "Follow for part three: why you suddenly see the same thing everywhere."
+  }
+}

@@ -96,8 +96,8 @@ Kanal yalnız bilim kanalı değil: her 10 video bir tür, sonraki 10 başka tü
 **Sayaç ve plan** (rutin her hafta günceller; "n/10" = bu blokta yazılan bölüm sayısı)
 | Biçim | Aktif blok | İlk bölüm | Durum | Plan (sıradaki bloklar) |
 |---|---|---|---|---|
-| Short | S1 Idiom Origins | ep073 | 8/10 (ep073–080) | S10 → S3 → S8 → S6 → S2 → S7 → S9 → S4 → S5 → S1 (Alpay 18.12: gençlere yakın seriler önce) |
-| Uzun | L5 Records & Extremes | (sıradaki uzun) | 0/10 | L2 → L1 → L3 → L5 → L4 (Alpay 18.12: rekorlar önce; L4 kural gereği L1'den 3 blok sonra) |
+| Short | S10 Mind Tricks | ep148 | 2/10 (ep148–149) | S3 → S2 → S8 → S6 → S7 → S9 → S4 → S5 → S1 (S1 Idiom Origins 10/10 bitti: ep073–080 + ep146–147; S2, 20.12'de S8'in önüne alındı, gerekçe Haftalık güncelleme'de) |
+| Uzun | L5 Records & Extremes | ep144 | 2/10 (ep144–145) | L2 → L1 → L3 → L5 → L4 (Alpay 18.12: rekorlar önce; L4 kural gereği L1'den 3 blok sonra). L5 yazılanlar: ep144 en yaşlı canlılar, ep145 en büyük canlılar ve rekor boyutlar |
 
 ## 4. Başlık ve kanca kuralları
 - **Başlık ailesi değişir, seri kimliği sabit kalır.** Seri kimliği şu dört yerde durur:
@@ -152,8 +152,8 @@ toplam şöyle hesaplanır: otomatik short (1) + uzun video yüklemesi (Pzt ve C
 | 8 | Auld Lang Syne | 31.12 arama zirvesi | ✓ ep080 31.12 |
 | 9 | Yeni yıl neden 1 Ocak? (gündem) | Yılbaşı haftası | ✓ ep081 29.12 |
 | 10 | Quadrantidler 3–4.01.2027 (gündem) | Gökyüzü olayı, NASA kaynağı | ✓ ep082 02.01 |
-| 11 | Mad as a hatter | Arama kalıbında yüksek (Words Unravelled 181 bin), cıva efsanesi | açık |
-| 12 | Paint the town red | Arama kalıbında 694 bin; yılbaşı gecesi; birden çok rivayet | açık |
+| 11 | Mad as a hatter | Arama kalıbında yüksek (Words Unravelled 181 bin), cıva efsanesi | ✓ ep146 (S1 #16) |
+| 12 | Paint the town red | Arama kalıbında 694 bin; yılbaşı gecesi; birden çok rivayet | ✓ ep147 (S1 #17, alkolsüz anlatım) |
 | 13 | Cold feet | Ocak, köken belirsiz (1896 Crane) | açık |
 | 14 | Under the weather | Kış hastalık sezonu, denizcilik efsanesi | açık |
 | 15 | Red-letter day | Takvim, yeni yıl; 1704 Sarah Knight | açık |
@@ -167,6 +167,23 @@ toplam şöyle hesaplanır: otomatik short (1) + uzun video yüklemesi (Pzt ve C
 | 23 | Saved by the bell | ep079 ile çift; boks kökeni | açık |
 | 24 | Albatross around your neck | Coleridge, deniz kuşu | açık |
 | 25 | Super Bowl / Groundhog Day (gündem, Şubat başı) | ABD takvimi | açık |
+
+### Konu havuzu: S10 Mind Tricks (yazılmadan önce kaynak doğrulanır; .gov/.edu/dergi)
+| # | Konu | Not | Durum |
+|---|---|---|---|
+| 1 | Earworm (şarkı kafada kalır) | Jakubowski 2016, 3.000 kişi | ✓ ep148 |
+| 2 | Déjà vu | Cleary, sanal köy | ✓ ep149 |
+| 3 | Baader-Meinhof / frekans yanılsaması | ep149 kapanışında duyuruldu | açık |
+| 4 | Esneme neden bulaşıcı | Hayvan bağı (köpek) | açık |
+| 5 | Dilinin ucunda (tip-of-the-tongue) | Kısa, soru kalıbı | açık |
+| 6 | Mandela etkisi | Efsane/gerçek ayrımı | açık |
+| 7 | McGurk etkisi | Video + ses, kodla çizilir | açık |
+| 8 | Neden zaman hızlanır (yaşla) | Tartışmalı, dikkatli | açık |
+
+### Sıradaki bloklar için havuz (S3, S2; ilk iki konu bir sonraki haftanın short'u)
+- S3 Everyday Origins: kurşun kalem neden sarı, QWERTY, berber direği, kot perçini, haftanın 7 günü.
+- S2 Strange History: Büyük Emu Savaşı, 1518 dans salgını, Londra bira seli 1814, Boston pekmez seli 1919.
+- L5 devamı (uzun, fotoğrafla): en hızlılar, en derin/en yüksek yerler, en sıcak/en soğuk, bozulmayacak rekorlar.
 
 Kapsam dışı (idioms-2026-11-29.md): piece of cake, kick the bucket, sold down the river, paddy wagon,
 rule of thumb, cold turkey. Hassas olan bury the hatchet konusu yalnız dikkatli bir dille ele alınır.
@@ -183,5 +200,13 @@ rule of thumb, cold turkey. Hassas olan bury the hatchet konusu yalnız dikkatli
 ## Haftalık güncelleme
 <!-- Haftalık rutin buraya en yeni üstte olacak şekilde 3–5 satır ekler: tarih, en iyi/kötü short (sayı),
      öğrenilen bir şey, havuza eklenen/çıkarılan konu. -->
+- 20.12.2026 (Pazar, haftalık rutin): Analiz #10 (07–13.12): 6.697 izlenme (+%40), +5/−1 abone, %95,2 Shorts akışı.
+  En iyi üçü ABD yasası short'ları (1.110 / 1.016 / 989, izlenme oranı %41–47), 4. ahtapot 509. Uzun videolar 1–6 izlenme, 0 abone.
+  Abone +1 alanlar dağınık (mamut, uçurum, tardigrad, Arizona yasası): tek bir kalıp çıkmadı, "gerçek mi efsane mi" ve "inanılmaz sayı" kancaları ikisini de taşıdı.
+- Çıkarım: ABD'ye özgü "bu yasa gerçek mi?" kancası ve tek sayılı iddia izlenmeyi taşıyor. Bu yüzden S2 (Strange History, "gerçekten oldu mu?") S8'in önüne alındı; S3 sırası aynı (soru kalıbı "Why Is It Like That?").
+- Trend (`omnifacts trends`): "world records" aramasında Guinness'in tek rekor klipleri 5–30 milyon; "records that will never be broken" kalıbı 4–5 milyon. Uzun L5 için "en yaşlı / en büyük" bölümleri bu yüzden seçildi, başlıklar farklı kalıpta (soru ve hedged iddia).
+- Trend: "psychological tricks" aramasında 35 milyonluk liste videosu var ama çoğu manipülasyon/"dark psychology". S10'u "Why your brain does that" çizgisinde, kaynaklı ve zararsız tutuyoruz (hızlı kural: manipülasyon tavsiyesi yok).
+- Takvim (önümüzdeki 2 hafta): yılbaşı haftası ep080/ep081 ile dolu; 02.02.2027 Groundhog Day ve Super Bowl LXI 14.02.2027 (Sevgililer Günü ile aynı gün, SoFi Stadyumu) gündem short'u için havuzda (#25). Ocak başında Quadrantid zaten ep082.
+- Denenecek (gelecek hafta): S10 #3 Baader-Meinhof ile S3 #1; S10 kısa short'larını 80–100 kelimede tut (ep148/ep149 ~104–106 kelime, sınıra yakın); 48 saatte izlenme ve izlenme oranını kalıp bazında işle (§7).
 - 13.12.2026: Strateji oluşturuldu. Uzun video Çar+Paz'a indi; Idiom Origins #8–15 (ep073–080) ve 2 gündem
   short'u (ep081–082) yazıldı. Videolar henüz render edilmedi ve yüklenmedi.

@@ -1,0 +1,52 @@
+{
+  "id": "ep148",
+  "topic": "Mind trick: earworms, why songs get stuck in your head",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Songs Stuck in Your Head, According to 3,000 People 🎵 #Shorts",
+    "es": "Canciones pegadas en la cabeza según 3000 personas 🎵 #Shorts",
+    "pt": "Músicas grudadas na cabeça segundo 3.000 pessoas 🎵 #Shorts"
+  },
+  "description": {
+    "en": "Mind Tricks #1 · Researchers asked 3,000 people which tunes get stuck in their heads most. The top three were Bad Romance, Can't Get You Out of My Head and Don't Stop Believing, and the catchiest songs tended to be faster, with common melodic shapes plus a few unusual leaps. Which song is stuck in your head right now? Tell us!\n\n📚 Sources:\nhttps://www.gold.ac.uk/news/scientists-find-key-to-writing-catchy-pop-hits/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next part of the series: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psychology #brain",
+    "es": "Mind Tricks #1 · Los investigadores preguntaron a 3000 personas qué melodías se les quedan más pegadas. Las tres primeras fueron Bad Romance, Can't Get You Out of My Head y Don't Stop Believing, y las más pegadizas solían ser más rápidas, con formas melódicas comunes y algunos saltos inusuales. ¿Qué canción tienes pegada ahora? ¡Cuéntanos!\n\n📚 Fuentes:\nhttps://www.gold.ac.uk/news/scientists-find-key-to-writing-catchy-pop-hits/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para la siguiente parte de la serie: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psicología #cerebro",
+    "pt": "Mind Tricks #1 · Pesquisadores perguntaram a 3.000 pessoas quais melodias mais grudam na cabeça. As três primeiras foram Bad Romance, Can't Get You Out of My Head e Don't Stop Believing, e as mais chiclete tendiam a ser mais rápidas, com formas melódicas comuns e alguns saltos incomuns. Qual música está grudada na sua cabeça agora? Conte!\n\n📚 Fontes:\nhttps://www.gold.ac.uk/news/scientists-find-key-to-writing-catchy-pop-hits/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima parte da série: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psicologia #cérebro"
+  },
+  "tags": {
+    "en": [
+      "earworm",
+      "earworms",
+      "song stuck in head",
+      "why songs get stuck in your head",
+      "catchy songs",
+      "psychology facts",
+      "mind tricks",
+      "brain facts",
+      "music psychology",
+      "kelly jakubowski"
+    ]
+  },
+  "playlist": "Mind Tricks (Why Your Brain Does That)",
+  "hook": {
+    "en": "Why does one song play in your head all day? Scientists asked 3,000 people."
+  },
+  "intro": {
+    "en": "Mind Tricks, part one. Why your brain won't let a song go."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Earworms"
+      },
+      "text": {
+        "en": "Researchers asked 3,000 people which songs get stuck in their heads most. The top three were Bad Romance, Can't Get You Out of My Head, and Don't Stop Believing. The team, led by Dr Kelly Jakubowski, found earworms tend to be faster, with a fairly generic, easy-to-remember melody. They use common melodic shapes, plus a few unique leaps or repetitions. Mostly ordinary, with one odd twist."
+      },
+      "source": "https://www.gold.ac.uk/news/scientists-find-key-to-writing-catchy-pop-hits/"
+    }
+  ],
+  "outro": {
+    "en": "Follow for part two: why déjà vu might be a layout your brain recognized."
+  }
+}

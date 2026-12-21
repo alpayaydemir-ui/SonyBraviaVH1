@@ -412,7 +412,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep038",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-20T20:00:00Z",
       "video_id": "xmQ3NZYhgi4",
       "notes": "2026-12-19 zamanlandı",
@@ -424,14 +424,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep039",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2026-12-23T20:00:00Z",
+      "video_id": "E9JolaR4Q-4",
+      "notes": "2026-12-21 zamanlandı",
       "title": "How Do Animals Survive a Freezing Winter? 10 Surprising Answers",
       "added_at": "2026-12-07T20:26:39Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-21T21:37:41Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -652,7 +652,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep054",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-21T14:00:00Z",
       "video_id": "Qukp7QbPLE0",
       "notes": "2026-12-13 playlist: eklendi | 2026-12-13 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -976,7 +976,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep134",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-21T01:00:00Z",
       "video_id": "cczQUh8Ibtk",
       "notes": "2026-12-20 playlist: eklendi | 2026-12-20 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1012,7 +1012,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep085",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-21T11:00:00Z",
       "video_id": "pC6iFUQRV7s",
       "notes": "2026-12-21 playlist: eklendi | 2026-12-21 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

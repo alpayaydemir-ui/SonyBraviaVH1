@@ -54,5 +54,4 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - [Alpay] Yayından önce dinlenecekler: ep079/ep080 ("auld lang syne"), ep081 (Latince), ep085 "booyah", ep091 "Tamagotchi", ep093 "Dolly", ep130/ep140 "three".
 - Zamanlanmış görevler: `trig_01LCq2RqfsFEy2F4qWemYUBs` 90s+GenZ günlük yükleme (09:41 UTC, bitince kendini kapatır); deyim yüklemeleri 26.12 (ep079+ep081) ve 28.12 (ep080+ep082).
 - **Sonraki parti:** 90s + Gen Z stoğu 30.12–01.01'de biter → ~26.12'de yeni parti (daha kısa quiz, yalnız OmniFacts Lemo aralığı).
-- [Alpay] Studio'dan eski öykü videosu **YwT-gUkuUWU**'yu sil (yerine 21wJkZbWOv0 geldi); KeyfiZar "Geceleri Uyurken" (ewt3Mp0u-7o) denetlenmemiş satırları bir kez dinle (title, p1a–p5b, item02/03). Yapıldıysa bu satırı sil.
 - Beklemede (Alpay isterse): kalan 7 Three.js fikri; Social Media Skills eklentisi; cinecode ile ses/müzik denemesi.

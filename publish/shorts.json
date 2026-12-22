@@ -192,6 +192,18 @@
       "added_at": "2026-12-21T22:38:25Z",
       "uploaded_at": "2026-12-21T22:38:25Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep008-r06",
+      "status": "scheduled",
+      "publish_at": "2026-12-24T17:00:00Z",
+      "video_id": "bk-YifL8YEo",
+      "notes": "2026-12-22 playlist: eklendi | 2026-12-22 Short, ana video khB5LkBq_QQ",
+      "title": "Point Nemo Is 2,688 km From the Nearest Shore #Shorts",
+      "added_at": "2026-12-22T20:51:54Z",
+      "uploaded_at": "2026-12-22T20:51:54Z",
+      "attempts": 0
     }
   ]
 }

@@ -80,6 +80,7 @@ def find_or_create(youtube: Any, title: str, description: str, console: Console,
     resp = execute(youtube.playlists().insert(part="snippet,status", body=body),
                    "playlists.insert", console, sleep)
     console.info(f"oynatma listesi oluşturuldu: {title} ({playlist_url(str(resp['id']))})")
+    sleep(30)  # a brand-new playlist answers 404 playlistNotFound for a few seconds
     return str(resp["id"])
 
 

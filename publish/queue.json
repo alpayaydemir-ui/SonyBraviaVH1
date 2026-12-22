@@ -1068,6 +1068,18 @@
       "added_at": "2026-12-22T09:44:36Z",
       "uploaded_at": "2026-12-22T09:44:36Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep137",
+      "status": "scheduled",
+      "publish_at": "2026-12-24T01:00:00Z",
+      "video_id": "61LWV-_Vywk",
+      "notes": "2026-12-22 playlist: eklendi | 2026-12-22 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Your Phone's Map Needs Einstein 🛰️ #Shorts",
+      "added_at": "2026-12-22T09:46:33Z",
+      "uploaded_at": "2026-12-22T09:46:33Z",
+      "attempts": 0
     }
   ]
 }

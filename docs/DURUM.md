@@ -30,7 +30,8 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **Gen Z serisi (16.12):** genç kitleye quiz/argo-meme kökeni/internet tartışmaları; ücretsiz Lemo stilleri dönüşümlü. Not: `research/genz-shorts-2026-12-16.md`. 17.12 kanal ayrımından sonra yeni partide yalnız OmniFacts Lemo aralığı kullanılır.
 - **Görsel motorlar:** Lemo-Opuscar (gerektiğinde, `CLAUDE.md` 4b; OmniFacts Lemo 36–51, 58–61, 67–99), Three.js (`tools/three3d/`, 06.12 onay), Manim (`tools/manim/`, 17.12).
 - **Anlatıcı (08.12):** Chatterbox preset `N` ep065+ (ep001 dahil); ep002–064 `Q`da kalır.
-- **Uzun video süresi (10.12):** 5–10 dk (sert sınır 10).
+- **Uzun video süresi (10.12):** 5–10 dk (sert sınır 10). İstisna: konuk öykü videoları öykünün tamamı (Darağacı 13:48).
+- **Konuk öykü videoları (Bülent Ersin):** kararlar ve reddedilenler `docs/STORY_VIDEO.md` (geri oynatma yok, öyküye göre film müziği, Pixabay + Wan AI, önce önizleme sonra "yükle").
 - **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:09 UTC, Sonnet (Alpay kararı; model yalnız Alpay isterse değişir).
 - **Hedef:** Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
 
@@ -53,4 +54,5 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - [Alpay] Yayından önce dinlenecekler: ep079/ep080 ("auld lang syne"), ep081 (Latince), ep085 "booyah", ep091 "Tamagotchi", ep093 "Dolly", ep130/ep140 "three".
 - Zamanlanmış görevler: `trig_01LCq2RqfsFEy2F4qWemYUBs` 90s+GenZ günlük yükleme (09:41 UTC, bitince kendini kapatır); deyim yüklemeleri 26.12 (ep079+ep081) ve 28.12 (ep080+ep082).
 - **Sonraki parti:** 90s + Gen Z stoğu 30.12–01.01'de biter → ~26.12'de yeni parti (daha kısa quiz, yalnız OmniFacts Lemo aralığı).
+- [Alpay] Studio'dan eski öykü videosu **YwT-gUkuUWU**'yu sil (yerine 21wJkZbWOv0 geldi); KeyfiZar "Geceleri Uyurken" (ewt3Mp0u-7o) denetlenmemiş satırları bir kez dinle (title, p1a–p5b, item02/03). Yapıldıysa bu satırı sil.
 - Beklemede (Alpay isterse): kalan 7 Three.js fikri; Social Media Skills eklentisi; cinecode ile ses/müzik denemesi.

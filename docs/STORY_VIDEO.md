@@ -1,7 +1,7 @@
 # Hikâye videosu reçetesi (konuk öykü → OmniFacts EN + KeyfiZar TR)
 
-İlk örnek: ep028/ep029 + KeyfiZar 049, "While Sleeping at Night / Geceleri Uyurken" (Bülent Ersin,
-izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, buradan devam et.
+Örnekler (Bülent Ersin, izinli): ep028/ep029 + KeyfiZar 049 "Geceleri Uyurken" (05.12.2026);
+ep068/ep069 + KeyfiZar 061/060 "Darağacı" (16.12.2026, `tools/story/ep068.json`). Baştan keşif yapma, buradan devam et.
 
 ## Alpay'ın kararları (tekrar sorma)
 - **Görüntü:** kodla çizim YOK (sulu boya, ışık kutusu, çift pozlama ve Wikimedia fotoğrafı + Ken Burns
@@ -18,7 +18,21 @@ izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, b
   (`"format": "story"`). Ciddi/yas içeriğinde KeyfiZar: yalnız filigran, sesli marka ve imza yok.
 - **Terapi notu sahnesi:** öykü sonrası karartma + 3 sn sessizlik, insansız görsel (eski mektup),
   sabit ve dengeli satırlar, okundukça satır satır. (Yazan-kadın klibi + zıplayan yazı "saçma" bulundu.)
-- Short teaser finali açık etmez; uzun videodan 2 saat sonra.
+- Short teaser finali açık etmez; uzun videodan 2 saat sonra. Uzun video öykünün tamamı.
+- **Yazar:** adı ve izni her açıklamada ("© Bülent Ersin, izinle").
+- **Hassas dil (Darağacı):** hafif yumuşatma: "zenciler" → "siyahlar" / "Black people"; işkence metinde kalır,
+  görüntüde asla gösterilmez. İnsanlar yüzsüz/uzaktan.
+- **Görüntü karışımı:** Pixabay + Wan 2.2 AI sahneleri (Modal, onaylı). Karakterler her istemde aynı tanımla
+  (kıyafet, yaş, ışık) → karakter bütünlüğü. Sahneler öykünün o anını göstermeli.
+- **Müzik:** öykü bölümlerine göre yazılmış film müziği (ACE-Step); tek döngü fon müziği değil. TR seviyesi EN'den +2 dB.
+- **Onay akışı:** önce düşük çözünürlüklü önizleme → Alpay "yükle" der → yükleme. Geçici dallar otomatik silinir (yetki var).
+
+## Denendi, kullanılmayacak
+- **Geri oynatma (boomerang)** ve aynı klibi döngüyle tekrar etmek: "insanlar geri gidiyor", tekrar geçişi belli.
+  Klip yetmiyorsa AI devam klibi (I2V) ya da ikinci klip.
+- **Aşırı ağır çekim:** AI > 1,5×, stok > 1,6× doğal görünmüyor.
+- Kodla çizim / Ken Burns fotoğraf, ücretli AI video (Veo, Seedance), Chatterbox klonu EN öykü sesi (yukarıda).
+- Yazan-kadın klibi + zıplayan yazı not sahnesinde.
 
 ## Akış (komutlar)
 1. `episodes/epNNN/episode.json` (`format: story`, `build: external`) + `narration.json`
@@ -72,9 +86,3 @@ izinli, 30.11–05.12.2026). Bu sayfa o oturumun özeti: baştan keşif yapma, b
 - **İş akışı tetikleme:** `gh workflow run` GraphQL kapalı olduğu için çalışmaz → `gh api repos/…/actions/workflows/X.yml/dispatches -f ref=main -f 'inputs[k]=v'`.
   İki `upload-file` art arda tetiklenirse ikincisi iptal olur (concurrency) → birincisi bitince yeniden tetikle.
 - **Sürümler:** XTTS: torch 2.5.1 + transformers 4.46.2 (daha yenisi import hatası) + `six`.
-
-## Açık işler (15.12.2026)
-- Darağacı v4 zamanlandı: EN _VkttoCrnYE (16.12 20:00Z), short A0XiBp1I-7Q (22:00Z); TR 2eeFkHGDh4Y + short luYtb3UbdsM.
-
-- Studio'dan eski EN video **YwT-gUkuUWU**'yu sil (yerine 21wJkZbWOv0 geldi).
-- TR (ewt3Mp0u-7o) yeniden denetlenmemiş satırları bir kez dinle: title, p1a–p5b, item02/03.

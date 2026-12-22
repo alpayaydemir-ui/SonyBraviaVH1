@@ -592,10 +592,10 @@
     {
       "channel": "omnifacts",
       "episode": "ep067",
-      "status": "failed",
+      "status": "queued",
       "publish_at": "2026-12-20T20:00:00Z",
       "video_id": null,
-      "notes": "2026-12-18 doğrulama hataları:",
+      "notes": "2026-12-22 tekrar kuyrukta (failed → queued) | 2026-12-18 doğrulama hataları:",
       "title": "How the Pyramids Were Really Built: Ramps, Boats and Bread",
       "added_at": "2026-12-10T15:25:07Z",
       "uploaded_at": null,

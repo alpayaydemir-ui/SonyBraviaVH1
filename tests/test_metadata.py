@@ -144,16 +144,36 @@ def test_description_limit_exact_and_over(
 ) -> None:
     ep = load_episode(write_episode(episode_dict))
     d = durs(25, *[30.0] * 10, 12)
-    extra = len(build_description(ep, "en", d)) - len(ep.description["en"])
+    extra = len(build_description(ep, "en", d).encode()) - len(ep.description["en"])
 
     episode_dict["description"]["en"] = "x" * (DESCRIPTION_MAX - extra)
     ep = load_episode(write_episode(episode_dict))
-    assert len(build_description(ep, "en", d)) == DESCRIPTION_MAX
+    assert len(build_description(ep, "en", d).encode()) == DESCRIPTION_MAX
 
     episode_dict["description"]["en"] = "x" * (DESCRIPTION_MAX - extra + 1)
     ep = load_episode(write_episode(episode_dict))
-    with pytest.raises(MetadataError, match=r"too long .*5001 > 5000"):
+    with pytest.raises(MetadataError, match=r"too long .*/ 5001 bytes > 5000"):
         build_description(ep, "en", d)
+
+
+def test_description_limit_counts_utf8_bytes(
+    episode_dict: dict[str, Any], write_episode: Callable[[Any], Path]
+) -> None:
+    """ep067: under 5000 characters but over 5000 bytes must still shorten the credits."""
+    ep = load_episode(write_episode(episode_dict))
+    base = len(build_description(ep, "en").encode())
+    full = len(credits_section(CREDITS[:2]).encode()) + 2
+    pad = (DESCRIPTION_MAX - base - full) // 2 + 1  # "é" = 1 character, 2 bytes
+    episode_dict["description"]["en"] += "é" * pad
+    ep = load_episode(write_episode(episode_dict))
+    text = build_description(ep, "en", credits=CREDITS)
+    assert len(text.encode()) <= DESCRIPTION_MAX
+    assert "Photo 1 —" not in text and "Author 1 (CC BY 4.0)" in text  # compact level
+
+    episode_dict["description"]["en"] = "é" * (DESCRIPTION_MAX // 2)
+    ep = load_episode(write_episode(episode_dict))
+    with pytest.raises(MetadataError, match="too long"):
+        build_description(ep, "en")
 
 
 def test_description_rejects_angle_brackets(
@@ -206,14 +226,14 @@ def test_credits_compact_when_too_long(
 ) -> None:
     ep = load_episode(write_episode(episode_dict))
     credits = [_credit(i) for i in range(11)]
-    base = len(build_description(ep, "en"))
-    full = len(credits_section(credits)) + 2
-    compact = len(credits_section(credits, compact=True)) + 2
+    base = len(build_description(ep, "en").encode())
+    full = len(credits_section(credits).encode()) + 2
+    compact = len(credits_section(credits, compact=True).encode()) + 2
     # Room for the compact list only -> compact list is used.
     episode_dict["description"]["en"] += "x" * (DESCRIPTION_MAX - base - compact)
     ep = load_episode(write_episode(episode_dict))
     text = build_description(ep, "en", credits=credits)
-    assert len(text) == DESCRIPTION_MAX
+    assert len(text.encode()) == DESCRIPTION_MAX
     assert "• Author 3 (CC BY 4.0): https://commons" in text and full > compact
     # One more character -> the list is shortened further, authors stay.
     episode_dict["description"]["en"] += "x"

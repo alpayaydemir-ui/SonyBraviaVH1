@@ -317,27 +317,32 @@ def build_description(
     """Full YouTube description for ``lang``.
 
     The image credits are shortened step by step (see ``credits_section``) until
-    the description fits in 5000 characters; chapters, sources and hashtags are
-    never shortened. Raises ``MetadataError`` if even the shortest form is too long.
+    the description fits in 5000 characters and 5000 UTF-8 bytes; chapters, sources
+    and hashtags are never shortened. Raises ``MetadataError`` if even the shortest form is too long.
     """
     if credits:
         text = ""
         for level in CREDIT_LEVELS:
             block = credits_section(credits, lang, level=level)
             text = _build_description(episode, lang, durations, block)
-            if len(text) <= DESCRIPTION_MAX:
+            if _size(text) <= DESCRIPTION_MAX:
                 break
         return _check_description(text, lang)
     return _check_description(_build_description(episode, lang, durations, None), lang)
 
 
+def _size(text: str) -> int:
+    """UTF-8 bytes (never below the character count): upload.check_text limits both."""
+    return len(text.encode("utf-8"))
+
+
 def _check_description(text: str, lang: str) -> str:
     if "<" in text or ">" in text:
         raise MetadataError(f"description.{lang}: '<' and '>' are not allowed by YouTube")
-    if len(text) > DESCRIPTION_MAX:
+    if _size(text) > DESCRIPTION_MAX:
         raise MetadataError(
             f"description.{lang}: too long after adding chapters/sources/credits/hashtags "
-            f"({len(text)} > {DESCRIPTION_MAX} characters)"
+            f"({len(text)} characters / {_size(text)} bytes > {DESCRIPTION_MAX})"
         )
     return text
 

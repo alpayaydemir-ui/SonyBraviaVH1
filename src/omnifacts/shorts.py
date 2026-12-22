@@ -1224,6 +1224,7 @@ def cmd_run(ctx: Context, *, dry_run: bool, only: str | None, out: Path | None) 
     item.publish_at = schedule._iso(slot)
     item.uploaded_at = schedule._iso(now)
     item.note(f"Short, ana video {parent.video_id}", now)
+    schedule.add_to_playlist(ctx, youtube, state, item)
     save_queue(ctx.state_path, state)
     c.info(f"{short.id} yüklendi → {item.studio_url} ; yayın {schedule._iso(slot)}")
     return 0

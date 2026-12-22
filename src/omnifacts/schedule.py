@@ -653,7 +653,7 @@ def add_to_playlist(ctx: Context, youtube: Any, queue: Queue, item: Item,
     if not item.video_id:
         return
     try:
-        order = {i.video_id: i.episode for i in queue.for_channel(item.channel) if i.video_id}
+        order = {i.video_id: i.episode for i in _uploaded(ctx, item.channel, queue) if i.video_id}
         note = playlist.add_episode(youtube, item.episode, item.video_id,
                                     episodes_dir=ctx.episodes_dir, order=order,
                                     console=ctx.console, sleep=ctx.sleep, cache=cache,
@@ -665,27 +665,57 @@ def add_to_playlist(ctx: Context, youtube: Any, queue: Queue, item: Item,
         item.note(note, ctx.now())
 
 
+def _uploaded(ctx: Context, channel: str, *extra: Queue) -> list[Item]:
+    """Every upload of ``channel``: long queue, auto shorts, map ``videos``."""
+    from omnifacts import playlist
+
+    folder = ctx.queue_path.parent
+    manual = playlist.load_map(folder / playlist.MAP_NAME).get("videos", {})
+    items = [Item(channel, ep, "published", video_id=vid) for ep, vid in manual.items()]
+    for queue in (load_queue(folder / "shorts.json"), load_queue(ctx.queue_path), *extra):
+        items += queue.for_channel(channel)
+    return list({i.video_id: i for i in items if i.video_id}.values())
+
+
 def cmd_playlist_sync(ctx: Context, episodes: Sequence[str], channel: str) -> int:
-    """Add already uploaded episodes (scheduled / published, with a ``"playlist"``) to their
-    playlists, in episode order. Already present videos are skipped. Queue is not changed."""
+    """Add already uploaded videos (long + shorts) to their playlists, in episode order, and
+    apply the map's explicit ``remove`` list. Present videos are skipped. Queues unchanged."""
     bad = [e for e in episodes if not _EP_RE.match(e)]
     if bad:
         raise ScheduleError(f"geçersiz bölüm adı: {', '.join(bad)}")
-    queue = load_queue(ctx.queue_path)
-    items = sorted((i for i in queue.for_channel(channel)
-                    if i.video_id and i.status in ("scheduled", "published")
-                    and (not episodes or i.episode in episodes)), key=lambda i: i.episode)
-    from omnifacts.playlist import episode_playlist
+    from omnifacts import playlist
 
-    items = [i for i in items if episode_playlist(ctx.episodes_dir, i.episode)]
-    if not items:
+    map_path = ctx.queue_path.parent / playlist.MAP_NAME
+    removals = playlist.load_map(map_path).get("remove", {})
+    items = sorted((i for i in _uploaded(ctx, channel)
+                    if i.status in ("scheduled", "published")
+                    and (not episodes or i.episode in episodes)
+                    and playlist.episode_playlist(ctx.episodes_dir, i.episode, map_path)),
+                   key=lambda i: i.episode)
+    if not items and not removals:
         ctx.console.info("oynatma listesine eklenecek yüklenmiş bölüm yok.")
         return 0
     youtube = ctx.connect(channel, ctx.console)
+    failed: list[str] = []
+    for title, ids in removals.items():
+        try:
+            playlist.remove_videos(youtube, title, ids, ctx.console, ctx.sleep)
+        except Exception as exc:  # noqa: BLE001 - report, keep adding
+            ctx.console.warn(f"listeden çıkarılamadı: {title} ({_short(exc, ctx.console)})")
+            failed.append(f"çıkarma: {title}")
     cache: dict[str, str] = {}
-    for item in items:
-        add_to_playlist(ctx, youtube, queue, item, cache)
-    return 0
+    for n, item in enumerate(items):
+        item.notes = ""
+        add_to_playlist(ctx, youtube, Queue(items), item, cache)
+        if "playlist: hata" in item.notes:
+            failed.append(item.episode)
+            if "QuotaError" in item.notes:  # every further call would fail too
+                failed += [i.episode for i in items[n + 1:]]
+                ctx.console.warn("kota doldu; durduruldu")
+                break
+    ctx.console.info(f"playlist-sync: {len(items)} video, başarısız/kalan {len(failed)}"
+                     + (f": {' '.join(failed)}" if failed else ""))
+    return 1 if failed else 0
 
 
 def cmd_preview(ctx: Context, days: int, markdown: bool) -> int:
@@ -828,7 +858,7 @@ def make_parser() -> argparse.ArgumentParser:
     f.add_argument("--replace", action="store_true",
                    help="beklemedeki (held) bölümü düzeltilmiş videoyla yeniden yükle")
     pl = sub.add_parser("playlist-sync",
-                        help="yüklenmiş bölümleri episode.json \"playlist\" listesine ekle")
+                        help="yüklenmiş videoları oynatma listelerine ekle")
     pl.add_argument("episodes", nargs="*", metavar="EP", help="boş: kuyruktaki hepsi")
     pl.add_argument("--channel", choices=channels, default=DEFAULT_CHANNEL)
     v = sub.add_parser("preview", help="önümüzdeki günlerin listesi (Türkçe)")

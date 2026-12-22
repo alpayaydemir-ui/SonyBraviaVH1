@@ -1,0 +1,80 @@
+{
+  "playlists": {
+    "Space and Planets: Facts That Sound Impossible": [
+      "ep002",
+      "ep004",
+      "ep009",
+      "ep011",
+      "ep015",
+      "ep038",
+      "ep065",
+      "ep070",
+      "ep082"
+    ],
+    "Animals and Ocean Life: Facts That Sound Fake": [
+      "ep003",
+      "ep006",
+      "ep010",
+      "ep012",
+      "ep014",
+      "ep016",
+      "ep039",
+      "ep071",
+      "ep072"
+    ],
+    "Extreme Earth: Wild Places and Natural Records": [
+      "ep001",
+      "ep008",
+      "ep013",
+      "ep018",
+      "ep040",
+      "ep144",
+      "ep145"
+    ],
+    "History, Records and Traditions": [
+      "ep007",
+      "ep017",
+      "ep019",
+      "ep020",
+      "ep067",
+      "ep081"
+    ],
+    "Science and the Human Body: Facts Explained": [
+      "ep005",
+      "ep066"
+    ],
+    "Weird US Laws: Fact or Myth?": [
+      "ep030",
+      "ep031",
+      "ep032",
+      "ep033",
+      "ep034",
+      "ep035",
+      "ep036",
+      "ep037"
+    ],
+    "Short Stories and the Real Facts Behind Them": [
+      "ep028",
+      "ep029",
+      "ep068",
+      "ep069"
+    ],
+    "Idiom Origins: Where English Sayings Really Come From": [
+      "ep021",
+      "ep022",
+      "ep023",
+      "ep024",
+      "ep025",
+      "ep026",
+      "ep027"
+    ]
+  },
+  "videos": {
+    "ep002": "bH3kzzsB0iM"
+  },
+  "remove": {
+    "OmniFacts Advent Calendar 2026 🎄 24 Days of Holiday Facts": [
+      "mNZ21rQ5SDg"
+    ]
+  }
+}

@@ -24,6 +24,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
   | Advent Calendar | 14:00 | 08–31.12 (bitti; hepsi yüklü) |
 - **Kota:** günde ≤4 yükleme (1600 birim; 10k/gün; sıfırlanma 08:00 UTC). Videolar boş günlerde önceden yüklenip zamanlanır. İki daily-publish koşusu aynı anda çalıştırılmaz.
 - **Yükleme yolları:** klasik bölüm `episodes/**` push → Modal; dış üretim `"build":"external"` + `media/epNNN` dalı + `daily-publish.yml mode=upload-file` (`inputs[at]`). Liste eksikse `mode=playlist-sync`.
+- **Oynatma listeleri (22.12):** her video bir listede. Yeni bölümde `"playlist"` zorunlu; eskiler `publish/playlist_map.json`, auto short ana bölümü izler.
 - **Strateji (13.12, 2 haftalık analiz):** izlenmenin ~%96'sı Shorts → önce short; uzun video haftada 2; seriler ve oynatma listeleri; kalıp başlık yok. Yaşayan strateji ve konu havuzu `research/strateji.md` (haftalık rutin günceller).
 - **Seri blokları (18.12):** kanal bilimle sınırlı değil; her 10 video bir seri (short ve uzun ayrı). Sayaç ve plan `research/strateji.md` §3b.
 - **90s Magazine Quiz (16.12):** dergi görünümü + puan/"Then vs Now"; her bilgi gerçek ve kaynaklı. Şablon `tools/mag90/`. Sonraki partide quiz anlatımı kısalacak (şimdi 44–56 sn). Not: `research/90s-magazine-2026-12-16.md`.

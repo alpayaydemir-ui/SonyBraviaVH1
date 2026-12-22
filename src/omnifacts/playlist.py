@@ -8,12 +8,17 @@ later episode (ep041 < ep042 ...), so a series stays in day order even when uplo
 order. Never raises: a playlist problem is a warning, the upload still counts.
 
 Needs the ``youtube.force-ssl`` scope, which the upload token already has (upload.SCOPES).
+Without that field (older episodes; editing them would rebuild) ``publish/playlist_map.json``
+decides; an auto short ``epNNN-rNN`` inherits episode ``epNNN``. Same file: ``videos``
+(uploads missing from the queues) and ``remove`` (explicit video ids to take out of a list).
+
 Descriptions for new playlists: ``publish/playlists.json`` (title -> {"description": ...}).
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
@@ -23,19 +28,35 @@ from omnifacts.upload import Console, QuotaError, UploadError, describe_error, e
 
 PLAYLISTS_FILE = Path("publish/playlists.json")
 DEFAULT_DESCRIPTION = "A series from OmniFacts: surprising, fact-checked facts."
+MAP_NAME = "playlist_map.json"
+_SHORT_RE = re.compile(r"^(ep\d+)-r\d+$")
 QUOTA_COST = {"playlists.list": 1, "playlists.insert": 50, "playlistItems.list": 1,
-              "playlistItems.insert": 50}
+              "playlistItems.insert": 50, "playlistItems.delete": 50}
 
 Sleep = Callable[[float], None]
 
 
-def episode_playlist(episodes_dir: Path, episode: str) -> str | None:
-    """The ``"playlist"`` title of ``episodes/<ep>/episode.json`` (None if absent/unreadable)."""
+def load_map(path: Path) -> dict[str, Any]:
+    """``publish/playlist_map.json`` ({} if absent/unreadable)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def episode_playlist(episodes_dir: Path, episode: str, map_path: Path | None = None) -> str | None:
+    """Playlist title of ``episode``: ``episode.json`` ``"playlist"``, else ``map_path``."""
+    short = _SHORT_RE.match(episode)
+    episode = short[1] if short else episode
     try:
         data = json.loads((episodes_dir / episode / "episode.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return None
+        data = None
     value = data.get("playlist") if isinstance(data, dict) else None
+    if value is None and map_path is not None:
+        value = next((t for t, eps in load_map(map_path).get("playlists", {}).items()
+                      if episode in eps), None)
     return value if isinstance(value, str) and check_title(value) is None else None
 
 
@@ -51,6 +72,19 @@ def description_for(title: str, path: Path = PLAYLISTS_FILE) -> str:
 def find_or_create(youtube: Any, title: str, description: str, console: Console,
                    sleep: Sleep) -> str:
     """Id of the channel playlist titled exactly ``title``; created (public) if missing."""
+    found = find(youtube, title, console, sleep)
+    if found:
+        return found
+    body = {"snippet": {"title": title, "description": description, "defaultLanguage": "en"},
+            "status": {"privacyStatus": "public"}}
+    resp = execute(youtube.playlists().insert(part="snippet,status", body=body),
+                   "playlists.insert", console, sleep)
+    console.info(f"oynatma listesi oluşturuldu: {title} ({playlist_url(str(resp['id']))})")
+    return str(resp["id"])
+
+
+def find(youtube: Any, title: str, console: Console, sleep: Sleep) -> str | None:
+    """Id of the channel playlist titled exactly ``title``, or None."""
     token = None
     while True:
         kwargs: dict[str, Any] = {"part": "snippet", "mine": True, "maxResults": 50}
@@ -62,13 +96,38 @@ def find_or_create(youtube: Any, title: str, description: str, console: Console,
                 return str(pl["id"])
         token = resp.get("nextPageToken")
         if not token:
+            return None
+
+
+def remove_videos(youtube: Any, title: str, video_ids: list[str], console: Console,
+                  sleep: Sleep) -> int:
+    """Take exactly ``video_ids`` out of the playlist ``title`` (the videos are not touched).
+    Returns how many entries were removed."""
+    playlist_id = find(youtube, title, console, sleep)
+    if playlist_id is None:
+        console.warn(f"oynatma listesi yok: {title}")
+        return 0
+    doomed: list[tuple[str, str]] = []
+    token = None
+    while True:
+        kwargs: dict[str, Any] = {"part": "snippet", "playlistId": playlist_id,
+                                  "maxResults": 50}
+        if token:
+            kwargs["pageToken"] = token
+        resp = execute(youtube.playlistItems().list(**kwargs), "playlistItems.list",
+                       console, sleep)
+        for it in resp.get("items") or []:
+            vid = ((it.get("snippet") or {}).get("resourceId") or {}).get("videoId")
+            if vid in video_ids:
+                doomed.append((str(it["id"]), str(vid)))
+        token = resp.get("nextPageToken")
+        if not token:
             break
-    body = {"snippet": {"title": title, "description": description, "defaultLanguage": "en"},
-            "status": {"privacyStatus": "public"}}
-    resp = execute(youtube.playlists().insert(part="snippet,status", body=body),
-                   "playlists.insert", console, sleep)
-    console.info(f"oynatma listesi oluşturuldu: {title} ({playlist_url(str(resp['id']))})")
-    return str(resp["id"])
+    for item_id, vid in doomed:
+        execute(youtube.playlistItems().delete(id=item_id), "playlistItems.delete",
+                console, sleep)
+        console.info(f"listeden çıkarıldı: {vid} ({title})")
+    return len(doomed)
 
 
 def list_videos(youtube: Any, playlist_id: str, console: Console, sleep: Sleep) -> list[str]:
@@ -128,7 +187,7 @@ def add_episode(youtube: Any, episode: str, video_id: str, *, episodes_dir: Path
                 descriptions: Path = PLAYLISTS_FILE) -> str | None:
     """Put the uploaded ``video_id`` into the episode's playlist, if it names one.
     Returns a short note for the queue, or None (no playlist). Never raises."""
-    title = episode_playlist(episodes_dir, episode)
+    title = episode_playlist(episodes_dir, episode, descriptions.with_name(MAP_NAME))
     if title is None:
         return None
     try:

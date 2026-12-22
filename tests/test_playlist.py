@@ -41,7 +41,7 @@ class PlaylistYouTube(FakeYouTube):
             return FakeRequest({"id": pid}, errors)
         if key == "playlistItems.list":
             items = self.store[kwargs["playlistId"]]["items"]
-            return FakeRequest({"items": [{"snippet": {"resourceId": {"videoId": v}}}
+            return FakeRequest({"items": [{"id": v, "snippet": {"resourceId": {"videoId": v}}}
                                           for v in items]}, errors)
         if key == "playlistItems.insert":
             if self.fail_inserts:
@@ -59,6 +59,11 @@ class PlaylistYouTube(FakeYouTube):
                 return out
             req.execute = execute  # type: ignore[method-assign]
             return req
+        if key == "playlistItems.delete":
+            for p in self.store.values():
+                if kwargs["id"] in p["items"]:
+                    p["items"].remove(kwargs["id"])
+            return FakeRequest({}, errors)
         raise AssertionError(key)
 
     def __getattr__(self, name: str) -> Any:
@@ -131,3 +136,28 @@ def test_no_playlist_field_no_playlist_calls(world: World) -> None:
     media = _external(world, "ep020")
     assert world.run("upload-file", "ep020", "--media", str(media)) == 0
     assert not [k for k, _ in world.yt.calls if k.startswith("playlist")]
+
+
+def test_sync_uses_map_covers_shorts_and_removes_only_listed(world: World) -> None:
+    yt: PlaylistYouTube = world.yt  # type: ignore[assignment]
+    publish = world.queue_path.parent
+    publish.mkdir(parents=True, exist_ok=True)
+    yt.store["PL1"] = {"title": "Old", "items": ["foreign", "keep"]}
+    (publish / "playlist_map.json").write_text(json.dumps(
+        {"playlists": {TITLE: ["ep005"]}, "remove": {"Old": ["foreign"]}}), encoding="utf-8")
+    (publish / "shorts.json").write_text(json.dumps({"items": [
+        {"channel": "omnifacts", "episode": "ep005-r01", "status": "scheduled",
+         "video_id": "short1"}]}), encoding="utf-8")
+    assert world.run("playlist-sync") == 0, text(world.console)
+    assert yt.store["PL1"]["items"] == ["keep"]
+    assert yt.store["PL2"]["items"] == ["short1"]
+
+
+def test_repo_map_is_consistent() -> None:
+    root = Path(__file__).resolve().parents[1] / "publish"
+    data = json.loads((root / "playlist_map.json").read_text(encoding="utf-8"))
+    episodes = [e for eps in data["playlists"].values() for e in eps]
+    assert len(episodes) == len(set(episodes))
+    descriptions = json.loads((root / "playlists.json").read_text(encoding="utf-8"))
+    assert set(data["playlists"]) <= set(descriptions)
+    assert all(check_playlist_title(t) is None for t in data["playlists"])

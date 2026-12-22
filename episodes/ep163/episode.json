@@ -1,0 +1,52 @@
+{
+  "id": "ep163",
+  "topic": "Funny idiom: baker's dozen",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Why Does a Dozen Become Thirteen? 🍞 #Shorts",
+    "es": "¿Por qué una docena son trece? 🍞 #Shorts",
+    "pt": "Por que uma dúzia vira treze? 🍞 #Shorts"
+  },
+  "description": {
+    "en": "Funny American Idioms · A 'baker's dozen' is 13. English bakers added extra so their bread was never underweight; the phrase dates to at least 1599. Would you eat the bonus first?\n\n📚 Sources:\nhttps://www.phrases.org.uk/meanings/bakers-dozen.html\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for more funny idioms: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #idioms #english",
+    "es": "Funny American Idioms · Un 'baker's dozen' son 13. Los panaderos ingleses añadían extra para no vender pan con poco peso; la frase data al menos de 1599. ¿Te comerías primero el extra?\n\n📚 Fuentes:\nhttps://www.phrases.org.uk/meanings/bakers-dozen.html\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para más modismos divertidos: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #idioms #inglés",
+    "pt": "Funny American Idioms · Um 'baker's dozen' são 13. Os padeiros ingleses davam um extra para o pão não ficar abaixo do peso; a frase é de 1599 ou antes. Comeria o extra primeiro?\n\n📚 Fontes:\nhttps://www.phrases.org.uk/meanings/bakers-dozen.html\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para mais expressões divertidas: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #idioms #inglês"
+  },
+  "tags": {
+    "en": [
+      "baker's dozen",
+      "baker's dozen meaning",
+      "baker's dozen origin",
+      "american idioms",
+      "funny idioms",
+      "english idioms",
+      "learn english",
+      "etymology",
+      "word origins",
+      "cartoon"
+    ]
+  },
+  "playlist": "Funny American Idioms",
+  "hook": {
+    "en": "A dozen is twelve. So why thirteen loaves?"
+  },
+  "intro": {
+    "en": "A baker's dozen means thirteen."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Baker's Dozen"
+      },
+      "text": {
+        "en": "English bakers could be punished for selling bread that weighed too little, so they added extra. The phrase dates to at least fifteen ninety nine. You ordered twelve. You got thirteen. Quietly take the win. Don't ask questions."
+      },
+      "source": "https://www.phrases.org.uk/meanings/bakers-dozen.html"
+    }
+  ],
+  "outro": {
+    "en": "Would you eat the bonus one first? Tell us in the comments!"
+  }
+}

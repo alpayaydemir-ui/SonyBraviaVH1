@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ep146",
+  "style": "popup",
+  "endline": "for more idioms!",
+  "hook": "Did Alice in Wonderland give us 'mad as a hatter'? Not even close.",
+  "meaning": "Idiom Origins, part sixteen. The phrase is older than the book.",
+  "origin": "The popular story blames mercury, which hatmakers used. But the phrase is older than Lewis Carroll's Hatter of 1865, who is never actually described as mad.",
+  "example": "The earliest known use is from eighteen twenty nine, in Blackwood's Magazine. Whether it began with hat makers, or even the word hatter, is uncertain. Plausible, but unproven.",
+  "cta": "Follow for part seventeen: did a wild lord really paint a whole town red?",
+  "show": {
+   "eighteen twenty nine": "1829"
+  }
+ },
+ {
+  "id": "ep147",
+  "style": "crayon",
+  "endline": "for more idioms!",
+  "hook": "Did a mischievous lord really invent 'paint the town red'?",
+  "meaning": "Idiom Origins, part seventeen. It's a great story, but the proof is missing.",
+  "origin": "The tale says the Marquis of Waterford and his friends ran riot through Melton Mowbray, England, in 1837, and painted a toll bar and several buildings red.",
+  "example": "Great story. But the phrase doesn't appear in print until eighteen eighty three, and in New York, not Leicestershire. Word experts say the story lacks proof. Treat it as a legend.",
+  "cta": "Follow for a new series, Mind Tricks: why songs get stuck in your head.",
+  "show": {
+   "eighteen eighty three": "1883"
+  }
+ },
+ {
+  "id": "ep148",
+  "style": "pictogram",
+  "endline": "for more mind tricks!",
+  "hook": "Why does one song play in your head all day? Scientists asked 3,000 people.",
+  "meaning": "Mind Tricks, part one. Why your brain won't let a song go.",
+  "origin": "Researchers asked 3,000 people which songs get stuck in their heads most. The top three were Bad Romance, Can't Get You Out of My Head, and Don't Stop Believing.",
+  "example": "The team, led by Dr Kelly Jakubowski, found earworms tend to be faster, with a fairly generic, easy-to-remember melody. They use common melodic shapes, plus a few unique leaps or repetitions. Mostly ordinary, with one odd twist.",
+  "cta": "Follow for part two: why déjà vu might be a layout your brain recognized.",
+  "show": {}
+ },
+ {
+  "id": "ep149",
+  "style": "blueprint",
+  "endline": "for more mind tricks!",
+  "hook": "Ever walked into a new place that felt strangely familiar? Scientists built one in a video game.",
+  "meaning": "Mind Tricks, part two. Déjà vu, explained by a virtual village.",
+  "origin": "Psychologist Anne Cleary's team had college students wear head-mounted displays and tour a virtual village built in The Sims 2. Some scenes were paired so objects sat in the same positions.",
+  "example": "Déjà vu most often happened when a new scene matched an earlier scene's layout, without people consciously noticing. Other explanations aren't ruled out. But your brain may feel familiarity without finding the memory.",
+  "cta": "Follow for part three: why you suddenly see the same thing everywhere.",
+  "show": {}
+ }
+]

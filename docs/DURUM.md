@@ -50,6 +50,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **Ses dosyaları:** BelgeselSesi.wav ve narrator_ref.wav asla commit'lenmez.
 
 ## Açık işler
+- **Funny American Idioms ep150–ep169 (22.12):** videolar `media/epNNN` dallarında, henüz yüklenmedi; plan günde 1, 01:00 UTC, 31.12.2026–19.01.2027 (`research/funny-idioms-2026-12-22.md`, `tools/idioms/`).
 - [Alpay] YouTube Analytics izni: Cloud Console'da Analytics API → Enable, yerel Claude Code'da `python -m omnifacts.analytics authorize`. O zamana kadar `weekly-analytics.yml` sessizce atlar.
 - [Alpay] KeyfiZar haftalık partiyi cumartesiye almak (`trig_01W6zgp7TjRtdsmWUVH5NiQ6`, CRON_TZ=Europe/Istanbul 57 10 * * 6) — ajan değiştiremiyor, claude.ai/code/routines'ten elle.
 - [Alpay] Yayından önce dinlenecekler: ep079/ep080 ("auld lang syne"), ep081 (Latince), ep085 "booyah", ep091 "Tamagotchi", ep093 "Dolly", ep130/ep140 "three".

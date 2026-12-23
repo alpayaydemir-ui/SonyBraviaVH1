@@ -62,7 +62,7 @@ jobs:
           sheets([(p, str(p.relative_to(tmp / "cache"))) for p in imgs], "images")
           for root in ("cache", "build"):
               for p in (tmp / root).rglob("*"):
-                  if p.suffix in (".json", ".srt"):
+                  if p.suffix in (".json", ".srt") or p.name.startswith("thumbnail"):
                       shutil.copy(p, "sheets/" + "_".join(p.relative_to(tmp).parts))
           PY
       - uses: actions/upload-artifact@v4

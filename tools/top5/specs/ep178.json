@@ -1,0 +1,78 @@
+{
+ "id": "ep178",
+ "issue": 9,
+ "skin": "hud",
+ "cat": "records",
+ "topic": "Top 5: busiest airports in the world",
+ "title": {
+  "en": "The World's 5 Busiest Airports #Shorts",
+  "es": "Los 5 aeropuertos más transitados #Shorts",
+  "pt": "Os 5 aeroportos mais movimentados #Shorts"
+ },
+ "blurb": {
+  "en": "The busiest airports by total passengers in 2025 (ACI World).",
+  "es": "Los aeropuertos con más pasajeros en 2025 (ACI World).",
+  "pt": "Os aeroportos com mais passageiros em 2025 (ACI World)."
+ },
+ "hook": "One airport moves over one hundred million people a year.",
+ "hook_screen": "106 MILLION PASSENGERS",
+ "intro": "Top five airports by passengers.",
+ "criterion": "Total passengers in 2025 (ACI World)",
+ "asof": "2025",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Shanghai Pudong",
+   "stat": "85.0M",
+   "sub": "China · PVG",
+   "say": "Five: Shanghai Pudong, about eighty-five million.",
+   "img": "Shanghai Pudong International Airport"
+  },
+  {
+   "rank": 4,
+   "name": "Dallas/Fort Worth",
+   "stat": "85.7M",
+   "sub": "USA · DFW",
+   "say": "Four: Dallas Fort Worth, nearly eighty-six million.",
+   "img": "Dallas Fort Worth International Airport aerial"
+  },
+  {
+   "rank": 3,
+   "name": "Tokyo Haneda",
+   "stat": "91.7M",
+   "sub": "Japan · HND",
+   "say": "Three: Tokyo Haneda, about ninety-two million.",
+   "img": "Haneda Airport"
+  },
+  {
+   "rank": 2,
+   "name": "Dubai",
+   "stat": "95.2M",
+   "sub": "UAE · DXB",
+   "say": "Two: Dubai, about ninety-five million.",
+   "img": "Dubai International Airport"
+  },
+  {
+   "rank": 1,
+   "name": "Atlanta",
+   "stat": "106.3M",
+   "sub": "USA · ATL",
+   "say": "And number one: Atlanta, with over one hundred and six million.",
+   "img": "Hartsfield-Jackson Atlanta International Airport aerial"
+  }
+ ],
+ "cta": "Which have you flown through? Comment, and follow for more.",
+ "question": "Which of these airports have you flown through?",
+ "source": "https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/",
+ "sources": [
+  "https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"
+ ],
+ "tags": [
+  "busiest airports",
+  "atlanta airport",
+  "dubai airport",
+  "aviation",
+  "travel",
+  "top 5"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "ep188",
+ "issue": 19,
+ "skin": "artdeco",
+ "cat": "music",
+ "topic": "Top 5: most Grammy wins of all time",
+ "title": {
+  "en": "Who Has the Most Grammys Ever? #Shorts",
+  "es": "¿Quién tiene más premios Grammy? #Shorts",
+  "pt": "Quem tem mais prêmios Grammy? #Shorts"
+ },
+ "blurb": {
+  "en": "Career Grammy wins, according to the Recording Academy.",
+  "es": "Premios Grammy de carrera según la Academia.",
+  "pt": "Prêmios Grammy na carreira segundo a Academia."
+ },
+ "hook": "A classical conductor won more Grammys than almost any pop star.",
+ "hook_screen": "MOST GRAMMYS EVER?",
+ "intro": "Here are the five biggest career totals, checked in November.",
+ "criterion": "Career Grammy wins (grammy.com)",
+ "asof": "as of November 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Alison Krauss",
+   "stat": "27",
+   "sub": "tied with Kendrick Lamar and John Williams",
+   "say": "Five: Alison Krauss, twenty-seven, in a three-way tie.",
+   "img": "Alison Krauss performing"
+  },
+  {
+   "rank": 4,
+   "name": "Quincy Jones",
+   "stat": "28",
+   "sub": "producer and composer",
+   "say": "Four: Quincy Jones, twenty-eight.",
+   "img": "Quincy Jones portrait"
+  },
+  {
+   "rank": 3,
+   "name": "Chick Corea",
+   "stat": "29",
+   "sub": "jazz pianist",
+   "say": "Three: jazz pianist Chick Corea, twenty-nine.",
+   "img": "Chick Corea piano concert"
+  },
+  {
+   "rank": 2,
+   "name": "Georg Solti",
+   "stat": "31",
+   "sub": "conductor",
+   "say": "Two: conductor Georg Solti, thirty-one.",
+   "img": "Georg Solti conductor"
+  },
+  {
+   "rank": 1,
+   "name": "Beyoncé",
+   "stat": "35",
+   "sub": "the record",
+   "say": "And number one: Beyoncé, with thirty-five.",
+   "img": "Beyoncé performing"
+  }
+ ],
+ "cta": "Who deserves the next one? Tell us in the comments, and follow for more.",
+ "question": "Who should win next?",
+ "source": "https://www.grammy.com/news/who-are-the-top-grammy-awards-winners-of-all-time/",
+ "sources": [
+  "https://www.grammy.com/news/who-are-the-top-grammy-awards-winners-of-all-time/"
+ ],
+ "tags": [
+  "grammys",
+  "most grammy wins",
+  "beyonce",
+  "music records",
+  "top 5"
+ ]
+}

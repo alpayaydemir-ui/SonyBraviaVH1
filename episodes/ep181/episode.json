@@ -1,0 +1,48 @@
+{
+  "id": "ep181",
+  "topic": "Top 5: biggest movies of the 2000s",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Biggest Movies of the 2000s #Shorts",
+    "es": "Las mayores películas de los 2000 #Shorts",
+    "pt": "Os maiores filmes dos anos 2000 #Shorts"
+  },
+  "description": {
+    "en": "The five highest-grossing movies first released 2000–2009, worldwide, re-releases included.\n\nRanked by: Worldwide gross incl. re-releases, films first released 2000–2009 (December 2026).\n\nWhich one did you watch twice?\n\n📚 Sources:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more Top 5s: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #facts #shorts",
+    "es": "Las cinco películas de 2000–2009 con más taquilla mundial.\n\n📚 Fuentes:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimación hecha con código. La voz del narrador es generada por IA. Música y efectos originales.\n\n🔔 Síguenos para más Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts",
+    "pt": "Os cinco filmes de 2000–2009 com maior bilheteria mundial.\n\n📚 Fontes:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimação feita com código. A voz do narrador é gerada por IA. Música e efeitos originais.\n\n🔔 Siga para mais Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts"
+  },
+  "tags": {
+    "en": [
+      "2000s movies",
+      "avatar",
+      "lord of the rings",
+      "box office",
+      "nostalgia",
+      "top 5"
+    ]
+  },
+  "playlist": "Top 5: Records & Nostalgia",
+  "hook": {
+    "en": "One two-thousands movie made almost three billion dollars."
+  },
+  "intro": {
+    "en": "Top five films of the two-thousands."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "biggest movies of the 2000s"
+      },
+      "text": {
+        "en": "Five: The Dark Knight, just over one billion. Four: the first Harry Potter, one point zero three billion. Three: Dead Man's Chest, one point zero seven billion. Two: The Return of the King, one point one four billion. And number one: Avatar, two point nine two billion dollars."
+      },
+      "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+    }
+  ],
+  "outro": {
+    "en": "Which did you watch twice? Comment, and follow for more."
+  }
+}

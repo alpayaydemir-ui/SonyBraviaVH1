@@ -1,0 +1,48 @@
+{
+  "id": "ep189",
+  "topic": "Top 5: films with the most Oscar wins",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Films With the Most Oscars Ever #Shorts",
+    "es": "Las películas con más premios Óscar #Shorts",
+    "pt": "Os filmes com mais Oscars #Shorts"
+  },
+  "description": {
+    "en": "The films that won the most Academy Awards.\n\nRanked by: Academy Awards won by a single film (December 2026).\n\nWhich one deserved it most?\n\n📚 Sources:\nhttps://www.guinnessworldrecords.com/world-records/most-oscars-won-by-a-film\nhttps://www.oscars.org/oscars/ceremonies/1962\nhttps://www.oscars.org/oscars/ceremonies/1997\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more Top 5s: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #facts #shorts",
+    "es": "Las películas con más premios de la Academia.\n\n📚 Fuentes:\nhttps://www.guinnessworldrecords.com/world-records/most-oscars-won-by-a-film\nhttps://www.oscars.org/oscars/ceremonies/1962\nhttps://www.oscars.org/oscars/ceremonies/1997\n\nAnimación hecha con código. La voz del narrador es generada por IA. Música y efectos originales.\n\n🔔 Síguenos para más Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts",
+    "pt": "Os filmes com mais prêmios da Academia.\n\n📚 Fontes:\nhttps://www.guinnessworldrecords.com/world-records/most-oscars-won-by-a-film\nhttps://www.oscars.org/oscars/ceremonies/1962\nhttps://www.oscars.org/oscars/ceremonies/1997\n\nAnimação feita com código. A voz do narrador é gerada por IA. Música e efeitos originais.\n\n🔔 Siga para mais Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts"
+  },
+  "tags": {
+    "en": [
+      "oscars",
+      "academy awards",
+      "titanic",
+      "ben hur",
+      "movies",
+      "top 5"
+    ]
+  },
+  "playlist": "Top 5: Records & Nostalgia",
+  "hook": {
+    "en": "One film was nominated eleven times and won all eleven."
+  },
+  "intro": {
+    "en": "Here are five of the biggest Oscar champions ever."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "films with the most Oscar wins"
+      },
+      "text": {
+        "en": "Five: The English Patient, nine, a three-way tie. Four: West Side Story, ten. Three: the classic film Ben-Hur, eleven. Two: Titanic, also eleven. And number one: The Return of the King, eleven from eleven."
+      },
+      "source": "https://www.guinnessworldrecords.com/world-records/most-oscars-won-by-a-film"
+    }
+  ],
+  "outro": {
+    "en": "Which one deserved it most? Tell us in the comments, and follow."
+  }
+}

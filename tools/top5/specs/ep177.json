@@ -1,0 +1,79 @@
+{
+ "id": "ep177",
+ "issue": 8,
+ "skin": "artdeco",
+ "cat": "film",
+ "topic": "Top 5: Tom Hanks' biggest 90s movies",
+ "title": {
+  "en": "Tom Hanks' Biggest Movies of the 90s #Shorts",
+  "es": "Las películas de Tom Hanks en los 90 #Shorts",
+  "pt": "Os maiores filmes de Tom Hanks nos 90 #Shorts"
+ },
+ "blurb": {
+  "en": "Tom Hanks' five highest-grossing 1990s films worldwide, voice roles included.",
+  "es": "Las cinco películas de Tom Hanks de los 90 con más taquilla, voces incluidas.",
+  "pt": "Os cinco filmes de Tom Hanks dos anos 90 com maior bilheteria, incluindo dublagem."
+ },
+ "hook": "Which Tom Hanks movie was biggest in the nineties?",
+ "hook_screen": "HANKS' BIGGEST 90s HIT?",
+ "intro": "Top five, voice roles included.",
+ "criterion": "Worldwide lifetime gross, 1990s releases, voice roles included",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Apollo 13",
+   "stat": "$356M",
+   "sub": "1995",
+   "say": "Five: Apollo thirteen, three hundred and fifty-six million.",
+   "icon": "rocket"
+  },
+  {
+   "rank": 4,
+   "name": "Toy Story",
+   "stat": "$401M",
+   "sub": "1995 · voice",
+   "say": "Four: Toy Story, four hundred and one million.",
+   "icon": "star"
+  },
+  {
+   "rank": 3,
+   "name": "Saving Private Ryan",
+   "stat": "$482M",
+   "sub": "1998",
+   "say": "Three: Saving Private Ryan, four hundred and eighty-two million.",
+   "icon": "medal"
+  },
+  {
+   "rank": 2,
+   "name": "Toy Story 2",
+   "stat": "$497M",
+   "sub": "1999 · voice",
+   "say": "Two: Toy Story Two, four hundred and ninety-seven million.",
+   "icon": "star"
+  },
+  {
+   "rank": 1,
+   "name": "Forrest Gump",
+   "stat": "$678M",
+   "sub": "1994",
+   "say": "And number one: Forrest Gump, six hundred and seventy-eight million.",
+   "icon": "feather"
+  }
+ ],
+ "cta": "What is your favorite Hanks film? Comment, and follow for more.",
+ "question": "What is your favorite Tom Hanks film?",
+ "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
+ "sources": [
+  "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+ ],
+ "tags": [
+  "tom hanks",
+  "90s movies",
+  "forrest gump",
+  "toy story",
+  "box office",
+  "top 5"
+ ],
+ "hook_img": "Tom Hanks portrait"
+}

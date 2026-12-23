@@ -1,0 +1,82 @@
+{
+ "id": "ep176",
+ "issue": 7,
+ "skin": "gameshow",
+ "cat": "music",
+ "topic": "Top 5: best-selling albums by women (US)",
+ "title": {
+  "en": "Best-Selling Albums by Women, US Ranked #Shorts",
+  "es": "Los álbumes de mujeres más vendidos #Shorts",
+  "pt": "Os álbuns femininos mais vendidos #Shorts"
+ },
+ "blurb": {
+  "en": "Solo albums by women with the highest RIAA certifications.",
+  "es": "Álbumes solistas de mujeres con mayor certificación RIAA.",
+  "pt": "Álbuns solo femininos com maior certificação da RIAA."
+ },
+ "hook": "Guess which woman has America's best-selling album.",
+ "hook_screen": "WHICH WOMAN IS #1?",
+ "intro": "Here are the top five solo albums by women.",
+ "criterion": "RIAA certified units, solo women albums, millions",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Carole King",
+   "stat": "14M",
+   "sub": "Tapestry · 1971 (tied)",
+   "say": "Five: Carole King's Tapestry, fourteen million, a tie.",
+   "img": "Carole King performing"
+  },
+  {
+   "rank": 4,
+   "name": "Adele",
+   "stat": "17M",
+   "sub": "21 · 2011",
+   "say": "Four: Adele's album Twenty-one, seventeen million.",
+   "img": "Adele singer concert 2016"
+  },
+  {
+   "rank": 3,
+   "name": "Alanis Morissette",
+   "stat": "17M",
+   "sub": "Jagged Little Pill · 1995",
+   "say": "Three: Alanis Morissette, also seventeen million.",
+   "img": "Alanis Morissette concert"
+  },
+  {
+   "rank": 2,
+   "name": "Whitney Houston",
+   "stat": "19M",
+   "sub": "The Bodyguard · 1992",
+   "say": "Two: Whitney Houston's Bodyguard soundtrack, nineteen million.",
+   "img": "Whitney Houston performing"
+  },
+  {
+   "rank": 1,
+   "name": "Shania Twain",
+   "stat": "20M",
+   "sub": "Come On Over · 1997",
+   "say": "And number one: Shania Twain, Come On Over, twenty million.",
+   "img": "Shania Twain performing"
+  }
+ ],
+ "cta": "Did you guess right? Comment, and follow for more.",
+ "question": "Did you guess number one?",
+ "source": "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Shania+Twain&ti=Come+On+Over&format=Album#search_section",
+ "sources": [
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Shania+Twain&ti=Come+On+Over&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Whitney+Houston&ti=The+Bodyguard&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Alanis+Morissette&ti=Jagged+Little+Pill&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Adele&ti=21&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Carole+King&ti=Tapestry&format=Album#search_section"
+ ],
+ "tags": [
+  "female singers",
+  "best selling albums",
+  "shania twain",
+  "whitney houston",
+  "adele",
+  "top 5"
+ ]
+}

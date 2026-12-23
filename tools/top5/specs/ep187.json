@@ -1,0 +1,81 @@
+{
+ "id": "ep187",
+ "issue": 18,
+ "skin": "hud",
+ "cat": "cars",
+ "topic": "Top 5: most Le Mans 24 Hours wins by maker",
+ "title": {
+  "en": "Which Car Maker Has Won Le Mans Most? #Shorts",
+  "es": "¿Qué marca ganó más veces Le Mans? #Shorts",
+  "pt": "Qual marca mais venceu Le Mans? #Shorts"
+ },
+ "blurb": {
+  "en": "Overall wins at the 24 Hours of Le Mans by manufacturer, after 2026.",
+  "es": "Victorias absolutas en las 24 Horas de Le Mans tras 2026.",
+  "pt": "Vitórias gerais nas 24 Horas de Le Mans após 2026."
+ },
+ "hook": "One brand won the twenty-four hour race nineteen times.",
+ "hook_screen": "19 WINS AT LE MANS",
+ "intro": "Here are the five most successful car makers, after twenty twenty-six.",
+ "criterion": "Overall wins, 24 Hours of Le Mans, by manufacturer",
+ "asof": "after the 2026 race",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Toyota",
+   "stat": "6",
+   "sub": "tied with Bentley",
+   "say": "Five: Toyota, six wins, tied with Bentley.",
+   "img": "Toyota GR010 Hybrid Le Mans"
+  },
+  {
+   "rank": 4,
+   "name": "Jaguar",
+   "stat": "7",
+   "sub": "last: 1990",
+   "say": "Four: Jaguar, with seven overall wins.",
+   "img": "Jaguar XJR-9 Le Mans 1988"
+  },
+  {
+   "rank": 3,
+   "name": "Ferrari",
+   "stat": "12",
+   "sub": "2023–2025 streak",
+   "say": "Three: Ferrari, twelve wins.",
+   "img": "Ferrari 499P Le Mans"
+  },
+  {
+   "rank": 2,
+   "name": "Audi",
+   "stat": "13",
+   "sub": "2000–2014",
+   "say": "Two: Audi, thirteen wins.",
+   "img": "Audi R18 e-tron quattro Le Mans"
+  },
+  {
+   "rank": 1,
+   "name": "Porsche",
+   "stat": "19",
+   "sub": "the record",
+   "say": "And number one: Porsche, nineteen wins.",
+   "img": "Porsche 917 Le Mans 1970"
+  }
+ ],
+ "cta": "Which race car is your favorite? Tell us in the comments, and follow for more.",
+ "question": "Which race car is your favorite?",
+ "source": "https://www.24h-lemans.com/en/news/toyota-take-its-sixth-victory-at-le-mans-60812",
+ "sources": [
+  "https://www.24h-lemans.com/en/news/toyota-take-its-sixth-victory-at-le-mans-60812",
+  "https://assets.lemans.org/explorer/pdf/courses/2018/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+  "https://www.24h-lemans.com/en/news/top-5-manufacturers-at-the-24-hours-of-le-mans-the-stories-behind-54-wins-video-50126"
+ ],
+ "tags": [
+  "le mans",
+  "porsche",
+  "audi",
+  "ferrari",
+  "motorsport",
+  "race cars",
+  "top 5"
+ ]
+}

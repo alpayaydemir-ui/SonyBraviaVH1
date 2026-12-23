@@ -54,10 +54,14 @@ ALLOWED_DOMAINS: tuple[str, ...] = (
 )
 ALLOWED_SUFFIXES: tuple[str, ...] = (".gov", ".edu", ".gov.uk", ".ac.uk", ".mil")
 REJECTED_DOMAINS: tuple[str, ...] = ("wikipedia.org", "wikimedia.org", "fandom.com")
-# Shorts about idiom origins also accept the standard phrase/etymology references.
+# Shorts also accept the standard phrase/etymology references and record keepers.
 SHORT_EXTRA_DOMAINS: tuple[str, ...] = (
     "phrases.org.uk", "wordorigins.org", "oup.com", "oed.com", "merriam-webster.com",
     "etymonline.com",
+    # Record/ranking Shorts: the body that keeps or publishes the figure.
+    "riaa.com", "boxofficemojo.com", "grammy.com", "guinnessworldrecords.com",
+    "skyscrapercenter.com", "aci.aero", "formula1.com", "24h-lemans.com",
+    "jb-honshi.co.jp", "ford.com", "global.toyota", "rmsothebys.com",
 )
 SHORT_MIN_WORDS = 60  # ~20 s of narration
 SHORT_MAX_WORDS = 110  # ~45 s

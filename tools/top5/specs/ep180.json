@@ -1,0 +1,78 @@
+{
+ "id": "ep180",
+ "issue": 11,
+ "skin": "neon",
+ "cat": "music",
+ "topic": "Top 5: best-selling albums of the 1990s (US)",
+ "title": {
+  "en": "The Best-Selling 90s Albums in America #Shorts",
+  "es": "Los álbumes de los 90 más vendidos #Shorts",
+  "pt": "Os álbuns dos anos 90 mais vendidos #Shorts"
+ },
+ "blurb": {
+  "en": "Albums released 1990–1999 with the highest RIAA certifications.",
+  "es": "Álbumes de 1990–1999 con mayor certificación RIAA.",
+  "pt": "Álbuns de 1990–1999 com maior certificação da RIAA."
+ },
+ "hook": "Three nineties albums are tied at twenty million.",
+ "hook_screen": "90s ALBUMS: WHO WON?",
+ "intro": "Top five nineties albums, by certified sales.",
+ "criterion": "RIAA certified units, albums released 1990–1999, millions",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Green Day",
+   "stat": "20M",
+   "sub": "Dookie · 1994 (tied)",
+   "say": "Five: Green Day's Dookie, twenty million.",
+   "img": "Green Day concert"
+  },
+  {
+   "rank": 4,
+   "name": "Metallica",
+   "stat": "20M",
+   "sub": "Metallica · 1991 (tied)",
+   "say": "Four: Metallica's Black Album, also twenty million.",
+   "img": "Metallica concert band"
+  },
+  {
+   "rank": 3,
+   "name": "Shania Twain",
+   "stat": "20M",
+   "sub": "Come On Over · 1997 (tied)",
+   "say": "Three: Shania Twain, also twenty million.",
+   "img": "Shania Twain on stage"
+  },
+  {
+   "rank": 2,
+   "name": "Hootie & the Blowfish",
+   "stat": "22M",
+   "sub": "Cracked Rear View · 1994",
+   "say": "Two: Hootie and the Blowfish, twenty-two million.",
+   "img": "Hootie and the Blowfish concert"
+  },
+  {
+   "rank": 1,
+   "name": "Garth Brooks",
+   "stat": "25M",
+   "sub": "Double Live · 1998 (2 discs)",
+   "say": "And number one: Garth Brooks, Double Live, twenty-five million.",
+   "img": "Garth Brooks performing"
+  }
+ ],
+ "cta": "What was your first CD? Tell us below, and follow for more.",
+ "question": "What was your first CD?",
+ "source": "https://www.riaa.com/gold-platinum/?tab_active=top_tallies&ttt=TAA",
+ "sources": [
+  "https://www.riaa.com/gold-platinum/?tab_active=top_tallies&ttt=TAA"
+ ],
+ "tags": [
+  "90s music",
+  "90s albums",
+  "green day",
+  "metallica",
+  "nostalgia",
+  "top 5"
+ ]
+}

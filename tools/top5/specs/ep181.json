@@ -1,0 +1,78 @@
+{
+ "id": "ep181",
+ "issue": 12,
+ "skin": "lighttable",
+ "cat": "film",
+ "topic": "Top 5: biggest movies of the 2000s",
+ "title": {
+  "en": "The Biggest Movies of the 2000s #Shorts",
+  "es": "Las mayores películas de los 2000 #Shorts",
+  "pt": "Os maiores filmes dos anos 2000 #Shorts"
+ },
+ "blurb": {
+  "en": "The five highest-grossing movies first released 2000–2009, worldwide, re-releases included.",
+  "es": "Las cinco películas de 2000–2009 con más taquilla mundial.",
+  "pt": "Os cinco filmes de 2000–2009 com maior bilheteria mundial."
+ },
+ "hook": "One two-thousands movie made almost three billion dollars.",
+ "hook_screen": "$2.9 BILLION MOVIE",
+ "intro": "Top five films of the two-thousands.",
+ "criterion": "Worldwide gross incl. re-releases, films first released 2000–2009",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "The Dark Knight",
+   "stat": "$1.01B",
+   "sub": "2008",
+   "say": "Five: The Dark Knight, just over one billion.",
+   "icon": "city"
+  },
+  {
+   "rank": 4,
+   "name": "Harry Potter and the Sorcerer's Stone",
+   "stat": "$1.03B",
+   "sub": "2001",
+   "say": "Four: the first Harry Potter, one point zero three billion.",
+   "icon": "wand"
+  },
+  {
+   "rank": 3,
+   "name": "Pirates of the Caribbean: Dead Man's Chest",
+   "stat": "$1.07B",
+   "sub": "2006",
+   "say": "Three: Dead Man's Chest, one point zero seven billion.",
+   "icon": "anchor"
+  },
+  {
+   "rank": 2,
+   "name": "The Return of the King",
+   "stat": "$1.14B",
+   "sub": "The Lord of the Rings · 2003",
+   "say": "Two: The Return of the King, one point one four billion.",
+   "icon": "ring"
+  },
+  {
+   "rank": 1,
+   "name": "Avatar",
+   "stat": "$2.92B",
+   "sub": "2009",
+   "say": "And number one: Avatar, two point nine two billion dollars.",
+   "icon": "planet"
+  }
+ ],
+ "cta": "Which did you watch twice? Comment, and follow for more.",
+ "question": "Which one did you watch twice?",
+ "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
+ "sources": [
+  "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+ ],
+ "tags": [
+  "2000s movies",
+  "avatar",
+  "lord of the rings",
+  "box office",
+  "nostalgia",
+  "top 5"
+ ]
+}

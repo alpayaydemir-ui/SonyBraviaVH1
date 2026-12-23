@@ -1,0 +1,79 @@
+{
+ "id": "ep179",
+ "issue": 10,
+ "skin": "gameshow",
+ "cat": "cars",
+ "topic": "Top 5: Formula 1 teams with most constructors titles",
+ "title": {
+  "en": "F1 Teams With the Most Titles #Shorts",
+  "es": "Los equipos de F1 con más títulos #Shorts",
+  "pt": "As equipes de F1 com mais títulos #Shorts"
+ },
+ "blurb": {
+  "en": "Formula 1 constructors' championships, after the 2026 season.",
+  "es": "Campeonatos de constructores de F1 tras la temporada 2026.",
+  "pt": "Campeonatos de construtores da F1 após 2026."
+ },
+ "hook": "Mercedes just won again. But they are not number one.",
+ "hook_screen": "WHO HAS MOST F1 TITLES?",
+ "intro": "Here are the top five teams, counting the twenty twenty-six season.",
+ "criterion": "Formula 1 constructors' championships",
+ "asof": "after the 2026 season",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Lotus",
+   "stat": "7",
+   "sub": "last: 1978",
+   "say": "Five: Lotus, with seven titles.",
+   "img": "Lotus 79 Formula One car"
+  },
+  {
+   "rank": 4,
+   "name": "Mercedes",
+   "stat": "9",
+   "sub": "tied third",
+   "say": "Four: Mercedes, with nine, including this year.",
+   "img": "Mercedes AMG Petronas W16 Formula One car"
+  },
+  {
+   "rank": 3,
+   "name": "Williams",
+   "stat": "9",
+   "sub": "tied third",
+   "say": "Three: Williams, also nine titles.",
+   "img": "Williams FW14B"
+  },
+  {
+   "rank": 2,
+   "name": "McLaren",
+   "stat": "10",
+   "sub": "second",
+   "say": "Two: McLaren, with ten titles.",
+   "img": "McLaren MCL39 Formula One car"
+  },
+  {
+   "rank": 1,
+   "name": "Ferrari",
+   "stat": "16",
+   "sub": "most ever",
+   "say": "And number one: Ferrari, with sixteen titles.",
+   "img": "Ferrari Formula One car SF-24"
+  }
+ ],
+ "cta": "Who is your team? Tell us in the comments, and follow for more.",
+ "question": "Which team is yours?",
+ "source": "https://www.formula1.com/en/latest/article/where-do-mercedes-rank-in-the-list-of-constructors-championship-winners.4Cr98XypZEcBtcbsBqOtEB",
+ "sources": [
+  "https://www.formula1.com/en/latest/article/where-do-mercedes-rank-in-the-list-of-constructors-championship-winners.4Cr98XypZEcBtcbsBqOtEB"
+ ],
+ "tags": [
+  "formula 1",
+  "f1",
+  "ferrari",
+  "mclaren",
+  "mercedes",
+  "motorsport",
+  "top 5"
+ ]
+}

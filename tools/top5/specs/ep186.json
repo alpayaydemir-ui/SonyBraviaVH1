@@ -1,0 +1,78 @@
+{
+ "id": "ep186",
+ "issue": 17,
+ "skin": "lighttable",
+ "cat": "records",
+ "topic": "Top 5: most visited US national parks in 2025",
+ "title": {
+  "en": "America's Most Visited National Parks #Shorts",
+  "es": "Los parques nacionales más visitados #Shorts",
+  "pt": "Os parques nacionais mais visitados #Shorts"
+ },
+ "blurb": {
+  "en": "US national parks by recreation visits in 2025 (National Park Service).",
+  "es": "Parques nacionales de EE. UU. con más visitas en 2025.",
+  "pt": "Parques nacionais dos EUA com mais visitas em 2025."
+ },
+ "hook": "One park gets more than twice the visitors of the next.",
+ "hook_screen": "11.5 MILLION VISITS",
+ "intro": "Top five US national parks, twenty twenty-five.",
+ "criterion": "National Parks only, recreation visits in 2025 (NPS)",
+ "asof": "2025",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Yosemite",
+   "stat": "4.28M",
+   "sub": "California",
+   "say": "Five: Yosemite, about four point three million visits.",
+   "img": "Yosemite Valley Tunnel View"
+  },
+  {
+   "rank": 4,
+   "name": "Grand Canyon",
+   "stat": "4.43M",
+   "sub": "Arizona",
+   "say": "Four: Grand Canyon, four point four million.",
+   "img": "Grand Canyon South Rim"
+  },
+  {
+   "rank": 3,
+   "name": "Yellowstone",
+   "stat": "4.76M",
+   "sub": "Wyoming, Montana, Idaho",
+   "say": "Three: Yellowstone, about four point eight million.",
+   "img": "Grand Prismatic Spring Yellowstone"
+  },
+  {
+   "rank": 2,
+   "name": "Zion",
+   "stat": "4.98M",
+   "sub": "Utah",
+   "say": "Two: Zion, almost five million.",
+   "img": "Zion National Park canyon Watchman"
+  },
+  {
+   "rank": 1,
+   "name": "Great Smoky Mountains",
+   "stat": "11.5M",
+   "sub": "Tennessee, North Carolina",
+   "say": "And number one: the Great Smoky Mountains, eleven and a half million.",
+   "img": "Great Smoky Mountains National Park"
+  }
+ ],
+ "cta": "Which is on your list? Comment, and follow for more.",
+ "question": "Which park is on your list?",
+ "source": "https://www.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm",
+ "sources": [
+  "https://www.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm"
+ ],
+ "tags": [
+  "national parks",
+  "yosemite",
+  "grand canyon",
+  "travel",
+  "nature",
+  "top 5"
+ ]
+}

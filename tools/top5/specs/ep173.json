@@ -1,0 +1,78 @@
+{
+ "id": "ep173",
+ "issue": 4,
+ "skin": "lighttable",
+ "cat": "film",
+ "topic": "Top 5: biggest movies of the 1990s",
+ "title": {
+  "en": "The Biggest Movies of the 90s, Ranked #Shorts",
+  "es": "Las películas más taquilleras de los 90 #Shorts",
+  "pt": "Os maiores filmes dos anos 90 #Shorts"
+ },
+ "blurb": {
+  "en": "The five highest-grossing movies first released in the 1990s, worldwide, re-releases included.",
+  "es": "Las cinco películas de los 90 con más taquilla mundial, reestrenos incluidos.",
+  "pt": "Os cinco filmes dos anos 90 com maior bilheteria mundial, com relançamentos."
+ },
+ "hook": "Only one nineties movie made over two billion dollars.",
+ "hook_screen": "ONE 90s FILM BEAT $2 BILLION",
+ "intro": "Top five nineties movies at the box office.",
+ "criterion": "Worldwide gross incl. re-releases, films first released 1990–1999",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Independence Day",
+   "stat": "$817M",
+   "sub": "1996",
+   "say": "Five: Independence Day, eight hundred and seventeen million.",
+   "icon": "ufo"
+  },
+  {
+   "rank": 4,
+   "name": "The Lion King",
+   "stat": "$979M",
+   "sub": "1994",
+   "say": "Four: The Lion King, nine hundred and seventy-nine million.",
+   "icon": "crown"
+  },
+  {
+   "rank": 3,
+   "name": "Star Wars: Episode I",
+   "stat": "$1.05B",
+   "sub": "The Phantom Menace · 1999",
+   "say": "Three: Star Wars, Episode One, just over one billion.",
+   "icon": "stars"
+  },
+  {
+   "rank": 2,
+   "name": "Jurassic Park",
+   "stat": "$1.10B",
+   "sub": "1993",
+   "say": "Two: Jurassic Park, one point one billion.",
+   "icon": "dino"
+  },
+  {
+   "rank": 1,
+   "name": "Titanic",
+   "stat": "$2.26B",
+   "sub": "1997",
+   "say": "And number one: Titanic, two point two six billion dollars.",
+   "icon": "ship"
+  }
+ ],
+ "cta": "Which one did you see first? Comment, and follow for more.",
+ "question": "Which one did you see first?",
+ "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
+ "sources": [
+  "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+ ],
+ "tags": [
+  "90s movies",
+  "box office",
+  "titanic",
+  "jurassic park",
+  "nostalgia",
+  "top 5"
+ ]
+}

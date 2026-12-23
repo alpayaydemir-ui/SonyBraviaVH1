@@ -1,0 +1,82 @@
+{
+ "id": "ep175",
+ "issue": 6,
+ "skin": "swiss",
+ "cat": "cars",
+ "topic": "Top 5: best-selling car nameplates of all time",
+ "title": {
+  "en": "The Best-Selling Car Names of All Time #Shorts",
+  "es": "Los nombres de autos más vendidos #Shorts",
+  "pt": "Os nomes de carros mais vendidos #Shorts"
+ },
+ "blurb": {
+  "en": "Five nameplates with the largest sales totals their makers have published.",
+  "es": "Cinco modelos con más ventas acumuladas según sus fabricantes.",
+  "pt": "Cinco modelos com mais vendas acumuladas segundo as fabricantes."
+ },
+ "hook": "One car name has sold over fifty-five million.",
+ "hook_screen": "55 MILLION SOLD",
+ "intro": "Top five, using each maker's latest published total.",
+ "criterion": "Cumulative nameplate total published by each maker (all generations)",
+ "asof": "dates differ by maker",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Honda Civic",
+   "stat": "27.5M+",
+   "sub": "Honda, 2022",
+   "say": "Five: the Honda Civic, over twenty-seven million.",
+   "img": "Honda Civic first generation 1973"
+  },
+  {
+   "rank": 4,
+   "name": "Volkswagen Passat",
+   "stat": "34M+",
+   "sub": "Volkswagen",
+   "say": "Four: Volkswagen Passat, over thirty-four million.",
+   "img": "Volkswagen Passat B8"
+  },
+  {
+   "rank": 3,
+   "name": "Volkswagen Golf",
+   "stat": "37M+",
+   "sub": "Volkswagen, 2024",
+   "say": "Three: Volkswagen Golf, over thirty-seven million.",
+   "img": "Volkswagen Golf Mk1"
+  },
+  {
+   "rank": 2,
+   "name": "Ford F-Series",
+   "stat": "40M+",
+   "sub": "Ford, 2022",
+   "say": "Two: Ford F-Series trucks, over forty million.",
+   "img": "Ford F-150 2022"
+  },
+  {
+   "rank": 1,
+   "name": "Toyota Corolla",
+   "stat": "55M+",
+   "sub": "Toyota, end of 2024",
+   "say": "And number one: Toyota Corolla, more than fifty-five million.",
+   "img": "Toyota Corolla E210 sedan"
+  }
+ ],
+ "cta": "Have you owned one? Comment which, and follow for more.",
+ "question": "Have you ever owned one of these?",
+ "source": "https://global.toyota/pages/fact-data/fact-data_007_01_en.pdf",
+ "sources": [
+  "https://global.toyota/pages/fact-data/fact-data_007_01_en.pdf",
+  "https://www.at.ford.com/us/en/home/news-media/news/2022/1/40-millionth-f-series.html",
+  "https://www.volkswagen-newsroom.com/en/press-releases/a-world-bestseller-celebrates-its-50th-birthday-volkswagen-started-production-of-the-first-golf-on-29-march-1974-18313",
+  "https://www.volkswagen-newsroom.com/en/passat-17451",
+  "https://hondanews.eu/eu/en/cars/media/pressreleases/403568/civic-celebrates-its-50th-anniversary"
+ ],
+ "tags": [
+  "best selling cars",
+  "toyota corolla",
+  "ford f series",
+  "vw golf",
+  "cars",
+  "top 5"
+ ]
+}

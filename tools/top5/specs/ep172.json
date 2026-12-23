@@ -1,0 +1,79 @@
+{
+ "id": "ep172",
+ "issue": 3,
+ "skin": "neon",
+ "cat": "music",
+ "topic": "Top 5: best-selling albums in US history",
+ "title": {
+  "en": "The Best-Selling Albums in US History #Shorts",
+  "es": "Los álbumes más vendidos en EE. UU. #Shorts",
+  "pt": "Os álbuns mais vendidos dos EUA #Shorts"
+ },
+ "blurb": {
+  "en": "The five most certified albums in the United States, by RIAA units.",
+  "es": "Los cinco álbumes más certificados en EE. UU. según la RIAA.",
+  "pt": "Os cinco álbuns mais certificados nos EUA segundo a RIAA."
+ },
+ "hook": "The best-selling album in US history is not Thriller.",
+ "hook_screen": "NOT THRILLER?!",
+ "intro": "Top five albums, by RIAA certification.",
+ "criterion": "RIAA certified units, millions (double albums count per disc)",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Garth Brooks",
+   "stat": "25M",
+   "sub": "Double Live · 1998",
+   "say": "Five: Garth Brooks, Double Live, twenty-five million.",
+   "img": "Garth Brooks concert"
+  },
+  {
+   "rank": 4,
+   "name": "AC/DC",
+   "stat": "27M",
+   "sub": "Back in Black · 1980",
+   "say": "Four: AC/DC, Back in Black, twenty-seven million.",
+   "img": "AC/DC band concert"
+  },
+  {
+   "rank": 3,
+   "name": "Eagles",
+   "stat": "28M",
+   "sub": "Hotel California · 1976",
+   "say": "Three: the Eagles, Hotel California, twenty-eight million.",
+   "img": "Eagles band concert 2008"
+  },
+  {
+   "rank": 2,
+   "name": "Michael Jackson",
+   "stat": "34M",
+   "sub": "Thriller · 1982",
+   "say": "Two: Michael Jackson's Thriller, thirty-four million.",
+   "img": "Michael Jackson 1988 performing"
+  },
+  {
+   "rank": 1,
+   "name": "Eagles",
+   "stat": "40M",
+   "sub": "Greatest Hits 1971–1975",
+   "say": "And number one: the Eagles again, with their greatest hits, forty million.",
+   "img": "Eagles band live Frey Henley"
+  }
+ ],
+ "cta": "Which one do you own? Comment, and follow for more.",
+ "question": "Which of these do you own?",
+ "source": "https://www.riaa.com/gold-platinum/?tab_active=top_tallies&ttt=TAA",
+ "sources": [
+  "https://www.riaa.com/gold-platinum/?tab_active=top_tallies&ttt=TAA"
+ ],
+ "tags": [
+  "best selling albums",
+  "eagles",
+  "michael jackson",
+  "thriller",
+  "riaa",
+  "music",
+  "top 5"
+ ]
+}

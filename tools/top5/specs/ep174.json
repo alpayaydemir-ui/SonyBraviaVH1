@@ -1,0 +1,78 @@
+{
+ "id": "ep174",
+ "issue": 5,
+ "skin": "blueprint",
+ "cat": "records",
+ "topic": "Top 5: tallest buildings in the world",
+ "title": {
+  "en": "The 5 Tallest Buildings on Earth #Shorts",
+  "es": "Los 5 edificios más altos del mundo #Shorts",
+  "pt": "Os 5 prédios mais altos do mundo #Shorts"
+ },
+ "blurb": {
+  "en": "The five tallest completed buildings, measured to architectural top (CTBUH / Skyscraper Center).",
+  "es": "Los cinco edificios terminados más altos (altura arquitectónica).",
+  "pt": "Os cinco prédios concluídos mais altos (altura arquitetônica)."
+ },
+ "hook": "The tallest building is one hundred and fifty metres above number two.",
+ "hook_screen": "828 METERS UP",
+ "intro": "Top five tallest finished buildings.",
+ "criterion": "Height to architectural top, completed buildings",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Ping An Finance Center",
+   "stat": "599.1 m",
+   "sub": "Shenzhen, China",
+   "say": "Five: Ping An in Shenzhen, five hundred and ninety-nine metres.",
+   "img": "Ping An Finance Center Shenzhen"
+  },
+  {
+   "rank": 4,
+   "name": "Makkah Royal Clock Tower",
+   "stat": "601 m",
+   "sub": "Mecca, Saudi Arabia",
+   "say": "Four: the Makkah Clock Tower, six hundred and one.",
+   "img": "Abraj Al Bait clock tower Mecca"
+  },
+  {
+   "rank": 3,
+   "name": "Shanghai Tower",
+   "stat": "632 m",
+   "sub": "Shanghai, China",
+   "say": "Three: Shanghai Tower, six hundred and thirty-two.",
+   "img": "Shanghai Tower"
+  },
+  {
+   "rank": 2,
+   "name": "Merdeka 118",
+   "stat": "678.9 m",
+   "sub": "Kuala Lumpur, Malaysia",
+   "say": "Two: Merdeka one eighteen, six hundred and seventy-nine.",
+   "img": "Merdeka 118 tower Kuala Lumpur"
+  },
+  {
+   "rank": 1,
+   "name": "Burj Khalifa",
+   "stat": "828 m",
+   "sub": "Dubai, UAE",
+   "say": "And number one: Burj Khalifa, eight hundred and twenty-eight metres.",
+   "img": "Burj Khalifa"
+  }
+ ],
+ "cta": "Which would you climb? Comment, and follow for more.",
+ "question": "Which one would you go up?",
+ "source": "https://www.skyscrapercenter.com/buildings",
+ "sources": [
+  "https://www.skyscrapercenter.com/buildings"
+ ],
+ "tags": [
+  "tallest buildings",
+  "burj khalifa",
+  "skyscrapers",
+  "architecture",
+  "world records",
+  "top 5"
+ ]
+}

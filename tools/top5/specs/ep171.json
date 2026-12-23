@@ -1,0 +1,83 @@
+{
+ "id": "ep171",
+ "issue": 2,
+ "skin": "artdeco",
+ "cat": "cars",
+ "topic": "Top 5: most expensive cars sold at auction",
+ "title": {
+  "en": "Most Expensive Cars Ever Sold at Auction #Shorts",
+  "es": "Los autos más caros vendidos en subasta #Shorts",
+  "pt": "Os carros mais caros vendidos em leilão #Shorts"
+ },
+ "blurb": {
+  "en": "The five highest prices paid for a car at public auction.",
+  "es": "Los cinco precios más altos pagados por un auto en subasta.",
+  "pt": "Os cinco maiores preços pagos por um carro em leilão."
+ },
+ "hook": "One car sold for one hundred and thirty-five million euros.",
+ "hook_screen": "A €135 MILLION CAR?!",
+ "intro": "Top five auction prices for a car.",
+ "criterion": "Public auction sale price, buyer's premium included",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Shelby Cobra Daytona Coupe",
+   "stat": "$42.9M",
+   "sub": "1964 · sold 2026",
+   "say": "Five: a Shelby Cobra Daytona, almost forty-three million dollars.",
+   "img": "Shelby Daytona Coupe CSX2300"
+  },
+  {
+   "rank": 4,
+   "name": "Ferrari 250 GTO",
+   "stat": "$48.4M",
+   "sub": "1962 · sold 2018",
+   "say": "Four: a Ferrari two fifty GTO, over forty-eight million.",
+   "img": "Ferrari 250 GTO 1962 red"
+  },
+  {
+   "rank": 3,
+   "name": "Ferrari 330 LM / 250 GTO",
+   "stat": "$51.7M",
+   "sub": "1962 · sold 2023",
+   "say": "Three: another GTO, nearly fifty-two million.",
+   "img": "Ferrari 330 LM 250 GTO 3765"
+  },
+  {
+   "rank": 2,
+   "name": "Mercedes W 196 R Streamliner",
+   "stat": "€51.2M",
+   "sub": "1954 · sold 2025",
+   "say": "Two: a Mercedes race car, fifty-one million euros.",
+   "img": "Mercedes W196 Stromlinienwagen"
+  },
+  {
+   "rank": 1,
+   "name": "Mercedes 300 SLR Uhlenhaut",
+   "stat": "€135M",
+   "sub": "1955 · sold 2022",
+   "say": "And number one: the Mercedes three hundred SLR Uhlenhaut Coupé.",
+   "img": "Mercedes-Benz 300 SLR Uhlenhaut Coupé"
+  }
+ ],
+ "cta": "Which one would you drive? Comment, and follow for more.",
+ "question": "Which one would you drive?",
+ "source": "https://rmsothebys.com/media-center/press-releases/rm-sotheby-s-announces-the-sale-of-the-most-valuable-car-in-the-world-the-1955-mercedes-benz-300-slr-uhlenhaut-coup%C3%A9-is-sold-for-135-000-000/",
+ "sources": [
+  "https://rmsothebys.com/media-center/press-releases/rm-sotheby-s-announces-the-sale-of-the-most-valuable-car-in-the-world-the-1955-mercedes-benz-300-slr-uhlenhaut-coup%C3%A9-is-sold-for-135-000-000/",
+  "https://rmsothebys.com/media-center/press-releases/most-valuable-grand-prix-car-ever-sold-the-1954-mercedes-benz-w-196-r-stromlinienwagen-sells-for-51-155-000/",
+  "https://rmsothebys.com/auctions/gt23/lots/r0001-1962-ferrari-330-lm-250-gto-by-scaglietti/",
+  "https://rmsothebys.com/media-center/press-releases/the-most-valuable-car-ever-sold-at-auction/",
+  "https://www.goodingco.com/press/article/43-million-shelby-cobra-daytona-coupe-comes-out-on-top-at-2026-car-week-across-all-auction-sales-becomes-highest-grossing-american-car-of-all-time"
+ ],
+ "tags": [
+  "most expensive cars",
+  "car auction",
+  "ferrari 250 gto",
+  "mercedes 300 slr",
+  "supercars",
+  "top 5"
+ ],
+ "photo_note": "Photos show the same model and body style, not necessarily the exact chassis sold."
+}

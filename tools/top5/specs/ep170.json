@@ -1,0 +1,80 @@
+{
+ "id": "ep170",
+ "issue": 1,
+ "skin": "dataviz",
+ "cat": "records",
+ "topic": "Top 5: world's largest cities (UN 2025)",
+ "title": {
+  "en": "Tokyo Is No Longer the World's Biggest City #Shorts",
+  "es": "Tokio ya no es la ciudad más grande #Shorts",
+  "pt": "Tóquio já não é a maior cidade #Shorts"
+ },
+ "blurb": {
+  "en": "The five most populous cities on Earth, by the UN's 2025 urbanisation data.",
+  "es": "Las cinco ciudades más pobladas del mundo según la ONU (2025).",
+  "pt": "As cinco cidades mais populosas do mundo segundo a ONU (2025)."
+ },
+ "hook": "Tokyo is no longer the biggest city on Earth.",
+ "hook_screen": "TOKYO IS NOT #1 ANYMORE",
+ "intro": "Top five cities, by the UN's twenty twenty-five count.",
+ "criterion": "Population, UN method (Degree of Urbanisation)",
+ "asof": "2025",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Shanghai",
+   "stat": "29.6M",
+   "sub": "China",
+   "say": "Five: Shanghai, with nearly thirty million people.",
+   "img": "Shanghai Lujiazui skyline"
+  },
+  {
+   "rank": 4,
+   "name": "New Delhi",
+   "stat": "30.2M",
+   "sub": "India",
+   "say": "Four: New Delhi, with about thirty million.",
+   "img": "India Gate New Delhi"
+  },
+  {
+   "rank": 3,
+   "name": "Tokyo",
+   "stat": "33.4M",
+   "sub": "Japan",
+   "say": "Three: Tokyo, with about thirty-three million.",
+   "img": "Tokyo skyline Tokyo Tower"
+  },
+  {
+   "rank": 2,
+   "name": "Dhaka",
+   "stat": "36.6M",
+   "sub": "Bangladesh",
+   "say": "Two: Dhaka, with almost thirty-seven million.",
+   "img": "Dhaka city skyline"
+  },
+  {
+   "rank": 1,
+   "name": "Jakarta",
+   "stat": "42M",
+   "sub": "Indonesia",
+   "say": "And number one: Jakarta, with about forty-two million.",
+   "img": "Jakarta skyline"
+  }
+ ],
+ "cta": "Which of these have you visited? Comment, and follow for more.",
+ "question": "Which of these cities have you visited?",
+ "source": "https://www.un.org/en/desa/WUP-2025",
+ "sources": [
+  "https://www.un.org/en/desa/WUP-2025",
+  "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_data-booklet_world_cities_in_2025.pdf"
+ ],
+ "tags": [
+  "largest cities",
+  "most populous cities",
+  "jakarta",
+  "tokyo",
+  "geography",
+  "top 5",
+  "world records"
+ ]
+}

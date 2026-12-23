@@ -1,0 +1,48 @@
+{
+  "id": "ep178",
+  "topic": "Top 5: busiest airports in the world",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The World's 5 Busiest Airports #Shorts",
+    "es": "Los 5 aeropuertos más transitados #Shorts",
+    "pt": "Os 5 aeroportos mais movimentados #Shorts"
+  },
+  "description": {
+    "en": "The busiest airports by total passengers in 2025 (ACI World).\n\nRanked by: Total passengers in 2025 (ACI World) (2025).\n\nWhich of these airports have you flown through?\n\n📚 Sources:\nhttps://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/\n\n🖼 Image credits:\nShanghai Pudong Airport 2024 (cropped).jpg — User:Yuezhi_Huang, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Shanghai_Pudong_Airport_2024_(cropped).jpg\nDFWAirportOverview.jpg — Todd MacDonald, CC BY 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:DFWAirportOverview.jpg\nAll haneda.jpg — ブルーノ・プラス, CC BY 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:All_haneda.jpg\nDubai Airport overview.jpg — Umair Shaikh, CC BY-SA 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Dubai_Airport_overview.jpg\nAtlanta Airport Aerial Angle (31435634003) (2).jpg — formulanone from Huntsville, United States, CC BY-SA 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Atlanta_Airport_Aerial_Angle_(31435634003)_(2).jpg\nPhotos cropped and recoloured.\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more Top 5s: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #facts #shorts",
+    "es": "Los aeropuertos con más pasajeros en 2025 (ACI World).\n\n📚 Fuentes:\nhttps://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/\n\n🖼 Créditos de imágenes:\nShanghai Pudong Airport 2024 (cropped).jpg — User:Yuezhi_Huang, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Shanghai_Pudong_Airport_2024_(cropped).jpg\nDFWAirportOverview.jpg — Todd MacDonald, CC BY 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:DFWAirportOverview.jpg\nAll haneda.jpg — ブルーノ・プラス, CC BY 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:All_haneda.jpg\nDubai Airport overview.jpg — Umair Shaikh, CC BY-SA 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Dubai_Airport_overview.jpg\nAtlanta Airport Aerial Angle (31435634003) (2).jpg — formulanone from Huntsville, United States, CC BY-SA 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Atlanta_Airport_Aerial_Angle_(31435634003)_(2).jpg\nPhotos cropped and recoloured.\n\nAnimación hecha con código. La voz del narrador es generada por IA. Música y efectos originales.\n\n🔔 Síguenos para más Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts",
+    "pt": "Os aeroportos com mais passageiros em 2025 (ACI World).\n\n📚 Fontes:\nhttps://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/\n\n🖼 Créditos das imagens:\nShanghai Pudong Airport 2024 (cropped).jpg — User:Yuezhi_Huang, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Shanghai_Pudong_Airport_2024_(cropped).jpg\nDFWAirportOverview.jpg — Todd MacDonald, CC BY 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:DFWAirportOverview.jpg\nAll haneda.jpg — ブルーノ・プラス, CC BY 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:All_haneda.jpg\nDubai Airport overview.jpg — Umair Shaikh, CC BY-SA 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Dubai_Airport_overview.jpg\nAtlanta Airport Aerial Angle (31435634003) (2).jpg — formulanone from Huntsville, United States, CC BY-SA 2.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Atlanta_Airport_Aerial_Angle_(31435634003)_(2).jpg\nPhotos cropped and recoloured.\n\nAnimação feita com código. A voz do narrador é gerada por IA. Música e efeitos originais.\n\n🔔 Siga para mais Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts"
+  },
+  "tags": {
+    "en": [
+      "busiest airports",
+      "atlanta airport",
+      "dubai airport",
+      "aviation",
+      "travel",
+      "top 5"
+    ]
+  },
+  "playlist": "Top 5: Records & Nostalgia",
+  "hook": {
+    "en": "One airport moves over one hundred million people a year."
+  },
+  "intro": {
+    "en": "Top five airports by passengers."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "busiest airports in the world"
+      },
+      "text": {
+        "en": "Five: Shanghai Pudong, about eighty-five million. Four: Dallas Fort Worth, nearly eighty-six million. Three: Tokyo Haneda, about ninety-two million. Two: Dubai, about ninety-five million. And number one: Atlanta, with over one hundred and six million."
+      },
+      "source": "https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"
+    }
+  ],
+  "outro": {
+    "en": "Which have you flown through? Comment, and follow for more."
+  }
+}

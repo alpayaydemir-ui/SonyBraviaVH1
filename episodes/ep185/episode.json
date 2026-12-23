@@ -1,0 +1,48 @@
+{
+  "id": "ep185",
+  "topic": "Top 5: biggest animated movies of the 1990s",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Biggest Animated Movies of the 90s #Shorts",
+    "es": "Las mayores películas animadas de los 90 #Shorts",
+    "pt": "As maiores animações dos anos 90 #Shorts"
+  },
+  "description": {
+    "en": "The highest-grossing animated films first released in the 1990s, worldwide.\n\nRanked by: Worldwide gross incl. re-releases, animated films 1990–1999 (December 2026).\n\nWhich one did you rewatch most?\n\n📚 Sources:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more Top 5s: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #facts #shorts",
+    "es": "Las animaciones de los 90 con más taquilla mundial.\n\n📚 Fuentes:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimación hecha con código. La voz del narrador es generada por IA. Música y efectos originales.\n\n🔔 Síguenos para más Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts",
+    "pt": "As animações dos anos 90 com maior bilheteria mundial.\n\n📚 Fontes:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimação feita com código. A voz do narrador é gerada por IA. Música e efeitos originais.\n\n🔔 Siga para mais Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s cartoons",
+      "animated movies",
+      "lion king",
+      "aladdin",
+      "nostalgia",
+      "top 5"
+    ]
+  },
+  "playlist": "Top 5: Records & Nostalgia",
+  "hook": {
+    "en": "Which cartoon ruled the box office in the nineties?"
+  },
+  "intro": {
+    "en": "Top five animated films of the decade."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "biggest animated movies of the 1990s"
+      },
+      "text": {
+        "en": "Five: Tarzan, four hundred and forty-eight million. Four: Beauty and the Beast, four hundred and fifty-one million. Three: Toy Story Two, four hundred and ninety-seven million. Two: Aladdin, five hundred and four million. And number one: The Lion King, nine hundred and seventy-nine million."
+      },
+      "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+    }
+  ],
+  "outro": {
+    "en": "Which did you rewatch most? Comment, and follow for more."
+  }
+}

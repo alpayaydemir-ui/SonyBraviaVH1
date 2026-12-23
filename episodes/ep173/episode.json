@@ -1,0 +1,48 @@
+{
+  "id": "ep173",
+  "topic": "Top 5: biggest movies of the 1990s",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Biggest Movies of the 90s, Ranked #Shorts",
+    "es": "Las películas más taquilleras de los 90 #Shorts",
+    "pt": "Os maiores filmes dos anos 90 #Shorts"
+  },
+  "description": {
+    "en": "The five highest-grossing movies first released in the 1990s, worldwide, re-releases included.\n\nRanked by: Worldwide gross incl. re-releases, films first released 1990–1999 (December 2026).\n\nWhich one did you see first?\n\n📚 Sources:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimation drawn entirely in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more Top 5s: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #facts #shorts",
+    "es": "Las cinco películas de los 90 con más taquilla mundial, reestrenos incluidos.\n\n📚 Fuentes:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimación hecha con código. La voz del narrador es generada por IA. Música y efectos originales.\n\n🔔 Síguenos para más Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts",
+    "pt": "Os cinco filmes dos anos 90 com maior bilheteria mundial, com relançamentos.\n\n📚 Fontes:\nhttps://www.boxofficemojo.com/chart/ww_top_lifetime_gross/\n\nAnimação feita com código. A voz do narrador é gerada por IA. Música e efeitos originais.\n\n🔔 Siga para mais Top 5: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#top5 #curiosidades #shorts"
+  },
+  "tags": {
+    "en": [
+      "90s movies",
+      "box office",
+      "titanic",
+      "jurassic park",
+      "nostalgia",
+      "top 5"
+    ]
+  },
+  "playlist": "Top 5: Records & Nostalgia",
+  "hook": {
+    "en": "Only one nineties movie made over two billion dollars."
+  },
+  "intro": {
+    "en": "Top five nineties movies at the box office."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "biggest movies of the 1990s"
+      },
+      "text": {
+        "en": "Five: Independence Day, eight hundred and seventeen million. Four: The Lion King, nine hundred and seventy-nine million. Three: Star Wars, Episode One, just over one billion. Two: Jurassic Park, one point one billion. And number one: Titanic, two point two six billion dollars."
+      },
+      "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+    }
+  ],
+  "outro": {
+    "en": "Which one did you see first? Comment, and follow for more."
+  }
+}

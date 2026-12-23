@@ -276,3 +276,10 @@ def test_total_cap_is_ten_minutes(write_ep: Callable[..., Path],
     assert not any("Toplam süre" in f for f in _failed(folder))
     monkeypatch.setattr(check, "WORDS_PER_MINUTE", n / 10.5)  # ≈10.5 min: over the cap
     assert any("Toplam süre" in f for f in _failed(folder))
+
+
+def test_record_keepers_are_sources_for_shorts_only():
+    url = "https://www.riaa.com/gold-platinum/"
+    assert check.domain_allowed(url, check.SHORT_EXTRA_DOMAINS)
+    assert not check.domain_allowed(url)
+    assert not check.domain_allowed("https://riaa.com.example.net/", check.SHORT_EXTRA_DOMAINS)

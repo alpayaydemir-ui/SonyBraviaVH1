@@ -1,0 +1,80 @@
+{
+ "id": "ep183",
+ "issue": 14,
+ "skin": "dataviz",
+ "cat": "cars",
+ "topic": "Top 5: best-selling vehicles in the US in 2025",
+ "title": {
+  "en": "America's Best-Selling Vehicles of 2025 #Shorts",
+  "es": "Los vehículos más vendidos en EE. UU. #Shorts",
+  "pt": "Os veículos mais vendidos nos EUA #Shorts"
+ },
+ "blurb": {
+  "en": "US new-vehicle sales by model line, full year 2025.",
+  "es": "Ventas en EE. UU. por línea de modelo en 2025.",
+  "pt": "Vendas nos EUA por linha de modelo em 2025."
+ },
+ "hook": "Americans bought over eight hundred thousand of one truck line.",
+ "hook_screen": "828,832 TRUCKS IN A YEAR",
+ "intro": "Top five US sellers of twenty twenty-five.",
+ "criterion": "US sales by model line, calendar year 2025 (Ram and Silverado rounded)",
+ "asof": "2025",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Ram Pickup",
+   "stat": "374K",
+   "sub": "2025",
+   "say": "Five: Ram pickups, about three hundred seventy-four thousand.",
+   "img": "Ram 1500 pickup 2025"
+  },
+  {
+   "rank": 4,
+   "name": "Honda CR-V",
+   "stat": "404K",
+   "sub": "2025",
+   "say": "Four: the Honda CR-V, four hundred and four thousand.",
+   "img": "Honda CR-V 2023"
+  },
+  {
+   "rank": 3,
+   "name": "Toyota RAV4",
+   "stat": "479K",
+   "sub": "2025",
+   "say": "Three: Toyota RAV4, four hundred and seventy-nine thousand.",
+   "img": "Toyota RAV4 2023"
+  },
+  {
+   "rank": 2,
+   "name": "Chevrolet Silverado",
+   "stat": "~578K",
+   "sub": "2025",
+   "say": "Two: Chevy Silverado, about five hundred and seventy-eight thousand.",
+   "img": "Chevrolet Silverado 1500 2023"
+  },
+  {
+   "rank": 1,
+   "name": "Ford F-Series",
+   "stat": "828,832",
+   "sub": "2025",
+   "say": "And number one: Ford F-Series, eight hundred twenty-eight thousand.",
+   "img": "Ford F-150 2024"
+  }
+ ],
+ "cta": "What do you drive? Comment, and follow for more.",
+ "question": "What do you drive?",
+ "source": "https://www.fromtheroad.ford.com/us/en/articles/2026/ford-2025-full-year-us-sales-results",
+ "sources": [
+  "https://www.fromtheroad.ford.com/us/en/articles/2026/ford-2025-full-year-us-sales-results",
+  "https://www.kbb.com/best-cars/top-10-25-best-selling-cars-trucks-suvs/",
+  "https://carscoops.com/2026/01/2025-us-car-sales-trucks-win-again-evs-slide"
+ ],
+ "tags": [
+  "best selling cars 2025",
+  "ford f150",
+  "toyota rav4",
+  "trucks",
+  "cars",
+  "top 5"
+ ]
+}

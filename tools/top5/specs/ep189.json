@@ -1,0 +1,80 @@
+{
+ "id": "ep189",
+ "issue": 20,
+ "skin": "neon",
+ "cat": "film",
+ "topic": "Top 5: films with the most Oscar wins",
+ "title": {
+  "en": "The Films With the Most Oscars Ever #Shorts",
+  "es": "Las películas con más premios Óscar #Shorts",
+  "pt": "Os filmes com mais Oscars #Shorts"
+ },
+ "blurb": {
+  "en": "The films that won the most Academy Awards.",
+  "es": "Las películas con más premios de la Academia.",
+  "pt": "Os filmes com mais prêmios da Academia."
+ },
+ "hook": "One film was nominated eleven times and won all eleven.",
+ "hook_screen": "11 FOR 11 OSCARS",
+ "intro": "Here are five of the biggest Oscar champions ever.",
+ "criterion": "Academy Awards won by a single film",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "The English Patient",
+   "stat": "9",
+   "sub": "1996 · tied with Gigi and The Last Emperor",
+   "say": "Five: The English Patient, nine, a three-way tie.",
+   "icon": "trophy"
+  },
+  {
+   "rank": 4,
+   "name": "West Side Story",
+   "stat": "10",
+   "sub": "1961",
+   "say": "Four: West Side Story, ten.",
+   "icon": "city"
+  },
+  {
+   "rank": 3,
+   "name": "Ben-Hur",
+   "stat": "11",
+   "sub": "1959",
+   "say": "Three: the classic film Ben-Hur, eleven.",
+   "icon": "chariot"
+  },
+  {
+   "rank": 2,
+   "name": "Titanic",
+   "stat": "11",
+   "sub": "1997",
+   "say": "Two: Titanic, also eleven.",
+   "icon": "ship"
+  },
+  {
+   "rank": 1,
+   "name": "The Return of the King",
+   "stat": "11 / 11",
+   "sub": "2003 · swept every nomination",
+   "say": "And number one: The Return of the King, eleven from eleven.",
+   "icon": "ring"
+  }
+ ],
+ "cta": "Which one deserved it most? Tell us in the comments, and follow.",
+ "question": "Which one deserved it most?",
+ "source": "https://www.guinnessworldrecords.com/world-records/most-oscars-won-by-a-film",
+ "sources": [
+  "https://www.guinnessworldrecords.com/world-records/most-oscars-won-by-a-film",
+  "https://www.oscars.org/oscars/ceremonies/1962",
+  "https://www.oscars.org/oscars/ceremonies/1997"
+ ],
+ "tags": [
+  "oscars",
+  "academy awards",
+  "titanic",
+  "ben hur",
+  "movies",
+  "top 5"
+ ]
+}

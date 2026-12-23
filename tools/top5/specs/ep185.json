@@ -1,0 +1,78 @@
+{
+ "id": "ep185",
+ "issue": 16,
+ "skin": "artdeco",
+ "cat": "film",
+ "topic": "Top 5: biggest animated movies of the 1990s",
+ "title": {
+  "en": "The Biggest Animated Movies of the 90s #Shorts",
+  "es": "Las mayores películas animadas de los 90 #Shorts",
+  "pt": "As maiores animações dos anos 90 #Shorts"
+ },
+ "blurb": {
+  "en": "The highest-grossing animated films first released in the 1990s, worldwide.",
+  "es": "Las animaciones de los 90 con más taquilla mundial.",
+  "pt": "As animações dos anos 90 com maior bilheteria mundial."
+ },
+ "hook": "Which cartoon ruled the box office in the nineties?",
+ "hook_screen": "#1 CARTOON OF THE 90s?",
+ "intro": "Top five animated films of the decade.",
+ "criterion": "Worldwide gross incl. re-releases, animated films 1990–1999",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Tarzan",
+   "stat": "$448M",
+   "sub": "1999",
+   "say": "Five: Tarzan, four hundred and forty-eight million.",
+   "icon": "leaf"
+  },
+  {
+   "rank": 4,
+   "name": "Beauty and the Beast",
+   "stat": "$451M",
+   "sub": "1991",
+   "say": "Four: Beauty and the Beast, four hundred and fifty-one million.",
+   "icon": "rose"
+  },
+  {
+   "rank": 3,
+   "name": "Toy Story 2",
+   "stat": "$497M",
+   "sub": "1999",
+   "say": "Three: Toy Story Two, four hundred and ninety-seven million.",
+   "icon": "star"
+  },
+  {
+   "rank": 2,
+   "name": "Aladdin",
+   "stat": "$504M",
+   "sub": "1992",
+   "say": "Two: Aladdin, five hundred and four million.",
+   "icon": "lamp"
+  },
+  {
+   "rank": 1,
+   "name": "The Lion King",
+   "stat": "$979M",
+   "sub": "1994",
+   "say": "And number one: The Lion King, nine hundred and seventy-nine million.",
+   "icon": "crown"
+  }
+ ],
+ "cta": "Which did you rewatch most? Comment, and follow for more.",
+ "question": "Which one did you rewatch most?",
+ "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
+ "sources": [
+  "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+ ],
+ "tags": [
+  "90s cartoons",
+  "animated movies",
+  "lion king",
+  "aladdin",
+  "nostalgia",
+  "top 5"
+ ]
+}

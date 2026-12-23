@@ -1,0 +1,79 @@
+{
+ "id": "ep182",
+ "issue": 13,
+ "skin": "blueprint",
+ "cat": "records",
+ "topic": "Top 5: longest suspension bridge spans outside China",
+ "title": {
+  "en": "The Longest Bridge Spans Outside China #Shorts",
+  "es": "Los puentes colgantes fuera de China #Shorts",
+  "pt": "As maiores pontes suspensas fora da China #Shorts"
+ },
+ "blurb": {
+  "en": "Longest suspension bridge main spans outside China (China has many of the biggest).",
+  "es": "Los mayores vanos principales de puentes colgantes fuera de China.",
+  "pt": "Os maiores vãos principais de pontes suspensas fora da China."
+ },
+ "hook": "One bridge hangs across two kilometres of open sea.",
+ "hook_screen": "2,023 METERS. NO PIER.",
+ "intro": "Top five suspension spans, leaving China aside.",
+ "criterion": "Suspension bridge main span, outside China",
+ "asof": "July 2026 ranking (JB-Honshi)",
+ "items": [
+  {
+   "rank": 5,
+   "name": "Yi Sun-sin Bridge",
+   "stat": "1,545 m",
+   "sub": "South Korea",
+   "say": "Five: Yi Sun-sin Bridge, Korea, fifteen forty-five metres.",
+   "img": "Yi Sun-sin Bridge Yeosu"
+  },
+  {
+   "rank": 4,
+   "name": "Osman Gazi Bridge",
+   "stat": "1,550 m",
+   "sub": "Turkey",
+   "say": "Four: Osman Gazi, Turkey, fifteen fifty.",
+   "img": "Osman Gazi Bridge"
+  },
+  {
+   "rank": 3,
+   "name": "Great Belt East Bridge",
+   "stat": "1,624 m",
+   "sub": "Denmark",
+   "say": "Three: Great Belt, Denmark, sixteen twenty-four.",
+   "img": "Great Belt East Bridge"
+  },
+  {
+   "rank": 2,
+   "name": "Akashi Kaikyō Bridge",
+   "stat": "1,991 m",
+   "sub": "Japan",
+   "say": "Two: Akashi Kaikyo, Japan, nineteen ninety-one.",
+   "img": "Akashi Kaikyo Bridge"
+  },
+  {
+   "rank": 1,
+   "name": "1915 Çanakkale Bridge",
+   "stat": "2,023 m",
+   "sub": "Turkey",
+   "say": "And number one: the nineteen fifteen Çanakkale Bridge, two thousand twenty-three metres.",
+   "img": "1915 Çanakkale Bridge"
+  }
+ ],
+ "cta": "Which would you drive across? Comment, and follow for more.",
+ "question": "Which one would you drive across?",
+ "source": "https://www.jb-honshi.co.jp/english/corp_index/technology/lbec/information_center/bridge_ranking.html",
+ "sources": [
+  "https://www.jb-honshi.co.jp/english/corp_index/technology/lbec/information_center/bridge_ranking.html",
+  "https://www.guinnessworldrecords.com/world-records/longest-bridge-cable-suspension-bridge"
+ ],
+ "tags": [
+  "longest bridges",
+  "suspension bridge",
+  "akashi kaikyo",
+  "canakkale bridge",
+  "engineering",
+  "top 5"
+ ]
+}

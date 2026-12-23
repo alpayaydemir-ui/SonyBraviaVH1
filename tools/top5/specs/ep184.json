@@ -1,0 +1,82 @@
+{
+ "id": "ep184",
+ "issue": 15,
+ "skin": "gameshow",
+ "cat": "music",
+ "topic": "Top 5: best-selling 2000s albums by male solo artists (US)",
+ "title": {
+  "en": "Best-Selling 2000s Albums by Male Stars #Shorts",
+  "es": "Álbumes masculinos de los 2000 más vendidos #Shorts",
+  "pt": "Álbuns masculinos dos 2000 mais vendidos #Shorts"
+ },
+ "blurb": {
+  "en": "Studio albums released 2000–2009 by male solo artists, ranked by RIAA certification.",
+  "es": "Álbumes de estudio 2000–2009 de solistas masculinos según la RIAA.",
+  "pt": "Álbuns de estúdio 2000–2009 de solistas masculinos segundo a RIAA."
+ },
+ "hook": "One rapper takes two places on this list.",
+ "hook_screen": "WHO RULED THE 2000s?",
+ "intro": "Here are the top five studio albums by male solo stars.",
+ "criterion": "RIAA units, studio albums 2000–2009 by male solo artists, millions",
+ "asof": "December 2026",
+ "items": [
+  {
+   "rank": 5,
+   "name": "50 Cent",
+   "stat": "9M",
+   "sub": "Get Rich or Die Tryin' · 2003",
+   "say": "Five: Fifty Cent's debut album, nine million.",
+   "img": "50 Cent rapper concert"
+  },
+  {
+   "rank": 4,
+   "name": "Nelly",
+   "stat": "10M",
+   "sub": "Country Grammar · 2000",
+   "say": "Four: Nelly's Country Grammar, ten million.",
+   "img": "Nelly rapper performing"
+  },
+  {
+   "rank": 3,
+   "name": "Eminem",
+   "stat": "11M",
+   "sub": "The Marshall Mathers LP · 2000",
+   "say": "Three: Eminem, The Marshall Mathers LP, eleven million.",
+   "img": "Eminem concert"
+  },
+  {
+   "rank": 2,
+   "name": "Usher",
+   "stat": "14M",
+   "sub": "Confessions · 2004",
+   "say": "Two: Usher's Confessions, fourteen million.",
+   "img": "Usher performing concert"
+  },
+  {
+   "rank": 1,
+   "name": "Eminem",
+   "stat": "15M",
+   "sub": "The Eminem Show · 2002",
+   "say": "And number one: The Eminem Show, fifteen million.",
+   "img": "Eminem performing 2009"
+  }
+ ],
+ "cta": "Which one did you have? Comment, and follow for more.",
+ "question": "Which of these did you have?",
+ "source": "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Eminem&ti=The+Eminem+Show&format=Album#search_section",
+ "sources": [
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Eminem&ti=The+Eminem+Show&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Usher&ti=Confessions&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Eminem&ti=The+Marshall+Mathers+LP&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=Nelly&ti=Country+Grammar&format=Album#search_section",
+  "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=50+Cent&ti=Get+Rich&format=Album#search_section"
+ ],
+ "tags": [
+  "2000s music",
+  "male singers",
+  "eminem",
+  "usher",
+  "nostalgia",
+  "top 5"
+ ]
+}

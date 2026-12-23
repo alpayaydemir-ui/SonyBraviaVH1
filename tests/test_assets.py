@@ -759,6 +759,18 @@ def test_fetch_image_sets_limit_cache_and_offline(
                assets.fetch_image_sets(episode, tmp_path, per_segment=3, offline=True).values())
 
 
+def test_fetch_image_sets_skip_images_drops_cached_picture(
+    episode: Episode, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_sleep: None
+) -> None:
+    monkeypatch.setattr(assets, "http_get", _set_routes())
+    before = assets.fetch_image_sets(episode, tmp_path, per_segment=4)
+    ep = dataclasses.replace(episode, skip_images=("shark PD",))
+    after = assets.fetch_image_sets(ep, tmp_path, per_segment=4, offline=True)
+    assert "Greenland shark pd" in [a.title for a in before["item09"]]
+    assert [a.title for a in after["item09"]] == ["Greenland shark swimming"]
+    assert not before["item09"][1].path.exists()
+
+
 def test_fetch_image_sets_skips_duplicate_pictures(
     episode: Episode, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_sleep: None
 ) -> None:

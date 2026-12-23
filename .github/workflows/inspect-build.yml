@@ -9,10 +9,6 @@ on:
         description: "Bölüm (ör. ep145)"
         type: string
         required: true
-      hints:
-        description: "Boş: build'i incele. JSON (ör. {\"item02\": \"Pando aspen\", \"intro\": \"...\"}): build yok, bu ipuçlarıyla görsel seçimini önizle"
-        type: string
-        required: false
 
 permissions:
   contents: read
@@ -23,7 +19,6 @@ jobs:
     timeout-minutes: 20
     env:
       EP: ${{ inputs.episode }}
-      HINTS: ${{ inputs.hints }}
     steps:
       - uses: actions/checkout@v4
       - name: Check input
@@ -40,37 +35,13 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
-          [ -n "$HINTS" ] || python -m omnifacts cloud fetch "$EP" --out "$RUNNER_TEMP/build"
+          python -m omnifacts cloud fetch "$EP" --out "$RUNNER_TEMP/build"
           mkdir -p "$RUNNER_TEMP/cache"
           modal volume get omnifacts-data "/images/omnifacts/$EP" "$RUNNER_TEMP/cache"
-      # Same picker as the Modal build, seeded with its cache: only changed hints refetch.
-      - name: Preview image hints
-        if: inputs.hints != ''
-        run: |
-          python - <<'PY'
-          import json, os, pathlib, shutil, tempfile
-          from omnifacts import assets, cli
-          from omnifacts.episode import load_episode
-          ep, tmp = os.environ["EP"], pathlib.Path(os.environ["RUNNER_TEMP"])
-          data = json.loads(pathlib.Path(f"episodes/{ep}/episode.json").read_text())
-          for key, hint in json.loads(os.environ["HINTS"]).items():
-              if key == "intro":
-                  data["intro_image"] = hint
-              else:
-                  next(i for i in data["items"] if f"item{i['rank']:02d}" == key)["image"] = hint
-          src = pathlib.Path(tempfile.mkdtemp()) / ep
-          src.mkdir()
-          (src / "episode.json").write_text(json.dumps(data))
-          out = tmp / "preview"
-          shutil.copytree(tmp / "cache" / ep, out / "images")
-          assets.fetch_image_sets(load_episode(src), out, per_segment=cli.IMAGES_PER_SEGMENT)
-          shutil.rmtree(tmp / "cache")
-          shutil.copytree(out / "images", tmp / "cache" / ep)
-          PY
       - name: Contact sheets
         run: |
           mkdir -p sheets frames
-          [ -n "$HINTS" ] || ffmpeg -v error -i "$RUNNER_TEMP"/build/"$EP"/*_main.mp4 -vf fps=1/3,scale=384:216 frames/%04d.png
+          ffmpeg -v error -i "$RUNNER_TEMP"/build/"$EP"/*_main.mp4 -vf fps=1/3,scale=384:216 frames/%04d.png
           python - <<'PY'
           import glob, os, pathlib, shutil
           from PIL import Image, ImageDraw

@@ -433,3 +433,7 @@ imajında yapılır.
   tekrarla.
 - `publish/queue.json` repoya commit edilir; içinde yalnızca bölüm adı, durum, zaman,
   video id, başlık ve kısa notlar vardır — kişisel veri ya da secret yoktur.
+
+## Görsel kontrolü ve konu dışı görsel atma (uzun bölüm)
+Render edilen kareler Modal GPU olmadan *Actions → Inspect build* (`episode=ep145`) ile bakılır: kontakt sayfaları artifact olur (3 gün).
+Konu dışı bir görsel `episode.json` içinde `"skip_images": ["<başlık parçası>"]` ile atılır (yeni arama yapılmaz, anlatım değişmediği için GPU açılmaz).

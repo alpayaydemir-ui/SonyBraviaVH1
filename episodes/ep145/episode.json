@@ -33,6 +33,7 @@
     "en": "This is OmniFacts, where every fact is backed by real science. Today: ten record-size giants, from flowers to volcanoes. Number ten."
   },
   "intro_image": "Mauna Loa volcano Hawaii",
+  "skip_images": ["Tachylite", "Mauna Kea", "Utah Dunes", "Utah Arizona Border", "Lanzarote", "Rhincodon typus, 1965", "Measuring temperature"],
   "items": [
     {
       "rank": 10,

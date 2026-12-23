@@ -2268,6 +2268,17 @@ def fetch_image_sets(episode: Episode, out_dir: Path, *, per_segment: int = 4,
         if run.errors:
             entries[key]["retry"] = True
 
+    # Author's "skip_images": also drops cached pictures, without searching again
+    # (a new search gives different pictures from run to run).
+    skip = [s.casefold() for s in episode.skip_images]
+    if skip:
+        def keep(title: str) -> bool:
+            return not any(s in title.casefold() for s in skip)
+
+        result = {k: [a for a in v if keep(a.title)] for k, v in result.items()}
+        for entry in entries.values():
+            entry["images"] = [e for e in entry["images"] if keep(e["title"])]
+
     # No picture on disk without a credit (left over from older runs, or offline).
     credited = {e["file"] for v in entries.values() for e in v["images"]}
     for path in sets_dir.glob("*.jpg"):

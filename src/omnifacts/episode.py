@@ -37,7 +37,8 @@ _TOP_LEVEL_FIELDS = frozenset(
     {"id", "topic", "title", "description", "tags", "intro", "items", "outro"}
 )
 _OPTIONAL_TOP_LEVEL_FIELDS = frozenset(
-    {"intro_image", "hook", "midroll_prompt", "build", "format", "playlist"}
+    {"intro_image", "hook", "midroll_prompt", "build", "format", "playlist",
+     "skip_images"}
 )
 BUILD_EXTERNAL = "external"
 """``"build": "external"``: the video is rendered outside the pipeline and uploaded with
@@ -121,6 +122,7 @@ class Episode:
     build: str | None = None  # None (Modal build) or BUILD_EXTERNAL
     format: str | None = None  # None (long-form countdown), FORMAT_SHORT or FORMAT_STORY
     playlist: str | None = None  # exact playlist title (omnifacts.playlist)
+    skip_images: tuple[str, ...] = ()  # picture title parts never to show (off-topic picks)
 
     @property
     def is_short(self) -> bool:
@@ -252,9 +254,18 @@ def _parse_episode(data: Any, root: Path) -> Episode:
         build=build,
         format=fmt,
         playlist=data.get("playlist"),
+        skip_images=_skip_images(data.get("skip_images", [])),
     )
     _check_narration_langs(episode)
     return episode
+
+
+def _skip_images(value: Any) -> tuple[str, ...]:
+    if not isinstance(value, list) or \
+            not all(isinstance(v, str) and len(v.strip()) >= 4 for v in value):
+        raise EpisodeError("skip_images: must be a list of picture title parts "
+                           "(4+ characters each)")
+    return tuple(v.strip() for v in value)
 
 
 def _words(text: str) -> int:

@@ -1092,6 +1092,18 @@
       "added_at": "2026-12-23T07:25:49Z",
       "uploaded_at": null,
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep088",
+      "status": "scheduled",
+      "publish_at": "2026-12-24T11:00:00Z",
+      "video_id": "FWIOkwkpcgo",
+      "notes": "2026-12-23 playlist: eklendi | 2026-12-23 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "NASA's First Mars Rover Weighed 23 Pounds 🚀 1997 vs Now #Shorts",
+      "added_at": "2026-12-23T09:42:22Z",
+      "uploaded_at": "2026-12-23T09:42:22Z",
+      "attempts": 0
     }
   ]
 }

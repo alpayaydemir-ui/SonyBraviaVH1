@@ -32,7 +32,7 @@
   "intro": {
     "en": "This is OmniFacts, where every fact is backed by real science. Today: ten record-size giants, from flowers to volcanoes. Number ten."
   },
-  "intro_image": "Posidonia australis seagrass meadow",
+  "intro_image": "Mauna Loa volcano Hawaii",
   "items": [
     {
       "rank": 10,
@@ -189,7 +189,7 @@
         "en": "In Shark Bay, Western Australia, researchers studied 18,000 genetic markers across samples from ten seagrass meadows. The results were surprising: it was all one plant. Smithsonian Magazine reports that this single seagrass has expanded over 180 kilometers, about 112 miles, and it covers more than 70 square miles. A study in Proceedings of the Royal Society B puts its age at about 4,500 years. Biggest of all, and it grows underwater."
       },
       "source": "https://www.smithsonianmag.com/smart-news/worlds-largest-plant-is-a-seagrass-that-clones-itself-180980189/",
-      "image": "Posidonia australis seagrass Shark Bay"
+      "image": "https://commons.wikimedia.org/wiki/File:Posidonia_australis.jpg"
     }
   ],
   "midroll_prompt": {

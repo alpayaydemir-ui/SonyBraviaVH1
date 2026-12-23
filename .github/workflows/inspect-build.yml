@@ -1,0 +1,72 @@
+# Manual, read-only look at a finished Modal build (docs/CLOUD.md): downloads it
+# from the volume and uploads contact sheets as an artifact. No GPU, no YouTube.
+name: Inspect build
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Bölüm (ör. ep145)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EP: ${{ inputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check input
+        run: '[[ "$EP" =~ ^ep[0-9]{3,4}$ ]] || { echo "::error::geçersiz bölüm"; exit 1; }'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          pip install ".[cloud]"
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      - name: Fetch from Modal volume
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          python -m omnifacts cloud fetch "$EP" --out "$RUNNER_TEMP/build"
+          mkdir -p "$RUNNER_TEMP/cache"
+          modal volume get omnifacts-data "/images/omnifacts/$EP" "$RUNNER_TEMP/cache"
+      - name: Contact sheets
+        run: |
+          mkdir -p sheets frames
+          ffmpeg -v error -i "$RUNNER_TEMP"/build/"$EP"/*_main.mp4 -vf fps=1/3,scale=384:216 frames/%04d.png
+          python - <<'PY'
+          import glob, os, pathlib, shutil
+          from PIL import Image, ImageDraw
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          def sheets(items, name, cols=5, rows=6):
+              for n in range(0, len(items), cols * rows):
+                  page = Image.new("RGB", (cols * 384, rows * 232), "black")
+                  for i, (path, label) in enumerate(items[n:n + cols * rows]):
+                      x, y = i % cols * 384, i // cols * 232
+                      with Image.open(path) as im:
+                          im = im.convert("RGB")
+                          im.thumbnail((384, 216))
+                          page.paste(im, (x, y))
+                      ImageDraw.Draw(page).text((x + 4, y + 219), label[:62], fill="white")
+                  page.save(f"sheets/{name}{n // (cols * rows) + 1:02d}.jpg", quality=80)
+          sheets([(p, f"t={i * 3 // 60}:{i * 3 % 60:02d}") for i, p in enumerate(sorted(glob.glob("frames/*.png")))], "frames")
+          imgs = sorted(p for p in (tmp / "cache").rglob("*") if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+          sheets([(p, str(p.relative_to(tmp / "cache"))) for p in imgs], "images")
+          for root in ("cache", "build"):
+              for p in (tmp / root).rglob("*"):
+                  if p.suffix in (".json", ".srt"):
+                      shutil.copy(p, "sheets/" + "_".join(p.relative_to(tmp).parts))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inspect-${{ inputs.episode }}
+          path: sheets/
+          retention-days: 3

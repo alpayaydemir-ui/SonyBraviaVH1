@@ -1104,6 +1104,18 @@
       "added_at": "2026-12-23T09:42:22Z",
       "uploaded_at": "2026-12-23T09:42:22Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep138",
+      "status": "scheduled",
+      "publish_at": "2026-12-25T01:00:00Z",
+      "video_id": "iVtTlM71nOU",
+      "notes": "2026-12-23 playlist: eklendi | 2026-12-23 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Does a Period in a Text Sound Mad? 📱 #Shorts",
+      "added_at": "2026-12-23T09:44:29Z",
+      "uploaded_at": "2026-12-23T09:44:29Z",
+      "attempts": 0
     }
   ]
 }

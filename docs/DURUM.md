@@ -40,8 +40,8 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 
 - **Görsel çeşitlilik (24.12, Alpay isteği "ücretsiz alternatif bul, öğrensinler"):** yeni short'ta kadraj ≤3 sn'de bir değişir, ilk 1,5 sn'de olay görünür; `tools/sahne/` (3B karakter, derinlikli fotoğraf, harita uçuşu) ve denetçi `kadraj_say.py`. Kurallar: `research/gorsel-cesitlilik-2026-12-24.md`.
 
-## Kararlar — KeyfiZar (Türkçe; icerik-uretim özel, bist-tarama herkese açık)
-- Haftalık parti: 7 short (`keyfizar-haftalik`). Ses XTTS + BelgeselSesi.wav (depoya girmez). bist-tarama: dal → PR → squash; `SISTEM_DURUMU.md` aynı commit'te.
+## Kararlar — KeyfiZar (Türkçe; özel `icerik-uretim` deposu. `bist-tarama` yalnız borsa, 24.12'de ayrıldı)
+- Haftalık parti: 7 short (`keyfizar-haftalik`). Ses XTTS + BelgeselSesi.wav (depoya girmez). Beceriler `icerik-uretim/.claude/skills/`; değişiklik doğrudan `main`'e gider.
 - X paylaşımı (11.12): X API ücretli → kullanılmaz. Her akşam 20:41 (İstanbul) tek tıklık paylaşım bağlantıları Gmail ile gider (`trig_01SqoPAiUj34CdDidPWzFXAs`; 24.12'de kendi küçük oturumuna taşındı, bu sohbete bağlı değil).
 - Kanallar arası skill paylaşımı serbest; Lemo kategorileri ve görünüm şablonları kanala aittir (`CLAUDE.md` 4b/4c).
 

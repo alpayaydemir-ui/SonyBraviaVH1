@@ -47,7 +47,7 @@ ep068/ep069 + KeyfiZar 061/060 "Darağacı" (16.12.2026, `tools/story/ep068.json
 4. **Kurgu:** `tools/story/build_story[_tr].py` (zaman çizelgesi + sentez müzik miksi) →
    `tools/story/build_clips[_tr].py` (klipler + ASS katmanı; `picks.json`: anahtar → Pixabay id,
    `id@1.8` = klibe 1,8 sn'den başla, `photo:ad` = durağan görsel; `STORY_PHOTOS` klasörü).
-   EN: 2 geçişli ~1700k (≤95 MB). TR: `icerik-uretim/araclar/bitir.py --imza 0` (marka.py yolu: `/home/user/bist-tarama`).
+   EN: 2 geçişli ~1700k (≤95 MB). TR: `icerik-uretim/araclar/bitir.py --imza 0` (marka.py aynı depoda).
    **Yeni (Darağacı, ep068):** tek yapılandırma dosyalı `tools/story/story.py` (`tools/story/ep068.json` örnek):
    `story.py timeline <cfg> long|short en|tr <ses_klasörü> <çıktı> src` → `story.py render <cfg> <mod> <dil> <çıktı> <klipler> <fontlar> <out.mp4>`.
    Seçim sözdizimi: Pixabay id, `id@sn`, `ai:anahtar` (`<klipler>/ai/anahtar.mp4`), `photo:ad`. Satır listesi dile göre (`{"en":[…],"tr":[…]}`) olabilir.

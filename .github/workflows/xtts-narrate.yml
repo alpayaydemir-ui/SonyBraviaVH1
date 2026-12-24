@@ -3,7 +3,7 @@ name: XTTS narrate (Turkish, KeyfiZar voice)
 # Turkish narration for an external video with XTTS v2 + the narrator reference voice
 # (Modal volume /voice/narrator_ref.wav = BelgeselSesi.wav; never stored in the repo).
 # Same rules as KeyfiZar's xtts_say.py: up to 5 seeds per sentence, Whisper check (>= 0.97),
-# tail cut after the last word (keyfizar-cell/bist-tarama ses_duzen.py). CPU only, no paid service.
+# tail cut after the last word (tools/xtts/ses_duzen.py). CPU only, no paid service.
 # Output: one wav + sentence cues per line on branch voice/kz-<ep> (delete with cleanup-branches.yml).
 
 on:
@@ -65,7 +65,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.5.1" "torchaudio==2.5.1"
           pip install coqui-tts "transformers==4.46.2" faster-whisper soundfile modal six
-          git clone -q --depth 1 https://github.com/keyfizar-cell/bist-tarama "$RUNNER_TEMP/bist"
 
       - name: Reference voice (Modal volume)
         env:
@@ -85,7 +84,7 @@ jobs:
           cat > "$RUNNER_TEMP/synth.py" <<'PY'
           import difflib, json, os, re, sys
           import numpy as np, soundfile as sf, torch
-          sys.path.insert(0, os.path.join(os.environ["RUNNER_TEMP"], "bist/.claude/skills/cinematic-film/scripts"))
+          sys.path.insert(0, "tools/xtts")
           from ses_duzen import ESIK_DB, kuyruk_kes, son_kelime_basi, tts_metni
           from faster_whisper import WhisperModel
           from TTS.api import TTS

@@ -16,7 +16,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 
   | İçerik | Saat | Sıklık |
   |---|---|---|
-  | Uzun video | 20:00 | Çar + Paz (13.12; Paz = Three.js/3D yuvası) |
+  | Uzun video | 20:00 | Çar + Paz (13.12; Paz = Three.js/3D yuvası); kuyruktan. **Yeni yazım 24.01.2027'ye kadar durdu** |
   | Otomatik short (`shorts.yml`, `shorts/plan.json`) | 17:00 | her gün |
   | Deyim short'u "Idiom Origins" | 23:00 | haftada 3–4 |
   | 90s Magazine Quiz | 11:00 | her gün (19.12–01.01: ep083–096) |
@@ -27,6 +27,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **Oynatma listeleri (22.12):** her video bir listede. Yeni bölümde `"playlist"` zorunlu; eskiler `publish/playlist_map.json`, auto short ana bölümü izler.
 - **Strateji (13.12, 2 haftalık analiz):** izlenmenin ~%96'sı Shorts → önce short; uzun video haftada 2; seriler ve oynatma listeleri; kalıp başlık yok. Yaşayan strateji ve konu havuzu `research/strateji.md` (haftalık rutin günceller).
 - **Seri blokları (18.12):** kanal bilimle sınırlı değil; her 10 video bir seri (short ve uzun ayrı). Sayaç ve plan `research/strateji.md` §3b.
+- **Uzun video arası (24.12, Alpay kararı):** 27.12, 03.01, 10.01, 17.01 partilerinde uzun bölüm yazılmaz, yalnız 4 short; kuyruktaki 9 uzun video yayınlanır. 24.01'de kalan sayı ve izlenmeyle Alpay'a sorulur (`research/strateji.md` §3b).
 - **Konu ağırlığı (24.12, Alpay kararı):** haftada 4 short'un 3'ü hayvanlı deyim / tuhaf yasa / "gerçekten oldu mu?", 1'i çeşit. 90'lar, internet ve Gen Z quizinden **yeni parti yok**; planlanmış olanlar çıkar. Kural ve havuz `research/strateji.md` §3b, §6.
 - **90s Magazine Quiz (16.12):** dergi görünümü + puan/"Then vs Now"; her bilgi gerçek ve kaynaklı. Şablon `tools/mag90/`. Sonraki partide quiz anlatımı kısalacak (şimdi 44–56 sn). Not: `research/90s-magazine-2026-12-16.md`.
 - **Gen Z serisi (16.12):** genç kitleye quiz/argo-meme kökeni/internet tartışmaları; ücretsiz Lemo stilleri dönüşümlü. Not: `research/genz-shorts-2026-12-16.md`. 17.12 kanal ayrımından sonra yeni partide yalnız OmniFacts Lemo aralığı kullanılır.

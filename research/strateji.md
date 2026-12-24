@@ -48,10 +48,16 @@ Kaynak: analiz raporu issue #6/#8 (30.11–06.12).
 | **Seri blokları** (Bölüm 3b) | haftada 3–4 short | 30–40 sn | 10'arlı bloklar; Idiom Origins (S1) bunlardan biri, en iyi performanslı seri olarak sık geri döner (araya ≥3 blok) |
 | **Uzun video tanıtımı** | uzun bölüm başına 2–4 short | otomatik kesim (17:00) + related video | Açıklamada uzun video bağlantısı var. Studio'da related video elle |
 | **Gündem / mevsim gerçeği** | haftada 1–2 short | 30–40 sn | Takvim olayı (meteor yağmuru, bayram, yıl dönümü); yayın olaydan 1–2 gün önce |
-| **Uzun video** | haftada 2 (Çar + Paz) | 5–10 dk | Pazar = Three.js/3D yuvası |
+| **Uzun video** | yayın haftada 2 (Çar + Paz), **yeni yazım 24.01.2027'ye kadar durdu** | 5–10 dk | Pazar = Three.js/3D yuvası. Kuyruktaki 9 uzun video bu sürede yayınlanır |
 
 ## 3b. Seri blokları (Alpay kararı 18.12.2026)
 Kanal yalnız bilim kanalı değil: her 10 video bir tür, sonraki 10 başka tür. Shorts ve uzun videolar ayrı sayılır.
+
+**Uzun video arası (Alpay kararı 24.12.2026; 27.12, 03.01, 10.01 ve 17.01 partileri)**
+Yeni uzun bölüm yazılmaz; haftalık parti yalnız 4 short'tur. Neden: 13–19.12 haftasında 4.801 izlenmenin yaklaşık 40'ı uzun
+videolardan geldi, 9 uzun video zaten sırada. Kuyruktakiler Çar + Paz yayınlanmaya devam eder, L5 sayacı 2/10'da bekler.
+**24.01.2027 partisi:** önce kuyrukta kalan uzun video sayısı ve son 4 haftanın uzun video izlenmesi yazılır, karar Alpay'a
+sorulur; yanıt gelmeden yeni uzun bölüm yazılmaz.
 
 **Konu ağırlığı (Alpay kararı 24.12.2026; aşağıdaki blok kurallarından önce gelir)**
 Sayılar: hayvanlı deyim, tuhaf yasa ve "gerçekten oldu mu?" 550–1.426 izlenme; 90'lar ve internet quizleri 44–151.
@@ -110,7 +116,7 @@ Sayılar: hayvanlı deyim, tuhaf yasa ve "gerçekten oldu mu?" 550–1.426 izlen
 |---|---|---|---|---|
 | Short · Ağırlık (haftada 3) | S2 Wait, That Really Happened? | yazılmadı | 0/10 | S11 → S1 (hayvanlı) → S2 → … |
 | Short · Çeşit (haftada 1) | S10 Mind Tricks | ep148 | 2/10 (ep148–149) | S3 → S8 → S6 → S7 → S9 → S4 → S5 (S1 Idiom Origins 10/10 bitti: ep073–080 + ep146–147) |
-| Uzun | L5 Records & Extremes | ep144 | 2/10 (ep144–145) | L2 → L1 → L3 → L5 → L4 (Alpay 18.12: rekorlar önce; L4 kural gereği L1'den 3 blok sonra). L5 yazılanlar: ep144 en yaşlı canlılar, ep145 en büyük canlılar ve rekor boyutlar |
+| Uzun (24.01.2027'ye kadar durdu) | L5 Records & Extremes | ep144 | 2/10 (ep144–145) | L2 → L1 → L3 → L5 → L4 (Alpay 18.12: rekorlar önce; L4 kural gereği L1'den 3 blok sonra). L5 yazılanlar: ep144 en yaşlı canlılar, ep145 en büyük canlılar ve rekor boyutlar |
 
 ## 4. Başlık ve kanca kuralları
 - **Başlık ailesi değişir, seri kimliği sabit kalır.** Seri kimliği şu dört yerde durur:
@@ -224,6 +230,8 @@ rule of thumb, cold turkey. Hassas olan bury the hatchet konusu yalnız dikkatli
 ## Haftalık güncelleme
 <!-- Haftalık rutin buraya en yeni üstte olacak şekilde 3–5 satır ekler: tarih, en iyi/kötü short (sayı),
      öğrenilen bir şey, havuza eklenen/çıkarılan konu. -->
+- 24.12.2026 (Alpay kararı): Uzun video yazımına 4 hafta ara (§3b başı): 27.12–17.01 partileri yalnız 4 short; kuyruktaki 9 uzun video
+  yayınlanır; 24.01'de sayılarla yeniden sorulur.
 - 24.12.2026 (Alpay kararı): Konu ağırlığı değişti (§3b başı): haftada 3 Ağırlık (S2, S11, hayvanlı S1) + 1 Çeşit short'u; 90'lar/internet/Gen Z
   quizinden yeni parti yok. Dayanak: analiz #12 (13–19.12, 4.801 izlenme, −%34): dilimli ekmek yasağı 640 (%72 izlenme oranı), çorba yasası 552;
   90'lar maaş quizi 64, internet tarihi quizi 44. İlk Ağırlık bloğu 27.12 partisiyle başlar.

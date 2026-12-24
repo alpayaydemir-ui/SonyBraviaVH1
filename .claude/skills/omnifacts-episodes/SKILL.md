@@ -31,6 +31,9 @@ Read first: `episodes/ep003/episode.json` (reference episode),
      "Title patterns" and "title ideas". Only then the web (WebSearch, standard first).
    - Write the chosen calendar hook into the batch note in `research/`.
 3. Choose N topics. Rules:
+   - **Long-video pause (Alpay, 24.12.2026; `research/strateji.md` §3b):** the weekly batches of
+     27.12, 03.01, 10.01 and 17.01 contain 4 shorts and no long episode. On 24.01.2027 report the
+     remaining long queue and its views, ask Alpay, and write no long episode before the answer.
    - **Topic weight (Alpay, 24.12.2026; `research/strateji.md` §3b, wins over the block rule):** of
      each week's 4 shorts, 3 come from the priority block (S2 "really happened?", S11 weird laws,
      S1 animal idioms only) and 1 from the variety block. No new 90s, internet or Gen Z quiz batches.

@@ -216,6 +216,18 @@
       "added_at": "2026-12-23T20:41:19Z",
       "uploaded_at": "2026-12-23T20:41:19Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep010-r02",
+      "status": "scheduled",
+      "publish_at": "2026-12-26T17:00:00Z",
+      "video_id": "81M1Qhb6DOg",
+      "notes": "2026-12-24 playlist: eklendi | 2026-12-24 Short, ana video m_Dj8KrKCI4",
+      "title": "A Century Later, a Colossal Squid Was Filmed Alive #Shorts",
+      "added_at": "2026-12-24T20:39:37Z",
+      "uploaded_at": "2026-12-24T20:39:37Z",
+      "attempts": 0
     }
   ]
 }

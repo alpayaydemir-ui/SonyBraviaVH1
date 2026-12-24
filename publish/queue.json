@@ -1128,6 +1128,18 @@
       "added_at": "2026-12-23T09:46:53Z",
       "uploaded_at": "2026-12-23T09:46:53Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep139",
+      "status": "scheduled",
+      "publish_at": "2026-12-26T01:00:00Z",
+      "video_id": "tRSVRiJvq30",
+      "notes": "2026-12-24 playlist: eklendi | 2026-12-24 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Apollo's Computer Had Less Memory Than a Song 🚀 #Shorts",
+      "added_at": "2026-12-24T09:41:53Z",
+      "uploaded_at": "2026-12-24T09:41:53Z",
+      "attempts": 0
     }
   ]
 }

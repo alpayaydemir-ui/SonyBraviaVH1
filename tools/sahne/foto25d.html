@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><body><script type="module">
+// Tek fotoğraftan çok çekimli 2.5B kamera. veri.cekimler: [{t, foto, derinlik, bas:[x,y,yakinlik], son:[x,y,yakinlik], guc, sars}]
+// x,y: bakılan nokta (0-1, fotoğrafta). yakinlik: 1 = kareyi dolduran en geniş kırpım. guc: derinlik kayması (0.02-0.04; insan yüzünde ≤0.02; 0.05 üstü kenarları yırtar)
+import { W, H, veri, ara, yum, cik, cekim, yazilar } from "/ortak.js";
+const c = document.createElement("canvas"); c.width = W; c.height = H; document.body.prepend(c);
+const g = c.getContext("webgl2", { preserveDrawingBuffer: true });
+const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); return o; };
+const pr = g.createProgram();
+g.attachShader(pr, sh(g.VERTEX_SHADER, `#version 300 es
+in vec2 p;out vec2 u;void main(){u=vec2(p.x,-p.y)*.5+.5;gl_Position=vec4(p,0,1);}`));
+g.attachShader(pr, sh(g.FRAGMENT_SHADER, `#version 300 es
+precision highp float;in vec2 u;out vec4 o;uniform sampler2D f,d;uniform vec2 m,s,k;uniform float z,tt,flash,gren;
+float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 uv=m+(u-.5)*s;          // kırpım
+ vec2 kay=k+(u-.5)*s*z;                    // yana kayma + ileri dalış (yakın olan daha çok büyür)
+ vec2 q=uv-kay*.5;float a=1.;const float N=48.;float oa=1.,od=0.;   // önden arkaya yürü: ilk çarpan yüzey görünür (yırtık olmaz)
+ for(float i=0.;i<=N;i++){a=1.-i/N;q=uv-kay*(a-.5);float y=texture(d,q).r;if(y>=a){float w=(y-a)/max(1e-4,(y-a)+(oa-od));q=uv-kay*(mix(a,oa,w)-.5);break;}oa=a;od=y;}
+ vec3 x=texture(f,q).rgb;float v=smoothstep(1.25,.35,length((u-.5)*vec2(1.,1.25))*1.35);x*=mix(.55,1.,v);
+ x+=(r(u*917.+tt)-.5)*gren;o=vec4(mix(x,vec3(1.),flash),1);}`));
+g.linkProgram(pr); g.useProgram(pr); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, "p"); g.vertexAttribPointer(g.getAttribLocation(pr, "p"), 2, g.FLOAT, false, 0, 0);
+const U = (n) => g.getUniformLocation(pr, n); g.uniform1i(U("f"), 0); g.uniform1i(U("d"), 1);
+const dep = {}; for (const ad of new Set(veri.cekimler.flatMap((x) => [x.foto, x.derinlik]))) {
+  const im = new Image(); im.src = "/" + ad; await im.decode(); const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t);
+  g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D);
+  for (const k of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, k, g.MIRRORED_REPEAT); dep[ad] = [t, im.width, im.height];
+}
+window.draw = (t) => {
+  const [c1, k, no] = cekim(veri.cekimler, t), e = c1.sert ? cik(k) : yum(k), [x, y, z] = ara(c1.bas, c1.son, e), [ft, iw, ih] = dep[c1.foto];
+  const o = Math.min(iw / W, ih / H), s = [W * o / iw / z, H * o / ih / z], gc = c1.guc ?? 0.03, tt = t - c1.t, sr = (c1.sars || 0) * Math.exp(-tt * 5);
+  const m = [x, y].map((v, i) => Math.min(1 - s[i] / 2, Math.max(s[i] / 2, v)) + Math.sin(tt * (61 + 13 * i)) * 0.012 * sr);
+  g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, ft); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, dep[c1.derinlik][0]);
+  const yon = c1.yon ?? (no % 2 ? -1 : 1); g.uniform2f(U("m"), ...m); g.uniform2f(U("s"), ...s); g.uniform2f(U("k"), yon * gc * (e - 0.5) * 2 / z, gc * 0.25 * (e - 0.5));
+  g.uniform1f(U("z"), (c1.dalis ?? 0.08) * e); g.uniform1f(U("tt"), Math.floor(t * 24) % 97); g.uniform1f(U("gren"), veri.gren ?? 0.07); g.uniform1f(U("flash"), no && tt < 0.1 ? (0.1 - tt) * 6 * (veri.flas ?? 1) : 0);
+  g.drawArrays(g.TRIANGLES, 0, 3); yazilar(t);
+};
+window.hazir = true;
+</script>

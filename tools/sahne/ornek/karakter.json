@@ -1,0 +1,806 @@
+{
+ "sure": 6,
+ "zemin_rengi": "#8fd3ff",
+ "sis": [
+  9,
+  26
+ ],
+ "nesneler": [
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -16,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_A.gltf",
+   "yer": [
+    -16,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_E.gltf",
+   "yer": [
+    -16,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    -16,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -14,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_B.gltf",
+   "yer": [
+    -14,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_H.gltf",
+   "yer": [
+    -14,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -12,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_C.gltf",
+   "yer": [
+    -12,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_C.gltf",
+   "yer": [
+    -12,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    -12,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -10,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_D.gltf",
+   "yer": [
+    -10,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_A.gltf",
+   "yer": [
+    -10,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -8,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_E.gltf",
+   "yer": [
+    -8,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_G.gltf",
+   "yer": [
+    -8,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    -8,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -6,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_F.gltf",
+   "yer": [
+    -6,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_B.gltf",
+   "yer": [
+    -6,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -4,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_G.gltf",
+   "yer": [
+    -4,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_D.gltf",
+   "yer": [
+    -4,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    -4,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    -2,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_H.gltf",
+   "yer": [
+    -2,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_F.gltf",
+   "yer": [
+    -2,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    0,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_A.gltf",
+   "yer": [
+    0,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_E.gltf",
+   "yer": [
+    0,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    0,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    2,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_B.gltf",
+   "yer": [
+    2,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_H.gltf",
+   "yer": [
+    2,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    4,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_C.gltf",
+   "yer": [
+    4,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_C.gltf",
+   "yer": [
+    4,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    4,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    6,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_D.gltf",
+   "yer": [
+    6,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_A.gltf",
+   "yer": [
+    6,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    8,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_E.gltf",
+   "yer": [
+    8,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_G.gltf",
+   "yer": [
+    8,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    8,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    10,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_F.gltf",
+   "yer": [
+    10,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_B.gltf",
+   "yer": [
+    10,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    12,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_G.gltf",
+   "yer": [
+    12,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_D.gltf",
+   "yer": [
+    12,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    12,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    14,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_H.gltf",
+   "yer": [
+    14,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_F.gltf",
+   "yer": [
+    14,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/road_straight.gltf",
+   "yer": [
+    16,
+    0,
+    0
+   ],
+   "ry": 1.5708
+  },
+  {
+   "dosya": "varlik/sehir/building_A.gltf",
+   "yer": [
+    16,
+    0,
+    -2.0
+   ],
+   "ry": 0
+  },
+  {
+   "dosya": "varlik/sehir/building_E.gltf",
+   "yer": [
+    16,
+    0,
+    -4.2
+   ],
+   "ry": 0,
+   "olcek": 1.25
+  },
+  {
+   "dosya": "varlik/sehir/streetlight.gltf",
+   "yer": [
+    16,
+    0,
+    -0.95
+   ],
+   "ry": 3.14
+  },
+  {
+   "dosya": "varlik/sehir/car_taxi.gltf",
+   "yer": [
+    0,
+    0,
+    0
+   ],
+   "yol": [
+    {
+     "t": 0,
+     "yer": [
+      -4.6,
+      0,
+      0.35
+     ],
+     "ry": 1.5708
+    },
+    {
+     "t": 6,
+     "yer": [
+      3.8,
+      0,
+      0.35
+     ],
+     "ry": 1.5708
+    }
+   ]
+  }
+ ],
+ "oyuncular": [
+  {
+   "ad": "ali",
+   "dosya": "varlik/karakter/Rogue.glb",
+   "goster": [],
+   "olcek": 0.42,
+   "yol": [
+    {
+     "t": 0,
+     "yer": [
+      -3,
+      0,
+      0.35
+     ],
+     "ry": 1.5708
+    },
+    {
+     "t": 3.4,
+     "yer": [
+      1.6,
+      0,
+      0.35
+     ],
+     "ry": 1.5708
+    },
+    {
+     "t": 3.41,
+     "yer": [
+      1.6,
+      0,
+      0.35
+     ],
+     "ry": 0.3
+    }
+   ],
+   "hareketler": [
+    {
+     "t": 0,
+     "ad": "Running_A",
+     "hiz": 1.25
+    },
+    {
+     "t": 3.4,
+     "ad": "Death_A",
+     "tek": 1
+    },
+    {
+     "t": 4.7,
+     "ad": "Lie_StandUp",
+     "tek": 1,
+     "hiz": 1.3
+    }
+   ]
+  },
+  {
+   "ad": "veli",
+   "dosya": "varlik/karakter/Barbarian.glb",
+   "goster": [],
+   "olcek": 0.42,
+   "yol": [
+    {
+     "t": 0,
+     "yer": [
+      2.6,
+      0,
+      0.9
+     ],
+     "ry": -1.2
+    }
+   ],
+   "hareketler": [
+    {
+     "t": 0,
+     "ad": "Idle"
+    },
+    {
+     "t": 3.9,
+     "ad": "Cheer"
+    }
+   ]
+  }
+ ],
+ "cekimler": [
+  {
+   "t": 0,
+   "izle": "ali",
+   "kamera": [
+    2.2,
+    0.55,
+    0.9
+   ],
+   "kamera2": [
+    1.7,
+    0.5,
+    1.1
+   ],
+   "hedef": [
+    0,
+    0.55,
+    0
+   ],
+   "fov": 44
+  },
+  {
+   "t": 1.3,
+   "izle": "ali",
+   "kamera": [
+    -0.2,
+    0.35,
+    3.6
+   ],
+   "kamera2": [
+    0.5,
+    0.45,
+    3.4
+   ],
+   "hedef": [
+    0.2,
+    0.75,
+    0
+   ],
+   "fov": 44
+  },
+  {
+   "t": 2.5,
+   "izle": "ali",
+   "kamera": [
+    -1.7,
+    1.5,
+    0.9
+   ],
+   "kamera2": [
+    -1.3,
+    1.2,
+    0.7
+   ],
+   "hedef": [
+    1.3,
+    0.35,
+    0.1
+   ],
+   "fov": 48
+  },
+  {
+   "t": 3.4,
+   "kamera": [
+    1.7,
+    0.75,
+    4.6
+   ],
+   "kamera2": [
+    1.75,
+    0.85,
+    5.1
+   ],
+   "hedef": [
+    1.95,
+    0.75,
+    0.4
+   ],
+   "fov": 42,
+   "sars": 1,
+   "sert": 1
+  },
+  {
+   "t": 4.8,
+   "kamera": [
+    1.2,
+    0.6,
+    3.0
+   ],
+   "kamera2": [
+    1.35,
+    0.62,
+    2.7
+   ],
+   "hedef": [
+    2.45,
+    0.95,
+    0.9
+   ],
+   "fov": 40
+  }
+ ],
+ "yazilar": [
+  {
+   "t": 0.1,
+   "bit": 2.5,
+   "metin": "KAÇ KAÇ KAÇ!",
+   "egim": -3,
+   "y": 0.08
+  },
+  {
+   "t": 3.4,
+   "bit": 4.8,
+   "metin": "GÜM!",
+   "boyut": 220,
+   "renk": "#ffd23f",
+   "egim": -6,
+   "y": 0.12
+  },
+  {
+   "t": 4.9,
+   "bit": 6,
+   "metin": "DEMEDİM Mİ?",
+   "zemin": "#d7263d",
+   "y": 0.08,
+   "boyut": 130
+  }
+ ],
+ "yer": "#8b8f94"
+}

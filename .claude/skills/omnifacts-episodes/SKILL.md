@@ -154,6 +154,11 @@ style wins; `python -m omnifacts build --style NAME …` overrides it per run.
 Only touch `_TOPIC_STYLES` in `styles.py` if a whole new theme needs a style,
 append (don't reorder) and keep `tests/test_visuals.py` green.
 
+Shorts and external builds: read `research/gorsel-cesitlilik-2026-12-24.md` first. The
+picture (not just the text) must change at least every 3 s and show the event within
+1.5 s; `tools/sahne/` makes multi-shot 3D characters, depth-parallax photos and map
+flights for free. Check with `python3 tools/sahne/kadraj_say.py video.mp4`.
+
 ## 5. Check until it passes
 
 ```

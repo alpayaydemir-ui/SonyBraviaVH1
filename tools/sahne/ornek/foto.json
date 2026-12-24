@@ -1,0 +1,80 @@
+{
+ "sure": 6,
+ "cekimler": [
+  {
+   "t": 0,
+   "foto": "varlik/foto.jpg",
+   "derinlik": "varlik/foto.png",
+   "bas": [
+    0.3,
+    0.5,
+    1.0
+   ],
+   "son": [
+    0.42,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "t": 1.7,
+   "foto": "varlik/foto.jpg",
+   "derinlik": "varlik/foto.png",
+   "bas": [
+    0.55,
+    0.35,
+    1.7
+   ],
+   "son": [
+    0.55,
+    0.4,
+    1.25
+   ],
+   "sars": 1,
+   "sert": 1
+  },
+  {
+   "t": 3.1,
+   "foto": "varlik/foto.jpg",
+   "derinlik": "varlik/foto.png",
+   "bas": [
+    0.75,
+    0.55,
+    1.25
+   ],
+   "son": [
+    0.6,
+    0.5,
+    1.35
+   ]
+  },
+  {
+   "t": 4.4,
+   "foto": "varlik/foto.jpg",
+   "derinlik": "varlik/foto.png",
+   "bas": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "son": [
+    0.5,
+    0.5,
+    1.35
+   ]
+  }
+ ],
+ "yazilar": [
+  {
+   "t": 0,
+   "bit": 1.7,
+   "metin": "TEK FOTOĞRAF"
+  },
+  {
+   "t": 1.7,
+   "bit": 3.1,
+   "metin": "ÜÇ ÇEKİM",
+   "renk": "#ffd23f"
+  }
+ ]
+}

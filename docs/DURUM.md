@@ -1,4 +1,4 @@
-# DURUM — kanal yönetimi özeti (son güncelleme 22.12.2026)
+# DURUM — kanal yönetimi özeti (son güncelleme 24.12.2026)
 
 Yeni oturum önce bunu okur; uzun sohbet geçmişine gerek yoktur. Ayrıntı: `CLAUDE.md`, `docs/PUBLISH.md`, `research/strateji.md`.
 Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdiklerimiz**. Bitmiş işler ve eski hatırlatmalar buraya yazılmaz (geçmiş: git log).
@@ -37,6 +37,8 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:09 UTC, Sonnet (Alpay kararı; model yalnız Alpay isterse değişir).
 - **Hedef:** Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
 
+- **Görsel çeşitlilik (24.12, Alpay isteği "ücretsiz alternatif bul, öğrensinler"):** yeni short'ta kadraj ≤3 sn'de bir değişir, ilk 1,5 sn'de olay görünür; `tools/sahne/` (3B karakter, derinlikli fotoğraf, harita uçuşu) ve denetçi `kadraj_say.py`. Kurallar: `research/gorsel-cesitlilik-2026-12-24.md`.
+
 ## Kararlar — KeyfiZar (Türkçe; icerik-uretim özel, bist-tarama herkese açık)
 - Haftalık parti: 7 short (`keyfizar-haftalik`). Ses XTTS + BelgeselSesi.wav (depoya girmez). bist-tarama: dal → PR → squash; `SISTEM_DURUMU.md` aynı commit'te.
 - X paylaşımı (11.12): X API ücretli → kullanılmaz. Her akşam 20:41 (İstanbul) tek tıklık paylaşım bağlantıları Gmail ile gider (`trig_01EMxmihLJ2LqkAjSq3CMkN5`, bu oturuma bağlı; Gmail gönderimi onay istemez).
@@ -48,11 +50,12 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **İçerik:** uydurma kaynak/alıntı (ör. "According to 1996 Cosmo"), gerçek dergi/marka adını sahte kaynak gibi kullanmak, "kıskandır/toksik flört" ve cinsiyet kalıbı esprileri.
 - **Yayın:** haftada 3+ uzun video (18 uzun video toplam ~140 izlenme; short'lara kaydırıldı).
 - **Araçlar:** v2.video (gerek yok); Open-Sora, Agnes, Seedance, open-generative-ai, AI-Content-Studio (ücretli ya da riskli); yt-dlp ile tek tek video verisi (YouTube bot engeli; yalnız düz kanal listesi çalışır).
+- **Görsel (24.12):** Depth Anything V2 Base/Large (CC BY-NC), RMBG-2.0, CPU'da yerel yapay zekâ videosu.
 - **Ses dosyaları:** BelgeselSesi.wav ve narrator_ref.wav asla commit'lenmez.
 
 ## Açık işler
 - **Funny American Idioms ep150–ep169 (22.12):** videolar `media/epNNN` dallarında, henüz yüklenmedi; plan günde 1, 01:00 UTC, 31.12.2026–19.01.2027 (`research/funny-idioms-2026-12-22.md`, `tools/idioms/`).
-- [Alpay] YouTube Analytics izni: Cloud Console'da Analytics API → Enable, yerel Claude Code'da `python -m omnifacts.analytics authorize`. O zamana kadar `weekly-analytics.yml` sessizce atlar.
+- YouTube Analytics çalışıyor: haftalık rapor GitHub issue olarak açılıyor (#6, #8, #10, #12).
 - [Alpay] KeyfiZar haftalık partiyi cumartesiye almak (`trig_01W6zgp7TjRtdsmWUVH5NiQ6`, CRON_TZ=Europe/Istanbul 57 10 * * 6) — ajan değiştiremiyor, claude.ai/code/routines'ten elle.
 - [Alpay] Yayından önce dinlenecekler: ep079/ep080 ("auld lang syne"), ep081 (Latince), ep085 "booyah", ep091 "Tamagotchi", ep093 "Dolly", ep130/ep140 "three".
 - Zamanlanmış görevler: `trig_01LCq2RqfsFEy2F4qWemYUBs` 90s+GenZ günlük yükleme (09:41 UTC, bitince kendini kapatır); deyim yüklemeleri 26.12 (ep079+ep081) ve 28.12 (ep080+ep082).

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><body><script type="module">
+// Küreden/ülkeden şehre uçuş + çizilen güzergâh + hareketli emoji. Sınırlar GÜNÜMÜZ sınırıdır (Natural Earth, kamu malı): tarihî konuda ekrana "günümüz sınırları" yaz.
+import { W, H, veri, ara, yum, cik, zip, cekim, yazilar, sik } from "/ortak.js";
+import { geoOrthographic, geoPath, geoGraticule10, geoInterpolate, geoDistance } from "/paket/d3-geo.js"; import { feature } from "/paket/topojson-client.js";
+const dunya = await (await fetch("/node_modules/world-atlas/countries-50m.json")).json(), ulk = feature(dunya, dunya.objects.countries).features;
+const c = document.createElement("canvas"); c.width = W; c.height = H; document.body.prepend(c); const x = c.getContext("2d"), r = { deniz: "#0d3b5e", kara: "#e9dcc0", sinir: "#a08c68", vurgu: "#e63946", yol: "#ffd23f", ...veri.renk }, b = W / 1080;
+await new Promise((o) => { const s = document.createElement("script"); s.src = "/node_modules/lottie-web/build/player/lottie_canvas.min.js"; s.onload = o; document.head.append(s); });
+const em = await Promise.all((veri.emojiler || []).map(async (e) => { const k = document.createElement("canvas"); k.width = k.height = 512; const a = lottie.loadAnimation({ renderer: "canvas", autoplay: false, loop: true, animationData: await (await fetch("/" + e.dosya)).json(), rendererSettings: { context: k.getContext("2d"), clearCanvas: true } }); return { ...e, k, a }; }));
+const P = geoOrthographic().clipAngle(90).precision(0.3), yol = geoPath(P, x), ger = geoGraticule10();
+window.draw = (t) => {
+  const [s, k] = cekim(veri.cekimler, t), e = s.sert ? cik(k) : yum(k), m = geoInterpolate(s.merkez, s.merkez2 || s.merkez)(e), z = Math.exp(ara(Math.log(s.yakin), Math.log(s.yakin2 || s.yakin), e));
+  P.rotate([-m[0], -m[1], s.yatik || 0]).scale(W * 0.46 * z).translate([W / 2, H * (veri.orta ?? 0.47)]);
+  const g = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, H * 0.7); g.addColorStop(0, "#14304a"); g.addColorStop(1, "#050b14"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.beginPath(); yol({ type: "Sphere" }); x.fillStyle = r.deniz; x.fill(); x.beginPath(); yol(ger); x.strokeStyle = "rgba(255,255,255,.09)"; x.lineWidth = 1.5 * b; x.stroke();
+  for (const u of ulk) { const v = (veri.vurgulu || []).includes(u.properties.name); x.beginPath(); yol(u); x.fillStyle = v ? r.vurgu : r.kara; x.fill(); x.strokeStyle = r.sinir; x.lineWidth = 1.6 * b; x.stroke(); }
+  for (const y of veri.yollar || []) { const p = yum((t - y.t) / y.sure); if (p <= 0) continue; const n = y.noktalar, L = n.slice(1).map((q, i) => geoDistance(n[i], q)), T = L.reduce((a, q) => a + q, 0); let kal = p * T; const cz = [n[0]]; for (let i = 0; i < L.length && kal > 0; i++) { const f = Math.min(1, kal / L[i]), ip = geoInterpolate(n[i], n[i + 1]); for (let j = 1; j <= 24; j++) cz.push(ip(f * j / 24)); kal -= L[i]; }
+    x.setLineDash([26 * b, 16 * b]); x.lineCap = "round"; x.beginPath(); yol({ type: "LineString", coordinates: cz }); x.strokeStyle = "rgba(0,0,0,.5)"; x.lineWidth = 17 * b; x.stroke(); x.strokeStyle = r.yol; x.lineWidth = 10 * b; x.stroke(); x.setLineDash([]); y.uc = cz.at(-1); }
+  x.textAlign = "center"; for (const n of veri.sehirler || []) { const a = zip((t - n.t) / 0.35); if (t < n.t || geoDistance(n.yer, m) > 1.5) continue; const [u, v] = P(n.yer), yn = n.yukari ? -1 : 1; x.beginPath(); x.arc(u, v, 17 * b * a, 0, 7); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 7 * b; x.strokeStyle = r.vurgu; x.stroke(); x.font = `${64 * b * a}px Baslik`; x.lineWidth = 12 * b; x.lineJoin = "round"; x.strokeStyle = "#101418"; x.strokeText(n.ad, u, v + (yn > 0 ? 82 : -38) * b); x.fillStyle = "#fff"; x.fillText(n.ad, u, v + (yn > 0 ? 82 : -38) * b); }
+  for (const i of em) { if (t < i.t || t >= i.bit) continue; i.a.goToAndStop(((t - i.t) * i.a.frameRate) % i.a.totalFrames, true); const o = i.boyut * b * zip((t - i.t) / 0.3), [u, v] = i.izle != null && veri.yollar[i.izle].uc ? P(veri.yollar[i.izle].uc) : [i.yer[0] * W, i.yer[1] * H]; x.drawImage(i.k, u - o / 2, v - o * (i.izle != null ? 1.05 : 0.5), o, o); }
+  yazilar(t);
+};
+window.hazir = true;
+</script>

@@ -85,6 +85,9 @@ KeyfiZar için kullandığımız skill ve araçlar OmniFacts'te, OmniFacts'inkil
   - KeyfiZar'ın numaralı stil seçme kuralı (`stiller.md`).
 - Ücretli araç onayı, kalite tabanı ve "depoya kopyalama yok" lisans kuralları iki kanalda da aynen geçerli.
 
+## 4d. Görsel çeşitlilik (24.12.2026)
+Her yeni short'tan önce `research/gorsel-cesitlilik-2026-12-24.md` okunur: kadraj ≤3 sn'de bir değişir (yazı değişimi sayılmaz), ilk 1,5 sn'de olay görünür. Çok çekimli görüntü motoru `tools/sahne/` (`README.md`); yayından önce `python3 tools/sahne/kadraj_say.py video.mp4`.
+
 ## 5. Disk ve artıklar
 - `out/` gitignore'da. Yüklenen videonun yerel kopyası, önizlemeler ve geçici klonlar (ör. `/tmp/opuscar-src`) iş bitince silinir.
 - Lemo-Opuscar dosyaları depoya kopyalanmaz (STYLE.md CC BY-NC).

@@ -1,0 +1,6 @@
+node_modules/
+varlik/
+paket/
+*.mp4
+*.png
+package-lock.json

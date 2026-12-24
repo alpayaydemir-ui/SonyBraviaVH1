@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><body><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script type="module">
+// CC0 hazır karakter + hazır hareketle çok çekimli 3B sahne (JSON ile). Bkz. README.
+import * as T from "three"; import { GLTFLoader } from "/node_modules/three/examples/jsm/loaders/GLTFLoader.js"; import { clone } from "/node_modules/three/examples/jsm/utils/SkeletonUtils.js";
+import { W, H, veri, ara, yum, cik, cekim, yazilar, sik } from "/ortak.js";
+const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = veri.poz ?? 1.15; document.body.prepend(R.domElement);
+const S = new T.Scene(), gok = new T.Color(veri.gok || "#8fd3ff"); S.background = gok; S.fog = new T.Fog(gok, veri.sis?.[0] ?? 14, veri.sis?.[1] ?? 46);
+S.add(new T.HemisphereLight(veri.gok_isik || "#ffffff", veri.yer_isik || "#b08a60", 1.5)); const G = new T.DirectionalLight(veri.gunes || "#fff1d6", 3); G.position.set(...(veri.gunes_yeri || [6, 11, 7])); G.castShadow = true; G.shadow.mapSize.set(1536, 1536); Object.assign(G.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); G.shadow.normalBias = 0.04; S.add(G, G.target);
+const yer = new T.Mesh(new T.CircleGeometry(80, 48), new T.MeshStandardMaterial({ color: veri.yer || "#7fc06a", roughness: 1 })); yer.rotation.x = -Math.PI / 2; yer.position.y = -0.01; yer.receiveShadow = true; S.add(yer);
+const L = new GLTFLoader(), on = {}; const yukle = async (f) => (on[f] ??= await L.loadAsync("/" + f)); const golge = (o) => o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; } });
+for (const n of veri.nesneler || []) { const o = (await yukle(n.dosya)).scene.clone(); o.position.set(...n.yer); o.rotation.y = n.ry || 0; o.scale.setScalar(n.olcek || 1); golge(o); S.add(o); n.o = o; }
+const oy = {}; for (const a of veri.oyuncular) { const g = await yukle(a.dosya), o = clone(g.scene); golge(o); o.traverse((m) => { if (a.goster && m.isMesh && !m.isSkinnedMesh) m.visible = a.goster.includes(m.name); }); o.scale.setScalar(a.olcek || 1); S.add(o);
+  const mx = new T.AnimationMixer(o), kl = {}; for (const e of a.hareketler) { const c = g.animations.find((x) => x.name === e.ad); if (!c) throw Error("hareket yok: " + e.ad); kl[e.ad] ??= mx.clipAction(c); kl[e.ad].play(); } oy[a.ad] = { a, o, mx, kl }; }
+const cam = new T.PerspectiveCamera(40, W / H, 0.05, 200), v = new T.Vector3();
+const yol = (l, t) => { let i = 0; while (i + 1 < l.length && t >= l[i + 1].t) i++; const p = l[i], n = l[i + 1]; if (!n) return p; const k = sik((t - p.t) / (n.t - p.t)); return { yer: ara(p.yer, n.yer, p.yumusak ? yum(k) : k), ry: ara(p.ry || 0, n.ry ?? p.ry ?? 0, k) }; };
+window.draw = (t) => {
+  for (const { a, o, mx, kl } of Object.values(oy)) { const p = yol(a.yol, t); o.position.set(...p.yer); o.rotation.y = p.ry || 0;
+    const h = a.hareketler; let i = 0; while (i + 1 < h.length && t >= h[i + 1].t) i++; const g = i ? yum((t - h[i].t) / (h[i].gecis ?? 0.18)) : 1;
+    for (const k of Object.values(kl)) k.setEffectiveWeight(0); const koy = (e, w) => { const k = kl[e.ad], d = k.getClip().duration, s = Math.max(0, t - e.t) * (e.hiz || 1) + (e.bas || 0); k.time = e.tek ? Math.min(s, d - 0.001) : s % d; k.setEffectiveWeight(k.getEffectiveWeight() + w); };
+    if (g < 1) koy(h[i - 1], 1 - g); koy(h[i], g); mx.update(0); }
+  for (const n of veri.nesneler || []) if (n.yol) { const p = yol(n.yol, t); n.o.position.set(...p.yer); n.o.rotation.y = p.ry || 0; }
+  const [c, k] = cekim(veri.cekimler, t), e = c.sert ? cik(k) : yum(k), tk = c.izle ? oy[c.izle].o.position : v.set(0, 0, 0), tt = t - c.t, sr = (c.sars || 0) * Math.exp(-tt * 4);
+  const K = ara(c.kamera, c.kamera2 || c.kamera, e), D = ara(c.hedef, c.hedef2 || c.hedef, e);
+  cam.fov = ara(c.fov || 40, c.fov2 || c.fov || 40, e); cam.updateProjectionMatrix(); cam.position.set(K[0] + tk.x + Math.sin(tt * 71) * 0.12 * sr, K[1] + Math.sin(tt * 83) * 0.12 * sr, K[2] + tk.z); cam.up.set(Math.sin(c.yatik || 0), Math.cos(c.yatik || 0), 0); cam.lookAt(D[0] + tk.x, D[1], D[2] + tk.z);
+  G.target.position.set(D[0] + tk.x, 0, D[2] + tk.z); G.position.copy(G.target.position).add(new T.Vector3(...(veri.gunes_yeri || [6, 11, 7]))); R.render(S, cam); yazilar(t);
+};
+window.hazir = true;
+</script>

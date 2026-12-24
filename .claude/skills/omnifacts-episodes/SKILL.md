@@ -164,6 +164,9 @@ Shorts and external builds: read `research/gorsel-cesitlilik-2026-12-24.md` firs
 picture (not just the text) must change at least every 3 s and show the event within
 1.5 s; `tools/sahne/` makes multi-shot 3D characters, depth-parallax photos and map
 flights for free. Check with `python3 tools/sahne/kadraj_say.py video.mp4`.
+For stories made of events and objects (weird law, "did it really happen?", invention) use the
+motion-graphics template `tools/hareket/` (`README.md` there): at most 2 of the week's shorts, on
+trial from the 27.12.2026 batch. In the batch note mark which shorts suit it ("hareket: evet").
 
 ## 5. Check until it passes
 

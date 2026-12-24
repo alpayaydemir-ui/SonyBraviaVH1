@@ -228,6 +228,8 @@ rule of thumb, cold turkey. Hassas olan bury the hatchet konusu yalnız dikkatli
 - Uzun videoda related video tıklaması Studio'dan izlenir. Haftada <10 izlenme sürerse uzun video sayısı yeniden tartışılır.
 
 ## Haftalık güncelleme
+<!-- Hareketli grafik denemesi (tools/hareket, 27.12.2026'dan): her short'un 48 saatlik satırına "hareket: evet/hayır" yazılır; 6 hareketli
+     short olunca medyan izlenme oranı diğer Ağırlık short'larıyla karşılaştırılır. -->
 <!-- Haftalık rutin buraya en yeni üstte olacak şekilde 3–5 satır ekler: tarih, en iyi/kötü short (sayı),
      öğrenilen bir şey, havuza eklenen/çıkarılan konu. -->
 - 24.12.2026 (Alpay kararı): Uzun video yazımına 4 hafta ara (§3b başı): 27.12–17.01 partileri yalnız 4 short; kuyruktaki 9 uzun video

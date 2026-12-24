@@ -1,0 +1,9 @@
+{
+  "name": "omnifacts-hareket",
+  "private": true,
+  "description": "Hareketli grafik short'ları (HyperFrames). Kurulum: bash kur.sh",
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.9.53"
+  }
+}

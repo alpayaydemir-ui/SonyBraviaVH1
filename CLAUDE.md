@@ -87,6 +87,7 @@ KeyfiZar için kullandığımız skill ve araçlar OmniFacts'te, OmniFacts'inkil
 
 ## 4d. Görsel çeşitlilik (24.12.2026)
 Her yeni short'tan önce `research/gorsel-cesitlilik-2026-12-24.md` okunur: kadraj ≤3 sn'de bir değişir (yazı değişimi sayılmaz), ilk 1,5 sn'de olay görünür. Çok çekimli görüntü motoru `tools/sahne/` (`README.md`); yayından önce `python3 tools/sahne/kadraj_say.py video.mp4`.
+Olay ve nesne içeren konularda (tuhaf yasa, "gerçekten oldu mu?", icat) hareketli grafik şablonu `tools/hareket/` (Alpay onayı 25.12.2026; partide en çok 2, deneme planı README'de).
 
 ## 5. Disk ve artıklar
 - `out/` gitignore'da. Yüklenen videonun yerel kopyası, önizlemeler ve geçici klonlar (ör. `/tmp/opuscar-src`) iş bitince silinir.

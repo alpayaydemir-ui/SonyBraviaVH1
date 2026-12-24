@@ -32,7 +32,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **90s Magazine Quiz (16.12):** dergi görünümü + puan/"Then vs Now"; her bilgi gerçek ve kaynaklı. Şablon `tools/mag90/`. Sonraki partide quiz anlatımı kısalacak (şimdi 44–56 sn). Not: `research/90s-magazine-2026-12-16.md`.
 - **Gen Z serisi (16.12):** genç kitleye quiz/argo-meme kökeni/internet tartışmaları; ücretsiz Lemo stilleri dönüşümlü. Not: `research/genz-shorts-2026-12-16.md`. 17.12 kanal ayrımından sonra yeni partide yalnız OmniFacts Lemo aralığı kullanılır.
 - **Top 5 serisi (22.12):** ep170–ep189 (rekor / araba / müzik / film), ölçülebilir ölçüt + tarih şart; 01–20.01.2027 her gün 14:00 UTC planlandı (yüklenmedi). Şablon `tools/top5/`, not `research/top5-2026-12-22.md`.
-- **Görsel motorlar:** Lemo-Opuscar (gerektiğinde, `CLAUDE.md` 4b; OmniFacts Lemo 36–51, 58–61, 67–99), Three.js (`tools/three3d/`, 06.12 onay), Manim (`tools/manim/`, 17.12).
+- **Görsel motorlar:** Lemo-Opuscar (gerektiğinde, `CLAUDE.md` 4b; OmniFacts Lemo 36–51, 58–61, 67–99), Three.js (`tools/three3d/`, 06.12 onay), Manim (`tools/manim/`, 17.12), **hareketli grafik** (`tools/hareket/`, HyperFrames; 25.12 onay: 27.12 partisinden itibaren haftada 1–2 short'ta denenir, 6 short sonra izlenme oranı karşılaştırılır).
 - **Anlatıcı (08.12):** Chatterbox preset `N` ep065+ (ep001 dahil); ep002–064 `Q`da kalır.
 - **Uzun video süresi (10.12):** 5–10 dk (sert sınır 10). İstisna: konuk öykü videoları öykünün tamamı (Darağacı 13:48).
 - **Konuk öykü videoları (Bülent Ersin):** kararlar ve reddedilenler `docs/STORY_VIDEO.md` (geri oynatma yok, öyküye göre film müziği, Pixabay + Wan AI, önce önizleme sonra "yükle").

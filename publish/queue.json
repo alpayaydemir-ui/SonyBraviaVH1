@@ -1140,6 +1140,18 @@
       "added_at": "2026-12-24T09:41:53Z",
       "uploaded_at": "2026-12-24T09:41:53Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep090",
+      "status": "scheduled",
+      "publish_at": "2026-12-26T11:00:00Z",
+      "video_id": "zMXxIZYcPno",
+      "notes": "2026-12-24 playlist: eklendi | 2026-12-24 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "In 1997, Most US Homes Had No Computer 🖥️ Then vs Now #Shorts",
+      "added_at": "2026-12-24T09:43:26Z",
+      "uploaded_at": "2026-12-24T09:43:26Z",
+      "attempts": 0
     }
   ]
 }

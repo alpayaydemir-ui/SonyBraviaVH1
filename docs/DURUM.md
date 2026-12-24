@@ -27,6 +27,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **Oynatma listeleri (22.12):** her video bir listede. Yeni bölümde `"playlist"` zorunlu; eskiler `publish/playlist_map.json`, auto short ana bölümü izler.
 - **Strateji (13.12, 2 haftalık analiz):** izlenmenin ~%96'sı Shorts → önce short; uzun video haftada 2; seriler ve oynatma listeleri; kalıp başlık yok. Yaşayan strateji ve konu havuzu `research/strateji.md` (haftalık rutin günceller).
 - **Seri blokları (18.12):** kanal bilimle sınırlı değil; her 10 video bir seri (short ve uzun ayrı). Sayaç ve plan `research/strateji.md` §3b.
+- **Konu ağırlığı (24.12, Alpay kararı):** haftada 4 short'un 3'ü hayvanlı deyim / tuhaf yasa / "gerçekten oldu mu?", 1'i çeşit. 90'lar, internet ve Gen Z quizinden **yeni parti yok**; planlanmış olanlar çıkar. Kural ve havuz `research/strateji.md` §3b, §6.
 - **90s Magazine Quiz (16.12):** dergi görünümü + puan/"Then vs Now"; her bilgi gerçek ve kaynaklı. Şablon `tools/mag90/`. Sonraki partide quiz anlatımı kısalacak (şimdi 44–56 sn). Not: `research/90s-magazine-2026-12-16.md`.
 - **Gen Z serisi (16.12):** genç kitleye quiz/argo-meme kökeni/internet tartışmaları; ücretsiz Lemo stilleri dönüşümlü. Not: `research/genz-shorts-2026-12-16.md`. 17.12 kanal ayrımından sonra yeni partide yalnız OmniFacts Lemo aralığı kullanılır.
 - **Top 5 serisi (22.12):** ep170–ep189 (rekor / araba / müzik / film), ölçülebilir ölçüt + tarih şart; 01–20.01.2027 her gün 14:00 UTC planlandı (yüklenmedi). Şablon `tools/top5/`, not `research/top5-2026-12-22.md`.
@@ -41,7 +42,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 
 ## Kararlar — KeyfiZar (Türkçe; icerik-uretim özel, bist-tarama herkese açık)
 - Haftalık parti: 7 short (`keyfizar-haftalik`). Ses XTTS + BelgeselSesi.wav (depoya girmez). bist-tarama: dal → PR → squash; `SISTEM_DURUMU.md` aynı commit'te.
-- X paylaşımı (11.12): X API ücretli → kullanılmaz. Her akşam 20:41 (İstanbul) tek tıklık paylaşım bağlantıları Gmail ile gider (`trig_01EMxmihLJ2LqkAjSq3CMkN5`, bu oturuma bağlı; Gmail gönderimi onay istemez).
+- X paylaşımı (11.12): X API ücretli → kullanılmaz. Her akşam 20:41 (İstanbul) tek tıklık paylaşım bağlantıları Gmail ile gider (`trig_01SqoPAiUj34CdDidPWzFXAs`; 24.12'de kendi küçük oturumuna taşındı, bu sohbete bağlı değil).
 - Kanallar arası skill paylaşımı serbest; Lemo kategorileri ve görünüm şablonları kanala aittir (`CLAUDE.md` 4b/4c).
 
 ## Kullanmamaya karar verdiklerimiz
@@ -56,8 +57,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 ## Açık işler
 - **Funny American Idioms ep150–ep169 (22.12):** videolar `media/epNNN` dallarında, henüz yüklenmedi; plan günde 1, 01:00 UTC, 31.12.2026–19.01.2027 (`research/funny-idioms-2026-12-22.md`, `tools/idioms/`).
 - YouTube Analytics çalışıyor: haftalık rapor GitHub issue olarak açılıyor (#6, #8, #10, #12).
-- [Alpay] KeyfiZar haftalık partiyi cumartesiye almak (`trig_01W6zgp7TjRtdsmWUVH5NiQ6`, CRON_TZ=Europe/Istanbul 57 10 * * 6) — ajan değiştiremiyor, claude.ai/code/routines'ten elle.
 - [Alpay] Yayından önce dinlenecekler: ep079/ep080 ("auld lang syne"), ep081 (Latince), ep085 "booyah", ep091 "Tamagotchi", ep093 "Dolly", ep130/ep140 "three".
 - Zamanlanmış görevler: `trig_01LCq2RqfsFEy2F4qWemYUBs` 90s+GenZ günlük yükleme (09:41 UTC, bitince kendini kapatır); deyim yüklemeleri 26.12 (ep079+ep081) ve 28.12 (ep080+ep082).
-- **Sonraki parti:** 90s + Gen Z stoğu 30.12–01.01'de biter → ~26.12'de yeni parti (daha kısa quiz, yalnız OmniFacts Lemo aralığı).
+- **Sonraki ek parti:** 90s + Gen Z yerine Ağırlık serileri (24.12 kararı). Günlük yuvalar 20.01.2027'ye kadar dolu; ek parti Alpay isteyince üretilir.
 - Beklemede (Alpay isterse): kalan 7 Three.js fikri; Social Media Skills eklentisi; cinecode ile ses/müzik denemesi.

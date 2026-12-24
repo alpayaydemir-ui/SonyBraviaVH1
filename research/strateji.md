@@ -53,9 +53,20 @@ Kaynak: analiz raporu issue #6/#8 (30.11–06.12).
 ## 3b. Seri blokları (Alpay kararı 18.12.2026)
 Kanal yalnız bilim kanalı değil: her 10 video bir tür, sonraki 10 başka tür. Shorts ve uzun videolar ayrı sayılır.
 
+**Konu ağırlığı (Alpay kararı 24.12.2026; aşağıdaki blok kurallarından önce gelir)**
+Sayılar: hayvanlı deyim, tuhaf yasa ve "gerçekten oldu mu?" 550–1.426 izlenme; 90'lar ve internet quizleri 44–151.
+- Haftanın 4 short'unun **3'ü Ağırlık bloğundan, 1'i Çeşit bloğundan** yazılır. İki bloğun sayacı ayrıdır, ikisi de 10'da biter.
+- Ağırlık serileri: **S2** (gerçekten oldu mu?), **S11** (tuhaf yasa: gerçek mi, efsane mi?), **S1** (yalnız **hayvanlı**
+  deyim, "Why Do We Say …?" sorusu). Üçü kendi içinde döner; "araya en az 3 blok" kuralı bunlara uygulanmaz.
+- Çeşit bloğunda art arda iki bilim serisi olmaz.
+- **90'lar, internet tarihi ve Gen Z quizlerinden yeni parti yapılmaz.** Üretilmiş olanlar (son yayın 20.01.2027) planlandığı
+  gibi çıkar. 20.01'den sonra boşalan günlük yuvalar için ek parti istenirse konu Ağırlık serilerinden seçilir.
+- Yeniden bakma: Ağırlık short'larından en az 10'u yayınlanınca medyanları eskilerle karşılaştırılır. Bir seri 3 hafta
+  üst üste 200'ün altında kalırsa Çeşit bloğuna geçer, yerine en iyi Çeşit serisi gelir.
+
 **Kurallar**
-- **Blok = aynı serinin art arda 10 videosu.** Haftalık rutinin bütün short'ları (uzun videoları) o haftanın
-  aktif bloğundan yazılır. Blok 10'a ulaşınca sıradaki seriye geçilir; yarım blok sonraki haftaya devam eder.
+- **Blok = aynı serinin art arda 10 videosu.** Haftalık rutinin short'ları (uzun videoları) o haftanın
+  aktif bloklarından yazılır (short'ta 3 Ağırlık + 1 Çeşit). Blok 10'a ulaşınca sıradaki seriye geçilir; yarım blok sonraki haftaya devam eder.
 - **Çeşitlilik:** art arda iki blok bilim olamaz; her 3 bloktan en az 2'si bilim dışıdır. Bir seri, araya en az
   3 başka blok girmeden geri dönmez.
 - **Sıradaki blok** aşağıdaki "Plan" sırasıdır. Haftalık analiz bir seriyi öne çekebilir ya da geri itebilir (en çok
@@ -82,6 +93,7 @@ Kanal yalnız bilim kanalı değil: her 10 video bir tür, sonraki 10 başka tü
 | S7 | Money Mysteries | para | $ işaretinin kökeni, en pahalı yazım hataları, Yap taşı paraları, pizza ile alınan Bitcoin |
 | S8 | Animal Superpowers | bilim · hayvan | tardigrad, ahtapot, mantis karidesi |
 | S9 | Space & Ocean in 30 Seconds | bilim | gezegen, derin deniz tuhaflıkları |
+| S11 | Real Law or Myth? (Weird Laws, Fact-Checked) | tuhaf yasa | ABD ve dünyadan; "gerçek" demek için yasa metni ya da resmî kayıt şart (`research/weird-us-laws-2026-12-04.md`) |
 | S10 | Mind Tricks (Why Your Brain Does That) | insan davranışı | déjà vu, kulak kurdu şarkı, Baader-Meinhof, esneme bulaşıcılığı |
 
 **Uzun video serileri** (fotoğrafla gösterilebilir olmalı)
@@ -96,7 +108,8 @@ Kanal yalnız bilim kanalı değil: her 10 video bir tür, sonraki 10 başka tü
 **Sayaç ve plan** (rutin her hafta günceller; "n/10" = bu blokta yazılan bölüm sayısı)
 | Biçim | Aktif blok | İlk bölüm | Durum | Plan (sıradaki bloklar) |
 |---|---|---|---|---|
-| Short | S10 Mind Tricks | ep148 | 2/10 (ep148–149) | S3 → S2 → S8 → S6 → S7 → S9 → S4 → S5 → S1 (S1 Idiom Origins 10/10 bitti: ep073–080 + ep146–147; S2, 20.12'de S8'in önüne alındı, gerekçe Haftalık güncelleme'de) |
+| Short · Ağırlık (haftada 3) | S2 Wait, That Really Happened? | yazılmadı | 0/10 | S11 → S1 (hayvanlı) → S2 → … |
+| Short · Çeşit (haftada 1) | S10 Mind Tricks | ep148 | 2/10 (ep148–149) | S3 → S8 → S6 → S7 → S9 → S4 → S5 (S1 Idiom Origins 10/10 bitti: ep073–080 + ep146–147) |
 | Uzun | L5 Records & Extremes | ep144 | 2/10 (ep144–145) | L2 → L1 → L3 → L5 → L4 (Alpay 18.12: rekorlar önce; L4 kural gereği L1'den 3 blok sonra). L5 yazılanlar: ep144 en yaşlı canlılar, ep145 en büyük canlılar ve rekor boyutlar |
 
 ## 4. Başlık ve kanca kuralları
@@ -180,6 +193,17 @@ toplam şöyle hesaplanır: otomatik short (1) + uzun video yüklemesi (Pzt ve C
 | 7 | McGurk etkisi | Video + ses, kodla çizilir | açık |
 | 8 | Neden zaman hızlanır (yaşla) | Tartışmalı, dikkatli | açık |
 
+### Konu havuzu: Ağırlık serileri (24.12.2026)
+Hepsi **aday**: yazılmadan önce kaynağı açılıp doğrulanır, doğrulanamayan atlanır. `episodes/` içinde kullanılmadıkları tarandı.
+- **S2 gerçekten oldu mu?** Başsız Mike (1945, Colorado) · Domuz Savaşı (1859, San Juan Adası) · Michigan pizza cenazesi (1973) ·
+  Kentucky et yağmuru (1876) · Borneo'ya paraşütle kedi (1960'lar; ayrıntısı tartışmalı) · asker ayı Wojtek · Kova Savaşı (1325; kova
+  hikâyesi efsane olabilir) · 1518 dans salgını · Boston pekmez seli (1919; ölenler var, espri yapılmaz). Emu Savaşı ep007'de geçti.
+- **S11 tuhaf yasa:** İsviçre'de tek başına kobay beslemek · Singapur'da sakız · İngiltere'de "şüpheli koşullarda somon" (Salmon Act 1986) ·
+  Mackinac Adası'nda otomobil yasağı · Longyearbyen'de "ölmek yasak" · Fransa'da domuza Napolyon adı · Gainesville'de kızarmış tavuğu
+  elle yemek · ABD notundan kullanılmayanlar (Indiana pi tasarısı, Quitman tavukları, Kuzey Carolina fil efsanesi).
+- **S1 yalnız hayvanlı:** crocodile tears · black sheep · dark horse · the lion's share · swan song · straight from the horse's mouth ·
+  bull in a china shop · cry wolf. ep150–169'da (Funny American Idioms) çıkanlar tekrarlanmaz.
+
 ### Sıradaki bloklar için havuz (S3, S2; ilk iki konu bir sonraki haftanın short'u)
 - S3 Everyday Origins: kurşun kalem neden sarı, QWERTY, berber direği, kot perçini, haftanın 7 günü.
 - S2 Strange History: Büyük Emu Savaşı, 1518 dans salgını, Londra bira seli 1814, Boston pekmez seli 1919.
@@ -200,6 +224,9 @@ rule of thumb, cold turkey. Hassas olan bury the hatchet konusu yalnız dikkatli
 ## Haftalık güncelleme
 <!-- Haftalık rutin buraya en yeni üstte olacak şekilde 3–5 satır ekler: tarih, en iyi/kötü short (sayı),
      öğrenilen bir şey, havuza eklenen/çıkarılan konu. -->
+- 24.12.2026 (Alpay kararı): Konu ağırlığı değişti (§3b başı): haftada 3 Ağırlık (S2, S11, hayvanlı S1) + 1 Çeşit short'u; 90'lar/internet/Gen Z
+  quizinden yeni parti yok. Dayanak: analiz #12 (13–19.12, 4.801 izlenme, −%34): dilimli ekmek yasağı 640 (%72 izlenme oranı), çorba yasası 552;
+  90'lar maaş quizi 64, internet tarihi quizi 44. İlk Ağırlık bloğu 27.12 partisiyle başlar.
 - 20.12.2026 (Pazar, haftalık rutin): Analiz #10 (07–13.12): 6.697 izlenme (+%40), +5/−1 abone, %95,2 Shorts akışı.
   En iyi üçü ABD yasası short'ları (1.110 / 1.016 / 989, izlenme oranı %41–47), 4. ahtapot 509. Uzun videolar 1–6 izlenme, 0 abone.
   Abone +1 alanlar dağınık (mamut, uçurum, tardigrad, Arizona yasası): tek bir kalıp çıkmadı, "gerçek mi efsane mi" ve "inanılmaz sayı" kancaları ikisini de taşıdı.

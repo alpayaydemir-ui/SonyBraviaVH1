@@ -31,9 +31,12 @@ Read first: `episodes/ep003/episode.json` (reference episode),
      "Title patterns" and "title ideas". Only then the web (WebSearch, standard first).
    - Write the chosen calendar hook into the batch note in `research/`.
 3. Choose N topics. Rules:
+   - **Topic weight (Alpay, 24.12.2026; `research/strateji.md` §3b, wins over the block rule):** of
+     each week's 4 shorts, 3 come from the priority block (S2 "really happened?", S11 weird laws,
+     S1 animal idioms only) and 1 from the variety block. No new 90s, internet or Gen Z quiz batches.
    - **Series blocks (Alpay, 18.12.2026; `research/strateji.md` §3b):** every 10 videos
      are one series, the next 10 another; shorts and long videos are counted separately.
-     Write all of this week's shorts (and long episodes) from the **active block** in the
+     Write this week's shorts (3 + 1) and long episodes from the **active blocks** in the
      §3b counter table; when a block reaches 10/10, move to the next series in its "Plan"
      column. Never two science blocks in a row; at least 2 of every 3 blocks are
      non-science (history, places, mysteries, inventions, money, everyday origins, mind

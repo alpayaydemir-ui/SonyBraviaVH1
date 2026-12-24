@@ -1152,6 +1152,18 @@
       "added_at": "2026-12-24T09:43:26Z",
       "uploaded_at": "2026-12-24T09:43:26Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep146",
+      "status": "scheduled",
+      "publish_at": "2026-12-26T23:00:00Z",
+      "video_id": "4GheqIRqboA",
+      "notes": "2026-12-24 playlist: eklendi | 2026-12-24 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "'Mad as a Hatter' Isn't From Alice 🎩 #Shorts",
+      "added_at": "2026-12-24T09:45:18Z",
+      "uploaded_at": "2026-12-24T09:45:18Z",
+      "attempts": 0
     }
   ]
 }

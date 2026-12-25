@@ -1188,6 +1188,18 @@
       "added_at": "2026-12-25T09:44:09Z",
       "uploaded_at": "2026-12-25T09:44:09Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep148",
+      "status": "scheduled",
+      "publish_at": "2026-12-27T23:00:00Z",
+      "video_id": "qeZuo8XyAMw",
+      "notes": "2026-12-25 playlist: eklendi | 2026-12-25 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Songs Stuck in Your Head, According to 3,000 People 🎵 #Shorts",
+      "added_at": "2026-12-25T09:46:05Z",
+      "uploaded_at": "2026-12-25T09:46:05Z",
+      "attempts": 0
     }
   ]
 }

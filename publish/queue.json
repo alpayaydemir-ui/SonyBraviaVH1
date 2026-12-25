@@ -604,14 +604,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep065",
-      "status": "queued",
+      "status": "scheduled",
       "publish_at": "2026-12-27T20:00:00Z",
-      "video_id": null,
-      "notes": "",
+      "video_id": "I_xRTC0sfns",
+      "notes": "2026-12-25 playlist: eklendi | 2026-12-25 zamanlandı",
       "title": "6 Minutes of Darkness on Aug 2, 2027: No Longer Eclipse Until 2114",
       "added_at": "2026-12-10T15:34:02Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2026-12-25T19:15:55Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -760,7 +760,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep058",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-25T14:00:00Z",
       "video_id": "r55ISSIiU0Q",
       "notes": "2026-12-14 playlist: eklendi | 2026-12-14 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1000,7 +1000,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep078",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-24T23:00:00Z",
       "video_id": "3KdTjAYygQc",
       "notes": "2026-12-20 playlist: eklendi | 2026-12-20 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1108,7 +1108,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep138",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-25T01:00:00Z",
       "video_id": "iVtTlM71nOU",
       "notes": "2026-12-23 playlist: eklendi | 2026-12-23 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1120,7 +1120,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep089",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-25T11:00:00Z",
       "video_id": "Z7F-DKjZvpk",
       "notes": "2026-12-23 playlist: eklendi | 2026-12-23 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

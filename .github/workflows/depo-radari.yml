@@ -1,0 +1,54 @@
+# Araç radarı (tools/radar/README.md): GitHub + Hugging Face'te video araçlarının haftalık kısa listesi.
+# Betik keyfizar-cell/bist-tarama deposundan okunur (kopyalanmaz); kod indirmez/çalıştırmaz, ücretli servis kullanmaz.
+name: Depo radari
+
+on:
+  schedule:
+    - cron: "41 21 * * 3"
+  workflow_dispatch:
+    inputs:
+      betik_dali:
+        description: "bist-tarama dalı (deneme için)"
+        type: string
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: depo-radari
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Radar betiğini al
+        uses: actions/checkout@v4
+        with:
+          repository: keyfizar-cell/bist-tarama
+          ref: ${{ inputs.betik_dali || 'main' }}
+          path: .radar
+          sparse-checkout: araclar
+          persist-credentials: false
+      - name: Tara
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .radar/araclar/depo_radari.py --ayar tools/radar/ayar.json --cikti research/depo_radari.json
+      - name: Çıktıyı commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/depo_radari.json
+          git diff --cached --quiet && { echo "Değişiklik yok."; exit 0; }
+          git commit -m "research: depo radarı [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 3))
+          done
+          exit 1

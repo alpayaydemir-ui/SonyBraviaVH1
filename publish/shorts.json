@@ -228,6 +228,18 @@
       "added_at": "2026-12-24T20:39:37Z",
       "uploaded_at": "2026-12-24T20:39:37Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep012-r10",
+      "status": "scheduled",
+      "publish_at": "2026-12-27T17:00:00Z",
+      "video_id": "Z_Nnq5lVC8M",
+      "notes": "2026-12-25 playlist: eklendi | 2026-12-25 Short, ana video VeKDq57kWWw",
+      "title": "Did Stegosaurus Really Have a Second Brain? #Shorts",
+      "added_at": "2026-12-25T20:33:49Z",
+      "uploaded_at": "2026-12-25T20:33:49Z",
+      "attempts": 0
     }
   ]
 }

@@ -1,0 +1,523 @@
+{
+"surum": "1.0",
+"tarih": "2026-12-25",
+"uretim_zamani_utc": "2026-12-25T03:30:44+00:00",
+"hata": null,
+"sorunlu": [],
+"taranan": 1354,
+"kuyruk": 1307,
+"hafta": [
+ {
+  "grup": "yerel",
+  "ad": "alexturkey/voxcpm2-turkce-ses-tasarimi",
+  "yildiz": 525,
+  "catal": 76,
+  "acilis": "2026-10-22",
+  "son": "2026-12-21",
+  "lisans": "Apache-2.0",
+  "dil": "Python",
+  "aciklama": "Turkish voice design with VoxCPM2 on a 4 GB GPU: describe a voice, pick a variant, read text in 30 languages. Patched audio.cpp, local UI in 30 languages, 14 ready-made voices.",
+  "konular": [
+   "cuda",
+   "ggml",
+   "low-vram",
+   "speech-synthesis",
+   "text-to-speech",
+   "tts"
+  ],
+  "sorgular": [
+   "ses",
+   "turkce-ses"
+  ],
+  "gunluk_artis": 8.2
+ },
+ {
+  "grup": "yerel",
+  "ad": "canberk7/ema-lightning",
+  "yildiz": 337,
+  "catal": 44,
+  "acilis": "2026-10-05",
+  "son": "2026-12-22",
+  "lisans": "Apache-2.0",
+  "dil": "Python",
+  "aciklama": "Tiny, fast and accurate Turkish text-to-speech. 8.6M parameters, 0.92% WER on Freya-TR-Eval, first audio in ~4 ms and 1,300× real time on one GPU. Streams audio, batches many callers on one GPU, and runs offline on a GPU",
+  "konular": [
+   "pytorch",
+   "speech-synthesis",
+   "text-to-speech",
+   "tts",
+   "turkish"
+  ],
+  "sorgular": [
+   "ses",
+   "turkce-ses"
+  ],
+  "gunluk_artis": 4.2
+ },
+ {
+  "grup": "yukselen",
+  "ad": "azakhary/humanoit",
+  "yildiz": 7611,
+  "catal": 1117,
+  "acilis": "2026-12-15",
+  "son": "2026-12-24",
+  "lisans": "MIT",
+  "dil": "JavaScript",
+  "aciklama": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+  "konular": [],
+  "sorgular": [
+   "karakter"
+  ],
+  "gunluk_artis": 761.1
+ },
+ {
+  "grup": "yukselen",
+  "ad": "JuneYaooo/rea-video",
+  "yildiz": 21683,
+  "catal": 3033,
+  "acilis": "2026-10-29",
+  "son": "2026-12-24",
+  "lisans": "Apache-2.0",
+  "dil": "Python",
+  "aciklama": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。",
+  "konular": [
+   "agent-skills",
+   "ai-video",
+   "aigc-detection",
+   "claude-code",
+   "codex",
+   "ffmpeg"
+  ],
+  "sorgular": [
+   "video-uretim",
+   "video-kurgu"
+  ],
+  "gunluk_artis": 380.4
+ },
+ {
+  "grup": "yukselen",
+  "ad": "doorlessai/explainer-video",
+  "yildiz": 6205,
+  "catal": 985,
+  "acilis": "2026-12-06",
+  "son": "2026-12-25",
+  "lisans": "MIT",
+  "dil": "HTML",
+  "aciklama": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+  "konular": [
+   "agent-skills",
+   "claude-code",
+   "claude-skills",
+   "code-animation",
+   "codex",
+   "codex-skill"
+  ],
+  "sorgular": [
+   "video-skill",
+   "animasyon-skill",
+   "video-uretim"
+  ],
+  "gunluk_artis": 326.6
+ },
+ {
+  "grup": "yukselen",
+  "ad": "PopostAI/popost",
+  "yildiz": 10655,
+  "catal": 637,
+  "acilis": "2026-11-19",
+  "son": "2026-12-24",
+  "lisans": "NOASSERTION",
+  "dil": "TypeScript",
+  "aciklama": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Co",
+  "konular": [
+   "agent-skills",
+   "ai-agents",
+   "ai-video",
+   "carousel-generator",
+   "claude-code",
+   "codex"
+  ],
+  "sorgular": [
+   "video-ajan",
+   "video-uretim",
+   "video-kurgu"
+  ],
+  "gunluk_artis": 296.0
+ },
+ {
+  "grup": "yukselen",
+  "ad": "patch-gg/pixelfx",
+  "yildiz": 14022,
+  "catal": 1745,
+  "acilis": "2026-10-30",
+  "son": "2026-11-13",
+  "lisans": "MIT",
+  "dil": "JavaScript",
+  "aciklama": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
+  "konular": [
+   "agent-skills",
+   "animation",
+   "canvas",
+   "claude-code-plugin",
+   "gamedev",
+   "pixel-art"
+  ],
+  "sorgular": [
+   "animasyon-skill",
+   "animasyon"
+  ],
+  "gunluk_artis": 250.4
+ },
+ {
+  "grup": "yukselen",
+  "ad": "jub0t/Concat",
+  "yildiz": 29606,
+  "catal": 3610,
+  "acilis": "2026-08-25",
+  "son": "2026-12-24",
+  "lisans": "AGPL-3.0",
+  "dil": "Rust",
+  "aciklama": "The open-source CapCut alternative (with MCP).",
+  "konular": [
+   "ffmpeg",
+   "free-video-editor",
+   "model-context-protocol",
+   "non-linear-editor",
+   "offline-first",
+   "open-source-video-editor"
+  ],
+  "sorgular": [
+   "video-kurgu"
+  ],
+  "gunluk_artis": 242.7
+ },
+ {
+  "grup": "yukselen",
+  "ad": "storytold/filmcraft",
+  "yildiz": 20298,
+  "catal": 7966,
+  "acilis": "2026-09-30",
+  "son": "2026-12-25",
+  "lisans": "Apache-2.0",
+  "dil": "Rust",
+  "aciklama": "FilmCraft: An open-source, nonlinear video editor written from scratch in pure Rust",
+  "konular": [
+   "art",
+   "rust",
+   "video",
+   "video-editing",
+   "video-editor",
+   "video-processing"
+  ],
+  "sorgular": [
+   "video-kurgu",
+   "video-konu"
+  ],
+  "gunluk_artis": 236.0
+ },
+ {
+  "grup": "yukselen",
+  "ad": "nexu-io/opentv",
+  "yildiz": 2475,
+  "catal": 490,
+  "acilis": "2026-12-14",
+  "son": "2026-12-24",
+  "lisans": "Apache-2.0",
+  "dil": "TypeScript",
+  "aciklama": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost mode",
+  "konular": [
+   "agent-skills",
+   "ai-agents",
+   "ai-video",
+   "claude-code",
+   "codex",
+   "deepseek"
+  ],
+  "sorgular": [
+   "video-uretim"
+  ],
+  "gunluk_artis": 225.0
+ },
+ {
+  "grup": "yukselen",
+  "ad": "kajisho5/ffmpeg-skill",
+  "yildiz": 18679,
+  "catal": 1421,
+  "acilis": "2026-09-03",
+  "son": "2026-12-24",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+  "konular": [
+   "agent-skills",
+   "ai-agents",
+   "audio-processing",
+   "captions",
+   "claude-code",
+   "codex"
+  ],
+  "sorgular": [
+   "video-skill",
+   "video-ajan",
+   "video-kurgu",
+   "video-konu"
+  ],
+  "gunluk_artis": 165.3
+ },
+ {
+  "grup": "koklu",
+  "ad": "nexu-io/openmotion",
+  "yildiz": 20874,
+  "catal": 2095,
+  "acilis": "2026-05-11",
+  "son": "2026-12-25",
+  "lisans": "Apache-2.0",
+  "dil": "TypeScript",
+  "aciklama": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic vid",
+  "konular": [
+   "agent-skills",
+   "ai",
+   "ai-agents",
+   "animation",
+   "claude-code",
+   "codex"
+  ],
+  "sorgular": [
+   "hareketli-grafik",
+   "animasyon-skill",
+   "video-ajan",
+   "video-uretim",
+   "video-kurgu",
+   "animasyon"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "doorlessai/stickman-video-director",
+  "yildiz": 13730,
+  "catal": 2251,
+  "acilis": "2026-08-03",
+  "son": "2026-12-24",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
+  "konular": [
+   "agent-skills",
+   "ai-animation-generator",
+   "ai-video-production",
+   "animation",
+   "claude-code",
+   "claude-skills"
+  ],
+  "sorgular": [
+   "video-skill",
+   "animasyon-skill",
+   "video-ajan",
+   "video-uretim",
+   "animasyon",
+   "metinden-video"
+  ],
+  "gunluk_artis": 95.3
+ },
+ {
+  "grup": "koklu",
+  "ad": "darkzOGx/youtube-automation-agent",
+  "yildiz": 5813,
+  "catal": 1845,
+  "acilis": "2025-08-14",
+  "son": "2026-12-21",
+  "lisans": "MIT",
+  "dil": "JavaScript",
+  "aciklama": "Self-hosted YouTube automation and AI video generator. Turn a topic, article or GitHub repo into narrated videos and Shorts with captions, thumbnails and YouTube SEO. Review scenes, schedule uploads and learn from analyt",
+  "konular": [
+   "ai-agents",
+   "ai-video-generator",
+   "content-automation",
+   "content-creation",
+   "faceless-youtube",
+   "ffmpeg"
+  ],
+  "sorgular": [
+   "video-ajan",
+   "video-uretim",
+   "ses",
+   "youtube-otomasyon",
+   "metinden-video"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "givemotion/givemotion",
+  "yildiz": 612,
+  "catal": 77,
+  "acilis": "2026-10-27",
+  "son": "2026-12-17",
+  "lisans": "MIT",
+  "dil": "JavaScript",
+  "aciklama": "givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4.",
+  "konular": [
+   "agent-skills",
+   "ai-agents",
+   "animation",
+   "claude-code",
+   "codex",
+   "cursor"
+  ],
+  "sorgular": [
+   "hareketli-grafik",
+   "animasyon-skill",
+   "video-ajan",
+   "video-uretim",
+   "animasyon",
+   "video-konu"
+  ],
+  "gunluk_artis": 10.4
+ },
+ {
+  "grup": "koklu",
+  "ad": "haidrrrry/claude-remotion-skill",
+  "yildiz": 1977,
+  "catal": 260,
+  "acilis": "2026-06-13",
+  "son": "2026-12-24",
+  "lisans": "MIT",
+  "dil": "TypeScript",
+  "aciklama": "Open-source Claude agent skill that teaches Claude Code, Claude Desktop & Claude AI to create and edit professional motion graphics videos with Remotion. AI video editing, B-roll, captions, sound design — from one prompt",
+  "konular": [
+   "ai-agents",
+   "ai-video",
+   "ai-video-editor",
+   "ai-video-generation",
+   "anthropic",
+   "claude"
+  ],
+  "sorgular": [
+   "hareketli-grafik",
+   "video-skill",
+   "video-ajan",
+   "video-kurgu",
+   "metinden-video"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "ChatCut-Inc/agent-plugin",
+  "yildiz": 1225,
+  "catal": 106,
+  "acilis": "2026-06-25",
+  "son": "2026-12-24",
+  "lisans": "Apache-2.0",
+  "dil": "JavaScript",
+  "aciklama": "AI video editor for agents. ChatCut plugin and MCP server for Codex, ChatGPT, Claude Code, Cursor, Grok, Gemini CLI, WorkBuddy, Doubao Work and Qwen Work: edit your own footage by chatting, add captions and subtitles, re",
+  "konular": [
+   "agent-skills",
+   "ai-video-editor",
+   "captions",
+   "chatgpt",
+   "claude-code",
+   "codex"
+  ],
+  "sorgular": [
+   "hareketli-grafik",
+   "video-ajan",
+   "video-uretim",
+   "video-kurgu",
+   "ses"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "charlie947/motion-graphics-skills",
+  "yildiz": 1134,
+  "catal": 149,
+  "acilis": "2026-09-26",
+  "son": "2026-10-11",
+  "lisans": "MIT",
+  "dil": "Shell",
+  "aciklama": "13 Claude Code skills for launch-grade motion graphics. Every frame is code. No After Effects, no video generator.",
+  "konular": [
+   "agent-skills",
+   "ai-marketing",
+   "animation",
+   "claude",
+   "claude-code",
+   "claude-skills"
+  ],
+  "sorgular": [
+   "hareketli-grafik",
+   "video-skill",
+   "animasyon-skill",
+   "animasyon",
+   "video-konu"
+  ],
+  "gunluk_artis": 12.6
+ },
+ {
+  "grup": "koklu",
+  "ad": "nexu-io/html-video",
+  "yildiz": 5063,
+  "catal": 621,
+  "acilis": "2026-05-27",
+  "son": "2026-12-23",
+  "lisans": "Apache-2.0",
+  "dil": "HTML",
+  "aciklama": "Programmatic video for coding agents — HTML to video on your laptop. Turn HTML, CSS & data into real MP4s with pluggable render engines, 21 templates, AI soundtrack. Apache-2.0, no per-render fees. An official project by",
+  "konular": [
+   "ai-agent",
+   "apache-2",
+   "coding-agent",
+   "css",
+   "ffmpeg",
+   "html"
+  ],
+  "sorgular": [
+   "kodla-video",
+   "video-ajan",
+   "video-uretim",
+   "video-konu"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "model",
+  "ad": "hf:Lightricks/LTX-2.5",
+  "begeni": 17165,
+  "indirme": 3709219,
+  "acilis": "2026-07-23",
+  "lisans": "other",
+  "tur": "image-to-video"
+ },
+ {
+  "grup": "model",
+  "ad": "hf:DataifyResearch/Minimax-h3_Singularity_V3",
+  "begeni": 403,
+  "indirme": 543032,
+  "acilis": "2026-12-19",
+  "lisans": "yok",
+  "tur": "image-to-video"
+ },
+ {
+  "grup": "model",
+  "ad": "hf:ACE-Music/ACE-Music-V1-Flash",
+  "begeni": 1456,
+  "indirme": 15587,
+  "acilis": "2026-12-11",
+  "lisans": "other",
+  "tur": "text-to-audio"
+ },
+ {
+  "grup": "model",
+  "ad": "hf:neuphonic/neutts-mini-1",
+  "begeni": 222,
+  "indirme": 3506,
+  "acilis": "2026-12-15",
+  "lisans": "other",
+  "tur": "text-to-speech"
+ }
+],
+"gorulen": {"remotion-dev/remotion":{"y":81376,"t":"2026-12-25","h":null},"dmtrKovalenko/fframes":{"y":7740,"t":"2026-12-25","h":null},"nexu-io/html-video":{"y":5063,"t":"2026-12-25","h":null,"g":"2026-12-25","gh":null},"0xS4N4TG/kinetograph":{"y":589,"t":"2026-12-25","h":9.3},"wshuyi/remotion-video-skill":{"y":501,"t":"2026-12-25","h":null},"codejunkie99/zerochrome":{"y":390,"t":"2026-12-25","h":78.0},"jkjkil4/JAnim":{"y":288,"t":"2026-12-25","h":null},"egoist/motionscript":{"y":288,"t":"2026-12-25","h":18.0},"cporter202/tiktok-instagram-scraping-apis":{"y":182,"t":"2026-12-25","h":2.3},"ybouane/VideoFlow":{"y":177,"t":"2026-12-25","h":null},"codedbytahir/motionforge":{"y":153,"t":"2026-12-25","h":null},"BintzGavin/helios":{"y":141,"t":"2026-12-25","h":null},"wilwaldon/Claude-Code-Video-Toolkit":{"y":138,"t":"2026-12-25","h":null},"yoloytang/BVB":{"y":132,"t":"2026-12-25","h":null},"imMamdouhaboammar/motion-graphics-skills":{"y":104,"t":"2026-12-25","h":1.2},"Shadow-Weave/PMM":{"y":31,"t":"2026-12-25","h":1.2},"GraphiteEditor/Graphite":{"y":28366,"t":"2026-12-25","h":null},"nexu-io/openmotion":{"y":20874,"t":"2026-12-25","h":null,"g":"2026-12-25","gh":null},"mojs/mojs":{"y":19012,"t":"2026-12-25","h":null},"storytold/effectcraft":{"y":10165,"t":"2026-12-25","h":119.6},"shinyobjectz/raea":{"y":6549,"t":"2026-12-25","h":96.3},"tixl3d/tixl":{"y":5288,"t":"2026-12-25","h":null},"Vincentwei1021/anything2explainer":{"y":4276,"t":"2026-12-25","h":39.6},"nateherkai/herk-edit-kit":{"y":3790,"t":"2026-12-25","h":null},"iart-ai/motion-skills":{"y":3677,"t":"2026-12-25","h":null},"voyager-so/vork":{"y":2813,"t":"2026-12-25","h":56.3},"Tejashmakwana/motionmaxxing":{"y":2405,"t":"2026-12-25","h":30.1},"JacquesLucke/animation_nodes":{"y":2399,"t":"2026-12-25","h":null},"astrofox-io/astrofox":{"y":2039,"t":"2026-12-25","h":null},"haidrrrry/claude-remotion-skill":{"y":1977,"t":"2026-12-25","h":null,"g":"2026-12-25","gh":null},"Barty-Bart/motion-graphics":{"y":1945,"t":"2026-12-25","h":21.4},"veedstudio/open-edit":{"y":1894,"t":"2026-12-25","h":12.1},"blixvip/NullMotion":{"y":1497,"t":"2026-12-25","h":15.3},"Keys-Wasserman/Imagination-Studio-by-keys-Wasserman":{"y":1411,"t":"2026-12-25","h":17.2},"b-editor/beutl":{"y":1265,"t":"2026-12-25","h":null},"ChatCut-Inc/agent-plugin":{"y":1225,"t":"2026-12-25","h":null,"g":"2026-12-25","gh":null},"charlie947/motion-graphics-skills":{"y":1134,"t":"2026-12-25","h":12.6,"g":"2026-12-25","gh":12.6},"toadstorm/MOPS":{"y":963,"t":"2026-12-25","h":null},"langchain-ai/design-agent":{"y":849,"t":"2026-12-25","h":12.5},"coderitual/bounty":{"y":824,"t":"2026-12-25","h":null},"Orkas-AI/Orkas-VideoStudio":{"y":775,"t":"2026-12-25","h":4.4},"FelippeChemello/podcast-maker":{"y":713,"t":"2026-12-25","h":null},"givemotion/givemotion":{"y":612,"t":"2026-12-25","h":10.4,"g":"2026-12-25","gh":10.4},"appariciojunior/video-editor-skills":{"y":564,"t":"2026-12-25","h":9.0},"gmidave/ai-motion-studio":{"y":561,"t":"2026-12-25","h":70.1},"mrachinskiy/commotion":{"y":550,"t":"2026-12-25","h":null},"voxell-tech/motiongfx":{"y":424,"t":"2026-12-25","h":null},"mattypark/Motion-graphics-skill":{"y":348,"t":"2026-12-25","h":4.5},"sirioberati/YouTube-AI-Motion-Graphics":{"y":313,"t":"2026-12-25","h":5.3},"remotion-dev/template-prompt-to-motion-graphics-saas":{"y":306,"t":"2026-12-25","h":null},"mowshon/moviego":{"y":304,"t":"2026-12-25","h":null},"Endless1936/cut-motion":{"y":294,"t":"2026-12-25","h":1.9},"petergyang/video-short":{"y":262,"t":"2026-12-25","h":3.9},"Jackywxsz/motioncool":{"y":258,"t":"2026-12-25","h":null},"openclaw-easy/ViralMint":{"y":252,"t":"2026-12-25","h":null},"makevoid/motion-graphics-music-video-skill":{"y":249,"t":"2026-12-25","h":2.8},"mrpaidsocial/mrpaidsocial-video-editor-agent":{"y":243,"t":"2026-12-25","h":2.1},"furkanaskin/ComposePlayground":{"y":242,"t":"2026-12-25","h":null},"Sunwood-ai-labs/hyperframes-motion-reel-skill":{"y":238,"t":"2026-12-25","h":2.7},"ItsssssJack/claude-video-2":{"y":236,"t":"2026-12-25","h":3.6},"winyunq/UnrealMotionGraphicsMCP":{"y":229,"t":"2026-12-25","h":null},"Bndrwe/andrewframes":{"y":228,"t":"2026-12-25","h":32.6},"motionvideohq/motionvideo.xyz":{"y":226,"t":"2026-12-25","h":2.6},"Liamrjohnston/remotion-motion-graphics-skill":{"y":214,"t":"2026-12-25","h":1.4},"jianxinss/iching-64-motion":{"y":199,"t":"2026-12-25","h":3.4},"unclejobs-ai/motion-video-skill":{"y":194,"t":"2026-12-25","h":2.3},"sirioberati/YouTube-AI-Video-Editing-System":{"y":193,"t":"2026-12-25","h":3.0},"kiselas/every-frame-is-code":{"y":174,"t":"2026-12-25","h":1.9},"notivn/AIEV":{"y":170,"t":"2026-12-25","h":1.1},"RoverEva/eva-video-style":{"y":169,"t":"2026-12-25","h":2.8},"notivn/AIEVv2":{"y":154,"t":"2026-12-25","h":2.6},"qualixar/brief2mp4":{"y":147,"t":"2026-12-25","h":3.6},"derek-zhuolin/motion-skill":{"y":144,"t":"2026-12-25","h":2.4},"vargHQ/skills":{"y":132,"t":"2026-12-25","h":null},"robonuggets/hyperframes-helper":{"y":120,"t":"2026-12-25","h":null},"Phantom-Con-Artist/unparalleled-motion-design":{"y":117,"t":"2026-12-25","h":9.0},"t3knobox/klik-anim-skill-creation":{"y":115,"t":"2026-12-25","h":0.8},"agno-agi/vibe-video":{"y":114,"t":"2026-12-25","h":null},"robonuggets/seedance-skill":{"y":113,"t":"2026-12-25","h":null},"Volumetenrectify/ae-motion-compiler":{"y":111,"t":"2026-12-25","h":0.7},"bmz404/Cash-Article-2-Video":{"y":107,"t":"2026-12-25","h":15.3},"Mort1d/motion-graphics-skills":{"y":105,"t":"2026-12-25","h":1.2},"lefinehq/nakkash":{"y":104,"t":"2026-12-25","h":2.5},"aminulzisan/kinetic-reel-editor":{"y":104,"t":"2026-12-25","h":52.0},"apenasdouglas/ai-motion-library":{"y":101,"t":"2026-12-25","h":1.4},"sharbelxyz/motion-director":{"y":100,"t":"2026-12-25","h":1.7},"Chrixtia/open-mograph":{"y":98,"t":"2026-12-25","h":8.9},"GovinduSasanka/opus-motion-library":{"y":95,"t":"2026-12-25","h":1.5},"davidptrssvea/Table-Tennis-Rockstar-PC":{"y":95,"t":"2026-12-25","h":1.4},"99phx/documentary-collage-motion":{"y":93,"t":"2026-12-25","h":5.2},"tonbistudio/sous-chef":{"y":93,"t":"2026-12-25","h":2.8},"kineticvideo/kinetic-skill":{"y":92,"t":"2026-12-25","h":3.7},"mografy/mografy":{"y":91,"t":"2026-12-25","h":1.2},"joebenscoter86/after-effects-studio":{"y":89,"t":"2026-12-25","h":1.2},"nateherkai/hyperframes-video-pipeline":{"y":88,"t":"2026-12-25","h":0.8},"Felpborges/claude-video":{"y":85,"t":"2026-12-25","h":1.6},"revfactory/showreel":{"y":85,"t":"2026-12-25","h":1.1},"mylxsw/cinematic-video-skill":{"y":79,"t":"2026-12-25","h":0.9},"bungrahman/muse-video-skills":{"y":79,"t":"2026-12-25","h":4.6},"mikenevermiss/motionpromptgallery":{"y":75,"t":"2026-12-25","h":0.9},"Viprasol-Tech/claude-video-editing-skills":{"y":68,"t":"2026-12-25","h":1.8},"soyenriquerocha/motion-architect":{"y":65,"t":"2026-12-25","h":0.8},"makevoid/motion-graphics-music-video-skill-noimage":{"y":59,"t":"2026-12-25","h":0.7},"aaksa/facecammaxxing":{"y":57,"t":"2026-12-25","h":0.9},"kasfulk/effectcraft-motion-skills":{"y":55,"t":"2026-12-25","h":1.2},"oil-oil/oil-video":{"y":54,"t":"2026-12-25","h":6.8},"MaksZeD/motion-remix":{"y":51,"t":"2026-12-25","h":4.2},"farhan-syah/motion-video-skill":{"y":50,"t":"2026-12-25","h":0.5},"imserhatdemir/ft-motion":{"y":49,"t":"2026-12-25","h":0.5},"Neelshah1810/Claude-Video-Skills":{"y":47,"t":"2026-12-25","h":0.6},"Alucard0x1/pulupulu-motion":{"y":46,"t":"2026-12-25","h":1.3},"pihu26112005/claude-editing-skills":{"y":46,"t":"2026-12-25","h":0.8},"blixvip/GenMotion":{"y":44,"t":"2026-12-25","h":0.7},"realDerekNee/flowith-agents-film":{"y":43,"t":"2026-12-25","h":2.4},"Felpborges/motion-3d-por-referencia":{"y":41,"t":"2026-12-25","h":1.1},"Jiiinww/fifi-video":{"y":39,"t":"2026-12-25","h":0.4},"akramania/buat-video-motion-grafik":{"y":37,"t":"2026-12-25","h":0.5},"ahmdd4vd/MotionCraft":{"y":36,"t":"2026-12-25","h":0.4},"LearnPrompt/carl-motion":{"y":35,"t":"2026-12-25","h":0.6},"ThaddeusHackz/THE-AI-VIDEO-EDITOR":{"y":35,"t":"2026-12-25","h":0.5},"matt-j-penny/motion-graphics":{"y":34,"t":"2026-12-25","h":1.5},"RajaskaJanuardani/motion-craft":{"y":34,"t":"2026-12-25","h":0.7},"aydinyanik/vecto":{"y":33,"t":"2026-12-25","h":1.9},"KodeMunkie/sm750hdmifb":{"y":33,"t":"2026-12-25","h":0.3},"tt-a1i/archify":{"y":113929,"t":"2026-12-25","h":null},"Vincentwei1021/video-shotcraft":{"y":28872,"t":"2026-12-25","h":181.6},"kajisho5/ffmpeg-skill":{"y":18679,"t":"2026-12-25","h":165.3,"g":"2026-12-25","gh":165.3},"doorlessai/stickman-video-director":{"y":13730,"t":"2026-12-25","h":95.3,"g":"2026-12-25","gh":95.3},"rehan-remade/universal-modder":{"y":10340,"t":"2026-12-25","h":120.2},"doorlessai/explainer-video":{"y":6205,"t":"2026-12-25","h":326.6,"g":"2026-12-25","gh":326.6},"Agentchengfeng/chengfeng-videocut-skills":{"y":3343,"t":"2026-12-25","h":null},"Vincentwei1021/video-talkcraft":{"y":2965,"t":"2026-12-25","h":23.7},"andyhuo520/digital-human-koubo":{"y":2464,"t":"2026-12-25","h":41.1},"TubeLabHQ/youtube-research-skills":{"y":1775,"t":"2026-12-25","h":34.8},"kurbaitaev/ghost-editor":{"y":1570,"t":"2026-12-25","h":17.1},"echris6/motion-video-kit":{"y":1542,"t":"2026-12-25","h":17.3},"zhenbai123/GPT-code-video-skills":{"y":1472,"t":"2026-12-25","h":113.2},"AgriciDaniel/claude-youtube":{"y":1156,"t":"2026-12-25","h":null},"beshuaxian/higgsfield-seedance2-jineng":{"y":1122,"t":"2026-12-25","h":null},"feicaiclub/video-spec-builder":{"y":1112,"t":"2026-12-25","h":null},"masonmosen/muse-video-prompt-skill":{"y":1082,"t":"2026-12-25","h":13.4},"artokun/comfyui-mcp":{"y":1038,"t":"2026-12-25","h":null},"op7418/guizang-product-video-skill":{"y":1028,"t":"2026-12-25","h":10.5},"howseen-ai/claude-motion-design":{"y":982,"t":"2026-12-25","h":11.0},"AgriciDaniel/claude-shorts":{"y":974,"t":"2026-12-25","h":null},"Moh4696/open-3d-skills":{"y":847,"t":"2026-12-25","h":15.4},"louisedesadeleer/clipify":{"y":750,"t":"2026-12-25","h":null},"Clipcat-ai/clipcat-skill":{"y":711,"t":"2026-12-25","h":null},"social-media-skills/skills":{"y":677,"t":"2026-12-25","h":4.2},"tuzhechen2005/opus-video-skills":{"y":654,"t":"2026-12-25","h":7.3},"AbubakrChan/product-launch-motion":{"y":640,"t":"2026-12-25","h":4.2},"jnMetaCode/ai-shortfilm-prompts":{"y":638,"t":"2026-12-25","h":null},"win4r/video-director":{"y":626,"t":"2026-12-25","h":10.8},"actionow-ai/vvv":{"y":597,"t":"2026-12-25","h":9.3},"michalparkola/tapestry-skills":{"y":596,"t":"2026-12-25","h":null},"talsiach/take-one":{"y":585,"t":"2026-12-25","h":8.0},"wuwangzhang1216/DirectorSKILL":{"y":563,"t":"2026-12-25","h":null},"liyupi/ai-promo-video-maker":{"y":561,"t":"2026-12-25","h":7.3},"rediumvex/ai-video-generator-claude":{"y":556,"t":"2026-12-25","h":null},"AKCodez/higgsfield-claude-skills":{"y":541,"t":"2026-12-25","h":null},"CK42BB/vox-explainer-skill":{"y":511,"t":"2026-12-25","h":3.1},"Kianzzz/xilo-opus-video":{"y":502,"t":"2026-12-25","h":5.7},"mromidev/claude-blender-skills":{"y":440,"t":"2026-12-25","h":7.2},"aaitor/skill-video-studio":{"y":423,"t":"2026-12-25","h":3.5},"Butter-Creatives/wrap-anything":{"y":417,"t":"2026-12-25","h":16.7},"Clipwing/skills":{"y":407,"t":"2026-12-25","h":5.3},"SupercmoHQ/superCMO-skills":{"y":392,"t":"2026-12-25","h":2.5},"EGSECDA/vocaloid-style-mv-pipeline":{"y":365,"t":"2026-12-25","h":4.5},"oil-oil/oil-cover":{"y":361,"t":"2026-12-25","h":null},"op7418/Video-Wrapper-Skills":{"y":355,"t":"2026-12-25","h":null},"Melvynx/video-agent-skills":{"y":353,"t":"2026-12-25","h":4.6},"MegaTroll222/VOX-COLLAGE-BROLL":{"y":348,"t":"2026-12-25","h":2.1},"soyenriquerocha/editor-pro-max":{"y":328,"t":"2026-12-25","h":null},"Joker-chichi/claude-mv-skill":{"y":311,"t":"2026-12-25","h":4.4},"iart-ai/explainer-video-skills":{"y":302,"t":"2026-12-25","h":null},"nicepkg/ai-workflow":{"y":301,"t":"2026-12-25","h":null},"calesthio/generative-media-skills":{"y":295,"t":"2026-12-25","h":1.8},"aronhy/marketing-skill-hub":{"y":295,"t":"2026-12-25","h":5.6},"Comfy-Org/comfy-skills":{"y":290,"t":"2026-12-25","h":null},"Hao0321/ai-media-generator":{"y":287,"t":"2026-12-25","h":null},"wish-motion/skills":{"y":283,"t":"2026-12-25","h":4.3},"jasonc00person/claude-copy-style":{"y":281,"t":"2026-12-25","h":10.0},"kanaworksai-hue/effekseer-vfx-skill":{"y":278,"t":"2026-12-25","h":3.7},"LeiteZ/fluxo-de-edicao":{"y":277,"t":"2026-12-25","h":5.2},"davidalfasunarna/3d-engineering-video-claude-skills":{"y":265,"t":"2026-12-25","h":8.3},"Rylaispirit/cinematic-video-prompt-skill":{"y":261,"t":"2026-12-25","h":2.7},"Jakeschincariol/master-skills":{"y":259,"t":"2026-12-25","h":3.2},"Mohcen56/ytb-edit-kit":{"y":247,"t":"2026-12-25","h":6.7},"Jane-xiaoer/claude-skill-video-transcribe":{"y":244,"t":"2026-12-25","h":null},"tenfoldmarc/video-edit-skill":{"y":234,"t":"2026-12-25","h":2.8},"BrikerMan/skilless.ai":{"y":229,"t":"2026-12-25","h":null},"DojoCodingLabs/remotion-superpowers":{"y":229,"t":"2026-12-25","h":null},"waker240/FullVideoProductionSkill":{"y":228,"t":"2026-12-25","h":1.3},"glifxyz/glif-mcp-server":{"y":227,"t":"2026-12-25","h":null},"xianyu110/ecommerce-video-skills":{"y":222,"t":"2026-12-25","h":2.7},"Anil-matcha/zack-d-films-ai-video-generator":{"y":220,"t":"2026-12-25","h":2.8},"alisadiq-ai/favstash-ai-video-editing-skills":{"y":211,"t":"2026-12-25","h":2.0},"avenoxai/avenoxskills":{"y":211,"t":"2026-12-25","h":1.4},"machina-exm/film-studio-skills":{"y":210,"t":"2026-12-25","h":1.6},"Lum1104/video-to-skill":{"y":202,"t":"2026-12-25","h":1.4},"charlesdove977/re-walkthrough-pro":{"y":197,"t":"2026-12-25","h":null},"thuann-vn/claude-3d-animated-shorts":{"y":196,"t":"2026-12-25","h":4.4},"rediumvex/viral-hooks-skill":{"y":196,"t":"2026-12-25","h":null},"michaelrubloff/splat-walkthrough":{"y":192,"t":"2026-12-25","h":8.7},"cometchat/cometchat-skills":{"y":192,"t":"2026-12-25","h":null},"Mohcen56/ytb-research-skills":{"y":187,"t":"2026-12-25","h":5.1},"sergebulaev/tiktok-skills":{"y":184,"t":"2026-12-25","h":1.0},"haiderfarooq3/khan-explainer":{"y":181,"t":"2026-12-25","h":2.4},"ChrisHKAI/ChrisHKAI-Video":{"y":178,"t":"2026-12-25","h":3.1},"marcosmodly/marketing-skill":{"y":173,"t":"2026-12-25","h":1.9},"MoneyMasteryHub/free-claude-video-skills":{"y":164,"t":"2026-12-25","h":4.3},"krishnagoswami52/stickman-skill":{"y":164,"t":"2026-12-25","h":3.6},"Jakeschincariol/video-production-skills":{"y":158,"t":"2026-12-25","h":1.4},"dseditor/h3-colab-skill":{"y":152,"t":"2026-12-25","h":3.0},"Logiaweb/limora-unslop":{"y":151,"t":"2026-12-25","h":5.0},"dannystuart/sketch-to-3d":{"y":142,"t":"2026-12-25","h":2.8},"suoha888/muse-swap":{"y":136,"t":"2026-12-25","h":19.4},"springwall/mini-game-video-skill":{"y":136,"t":"2026-12-25","h":9.1},"leodavincs/kalem":{"y":133,"t":"2026-12-25","h":2.5},"pycodebr/heditor":{"y":130,"t":"2026-12-25","h":1.8},"enoch3712/rig-hero-skill":{"y":126,"t":"2026-12-25","h":2.9},"JDhruv14/ascii-diorama":{"y":125,"t":"2026-12-25","h":2.4},"op7418/guizang-magi2-skill":{"y":123,"t":"2026-12-25","h":4.1},"SerenaMugua/news-documentary-video-skill":{"y":116,"t":"2026-12-25","h":3.7},"kelano86/reverse-video":{"y":112,"t":"2026-12-25","h":2.4},"shihaanhussain/odysseus":{"y":112,"t":"2026-12-25","h":5.1},"huangbai-AI/one-prompt-video-skills":{"y":111,"t":"2026-12-25","h":1.3},"useapi/muse-api":{"y":109,"t":"2026-12-25","h":1.5},"kevinbadi/open-edits":{"y":107,"t":"2026-12-25","h":1.3},"subclip-app/community-video-editing-skills":{"y":106,"t":"2026-12-25","h":3.2},"lowdevco/Clip-Forge":{"y":105,"t":"2026-12-25","h":2.5},"ecapri-dev/simulab-skill":{"y":104,"t":"2026-12-25","h":2.7},"ReScienceLab/super-prototyping":{"y":99,"t":"2026-12-25","h":0.8},"AgriciDaniel/youtube-scout":{"y":99,"t":"2026-12-25","h":0.9},"SamurAIGPT/Generative-Media-Skills":{"y":90,"t":"2026-12-25","h":1.0},"kjagsadvisors/keeran.ai":{"y":89,"t":"2026-12-25","h":1.5},"muchuanhung/make-demo-video":{"y":83,"t":"2026-12-25","h":2.9},"maverickmaltin/claude-animate-skills":{"y":82,"t":"2026-12-25","h":1.9},"brumar/chess-postmortem-skills":{"y":81,"t":"2026-12-25","h":0.9},"vibegameengine/video-motion-craft":{"y":80,"t":"2026-12-25","h":0.7},"equalang/equalang-skill":{"y":80,"t":"2026-12-25","h":0.8},"YildizDikme/claude-video-edit":{"y":78,"t":"2026-12-25","h":1.5},"QQTangBa/cangshu-koubo-video-skills":{"y":78,"t":"2026-12-25","h":1.7},"Mira-AI-Tools/mira-skill":{"y":77,"t":"2026-12-25","h":1.5},"op7418/guizang-audio-drama-skill":{"y":76,"t":"2026-12-25","h":3.0},"social-media-skills/video-editing-skill":{"y":73,"t":"2026-12-25","h":1.3},"SyedBahjat/claude-stickman-shorts":{"y":69,"t":"2026-12-25","h":1.5},"heygen-com/hyperframes":{"y":113460,"t":"2026-12-25","h":null},"OpenMontageInc/OpenMontage":{"y":90906,"t":"2026-12-25","h":null},"lemomo-ai/lemo-opuscar":{"y":33033,"t":"2026-12-25","h":367.0},"alchaincyf/huashu-design":{"y":32811,"t":"2026-12-25","h":null},"patch-gg/pixelfx":{"y":14022,"t":"2026-12-25","h":250.4,"g":"2026-12-25","gh":250.4},"EL4CTEO/blender-skills":{"y":7412,"t":"2026-12-25","h":102.9},"diffusionstudio/lottie":{"y":5940,"t":"2026-12-25","h":null},"aldegad/sprite-gen":{"y":4844,"t":"2026-12-25","h":null},"NiazMorshed2007/reanimate":{"y":4305,"t":"2026-12-25","h":75.5},"JohnHeibel/ClaudeAnimationBase":{"y":3804,"t":"2026-12-25","h":40.9},"DozenTwelve/Papermorph":{"y":3420,"t":"2026-12-25","h":41.2},"oil-oil/oil-motion":{"y":3417,"t":"2026-12-25","h":24.4},"cth9191/animate":{"y":3120,"t":"2026-12-25","h":38.0},"kubai087/kubai-icons":{"y":2350,"t":"2026-12-25","h":45.2},"XiaoyeCodes/code-animation-prompts":{"y":2193,"t":"2026-12-25","h":38.5},"edenfunf/reelmimic":{"y":2091,"t":"2026-12-25","h":23.8},"JDhruv14/line-art-animation":{"y":1767,"t":"2026-12-25","h":39.3},"nexu-io/motion-anything":{"y":1218,"t":"2026-12-25","h":7.1},"rossark0/rossark-motion-skill":{"y":1065,"t":"2026-12-25","h":16.6},"AThevon/genjutsu":{"y":1055,"t":"2026-12-25","h":null},"GenielabsOpenSource/spine-animation-ai":{"y":933,"t":"2026-12-25","h":null},"ersinkoc/AI-Video-Factory":{"y":893,"t":"2026-12-25","h":15.7},"dylantarre/animation-principles":{"y":822,"t":"2026-12-25","h":null},"addsumtech/slides_maker":{"y":765,"t":"2026-12-25","h":null},"AnkleBreaker-Studio/unity-mcp-server":{"y":567,"t":"2026-12-25","h":null},"chuspeeism/dashi-animationstyle":{"y":549,"t":"2026-12-25","h":7.5},"quodsoler/unreal-engine-skills":{"y":533,"t":"2026-12-25","h":null},"kevinbadi/blender-skills":{"y":525,"t":"2026-12-25","h":null},"deenukhan/animation-styles":{"y":498,"t":"2026-12-25","h":11.1},"SyphoDev-yt/roblox-ai-skills":{"y":491,"t":"2026-12-25","h":6.2},"kelano86/what-if-animation":{"y":483,"t":"2026-12-25","h":7.4},"lemomo-ai/lemo-wake":{"y":480,"t":"2026-12-25","h":5.8},"moguzbulbul/blueprint-animation":{"y":462,"t":"2026-12-25","h":5.2},"mifsopo1/MifBlender":{"y":404,"t":"2026-12-25","h":8.8},"lazypay/Archscribe":{"y":403,"t":"2026-12-25","h":null},"tumourlove/monolith":{"y":403,"t":"2026-12-25","h":null},"wynneceles/ai-boot-animations":{"y":350,"t":"2026-12-25","h":9.2},"Azure12355/weilanx-claude-videos":{"y":334,"t":"2026-12-25","h":4.4},"OrangeOrcaDraws/gemini-chan-antigravity-pet":{"y":323,"t":"2026-12-25","h":17.9},"elithril/blender-kiln":{"y":289,"t":"2026-12-25","h":null},"lurkar/just-add-z":{"y":285,"t":"2026-12-25","h":15.8},"Akxan/ppt-agent-skill":{"y":279,"t":"2026-12-25","h":null},"RobLe3/cc-blender-skill":{"y":270,"t":"2026-12-25","h":null},"nocodehack/animation-engine":{"y":258,"t":"2026-12-25","h":28.7},"199-biotechnologies/motion-dev-animations-skill":{"y":257,"t":"2026-12-25","h":null},"Yusuke710/manim-skill":{"y":252,"t":"2026-12-25","h":null},"jiji262/claude-design-skill":{"y":235,"t":"2026-12-25","h":null},"amosgyamfi/SwiftUI-Agent-Thinking-Text-Animations":{"y":235,"t":"2026-12-25","h":null},"buildwithhanif/claude-animation-skill":{"y":230,"t":"2026-12-25","h":2.5},"delphi-ai/animate-skill":{"y":216,"t":"2026-12-25","h":null},"red1-for-hek/portfolio-website":{"y":206,"t":"2026-12-25","h":null},"Michaelliv/claude-quest":{"y":202,"t":"2026-12-25","h":null},"WinkLore/cartoon-shorts-kit":{"y":200,"t":"2026-12-25","h":15.4},"ExpoKit/ExpoKit":{"y":186,"t":"2026-12-25","h":2.7},"Hype-yolo/claude-motion-skill":{"y":170,"t":"2026-12-25","h":2.2},"textura-agency/next16-claude-starter":{"y":165,"t":"2026-12-25","h":null},"intincrab/blueprint":{"y":161,"t":"2026-12-25","h":4.2},"iart-ai/web-animation-skills":{"y":154,"t":"2026-12-25","h":null},"kelvinkn17/skills":{"y":140,"t":"2026-12-25","h":2.3},"renatoaug/claude-usage-monitor":{"y":137,"t":"2026-12-25","h":null},"aedev-tools/adobe-agent-skills":{"y":127,"t":"2026-12-25","h":null},"illodev/drawn-by-code":{"y":114,"t":"2026-12-25","h":1.2},"BetaVersionHQ/beta-version-toon-studio":{"y":108,"t":"2026-12-25","h":2.2},"solomondivyananth/aftereffects-mcp":{"y":108,"t":"2026-12-25","h":1.0},"HurtzDonutStudios/ai-forge-mcp":{"y":106,"t":"2026-12-25","h":null},"PeonPing/peon-pet":{"y":104,"t":"2026-12-25","h":null},"naveen-annam/creativly.ai-brand-video-remotion":{"y":101,"t":"2026-12-25","h":null},"dillydog580/animate-roblox-characters":{"y":98,"t":"2026-12-25","h":0.6},"matheusmongarde/pagecraft":{"y":86,"t":"2026-12-25","h":3.2},"ronkenx9/motion-library-skill":{"y":86,"t":"2026-12-25","h":2.2},"nocodehack/nocodehack-roblox-engine":{"y":83,"t":"2026-12-25","h":2.0},"motalim-ai/motion-starter-kit":{"y":80,"t":"2026-12-25","h":1.1},"uilianks/vex":{"y":79,"t":"2026-12-25","h":1.2},"adnvli/vfxskill":{"y":76,"t":"2026-12-25","h":1.1},"AgentsORG/design-engineering":{"y":76,"t":"2026-12-25","h":1.7},"threerocks/sweety-statechart-video":{"y":72,"t":"2026-12-25","h":1.4},"rjmahesh/ui-redline-walkthrough":{"y":68,"t":"2026-12-25","h":1.4},"BetaVersionHQ/beta-version-blox-studio":{"y":63,"t":"2026-12-25","h":1.5},"Matteoikarieth96/cartoon-shorts-skill":{"y":56,"t":"2026-12-25","h":1.0},"hsynozdamar-byte/cinecode-studio":{"y":56,"t":"2026-12-25","h":1.2},"wqb578/code-animation-341-styles":{"y":54,"t":"2026-12-25","h":0.9},"ctskool/chase-animations":{"y":53,"t":"2026-12-25","h":1.0},"mathruffian-dot/claude-motion-explainer":{"y":49,"t":"2026-12-25","h":0.7},"mankidev/3dixel":{"y":48,"t":"2026-12-25","h":0.9},"madhavsomani/animation-skills":{"y":46,"t":"2026-12-25","h":0.7},"QuadeFlux/beat-story":{"y":44,"t":"2026-12-25","h":11.0},"klsoen/opus-js-animations":{"y":43,"t":"2026-12-25","h":0.5},"paullabs/espaco-em-codigo":{"y":42,"t":"2026-12-25","h":0.7},"PHANTOMTONYT/motion-design-skills":{"y":41,"t":"2026-12-25","h":0.6},"SallyRS/video-director":{"y":40,"t":"2026-12-25","h":0.8},"cumalibilgic/cinematic-3d-video":{"y":38,"t":"2026-12-25","h":0.8},"i-afaqrashid/claude-animation-studio":{"y":37,"t":"2026-12-25","h":0.4},"APROChanel/whatif-flat":{"y":37,"t":"2026-12-25","h":18.5},"krisuuu2/code-animation-skill":{"y":36,"t":"2026-12-25","h":12.0},"generalizingai/claude-animated-documentary-skill":{"y":36,"t":"2026-12-25","h":1.2},"hildlabs/openrig-studio":{"y":36,"t":"2026-12-25","h":0.6},"manfye/blender-film-making":{"y":35,"t":"2026-12-25","h":1.8},"Harishisonline/rblx-animates-skill":{"y":33,"t":"2026-12-25","h":0.8},"artemiimillier/skill-multik":{"y":32,"t":"2026-12-25","h":0.7},"BrianHuang813/clawd-actor":{"y":32,"t":"2026-12-25","h":0.4},"nexu-io/open-design":{"y":113446,"t":"2026-12-25","h":null},"browser-use/video-use":{"y":32728,"t":"2026-12-25","h":null},"HBAI-Ltd/Toonflow-app":{"y":25204,"t":"2026-12-25","h":null},"budtmo/docker-android":{"y":16343,"t":"2026-12-25","h":null},"livekit/agents":{"y":16028,"t":"2026-12-25","h":null},"waooAI/waoowaoo":{"y":15133,"t":"2026-12-25","h":null},"kangarooking/cangjie-skill":{"y":13944,"t":"2026-12-25","h":null},"HKUDS/ViMax":{"y":13601,"t":"2026-12-25","h":null},"TEN-framework/ten-framework":{"y":11285,"t":"2026-12-25","h":null},"openfilm/openfilm":{"y":11263,"t":"2026-12-25","h":137.4},"mutonby/openshorts":{"y":10827,"t":"2026-12-25","h":null},"PopostAI/popost":{"y":10655,"t":"2026-12-25","h":296.0,"g":"2026-12-25","gh":296.0},"GetStream/Agents":{"y":8264,"t":"2026-12-25","h":null},"ArcReel/ArcReel":{"y":7803,"t":"2026-12-25","h":null},"Devin-AXIS/iPolloWork":{"y":7570,"t":"2026-12-25","h":null},"wiltodelta/remove-ai-watermarks":{"y":6853,"t":"2026-12-25","h":null},"scenario-labs/skills":{"y":6076,"t":"2026-12-25","h":45.0},"darkzOGx/youtube-automation-agent":{"y":5813,"t":"2026-12-25","h":null,"g":"2026-12-25","gh":null},"feitangyuan/onetake":{"y":5345,"t":"2026-12-25","h":59.4},"AgnesAI-Labs/AgnesAI-Models":{"y":5311,"t":"2026-12-25","h":null},"fcwu/deskduet":{"y":4221,"t":"2026-12-25","h":null},"microfeed/microfeed":{"y":4161,"t":"2026-12-25","h":null},"aiming-lab/SimpleMem":{"y":3896,"t":"2026-12-25","h":null},"alchaincyf/huashu-motion":{"y":3856,"t":"2026-12-25","h":56.7},"FireRedTeam/FireRed-OpenStoryline":{"y":3854,"t":"2026-12-25","h":null},"0xsline/OpenChatCut":{"y":3781,"t":"2026-12-25","h":23.2},"Alisa0808/vox-director":{"y":3741,"t":"2026-12-25","h":22.3},"diffusionstudio/editor":{"y":3706,"t":"2026-12-25","h":21.7},"sarpstar/cinecode":{"y":3637,"t":"2026-12-25","h":69.9},"digitalsamba/agent-video-toolkit":{"y":3151,"t":"2026-12-25","h":null},"academa-labs/manimgx":{"y":3148,"t":"2026-12-25","h":38.9},"glanderness/BeefTV":{"y":3076,"t":"2026-12-25","h":33.4},"NVlabs/LongLive":{"y":2988,"t":"2026-12-25","h":null},"ddalcu/mlx-serve":{"y":2979,"t":"2026-12-25","h":null},"video-db/call.md":{"y":2727,"t":"2026-12-25","h":null},"gnipbao/story-to-handdrawn-video":{"y":2642,"t":"2026-12-25","h":16.8},"baresip/baresip":{"y":2305,"t":"2026-12-25","h":null},"yuezhiai/jonex":{"y":2294,"t":"2026-12-25","h":14.4},"HKUDS/VideoAgent":{"y":2271,"t":"2026-12-25","h":null},"Moh4696/cinematic-skill":{"y":2259,"t":"2026-12-25","h":49.1},"komako-workshop/stringers":{"y":2191,"t":"2026-12-25","h":43.0},"szczyglis-dev/py-gpt":{"y":2075,"t":"2026-12-25","h":null},"NVIDIA-AI-Blueprints/video-search-and-summarization":{"y":2054,"t":"2026-12-25","h":null},"scenario-labs/blender-plugin":{"y":2047,"t":"2026-12-25","h":17.5},"JimLiu/baocut":{"y":2018,"t":"2026-12-25","h":12.2},"HITsz-TMG/VideoClaw":{"y":1951,"t":"2026-12-25","h":null},"Stonewuu/ai-fusion-video":{"y":1904,"t":"2026-12-25","h":null},"Agents365-ai/video-podcast-maker":{"y":1764,"t":"2026-12-25","h":null},"gufo-org/gufo":{"y":1758,"t":"2026-12-25","h":12.9},"vincentsch/explainroo":{"y":1733,"t":"2026-12-25","h":19.0},"869413421/ai-moive-studio":{"y":1694,"t":"2026-12-25","h":null},"edbeeching/godot_rl_agents":{"y":1660,"t":"2026-12-25","h":null},"video-db/Director":{"y":1618,"t":"2026-12-25","h":null},"pireel/pireel":{"y":1612,"t":"2026-12-25","h":10.2},"Yuan-ManX/ai-game-devtools":{"y":1456,"t":"2026-12-25","h":null},"HG-ha/MTools":{"y":1410,"t":"2026-12-25","h":null},"ZeroPointRepo/youtube-skills":{"y":1296,"t":"2026-12-25","h":null},"Leonxlnx/cook":{"y":1275,"t":"2026-12-25","h":23.2},"crisng95/flowkit":{"y":1238,"t":"2026-12-25","h":null},"ThinkFlowLab/OpenDirector":{"y":1212,"t":"2026-12-25","h":20.2},"flopperam/unreal-engine-mcp":{"y":1127,"t":"2026-12-25","h":null},"blotato/contentskills":{"y":1118,"t":"2026-12-25","h":32.9},"SylphxAI/anymd":{"y":1108,"t":"2026-12-25","h":null},"MartinDelophy/ai-video-editor":{"y":1088,"t":"2026-12-25","h":6.4},"GML-MMGroup/AdCraft":{"y":1083,"t":"2026-12-25","h":6.2},"P1kaj1uu/ChattyPlay-Agent":{"y":1061,"t":"2026-12-25","h":null},"GVCLab/CutClaw":{"y":1035,"t":"2026-12-25","h":null},"JamesDimachkie/make-the-film":{"y":1007,"t":"2026-12-25","h":38.7},"lumtekvn/lumreels":{"y":1001,"t":"2026-12-25","h":35.8},"Station-Sciences/bot-crossing":{"y":936,"t":"2026-12-25","h":8.1},"clipy-recorder/video-to-markdown":{"y":840,"t":"2026-12-25","h":44.2},"agentnativeinc/v2":{"y":836,"t":"2026-12-25","h":26.1},"staryone/motlab":{"y":824,"t":"2026-12-25","h":21.1},"synvia-corp/Open-Higgsfield":{"y":726,"t":"2026-12-25","h":34.6},"Moessif/code-video-showcase":{"y":656,"t":"2026-12-25","h":10.6},"fendouai/ViralForge":{"y":607,"t":"2026-12-25","h":13.8},"sitor-ai/frametell":{"y":589,"t":"2026-12-25","h":7.8},"mileson/chaojifeng-video-design":{"y":586,"t":"2026-12-25","h":8.9},"imexlovery/video-report-agent":{"y":480,"t":"2026-12-25","h":4.4},"mirage-hq/Tesseract":{"y":472,"t":"2026-12-25","h":4.7},"kunchenguid/reav":{"y":429,"t":"2026-12-25","h":33.0},"diggerhq/shipvideo":{"y":387,"t":"2026-12-25","h":4.2},"lovisdotio/motion2code":{"y":385,"t":"2026-12-25","h":5.8},"LuminaBench/lumina-sfx":{"y":382,"t":"2026-12-25","h":11.2},"FavioVazquez/showtime":{"y":361,"t":"2026-12-25","h":4.1},"iamumeransari/claude-show-your-work":{"y":356,"t":"2026-12-25","h":4.6},"BubbleBrainBB/BB-Video":{"y":333,"t":"2026-12-25","h":4.1},"AetherLabsAI/GameAnything":{"y":301,"t":"2026-12-25","h":9.4},"blixvip/html-anime":{"y":294,"t":"2026-12-25","h":3.3},"workingprototype/Fuobe":{"y":288,"t":"2026-12-25","h":4.1},"nengong/download-anything":{"y":286,"t":"2026-12-25","h":5.6},"ziplab/ATAS":{"y":284,"t":"2026-12-25","h":3.8},"bmz404/ReelCue":{"y":280,"t":"2026-12-25","h":12.7},"nickvasilescu/parallax":{"y":269,"t":"2026-12-25","h":6.4},"FrontierVideo/FrontierVideo":{"y":260,"t":"2026-12-25","h":3.4},"Remocn/remocn-studio":{"y":256,"t":"2026-12-25","h":3.0},"moritzkremb/claude-eyes":{"y":254,"t":"2026-12-25","h":3.6},"makezur/agenticSTAR":{"y":245,"t":"2026-12-25","h":2.3},"amirmushichge/interactive-garment-starter":{"y":225,"t":"2026-12-25","h":3.4},"mojomast/open-higgsfield-skills":{"y":221,"t":"2026-12-25","h":3.9},"SamuelZ12/vidscribe":{"y":218,"t":"2026-12-25","h":4.3},"wyuzhi/qisi-video-remix":{"y":206,"t":"2026-12-25","h":2.0},"Frio99/muse-ugc-skills":{"y":199,"t":"2026-12-25","h":9.9},"Jasper1277/muse-video-replica":{"y":194,"t":"2026-12-25","h":16.2},"gnawbit/tabretake":{"y":193,"t":"2026-12-25","h":3.8},"bestagentkits/motion-video-skill":{"y":186,"t":"2026-12-25","h":2.0},"omnimux-ai/omnimux-client":{"y":185,"t":"2026-12-25","h":4.4},"appletea233/OneSearch-VL":{"y":179,"t":"2026-12-25","h":2.3},"eynalliomer/vidbucks":{"y":179,"t":"2026-12-25","h":2.5},"gnipbao/video-to-mannequin":{"y":177,"t":"2026-12-25","h":5.4},"Skywalker-yqz/CodingDINO":{"y":177,"t":"2026-12-25","h":7.4},"LBEILC/Multiplane":{"y":176,"t":"2026-12-25","h":2.3},"zeative/motion-educator":{"y":170,"t":"2026-12-25","h":4.1},"ghost233lism/StateWeaver":{"y":168,"t":"2026-12-25","h":5.6},"atharvamhaske/viral-hook-launch":{"y":166,"t":"2026-12-25","h":83.0},"gokayfem/video-to-blender":{"y":163,"t":"2026-12-25","h":2.5},"amurgola/LumaBrowser":{"y":160,"t":"2026-12-25","h":2.1},"amirmushichge/video-states-website":{"y":153,"t":"2026-12-25","h":1.4},"js713-lab/sonic-match-mcp":{"y":153,"t":"2026-12-25","h":1.4},"igorls/comfyui-h3-editor":{"y":150,"t":"2026-12-25","h":3.1},"chatfire-AI/huobao-drama":{"y":18641,"t":"2026-12-25","h":null},"Anil-matcha/AI-Youtube-Shorts-Generator":{"y":6874,"t":"2026-12-25","h":null},"xixihhhh/clipforge":{"y":1758,"t":"2026-12-25","h":null},"Anil-matcha/Open-AI-Micro-Drama-Generator":{"y":632,"t":"2026-12-25","h":null},"faris-sait/openshorts":{"y":474,"t":"2026-12-25","h":null},"leamsigc/ShortsGenerator":{"y":361,"t":"2026-12-25","h":null},"SaarD00/AI-Youtube-Shorts-Generator":{"y":302,"t":"2026-12-25","h":null},"mhaikalxg-cyber/AI-ShortVideo-Generator-PC":{"y":81,"t":"2026-12-25","h":27.0},"siri2moon/moonreel":{"y":74,"t":"2026-12-25","h":1.2},"DuongVuIT/video-short-animation":{"y":38,"t":"2026-12-25","h":0.9},"visser23/promo-video-generator":{"y":35,"t":"2026-12-25","h":0.4},"ATH-MaaS/Pixelle-Video":{"y":31100,"t":"2026-12-25","h":null},"latent-spaces/brag":{"y":24826,"t":"2026-12-25","h":null},"JuneYaooo/rea-video":{"y":21683,"t":"2026-12-25","h":380.4,"g":"2026-12-25","gh":380.4},"Wan-Video/Wan2.2":{"y":20746,"t":"2026-12-25","h":null},"KlingAIResearch/LivePortrait":{"y":19910,"t":"2026-12-25","h":null},"duixcom/Duix-Avatar":{"y":16930,"t":"2026-12-25","h":null},"Tencent-Hunyuan/HunyuanVideo":{"y":12974,"t":"2026-12-25","h":null},"NVlabs/Sana":{"y":10078,"t":"2026-12-25","h":null},"vllm-project/vllm-omni":{"y":8567,"t":"2026-12-25","h":null},"leejet/stable-diffusion.cpp":{"y":8468,"t":"2026-12-25","h":null},"Forget-C/Jellyfish":{"y":7774,"t":"2026-12-25","h":null},"FlashML-org/FreeVideo":{"y":6624,"t":"2026-12-25","h":64.3},"pollinations/pollinations":{"y":5400,"t":"2026-12-25","h":null},"dramaclaw/dramaclaw":{"y":5189,"t":"2026-12-25","h":null},"AILab-CVC/VideoCrafter":{"y":5123,"t":"2026-12-25","h":null},"hao-ai-lab/FastVideo":{"y":4902,"t":"2026-12-25","h":null},"antgroup/echomimic_v2":{"y":4708,"t":"2026-12-25","h":null},"Tencent-Hunyuan/HunyuanVideo-1.5":{"y":4651,"t":"2026-12-25","h":null},"Robbyant/lingbot-world":{"y":4617,"t":"2026-12-25","h":null},"GVCLab/PersonaLive":{"y":4442,"t":"2026-12-25","h":null},"microsoft/ResearchStudio":{"y":4093,"t":"2026-12-25","h":null},"thu-ml/SageAttention":{"y":4057,"t":"2026-12-25","h":null},"thu-ml/TurboDiffusion":{"y":3880,"t":"2026-12-25","h":null},"SandAI-org/MAGI-1":{"y":3845,"t":"2026-12-25","h":null},"cclank/lanshu-create-ai-presenter-video":{"y":3165,"t":"2026-12-25","h":24.9},"ModelTC/LightX2V":{"y":3114,"t":"2026-12-25","h":null},"SkyworkAI/Matrix-Game":{"y":3092,"t":"2026-12-25","h":null},"sfumato-ai/tela":{"y":2981,"t":"2026-12-25","h":114.7},"D3voz/openjutsu":{"y":2968,"t":"2026-12-25","h":49.5},"xuanyustudio/LocalMiniDrama":{"y":2729,"t":"2026-12-25","h":null},"showlab/Code2Video":{"y":2629,"t":"2026-12-25","h":null},"ffroliva/gflow-cli":{"y":2558,"t":"2026-12-25","h":null},"nexu-io/opentv":{"y":2475,"t":"2026-12-25","h":225.0,"g":"2026-12-25","gh":225.0},"neuregex/freefield":{"y":2452,"t":"2026-12-25","h":37.2},"PKU-YuanGroup/Helios":{"y":2319,"t":"2026-12-25","h":null},"pyang5166/gbro-collage-broll":{"y":2188,"t":"2026-12-25","h":13.4},"Anil-matcha/Seedance-3-API":{"y":2159,"t":"2026-12-25","h":null},"HeyChengC/vibe-knowledge-film":{"y":2113,"t":"2026-12-25","h":26.4},"WASasquatch/was-node-suite-comfyui":{"y":1929,"t":"2026-12-25","h":null},"Vchitect/VBench":{"y":1888,"t":"2026-12-25","h":null},"dacnay816y62-hub/cinema-dna-21x9x3":{"y":1798,"t":"2026-12-25","h":11.4},"robbyant-research/4DAnyone":{"y":1720,"t":"2026-12-25","h":12.6},"MiniMax-AI/MiniMax-MCP":{"y":1622,"t":"2026-12-25","h":null},"HeyChengC/wallstreet-explainer":{"y":1612,"t":"2026-12-25","h":23.7},"NikoDemon80/ComfyUI-H3-Motion-Context":{"y":1544,"t":"2026-12-25","h":11.0},"joeseesun/opus-video-prompts":{"y":1470,"t":"2026-12-25","h":16.5},"nvidia-cosmos/cosmos-predict2.5":{"y":1413,"t":"2026-12-25","h":null},"bytedance/Bernini":{"y":1393,"t":"2026-12-25","h":null},"bytedance/Lance":{"y":1378,"t":"2026-12-25","h":null},"PKU-YuanGroup/MagicTime":{"y":1336,"t":"2026-12-25","h":null},"thu-ml/Motus":{"y":1324,"t":"2026-12-25","h":null},"Tencent-Hunyuan/Prism":{"y":1319,"t":"2026-12-25","h":13.9},"Swayingleaves/novanova-studio":{"y":1318,"t":"2026-12-25","h":8.4},"Francis-Rings/StableAvatar":{"y":1280,"t":"2026-12-25","h":null},"thu-ml/SpargeAttn":{"y":1271,"t":"2026-12-25","h":null},"andyhuo520/vibe-knowledge":{"y":1263,"t":"2026-12-25","h":21.8},"alesha-pro/tools":{"y":1261,"t":"2026-12-25","h":9.0},"Anil-matcha/open-genjutsu":{"y":1221,"t":"2026-12-25","h":null},"antgroup/echomimic_v3":{"y":1173,"t":"2026-12-25","h":null},"zcbacxc/movie-narrator":{"y":1169,"t":"2026-12-25","h":7.0},"OpenMOSS/MOVA":{"y":1158,"t":"2026-12-25","h":null},"Tencent-Hunyuan/MovieRoll":{"y":1003,"t":"2026-12-25","h":22.8},"JGRFW/comfyui-AICG3D":{"y":868,"t":"2026-12-25","h":8.3},"sirioberati/ai-filmmaking-camera-control-seedance-2-5":{"y":850,"t":"2026-12-25","h":17.7},"MassLab-SII/WorldAAKit":{"y":705,"t":"2026-12-25","h":41.5},"TaobaoTmall-AlgorithmProducts/wearact":{"y":701,"t":"2026-12-25","h":41.2},"trustfuture/simon-skills":{"y":611,"t":"2026-12-25","h":6.4},"TencentARC/WorldCrafter":{"y":585,"t":"2026-12-25","h":5.7},"TencentARC/GAE-GeometricAutoEncoder":{"y":569,"t":"2026-12-25","h":5.7},"VAST-AI-Research/EdenLive":{"y":523,"t":"2026-12-25","h":7.1},"AlibabaResearch/SparkDiffusion":{"y":493,"t":"2026-12-25","h":61.6},"zaylora/video-canvas":{"y":483,"t":"2026-12-25","h":5.5},"ZSeven-W/craft-flow":{"y":472,"t":"2026-12-25","h":42.9},"huawei-csl/MACaQ":{"y":460,"t":"2026-12-25","h":10.2},"LynnReal-AI/LynnReal":{"y":428,"t":"2026-12-25","h":10.7},"OneMoh/html-explainer":{"y":383,"t":"2026-12-25","h":4.0},"0xS4N4TG/papercut-explainer":{"y":334,"t":"2026-12-25","h":4.6},"LynnReal-AI/LynnReal-Omni":{"y":304,"t":"2026-12-25","h":3.0},"xiazhuo123456789/vibe-knowledge-video":{"y":289,"t":"2026-12-25","h":3.8},"vanzll/DiffusionART":{"y":282,"t":"2026-12-25","h":3.1},"Yzmblog/DMAD":{"y":279,"t":"2026-12-25","h":3.2},"Video-Rebirth/hyperflow-h3-flash":{"y":278,"t":"2026-12-25","h":5.7},"pixelaigc/ComfyUI-MiniMax-H3-pi-H3-Workflow":{"y":261,"t":"2026-12-25","h":8.2},"TencentARC/Looking-Ahead":{"y":260,"t":"2026-12-25","h":4.0},"HKUST-LongGroup/uniavc-model":{"y":240,"t":"2026-12-25","h":2.8},"Kiteretsu77/CodecOPSD":{"y":237,"t":"2026-12-25","h":7.2},"BinCVER/nostos":{"y":220,"t":"2026-12-25","h":10.5},"hollisorg/iv-studio":{"y":214,"t":"2026-12-25","h":3.7},"universe-st/dsh-game-material-master":{"y":212,"t":"2026-12-25","h":2.2},"Zzz1phyrf/ComfyUI-H3-LongVideo":{"y":209,"t":"2026-12-25","h":1.8},"silverdugongenhance/PromptReel":{"y":207,"t":"2026-12-25","h":4.1},"GordenSun/marble-drop-mv":{"y":205,"t":"2026-12-25","h":8.9},"Finderchangchang/brewreel":{"y":203,"t":"2026-12-25","h":2.3},"fuyi25/MiniMax-H3-Tiny":{"y":203,"t":"2026-12-25","h":5.6},"suihe1/short-drama-production":{"y":193,"t":"2026-12-25","h":1.6},"jutsuhq/open-source-higgsfield":{"y":182,"t":"2026-12-25","h":3.2},"haiderfarooq3/paper-reel":{"y":177,"t":"2026-12-25","h":2.8},"jub0t/Concat":{"y":29606,"t":"2026-12-25","h":242.7,"g":"2026-12-25","gh":242.7},"storytold/filmcraft":{"y":20298,"t":"2026-12-25","h":236.0,"g":"2026-12-25","gh":236.0},"Zulko/moviepy":{"y":15416,"t":"2026-12-25","h":null},"getopenscreen/openscreen":{"y":9967,"t":"2026-12-25","h":null},"nadermx/backgroundremover":{"y":8236,"t":"2026-12-25","h":null},"OpenTalker/video-retalking":{"y":7305,"t":"2026-12-25","h":null},"OpenShot/openshot-qt":{"y":6978,"t":"2026-12-25","h":null},"modelscope/FunClip":{"y":6734,"t":"2026-12-25","h":null},"WyattBlue/auto-editor":{"y":6592,"t":"2026-12-25","h":null},"GuanYixuan/pyJianYingDraft":{"y":5370,"t":"2026-12-25","h":null},"tmoroney/auto-subs":{"y":4715,"t":"2026-12-25","h":null},"anonfaded/FadCam":{"y":2995,"t":"2026-12-25","h":null},"walterlow/freecut":{"y":2420,"t":"2026-12-25","h":null},"haziqahmedqasmi/PeakCut":{"y":2390,"t":"2026-12-25","h":58.3},"trykimu/videoeditor":{"y":2332,"t":"2026-12-25","h":null},"Ebony-Vinyl/EAC-design-world":{"y":2215,"t":"2026-12-25","h":32.1},"AcademySoftwareFoundation/OpenTimelineIO":{"y":2185,"t":"2026-12-25","h":null},"WebAV-Tech/WebAV":{"y":2108,"t":"2026-12-25","h":null},"bugbakery/audapolis":{"y":1915,"t":"2026-12-25","h":null},"IliasHad/orcah-studio":{"y":1890,"t":"2026-12-25","h":null},"Vibha-Ramprakash/claude-video-effects":{"y":1700,"t":"2026-12-25","h":26.6},"v-modal/vmodal_sdk_flutter":{"y":1690,"t":"2026-12-25","h":10.4},"OpenShot/libopenshot":{"y":1602,"t":"2026-12-25","h":null},"scraed/LanPaint":{"y":1519,"t":"2026-12-25","h":null},"renezander030/capcut-cli":{"y":1423,"t":"2026-12-25","h":null},"plemeri/transparent-background":{"y":1315,"t":"2026-12-25","h":null},"wassgha/rescript":{"y":1170,"t":"2026-12-25","h":7.7},"etro-js/etro":{"y":1159,"t":"2026-12-25","h":null},"jipraks/yt-short-clipper":{"y":1150,"t":"2026-12-25","h":null},"hetpatel-11/Adobe_Premiere_Pro_MCP":{"y":1126,"t":"2026-12-25","h":null},"DaxPerera/after-effects-mcp":{"y":1083,"t":"2026-12-25","h":null},"finnmckenty/NTSCRT":{"y":933,"t":"2026-12-25","h":5.8},"OpenDCAI/OpenWorldLib":{"y":898,"t":"2026-12-25","h":null},"aschmelyun/subvert":{"y":868,"t":"2026-12-25","h":null},"ronak-create/FableCut":{"y":867,"t":"2026-12-25","h":5.0},"WeftCut/WeftCut":{"y":840,"t":"2026-12-25","h":null},"0x0funky/audioghost-ai":{"y":835,"t":"2026-12-25","h":null},"GuanYixuan/pyCapCut":{"y":816,"t":"2026-12-25","h":null},"jaikydota/kk-mix":{"y":804,"t":"2026-12-25","h":7.7},"mohyware/clip-js":{"y":778,"t":"2026-12-25","h":null},"blixvip/MotionClone":{"y":770,"t":"2026-12-25","h":7.3},"taco-group/SparkVSR":{"y":753,"t":"2026-12-25","h":null},"devhyper/open-video-editor":{"y":752,"t":"2026-12-25","h":null},"wyzowl/sfx-kit":{"y":750,"t":"2026-12-25","h":11.2},"LucasHJin/vit":{"y":749,"t":"2026-12-25","h":null},"tamnguyenvan/screenarc":{"y":745,"t":"2026-12-25","h":null},"nodetool-ai/nodetool":{"y":745,"t":"2026-12-25","h":null},"GDQuest/blender-power-sequencer":{"y":732,"t":"2026-12-25","h":null},"leancoderkavy/premiere-pro-mcp":{"y":700,"t":"2026-12-25","h":null},"artbyjazi/autoclip":{"y":694,"t":"2026-12-25","h":4.7},"LemonFace0309/charles-skills":{"y":691,"t":"2026-12-25","h":14.4},"Jaycheng1103/chatgpt-video-editing-skills":{"y":667,"t":"2026-12-25","h":4.2},"EzioBy/Ditto":{"y":637,"t":"2026-12-25","h":null},"yuxino/Kiri":{"y":636,"t":"2026-12-25","h":4.3},"YeJe-cpu/SeeCut":{"y":626,"t":"2026-12-25","h":6.9},"sakuraoxo-clio/weiyu-vibevideo-skills":{"y":615,"t":"2026-12-25","h":30.8},"xixihhhh/hotclip":{"y":615,"t":"2026-12-25","h":3.5},"linzzzzzz/openclip":{"y":588,"t":"2026-12-25","h":null},"AmitDigga/fabric-video-editor":{"y":575,"t":"2026-12-25","h":null},"CommandPost/CommandPost":{"y":575,"t":"2026-12-25","h":null},"shengshu-ai/Vidu-S":{"y":551,"t":"2026-12-25","h":3.1},"UniVA-Verse/UniVA":{"y":549,"t":"2026-12-25","h":null},"bcmi/Light-A-Video":{"y":538,"t":"2026-12-25","h":null},"acasoq-web/BananaV":{"y":400,"t":"2026-12-25","h":5.8},"sebastianstarke/AI4Animation":{"y":8989,"t":"2026-12-25","h":null},"azakhary/humanoit":{"y":7611,"t":"2026-12-25","h":761.1,"g":"2026-12-25","gh":761.1},"chanind/hanzi-writer":{"y":5105,"t":"2026-12-25","h":null},"DanielSWolf/rhubarb-lip-sync":{"y":2952,"t":"2026-12-25","h":null},"Tencent-Hunyuan/HY-Motion-1.0":{"y":2833,"t":"2026-12-25","h":null},"facebookresearch/ai4animationpy":{"y":2160,"t":"2026-12-25","h":null},"Inochi2D/inochi2d":{"y":1938,"t":"2026-12-25","h":null},"HaD0Yun/CozyClay":{"y":1765,"t":"2026-12-25","h":11.8},"Bingeljell/image-to-3dlab":{"y":1528,"t":"2026-12-25","h":10.5},"zai-org/SCAIL-2":{"y":1365,"t":"2026-12-25","h":null},"zai-org/SCAIL":{"y":1072,"t":"2026-12-25","h":null},"sam70361/aora-bot":{"y":730,"t":"2026-12-25","h":5.7},"gykim80/perfectpixel-studio":{"y":675,"t":"2026-12-25","h":null},"LordLiang/DrawingSpinUp":{"y":665,"t":"2026-12-25","h":null},"Noniv/snowflow_demo":{"y":641,"t":"2026-12-25","h":4.3},"Danial-Kord/DigiHuman":{"y":596,"t":"2026-12-25","h":null},"MangoLion/stretchystudio":{"y":549,"t":"2026-12-25","h":null},"jasongzy/Make-It-Animatable":{"y":543,"t":"2026-12-25","h":null},"ssj9596/One-to-All-Animation":{"y":520,"t":"2026-12-25","h":null},"squall01337/mixamo-llm-mocap":{"y":504,"t":"2026-12-25","h":3.9},"parsimonhi/animCJK":{"y":490,"t":"2026-12-25","h":null},"Anytop2025/Anytop":{"y":478,"t":"2026-12-25","h":null},"andyhuo520/openclaw-assistant-mvp":{"y":410,"t":"2026-12-25","h":null},"antgroup/animate-x":{"y":390,"t":"2026-12-25","h":null},"tachikomared/character-animation-creator-skill":{"y":389,"t":"2026-12-25","h":null},"hyperlogue/catchlight":{"y":379,"t":"2026-12-25","h":3.5},"Voidware-Prohibited/ALSXT":{"y":349,"t":"2026-12-25","h":null},"letuandat131/whiteboard-animation-vi":{"y":347,"t":"2026-12-25","h":4.4},"WU-HAOTIAN34/2dimg2motion":{"y":300,"t":"2026-12-25","h":null},"systoai-design/astra-animation":{"y":278,"t":"2026-12-25","h":27.8},"zai-org/SCAIL-Pose":{"y":233,"t":"2026-12-25","h":null},"nanlingyin/soullink-emotion-sdk":{"y":217,"t":"2026-12-25","h":1.4},"xiayu1987/noobot":{"y":197,"t":"2026-12-25","h":null},"Yun-0000/Anima":{"y":173,"t":"2026-12-25","h":null},"GuiYi-Xi/monoform-previs-studio":{"y":154,"t":"2026-12-25","h":1.1},"orangeduck/GenoView":{"y":144,"t":"2026-12-25","h":null},"GameFXAI/reverse-animate-anything":{"y":113,"t":"2026-12-25","h":8.1},"chill-chinese/stroke-order-animator":{"y":112,"t":"2026-12-25","h":null},"Automate-Animation/synctoon":{"y":109,"t":"2026-12-25","h":null},"GAlbanese09/spritebrew":{"y":108,"t":"2026-12-25","h":null},"gouruiyu/ControlOperators":{"y":105,"t":"2026-12-25","h":null},"SlassGear/rift-frame":{"y":105,"t":"2026-12-25","h":1.4},"nytsjared/resonance-toolkit":{"y":104,"t":"2026-12-25","h":52.0},"dcc-mcp/dcc-mcp-maya":{"y":100,"t":"2026-12-25","h":null},"loktar00/sprite-stack-animation":{"y":93,"t":"2026-12-25","h":2.7},"mirasaveher/BrownDust2-L2D-Viewer":{"y":76,"t":"2026-12-25","h":1.5},"weibo-job/guagua-animation-skills":{"y":69,"t":"2026-12-25","h":1.4},"hanszcy/indie-game-art":{"y":69,"t":"2026-12-25","h":2.3},"olatunde85/3d-gen":{"y":67,"t":"2026-12-25","h":1.0},"feitangyuan/doodle-anim":{"y":52,"t":"2026-12-25","h":0.4},"Edyx0/precise-3d":{"y":48,"t":"2026-12-25","h":12.0},"Mayzmei/kiki-pixel-gif":{"y":44,"t":"2026-12-25","h":0.9},"LJHcX/Solovey-Ironclad-Skin":{"y":43,"t":"2026-12-25","h":1.9},"MoChenAiMoYu/BA-Motion-Swap":{"y":41,"t":"2026-12-25","h":1.7},"P40-traveler/2Danimation-skill":{"y":41,"t":"2026-12-25","h":1.8},"codrops/TextCharacterAnimations":{"y":32,"t":"2026-12-25","h":0.6},"denerFernandes/animeStudio":{"y":30,"t":"2026-12-25","h":0.4},"livliv-dev/player":{"y":1811,"t":"2026-12-25","h":35.5},"met4citizen/TalkingHead":{"y":1764,"t":"2026-12-25","h":null},"hecomi/uLipSync":{"y":1741,"t":"2026-12-25","h":null},"joonson/syncnet_python":{"y":932,"t":"2026-12-25","h":null},"mrbizarro/Phosphene":{"y":778,"t":"2026-12-25","h":null},"jaisurya-dev-art/rigby2d":{"y":712,"t":"2026-12-25","h":9.8},"Playmate111/ComplexSync":{"y":677,"t":"2026-12-25","h":7.4},"PunithVT/ai-avatar-system":{"y":618,"t":"2026-12-25","h":null},"EasyLive2D/live2d-py":{"y":590,"t":"2026-12-25","h":null},"liupig/xiaokeai":{"y":580,"t":"2026-12-25","h":5.2},"asanchezyali/talking-avatar-with-ai":{"y":479,"t":"2026-12-25","h":null},"onereality-ai/Miko":{"y":302,"t":"2026-12-25","h":null},"generalizingai/OpenStudio":{"y":218,"t":"2026-12-25","h":1.3},"YuriCrystal/ai-avatar-bot":{"y":206,"t":"2026-12-25","h":null},"princepainter/ComfyUI-PainterNodes":{"y":201,"t":"2026-12-25","h":null},"Ampixa/talkinghead":{"y":128,"t":"2026-12-25","h":4.4},"brewed-ops/talking-explainer":{"y":93,"t":"2026-12-25","h":1.8},"Enntity/sparklive":{"y":77,"t":"2026-12-25","h":4.3},"walkskysu/digital-human-koubo-comfyui":{"y":54,"t":"2026-12-25","h":1.2},"bwndapp/bbot":{"y":50,"t":"2026-12-25","h":0.4},"kevinbadi/claude-codes-influencers":{"y":48,"t":"2026-12-25","h":0.7},"VisualFrisson/ComfyUI-OneShotMV":{"y":43,"t":"2026-12-25","h":0.7},"flowith-ai/vibe-puppet":{"y":41,"t":"2026-12-25","h":2.7},"nyosegawa/hukikae":{"y":37,"t":"2026-12-25","h":2.1},"Nebuluss/H3-AudioRetake-studio":{"y":34,"t":"2026-12-25","h":0.6},"mixel-games/mixel-toolbox":{"y":33,"t":"2026-12-25","h":2.1},"receptron/avatarscript":{"y":32,"t":"2026-12-25","h":0.4},"shinshin86/svg-aituber-chat":{"y":32,"t":"2026-12-25","h":0.3},"Octonove/octorig-studio":{"y":31,"t":"2026-12-25","h":0.8},"antgroup/echomimic":{"y":4347,"t":"2026-12-25","h":null},"jixiaozhong/Sonic":{"y":3284,"t":"2026-12-25","h":null},"smthemex/ComfyUI_Sonic":{"y":1148,"t":"2026-12-25","h":null},"jdh-algo/JoyVASA":{"y":891,"t":"2026-12-25","h":null},"Klokinator/FE-Repo":{"y":410,"t":"2026-12-25","h":null},"Appllama/liquid-glass-chat-ui":{"y":235,"t":"2026-12-25","h":2.6},"yinxiaosuohun2-code/L2D-Open-Workflow":{"y":44,"t":"2026-12-25","h":3.1},"harry0703/MoneyPrinterTurbo":{"y":150728,"t":"2026-12-25","h":null},"debpalash/VoiceStudio":{"y":135280,"t":"2026-12-25","h":null},"unslothai/unsloth":{"y":85132,"t":"2026-12-25","h":null},"bilibili/GPT-SoVITS":{"y":65452,"t":"2026-12-25","h":null},"OpenBMB/VoxCPM":{"y":44620,"t":"2026-12-25","h":null},"2noise/ChatTTS":{"y":40144,"t":"2026-12-25","h":null},"babysor/UniversalThroat":{"y":36837,"t":"2026-12-25","h":null},"index-tts/index-tts":{"y":25663,"t":"2026-12-25","h":null},"QwenAudio/CosyVoice":{"y":24922,"t":"2026-12-25","h":null},"jianchang512/pyvideotrans":{"y":20212,"t":"2026-12-25","h":null},"leon-ai/leon":{"y":17796,"t":"2026-12-25","h":null},"k2-fsa/sherpa-onnx":{"y":16871,"t":"2026-12-25","h":null},"abus-aikorea/voice-pro":{"y":13573,"t":"2026-12-25","h":null},"rany2/edge-tts":{"y":12931,"t":"2026-12-25","h":null},"open-mmlab/Amphion":{"y":10369,"t":"2026-12-25","h":null},"espnet/espnet":{"y":10039,"t":"2026-12-25","h":null},"netease-youdao/EmotiVoice":{"y":8548,"t":"2026-12-25","h":null},"Neywa-Labs/mlx-audio":{"y":8511,"t":"2026-12-25","h":null},"Osmantic/ODS":{"y":8325,"t":"2026-12-25","h":null},"espeak-ng/espeak-ng":{"y":7140,"t":"2026-12-25","h":null},"argmaxinc/argmax-oss-swift":{"y":6504,"t":"2026-12-25","h":null},"dograh-hq/dograh":{"y":6463,"t":"2026-12-25","h":null},"denizsafak/abogen":{"y":6357,"t":"2026-12-25","h":null},"snakers4/silero-models":{"y":6281,"t":"2026-12-25","h":null},"liuzhao1225/YouDub-Desktop":{"y":6042,"t":"2026-12-25","h":null},"remsky/Kokoro-FastAPI":{"y":5835,"t":"2026-12-25","h":null},"0xShug0/audio.cpp":{"y":5127,"t":"2026-12-25","h":null},"MoonInTheRiver/DiffSinger":{"y":4939,"t":"2026-12-25","h":null},"OpenMOSS/MOSS-TTS-Nano":{"y":4823,"t":"2026-12-25","h":null},"gradio-app/fastrtc":{"y":4647,"t":"2026-12-25","h":null},"OpenMOSS/MOSS-TTS":{"y":4491,"t":"2026-12-25","h":null},"collabora/WhisperLive":{"y":4386,"t":"2026-12-25","h":null},"IAHispano/Applio":{"y":4232,"t":"2026-12-25","h":null},"KoljaB/RealtimeTTS":{"y":4068,"t":"2026-12-25","h":null},"pnnbao97/VieNeu-TTS":{"y":4006,"t":"2026-12-25","h":null},"QwenAudio/qwen-audio-agent":{"y":3430,"t":"2026-12-25","h":22.7},"rsxdalv/TTS-WebUI":{"y":3337,"t":"2026-12-25","h":null},"elevenlabs/elevenlabs-python":{"y":3229,"t":"2026-12-25","h":null},"AutoArk/GPA":{"y":2978,"t":"2026-12-25","h":null},"readbeyond/aeneas":{"y":2883,"t":"2026-12-25","h":null},"Aaryan1524/Visualize":{"y":2791,"t":"2026-12-25","h":63.4},"tarpetos/mimvox":{"y":2741,"t":"2026-12-25","h":63.7},"pndurette/gTTS":{"y":2644,"t":"2026-12-25","h":null},"leemysw/yovoice":{"y":2635,"t":"2026-12-25","h":26.1},"6drf21e/ChatTTS_colab":{"y":2609,"t":"2026-12-25","h":null},"nateshmbhat/pyttsx3":{"y":2533,"t":"2026-12-25","h":null},"sgl-project/sglang-omni":{"y":2422,"t":"2026-12-25","h":null},"techjarves/Portable-Local-Studio":{"y":2250,"t":"2026-12-25","h":null},"DigitalPhonetics/IMS-Toucan":{"y":2212,"t":"2026-12-25","h":null},"fikrikarim/parlor":{"y":2119,"t":"2026-12-25","h":null},"Aratako/Irodori-TTS":{"y":2052,"t":"2026-12-25","h":null},"RHVoice/RHVoice":{"y":1878,"t":"2026-12-25","h":null},"High-Logic/Genie-TTS":{"y":1867,"t":"2026-12-25","h":null},"software-mansion/react-native-executorch":{"y":1831,"t":"2026-12-25","h":null},"Read-Aloud/read-aloud":{"y":1812,"t":"2026-12-25","h":null},"ThioJoe/Auto-Synced-Translated-Dubs":{"y":1757,"t":"2026-12-25","h":null},"mkiol/dsnote":{"y":1741,"t":"2026-12-25","h":null},"heardlabs/heard":{"y":1704,"t":"2026-12-25","h":null},"waybarrios/vllm-mlx":{"y":1685,"t":"2026-12-25","h":null},"Tencent-Hunyuan/AuK":{"y":1659,"t":"2026-12-25","h":13.0},"ekwek1/soprano":{"y":1642,"t":"2026-12-25","h":null},"ciddwd/overlay-translator":{"y":1639,"t":"2026-12-25","h":null},"Enemyx-net/VibeVoice-ComfyUI":{"y":1599,"t":"2026-12-25","h":null},"devnen/Chatterbox-TTS-Server":{"y":1546,"t":"2026-12-25","h":null},"ARahim3/mlx-tune":{"y":1502,"t":"2026-12-25","h":null},"edwko/OuteTTS":{"y":1442,"t":"2026-12-25","h":null},"R3gm/SoniTranslate":{"y":1441,"t":"2026-12-25","h":null},"OpenMOSS/MOSS-TTSD":{"y":1436,"t":"2026-12-25","h":null},"lenML/Speech-AI-Forge":{"y":1424,"t":"2026-12-25","h":null},"shivammehta25/Matcha-TTS":{"y":1378,"t":"2026-12-25","h":null},"Capsize-Games/airunner":{"y":1323,"t":"2026-12-25","h":null},"diodiogod/TTS-Audio-Suite":{"y":1318,"t":"2026-12-25","h":null},"soniqo/speech-swift":{"y":1317,"t":"2026-12-25","h":null},"rudrankriyam/Foundation-Models-Framework-Lab":{"y":1195,"t":"2026-12-25","h":null},"Ampixa/sanoTTS":{"y":1174,"t":"2026-12-25","h":7.0},"Finrandojin/alexandria-audiobook":{"y":1161,"t":"2026-12-25","h":null},"PatterAI/Patter":{"y":1104,"t":"2026-12-25","h":null},"gexgd0419/NaturalVoiceSAPIAdapter":{"y":1071,"t":"2026-12-25","h":null},"n4ze3m/tiny-voca":{"y":1068,"t":"2026-12-25","h":26.0},"Azure-Samples/Cognitive-Speech-TTS":{"y":1021,"t":"2026-12-25","h":null},"Renakoni/VoiceBag":{"y":1014,"t":"2026-12-25","h":24.7},"stepfun-ai/Step-Audio-EditX":{"y":1011,"t":"2026-12-25","h":null},"Johnson-Durui/Companion-Space":{"y":1002,"t":"2026-12-25","h":7.8},"sipeter/CloneTTS":{"y":960,"t":"2026-12-25","h":null},"zeekk0/OpenAmika":{"y":923,"t":"2026-12-25","h":17.8},"nyosegawa/speech.cpp":{"y":882,"t":"2026-12-25","h":10.1},"sobranie2406/modureader":{"y":768,"t":"2026-12-25","h":6.9},"assafkip/claudemy":{"y":760,"t":"2026-12-25","h":10.6},"EschatiaLabs/localdive":{"y":655,"t":"2026-12-25","h":65.5},"mirli-ai/soundbox":{"y":573,"t":"2026-12-25","h":7.8},"VoxDance-Lab/VoxMel":{"y":538,"t":"2026-12-25","h":12.2},"alexturkey/voxcpm2-turkce-ses-tasarimi":{"y":525,"t":"2026-12-25","h":8.2,"g":"2026-12-25","gh":8.2},"CapriChooms/CapriCore":{"y":497,"t":"2026-12-25","h":10.6},"Sallyn0225/eidolon-sc":{"y":493,"t":"2026-12-25","h":5.4},"Zyphra/ZONOS3-Mini":{"y":492,"t":"2026-12-25","h":8.6},"timoncool/speech-studio":{"y":477,"t":"2026-12-25","h":6.7},"nyosegawa/irodori-cpu":{"y":436,"t":"2026-12-25","h":33.5},"Cuongyd196/cit-voice-studio":{"y":367,"t":"2026-12-25","h":3.9},"fishaudio/fish-audio-hermes":{"y":365,"t":"2026-12-25","h":4.5},"canberk7/ema-lightning":{"y":337,"t":"2026-12-25","h":4.2,"g":"2026-12-25","gh":4.2},"nyosegawa/muse-talk":{"y":319,"t":"2026-12-25","h":106.3},"raymond-van/animama":{"y":315,"t":"2026-12-25","h":2.9},"wj-sidiss/vidarc":{"y":304,"t":"2026-12-25","h":4.2},"hehehai/AudioSmith":{"y":294,"t":"2026-12-25","h":4.0},"Yasine8710/orbit":{"y":291,"t":"2026-12-25","h":4.9},"Yuuyuko-uu/dsh-tts-bridge":{"y":282,"t":"2026-12-25","h":2.9},"sahilmahendrakar/paradee":{"y":279,"t":"2026-12-25","h":3.1},"Hajimi0721owo/HachiMic":{"y":270,"t":"2026-12-25","h":54.0},"christos-antono/NPCTalk":{"y":238,"t":"2026-12-25","h":3.4},"PedroMarinhoDev/ComfyUI-Drama3":{"y":229,"t":"2026-12-25","h":3.2},"aashish254/Aniflow":{"y":197,"t":"2026-12-25","h":2.2},"codewiththiha/mareader":{"y":176,"t":"2026-12-25","h":2.4},"sunososobro-hub/tinglongwu":{"y":173,"t":"2026-12-25","h":3.8},"zanbinxu/shuting":{"y":171,"t":"2026-12-25","h":1.7},"Shikasar7/CicaTavern":{"y":166,"t":"2026-12-25","h":2.4},"marselnenaj/tiny-voca-de":{"y":160,"t":"2026-12-25","h":6.7},"Mars-1438/indextts2-longform-workbench":{"y":141,"t":"2026-12-25","h":2.4},"datnvpnp/CatCut":{"y":131,"t":"2026-12-25","h":18.7},"vatavale/folivox":{"y":131,"t":"2026-12-25","h":1.7},"syydaniel/kaikou":{"y":130,"t":"2026-12-25","h":3.0},"phucnguyentvp1/frameweaver":{"y":129,"t":"2026-12-25","h":1.8},"ozguradmin/ahenk-turkish-tts":{"y":121,"t":"2026-12-25","h":1.7},"bgub/pokka":{"y":114,"t":"2026-12-25","h":3.7},"zeekk0/OpenSakura":{"y":109,"t":"2026-12-25","h":1.8},"alexturkey/dubworld":{"y":109,"t":"2026-12-25","h":1.8},"nasa8x/voice-studio":{"y":108,"t":"2026-12-25","h":9.8},"swax/dub-anything":{"y":107,"t":"2026-12-25","h":1.4},"runboubou/boubou":{"y":103,"t":"2026-12-25","h":1.9},"cloudoyx/any-audio":{"y":101,"t":"2026-12-25","h":1.7},"yang-yizhe/OpenDive":{"y":97,"t":"2026-12-25","h":9.7},"recepyagmur/EnglishPractice":{"y":94,"t":"2026-12-25","h":1.3},"ethanplusai/resonance":{"y":92,"t":"2026-12-25","h":9.2},"aligh98/tts-director":{"y":91,"t":"2026-12-25","h":1.8},"hoodini/yuv-studio":{"y":89,"t":"2026-12-25","h":2.8},"VoxRT/LinnetTTS":{"y":87,"t":"2026-12-25","h":1.7},"AISEO-VirtualabDigital/mcp-video-editor":{"y":85,"t":"2026-12-25","h":1.4},"NanmiCoder/creator-pipeline":{"y":83,"t":"2026-12-25","h":0.8},"jceronch1/Clonar-voz":{"y":82,"t":"2026-12-25","h":0.8},"wavtechyukky/LeapSinger":{"y":82,"t":"2026-12-25","h":0.7},"NicholassweetDev/jarvis":{"y":81,"t":"2026-12-25","h":0.8},"syydaniel/kazi":{"y":81,"t":"2026-12-25","h":1.7},"inaudio-org/inaudio":{"y":78,"t":"2026-12-25","h":0.9},"donet-org-cn/FunAsrNet":{"y":76,"t":"2026-12-25","h":1.0},"zeroa234/game-asset-aesthetic-test":{"y":70,"t":"2026-12-25","h":1.0},"jakemanger/whatmodel":{"y":69,"t":"2026-12-25","h":0.8},"getyak/leafhour":{"y":67,"t":"2026-12-25","h":0.9},"hawkhai/wordtap.cn":{"y":67,"t":"2026-12-25","h":0.6},"ishangautam7/Talvio":{"y":66,"t":"2026-12-25","h":1.0},"synrise25/rss-pod":{"y":66,"t":"2026-12-25","h":0.6},"tlack/babytalk":{"y":64,"t":"2026-12-25","h":0.7},"ZLHad/OpenVideoHarness":{"y":63,"t":"2026-12-25","h":0.7},"bilal07karadeniz/brisvox":{"y":62,"t":"2026-12-25","h":0.8},"dvchd/ViFastTts":{"y":61,"t":"2026-12-25","h":0.8},"orailnoor/hush-studio":{"y":61,"t":"2026-12-25","h":1.0},"obiettivosalute/Live-team-translation-in-gaming-cod-warzone":{"y":61,"t":"2026-12-25","h":2.5},"erdemtuna/normalizer-tr":{"y":57,"t":"2026-12-25","h":0.7},"pegainfer-project/kern-omni":{"y":57,"t":"2026-12-25","h":0.6},"jamiepine/voicebox":{"y":63659,"t":"2026-12-25","h":null},"CorentinJ/Real-Time-Voice-Cloning":{"y":60293,"t":"2026-12-25","h":null},"DrewThomasson/ebook2audiobook":{"y":20920,"t":"2026-12-25","h":null},"k2-fsa/OmniVoice":{"y":18773,"t":"2026-12-25","h":null},"QwenLM/Qwen3-TTS":{"y":15472,"t":"2026-12-25","h":null},"buxuku/SmartSub":{"y":6425,"t":"2026-12-25","h":null},"ysharma3501/LuxTTS":{"y":5884,"t":"2026-12-25","h":null},"KevinWang676/Bark-Voice-Cloning":{"y":2939,"t":"2026-12-25","h":null},"FireRedTeam/FireRedTTS3":{"y":1676,"t":"2026-12-25","h":12.5},"morettt/my-neuro":{"y":1480,"t":"2026-12-25","h":null},"WhiskeyCoder/Qwen3-Audiobook-Converter":{"y":1120,"t":"2026-12-25","h":null},"samuel-vitorino/sopro":{"y":990,"t":"2026-12-25","h":null},"adventists-ai/sophon-realtime":{"y":903,"t":"2026-12-25","h":17.7},"inclusionAI/Ming-3.0-tts":{"y":760,"t":"2026-12-25","h":11.3},"FranckyB/Voice-Clone-Studio":{"y":709,"t":"2026-12-25","h":null},"0xSojalSec/free-voice-clone":{"y":668,"t":"2026-12-25","h":null},"lukaszliniewicz/Pandrator":{"y":666,"t":"2026-12-25","h":null},"kapi2800/qwen3-tts-apple-silicon":{"y":601,"t":"2026-12-25","h":null},"Saganaki22/ComfyUI-OmniVoice-TTS":{"y":573,"t":"2026-12-25","h":null},"prakharsr/audiobook-creator":{"y":565,"t":"2026-12-25","h":null},"FlashLabs-AI-Corp/FlashLabs-Chroma":{"y":553,"t":"2026-12-25","h":null},"Scenema/scenema-audio":{"y":552,"t":"2026-12-25","h":null},"wildminder/ComfyUI-VoxCPM":{"y":524,"t":"2026-12-25","h":null},"izwi-ai/izwi":{"y":518,"t":"2026-12-25","h":null},"YeJe-cpu/talk-to-fengge":{"y":513,"t":"2026-12-25","h":null},"HKoon/ChatTTS-OpenVoice":{"y":465,"t":"2026-12-25","h":null},"Jane-xiaoer/paper-collage-ad-codex":{"y":429,"t":"2026-12-25","h":2.6},"tronghieuit/v-tts":{"y":415,"t":"2026-12-25","h":null},"EveningStudy/asmr-dubber":{"y":368,"t":"2026-12-25","h":2.4},"timoncool/dub-studio":{"y":366,"t":"2026-12-25","h":null},"devnen/Dia-TTS-Server":{"y":356,"t":"2026-12-25","h":null},"hongfaqiu/rokbot":{"y":343,"t":"2026-12-25","h":9.5},"DarioFT/ComfyUI-Qwen3-TTS":{"y":323,"t":"2026-12-25","h":null},"Saganaki22/ComfyUI-FishAudioS2":{"y":323,"t":"2026-12-25","h":null},"Aratako/T5Gemma-TTS":{"y":313,"t":"2026-12-25","h":null},"x-half/voice-clone-tts":{"y":238,"t":"2026-12-25","h":14.9},"nimaone/persian_tts":{"y":221,"t":"2026-12-25","h":2.2},"software-mansion-labs/Reverb-TTS":{"y":137,"t":"2026-12-25","h":2.8},"ridgeboltpliers/voxshift":{"y":124,"t":"2026-12-25","h":41.3},"KingNish24/chotu-tts":{"y":68,"t":"2026-12-25","h":2.6},"pandeymynk/hybrid-3d-explainer-shorts":{"y":57,"t":"2026-12-25","h":2.4},"Saganaki22/ComfyUI-AuK":{"y":48,"t":"2026-12-25","h":0.4},"heynomads/twelve-tts":{"y":48,"t":"2026-12-25","h":2.7},"hafung/LocalVideoFactory":{"y":40,"t":"2026-12-25","h":0.4},"arifsoul/voxcpm2-tts-mcp":{"y":36,"t":"2026-12-25","h":2.1},"arjanchaudharyy/swar":{"y":34,"t":"2026-12-25","h":0.5},"quentin-py/open-lunii":{"y":32,"t":"2026-12-25","h":0.7},"remsky/inno-kokoro":{"y":32,"t":"2026-12-25","h":0.3},"estebanstifli/OpenDub":{"y":31,"t":"2026-12-25","h":0.4},"svayatta/pratidhvani":{"y":30,"t":"2026-12-25","h":0.8},"airbnb/lottie-android":{"y":35814,"t":"2026-12-25","h":null},"airbnb/lottie-ios":{"y":26990,"t":"2026-12-25","h":null},"ChenYilong/CYLTabBarController":{"y":7086,"t":"2026-12-25","h":null},"LottieFiles/motion-design-skill":{"y":4999,"t":"2026-12-25","h":null},"thorvg/thorvg":{"y":1974,"t":"2026-12-25","h":null},"chenqingspring/react-lottie":{"y":1744,"t":"2026-12-25","h":null},"Samsung/rlottie":{"y":1461,"t":"2026-12-25","h":null},"useAnimations/react-useanimations":{"y":1316,"t":"2026-12-25","h":null},"xvrh/lottie-flutter":{"y":1305,"t":"2026-12-25","h":null},"ed-asriyan/lottie-converter":{"y":1044,"t":"2026-12-25","h":null},"LottieFiles/dotlottie-web":{"y":984,"t":"2026-12-25","h":null},"Gamote/lottie-react":{"y":971,"t":"2026-12-25","h":null},"OpenVGLab/OmniLottie":{"y":823,"t":"2026-12-25","h":null},"CommunityToolkit/Lottie-Windows":{"y":726,"t":"2026-12-25","h":null},"alexzhirkevich/compottie":{"y":705,"t":"2026-12-25","h":null},"SwaggyMacro/LottieViewConvert":{"y":652,"t":"2026-12-25","h":null},"kongpf8848/Animation":{"y":639,"t":"2026-12-25","h":null},"megasanjay/vue3-lottie":{"y":429,"t":"2026-12-25","h":null},"orispok/OpenAnimationApp":{"y":373,"t":"2026-12-25","h":null},"ismai117/kottie":{"y":302,"t":"2026-12-25","h":null},"LottieFiles/dotlottie-rs":{"y":302,"t":"2026-12-25","h":null},"gindemit/unity-rlottie":{"y":273,"t":"2026-12-25","h":null},"ngx-lottie/ngx-lottie":{"y":239,"t":"2026-12-25","h":null},"airbnb/lottie-spm":{"y":200,"t":"2026-12-25","h":null},"zainkhalid91/compose-loaders":{"y":39,"t":"2026-12-25","h":0.6},"flohoeller/affectui":{"y":2344,"t":"2026-12-25","h":28.2},"duerrsimon/bioicons":{"y":1826,"t":"2026-12-25","h":null},"orange2ai/orange-line-illustration":{"y":470,"t":"2026-12-25","h":null},"eren23/openflipbook":{"y":234,"t":"2026-12-25","h":null},"capyatelier/capycanvas":{"y":93,"t":"2026-12-25","h":0.9},"f/family-migration-story":{"y":373,"t":"2026-12-25","h":12.9},"yorulmazsinan/couchsubs":{"y":316,"t":"2026-12-25","h":5.7},"Panniantong/Agent-Reach":{"y":123468,"t":"2026-12-25","h":null},"mvanhorn/last30days-skill":{"y":87395,"t":"2026-12-25","h":null},"FujiwaraChoki/MoneyPrinterV2":{"y":32775,"t":"2026-12-25","h":null},"FujiwaraChoki/MoneyPrinter":{"y":14354,"t":"2026-12-25","h":null},"joeseesun/qiaomu-anything-to-notebooklm":{"y":6721,"t":"2026-12-25","h":null},"CCOSTAN/Home-AssistantConfig":{"y":5351,"t":"2026-12-25","h":null},"CzzzzzzJ/mdldm-maitian":{"y":3333,"t":"2026-12-25","h":81.3},"rushindrasinha/youtube-shorts-pipeline":{"y":2464,"t":"2026-12-25","h":null},"DialmasterOrg/Youtarr":{"y":1907,"t":"2026-12-25","h":null},"gitcoffee-os/postbot":{"y":1884,"t":"2026-12-25","h":null},"lucaswalter/n8n-ai-automations":{"y":1732,"t":"2026-12-25","h":null},"Katzca/AutoSocial":{"y":1553,"t":"2026-12-25","h":null},"naqashafzal/AI-Content-Studio":{"y":1086,"t":"2026-12-25","h":null},"eat-pray-ai/yutu":{"y":766,"t":"2026-12-25","h":null},"Useful-Scripts-Extension/useful-script":{"y":540,"t":"2026-12-25","h":null},"ChaitanyaEswarRajeshJakki/gemini-youtube-automation":{"y":404,"t":"2026-12-25","h":null},"wanghaisheng/easy-uploader":{"y":387,"t":"2026-12-25","h":null},"oil-oil/video-publisher-skill":{"y":369,"t":"2026-12-25","h":2.2},"CYBERDEVILZ/YoutubeBot":{"y":282,"t":"2026-12-25","h":null},"Elijas/auto-youtube-subscription-playlist-2":{"y":281,"t":"2026-12-25","h":null},"ymybxx/SoloMCN":{"y":84,"t":"2026-12-25","h":1.1},"zr9959/auto-xhs":{"y":49,"t":"2026-12-25","h":0.7},"3b1b/manim":{"y":98139,"t":"2026-12-25","h":null},"MisterBooo/LeetCodeAnimation":{"y":76711,"t":"2026-12-25","h":null},"juliangarnier/anime":{"y":76472,"t":"2026-12-25","h":null},"emilkowalski/skills":{"y":67974,"t":"2026-12-25","h":null},"aseprite/aseprite":{"y":41793,"t":"2026-12-25","h":null},"motiondivision/motion":{"y":37363,"t":"2026-12-25","h":null},"pmndrs/react-three-fiber":{"y":34644,"t":"2026-12-25","h":null},"greensock/GSAP":{"y":32989,"t":"2026-12-25","h":null},"AtsushiSakai/PythonRobotics":{"y":31186,"t":"2026-12-25","h":null},"blender/blender":{"y":24265,"t":"2026-12-25","h":null},"jlmakes/scrollreveal":{"y":22471,"t":"2026-12-25","h":null},"motion-canvas/motion-canvas":{"y":21628,"t":"2026-12-25","h":null},"konvajs/konva":{"y":15512,"t":"2026-12-25","h":null},"formkit/auto-animate":{"y":14029,"t":"2026-12-25","h":null},"Juanpe/SkeletonView":{"y":12899,"t":"2026-12-25","h":null},"antvis/G2":{"y":12696,"t":"2026-12-25","h":null},"svgdotjs/svg.js":{"y":12009,"t":"2026-12-25","h":null},"Orama-Interactive/Pixelorama":{"y":11566,"t":"2026-12-25","h":null},"software-mansion/react-native-reanimated":{"y":11167,"t":"2026-12-25","h":null},"ninjaprox/NVActivityIndicatorView":{"y":10703,"t":"2026-12-25","h":null},"tweenjs/tween.js":{"y":10191,"t":"2026-12-25","h":null},"o3de/o3de":{"y":10036,"t":"2026-12-25","h":null},"dellacmatt/WOW":{"y":9882,"t":"2026-12-25","h":null},"DenverCoder1/readme-typing-svg":{"y":9599,"t":"2026-12-25","h":null},"jonobr1/two.js":{"y":9177,"t":"2026-12-25","h":null},"LibreSprite/LibreSprite":{"y":9085,"t":"2026-12-25","h":null},"alchaincyf/huashu-art-motion":{"y":9064,"t":"2026-12-25","h":113.3},"barvian/number-flow":{"y":8010,"t":"2026-12-25","h":null},"ibelick/motion-primitives":{"y":7332,"t":"2026-12-25","h":null},"jvalen/pixel-art-react":{"y":6105,"t":"2026-12-25","h":null},"DavidHDev/canvas-ui":{"y":6101,"t":"2026-12-25","h":37.7},"galacean/engine":{"y":5936,"t":"2026-12-25","h":null},"Tencent/libpag":{"y":5844,"t":"2026-12-25","h":null},"react-native-modal/react-native-modal":{"y":5644,"t":"2026-12-25","h":null},"armory3d/armory":{"y":5614,"t":"2026-12-25","h":null},"pterm/pterm":{"y":5572,"t":"2026-12-25","h":null},"lucasmarkes/hairline":{"y":5367,"t":"2026-12-25","h":63.1},"sachinchoolur/lightgallery.js":{"y":5314,"t":"2026-12-25","h":null},"swup/swup":{"y":5273,"t":"2026-12-25","h":null},"EmergeTools/Pow":{"y":4450,"t":"2026-12-25","h":null},"skydoves/Balloon":{"y":4020,"t":"2026-12-25","h":null},"kirillzyusko/react-native-keyboard-controller":{"y":3773,"t":"2026-12-25","h":null},"gkurt/tegaki":{"y":3537,"t":"2026-12-25","h":null},"cruisediary/Pastel":{"y":3513,"t":"2026-12-25","h":null},"guillaumeblanc/ozz-animation":{"y":3487,"t":"2026-12-25","h":null},"HarleyCoops/Math-To-Manim":{"y":3412,"t":"2026-12-25","h":null},"alexgreensh/anidoodle":{"y":3387,"t":"2026-12-25","h":36.0},"danielpetho/fancy":{"y":3382,"t":"2026-12-25","h":null},"guillermolg00/morphicons":{"y":3339,"t":"2026-12-25","h":22.9},"romboHQ/tailwindcss-motion":{"y":3337,"t":"2026-12-25","h":null},"signerlabs/ShipSwift":{"y":3315,"t":"2026-12-25","h":null},"iammert/ScalingLayout":{"y":3293,"t":"2026-12-25","h":null},"jogboms/flutter_spinkit":{"y":3143,"t":"2026-12-25","h":null},"codse/animata":{"y":3099,"t":"2026-12-25","h":null},"jscottsmith/react-scroll-parallax":{"y":2989,"t":"2026-12-25","h":null},"hsnaydd/moveTo":{"y":2848,"t":"2026-12-25","h":null},"VAST-AI-Research/UniRig":{"y":2824,"t":"2026-12-25","h":null},"itshover/itshover":{"y":2769,"t":"2026-12-25","h":null},"synfig/synfig":{"y":2582,"t":"2026-12-25","h":null},"AAChartModel/AAChartKit-Swift":{"y":2525,"t":"2026-12-25","h":null},"ingram-projects/animxyz":{"y":2513,"t":"2026-12-25","h":null},"simibac/ConfettiSwiftUI":{"y":2475,"t":"2026-12-25","h":null},"xbpeng/MimicKit":{"y":2472,"t":"2026-12-25","h":null},"dmotz/oriDomi":{"y":2420,"t":"2026-12-25","h":null},"jtrivedi/Wave":{"y":2413,"t":"2026-12-25","h":null},"annulusgames/LitMotion":{"y":2384,"t":"2026-12-25","h":null},"alexvasilkov/GestureViews":{"y":2382,"t":"2026-12-25","h":null},"appleseedhq/appleseed":{"y":2347,"t":"2026-12-25","h":null},"starc007/ui-components":{"y":2287,"t":"2026-12-25","h":null},"takuoka/TKSubmitTransition":{"y":2251,"t":"2026-12-25","h":null},"motiondivision/motion-vue":{"y":2241,"t":"2026-12-25","h":null},"geosigno/simpleParallax.js":{"y":2163,"t":"2026-12-25","h":null},"filippocalippo/StykAnimate-App":{"y":1679,"t":"2026-12-25","h":15.7},"bas3line/ascii":{"y":1445,"t":"2026-12-25","h":18.3},"motiontemplates/all":{"y":1428,"t":"2026-12-25","h":20.1},"fourzkw/dsh-drawai":{"y":1230,"t":"2026-12-25","h":12.2},"DominikScholz/open-bot-avatar":{"y":1154,"t":"2026-12-25","h":21.8},"YusufCeng1z/ding":{"y":951,"t":"2026-12-25","h":19.0},"yusen-dev/living-ascii":{"y":925,"t":"2026-12-25","h":18.1},"Lanqiao-Luca/ai-video-marker":{"y":891,"t":"2026-12-25","h":14.6},"patch-gg/anymove":{"y":828,"t":"2026-12-25","h":14.0},"guanmo-ai/ui-moments":{"y":782,"t":"2026-12-25","h":27.0},"lemomo-ai/lemo-animi":{"y":731,"t":"2026-12-25","h":18.7},"kailashsr38/ascii-magic-art":{"y":628,"t":"2026-12-25","h":9.4},"Akillll-DuoHe/fy-code-animation":{"y":550,"t":"2026-12-25","h":9.8},"fayazara/robot-heads":{"y":500,"t":"2026-12-25","h":6.5},"yoslo59/TRELLIS-Studio":{"y":458,"t":"2026-12-25","h":9.0},"cth9191/cpp-motion-guide":{"y":458,"t":"2026-12-25","h":38.2},"haplollc/ThinkingOrbs":{"y":448,"t":"2026-12-25","h":4.6},"HRuiCcc/RuiC-2D":{"y":437,"t":"2026-12-25","h":8.9},"sonlovinbot-team/Muse-animated-short-film":{"y":392,"t":"2026-12-25","h":4.7},"joshkim456/visi":{"y":385,"t":"2026-12-25","h":29.6},"jiafufang63-cpu/DesktopDance":{"y":376,"t":"2026-12-25","h":8.5},"CruxGarden/plasma-ui":{"y":355,"t":"2026-12-25","h":3.6},"Appllama/liquid-glass-screens":{"y":338,"t":"2026-12-25","h":3.0},"skyrotter/ha-appliance-electromenager-cards":{"y":292,"t":"2026-12-25","h":4.0},"cabralorenzo/bencho":{"y":265,"t":"2026-12-25","h":3.9},"remi-kailli/blender-procedural-animation-skill":{"y":253,"t":"2026-12-25","h":11.5},"feice11/mochi-compose":{"y":240,"t":"2026-12-25","h":3.6},"wx4766/html-to-video":{"y":218,"t":"2026-12-25","h":2.9},"goemon-labs/pixel-grove":{"y":203,"t":"2026-12-25","h":50.8},"krishnerkar/sagrada-familia":{"y":201,"t":"2026-12-25","h":16.8},"hyhy111/game-assets-maker":{"y":199,"t":"2026-12-25","h":2.2},"FFmpeg/FFmpeg":{"y":70376,"t":"2026-12-25","h":null},"imputnet/cobalt":{"y":48210,"t":"2026-12-25","h":null},"mifi/lossless-cut":{"y":47534,"t":"2026-12-25","h":null},"TeamNewPipe/NewPipe":{"y":41604,"t":"2026-12-25","h":null},"videojs/video.js":{"y":40343,"t":"2026-12-25","h":null},"mpv-player/mpv":{"y":38754,"t":"2026-12-25","h":null},"iawia002/lux":{"y":31918,"t":"2026-12-25","h":null},"NickeManarin/ScreenToGif":{"y":28116,"t":"2026-12-25","h":null},"iv-org/invidious":{"y":26445,"t":"2026-12-25","h":null},"livekit/livekit":{"y":22860,"t":"2026-12-25","h":null},"open-ani/animeko":{"y":22812,"t":"2026-12-25","h":null},"FreeTubeApp/FreeTube":{"y":22793,"t":"2026-12-25","h":null},"charmbracelet/vhs":{"y":21668,"t":"2026-12-25","h":null},"ahmedkhaleel2004/gitdiagram":{"y":20612,"t":"2026-12-25","h":null},"alyssaxuu/screenity":{"y":19124,"t":"2026-12-25","h":null},"ffmpegwasm/ffmpeg.wasm":{"y":18092,"t":"2026-12-25","h":null},"AaronFeng753/Waifu2x-Extension-GUI":{"y":17412,"t":"2026-12-25","h":null},"video-dev/hls.js":{"y":17107,"t":"2026-12-25","h":null},"leandromoreira/digital_video_introduction":{"y":16451,"t":"2026-12-25","h":null},"Chocobozzz/PeerTube":{"y":15478,"t":"2026-12-25","h":null},"ctjhoa/rust-learning":{"y":12307,"t":"2026-12-25","h":null},"owncast/owncast":{"y":11778,"t":"2026-12-25","h":null},"openframeworks/openFrameworks":{"y":10483,"t":"2026-12-25","h":null},"cookpete/react-player":{"y":10301,"t":"2026-12-25","h":null},"gyroflow/gyroflow":{"y":9898,"t":"2026-12-25","h":null},"bigbluebutton/bigbluebutton":{"y":9309,"t":"2026-12-25","h":null},"insidegui/WWDC":{"y":8743,"t":"2026-12-25","h":null},"Lake1059/FFmpegFreeUI":{"y":8662,"t":"2026-12-25","h":null},"sindresorhus/Gifski":{"y":8636,"t":"2026-12-25","h":null},"mediaelement/mediaelement":{"y":8298,"t":"2026-12-25","h":null},"smacke/ffsubsync":{"y":8010,"t":"2026-12-25","h":null},"Vanilagy/mediabunny":{"y":7700,"t":"2026-12-25","h":null},"clappr/clappr":{"y":7569,"t":"2026-12-25","h":null},"hybridgroup/gocv":{"y":7523,"t":"2026-12-25","h":null},"sachinchoolur/lightGallery":{"y":7066,"t":"2026-12-25","h":null},"Archmage83/tvapk":{"y":6552,"t":"2026-12-25","h":null},"ivpusic/react-native-image-crop-picker":{"y":6343,"t":"2026-12-25","h":null},"vvo/gifify":{"y":6332,"t":"2026-12-25","h":null},"ZoneMinder/zoneminder":{"y":6008,"t":"2026-12-25","h":null},"Breakthrough/PySceneDetect":{"y":5885,"t":"2026-12-25","h":null},"mpvnet-player/mpv.net":{"y":5667,"t":"2026-12-25","h":null},"Dash-Industry-Forum/dash.js":{"y":5555,"t":"2026-12-25","h":null},"mediacms-io/mediacms":{"y":5218,"t":"2026-12-25","h":null},"codeforreal1/compressO":{"y":5136,"t":"2026-12-25","h":null},"umlx5h/LLPlayer":{"y":4918,"t":"2026-12-25","h":null},"code-charity/youtube":{"y":4741,"t":"2026-12-25","h":null},"DistroAV/DistroAV":{"y":4665,"t":"2026-12-25","h":null},"ssrajadh/sentrysearch":{"y":4620,"t":"2026-12-25","h":null},"Yummypets/YPImagePicker":{"y":4478,"t":"2026-12-25","h":null},"HaveAGitGat/Tdarr":{"y":4449,"t":"2026-12-25","h":null},"jitsi/jitsi":{"y":4364,"t":"2026-12-25","h":null},"RxinnotRstar/Rxinns-video-museum":{"y":4308,"t":"2026-12-25","h":null},"0atman/noboilerplate":{"y":3886,"t":"2026-12-25","h":null},"xxxily/h5player":{"y":3812,"t":"2026-12-25","h":null},"iamajmeena/neonclipping":{"y":3787,"t":"2026-12-25","h":105.2},"spite/ccapture.js":{"y":3785,"t":"2026-12-25","h":null},"abhiTronix/vidgear":{"y":3747,"t":"2026-12-25","h":null},"vidstack/player":{"y":3732,"t":"2026-12-25","h":null},"Marginal/QuickLookVideo":{"y":3701,"t":"2026-12-25","h":null},"YTLitePlus/YTLitePlus":{"y":3580,"t":"2026-12-25","h":null},"Sxuan-Coder/open-apex-drama":{"y":948,"t":"2026-12-25","h":19.3},"jeszhou/overlay-studio":{"y":756,"t":"2026-12-25","h":6.6},"GTKottman/mortiflix-oss":{"y":721,"t":"2026-12-25","h":8.9},"SAOS-3624/dsh-video-storyboard":{"y":669,"t":"2026-12-25","h":11.2},"SysAdminDoc/HushFeed":{"y":556,"t":"2026-12-25","h":5.0},"gatewai-dev/framefields":{"y":536,"t":"2026-12-25","h":6.4},"tugrawork-creator/saas-motion-kit":{"y":361,"t":"2026-12-25","h":4.0},"Ryderwe/ReelFlow-Flutter-Releases":{"y":233,"t":"2026-12-25","h":12.9},"Lightricks/LTX-Video":{"y":11826,"t":"2026-12-25","h":null},"xhongc/ai_story":{"y":2258,"t":"2026-12-25","h":null},"LingyiChen-AI/AIComicBuilder":{"y":2038,"t":"2026-12-25","h":null},"lcy362/agnes-video-generator":{"y":1391,"t":"2026-12-25","h":null},"Blizaine/Maestro":{"y":1155,"t":"2026-12-25","h":6.8},"apimodels/muse-video-prompts":{"y":1144,"t":"2026-12-25","h":22.4},"Anil-matcha/Seedance-2.6-API":{"y":1080,"t":"2026-12-25","h":null},"thu-ml/Causal-Forcing":{"y":1052,"t":"2026-12-25","h":null},"TypeTale/TypeTale":{"y":947,"t":"2026-12-25","h":null},"PKU-YuanGroup/ConsisID":{"y":867,"t":"2026-12-25","h":null},"kandinskylab/kandinsky-5":{"y":860,"t":"2026-12-25","h":null},"threerocks/article2media":{"y":741,"t":"2026-12-25","h":15.8},"PaddlePaddle/PaddleMIX":{"y":720,"t":"2026-12-25","h":null},"stdstu12/YUME":{"y":690,"t":"2026-12-25","h":null},"omnichar/OmniChar":{"y":634,"t":"2026-12-25","h":null},"Evolink-AI/GPT-Image-2-Seedance-2.5-Workflow":{"y":629,"t":"2026-12-25","h":null},"Isi-dev/Google-Colab_Notebooks":{"y":609,"t":"2026-12-25","h":null},"SamurAIGPT/AI-Faceless-Video-Generator":{"y":559,"t":"2026-12-25","h":null},"Rimagination/h3lite":{"y":552,"t":"2026-12-25","h":4.1},"Yzw202011/OmniSpace":{"y":545,"t":"2026-12-25","h":4.4},"cporter202/ai-agent-tools":{"y":543,"t":"2026-12-25","h":null},"F-R-L/forge-film":{"y":540,"t":"2026-12-25","h":null},"tomatoparkdao/omniailab-ai-director":{"y":522,"t":"2026-12-25","h":5.9},"Anil-matcha/Open-AI-UGC":{"y":519,"t":"2026-12-25","h":null},"receptron/mulmocast-cli":{"y":484,"t":"2026-12-25","h":null},"james-see/ltx-video-mac":{"y":483,"t":"2026-12-25","h":null},"guaardvark/guaardvark":{"y":430,"t":"2026-12-25","h":null},"gyunggyung/AGI-Papers":{"y":426,"t":"2026-12-25","h":null},"modelstudioai/cli":{"y":393,"t":"2026-12-25","h":null},"rinste/turbo-mlx":{"y":377,"t":"2026-12-25","h":4.2},"alexturkey/VideoTurko":{"y":362,"t":"2026-12-25","h":10.1},"dsAI-Q/h3-tela-Studio":{"y":270,"t":"2026-12-25","h":13.5},"benjiyaya/ComfyUI-ReaVideoBreakdown":{"y":211,"t":"2026-12-25","h":6.4},"omnichar/ComfyUI-Omnichar":{"y":148,"t":"2026-12-25","h":1.8},"charliewwdev/OpenMontage":{"y":138,"t":"2026-12-25","h":1.9},"ZeamoxWang/pdmd":{"y":117,"t":"2026-12-25","h":1.3},"phasyn/phasyn-studio":{"y":114,"t":"2026-12-25","h":3.0},"HeyChengC/bighead-collage":{"y":109,"t":"2026-12-25","h":1.8},"thePloggy/CreatorOS-Studio":{"y":105,"t":"2026-12-25","h":1.5},"JerrIsTheBesta/AI-Short-Drama-Studio":{"y":98,"t":"2026-12-25","h":0.9},"tristmeister/HEISS-UI":{"y":96,"t":"2026-12-25","h":1.0},"ejsyk3xdp3t2o/wan3.0video-wan-3.0-video-api":{"y":94,"t":"2026-12-25","h":1.0},"saihhold-zhao/polox_ai":{"y":93,"t":"2026-12-25","h":0.9},"EvgenRublev/Minimax_Studio":{"y":92,"t":"2026-12-25","h":1.5},"iyqhcef3ffn/hailuo2.3-hailuo-2.3-gateway":{"y":91,"t":"2026-12-25","h":1.0},"ovdtze56q1zgksb4/kling3-kling-3-prompts":{"y":91,"t":"2026-12-25","h":1.0},"ok66oqyea0fi8zqv/seedance2.5-seedance-2.5-api-cn":{"y":90,"t":"2026-12-25","h":1.0},"d3qqcegqn5bf1aco/seedance2.5-seedance-2.5-gateway":{"y":86,"t":"2026-12-25","h":0.9},"ki0ti51/kling3-kling-3-api":{"y":83,"t":"2026-12-25","h":0.9},"gslsvt43llzsaw/wan3.0video-wan-3.0-video-prompts":{"y":80,"t":"2026-12-25","h":0.9},"j7ts80q4tkx1ism4/wan3.0video-wan-3.0-video-gateway":{"y":78,"t":"2026-12-25","h":0.8},"xcb1lkup/seedance2.0-seedance-2.0-api":{"y":77,"t":"2026-12-25","h":0.8},"lsszz2100/kshorts-studio":{"y":76,"t":"2026-12-25","h":1.9},"ik29kerqejooyj/hailuo2.3-hailuo-2.3-api":{"y":75,"t":"2026-12-25","h":0.8},"delaprada/Mask-Forcing":{"y":73,"t":"2026-12-25","h":0.6},"vsm67u54g4j/seedance2.5-seedance-2.5-1080p":{"y":73,"t":"2026-12-25","h":0.8},"hhad58x5d3nht3a/seedance2.0mini-seedance-2.0-mini-api":{"y":72,"t":"2026-12-25","h":0.8},"n395cux/seedance2.0-seedance-2.0-4k":{"y":72,"t":"2026-12-25","h":0.8},"xfeqaolq2ovnv/seedance2.5-seedance-2.5-prompts":{"y":70,"t":"2026-12-25","h":0.8},"anisayari/sparky":{"y":67,"t":"2026-12-25","h":0.9},"imagine-art/cli":{"y":64,"t":"2026-12-25","h":3.6},"heptameta/heptabase-explainer-studio":{"y":59,"t":"2026-12-25","h":0.8},"Vancci-sloth/Sloth":{"y":59,"t":"2026-12-25","h":1.0},"liyupi/ai-desktop-outfit-video":{"y":58,"t":"2026-12-25","h":0.6},"yanfei0725/dsh-qwen-paint":{"y":53,"t":"2026-12-25","h":0.7},"ZenHG/ComfyUI-H3-Latent-Relay":{"y":52,"t":"2026-12-25","h":0.5},"orylite/lindyson-ai":{"y":52,"t":"2026-12-25","h":0.7},"wquguru/cine-director":{"y":52,"t":"2026-12-25","h":2.4},"pixelaigc/ComfyUI-MiniMax-H3-Studio":{"y":49,"t":"2026-12-25","h":1.0},"Textualize/rich":{"y":58173,"t":"2026-12-25","h":null},"twitter/twemoji":{"y":17848,"t":"2026-12-25","h":null},"tindy2013/subconverter":{"y":17131,"t":"2026-12-25","h":null},"carloscuesta/gitmoji":{"y":16821,"t":"2026-12-25","h":null},"microsoft/fluentui-emoji":{"y":10339,"t":"2026-12-25","h":null},"missive/emoji-mart":{"y":9399,"t":"2026-12-25","h":null},"iconify/iconify":{"y":6461,"t":"2026-12-25","h":null},"carloscuesta/gitmoji-cli":{"y":4828,"t":"2026-12-25","h":null},"hfg-gmuend/openmoji":{"y":4606,"t":"2026-12-25","h":null},"burhanrashid52/PhotoEditor":{"y":4550,"t":"2026-12-25","h":null},"github/gemoji":{"y":4535,"t":"2026-12-25","h":null},"contour-terminal/contour":{"y":3127,"t":"2026-12-25","h":null},"carpedm20/emoji":{"y":2043,"t":"2026-12-25","h":null},"13rac1/twemoji-color-font":{"y":1948,"t":"2026-12-25","h":null},"KeyboardKit/KeyboardKit":{"y":1921,"t":"2026-12-25","h":null},"mathiasbynens/emoji-regex":{"y":1912,"t":"2026-12-25","h":null},"liveblocks/frimousse":{"y":1818,"t":"2026-12-25","h":null},"muan/emojilib":{"y":1778,"t":"2026-12-25","h":null},"nolanlawson/emoji-picker-element":{"y":1764,"t":"2026-12-25","h":null},"thedevelobear/react-rewards":{"y":1694,"t":"2026-12-25","h":null},"xsalazar/emoji-kitchen":{"y":1686,"t":"2026-12-25","h":null},"jpanther/congo":{"y":1661,"t":"2026-12-25","h":null},"vanniktech/Emoji":{"y":1641,"t":"2026-12-25","h":null},"Zhengqbbb/cz-git":{"y":1547,"t":"2026-12-25","h":null},"ealush/emoji-picker-react":{"y":1482,"t":"2026-12-25","h":null},"annexare/Countries":{"y":1333,"t":"2026-12-25","h":null},"opensource-socialnetwork/opensource-socialnetwork":{"y":1262,"t":"2026-12-25","h":null},"jfcere/ngx-markdown":{"y":1198,"t":"2026-12-25","h":null},"fdw/rofimoji":{"y":1104,"t":"2026-12-25","h":null},"amitmerchant1990/electron-markdownify":{"y":1090,"t":"2026-12-25","h":null},"GnuriaN/format-README":{"y":1034,"t":"2026-12-25","h":null},"gonzalezreal/textual":{"y":941,"t":"2026-12-25","h":null},"hunghg255/reactjs-tiptap-editor":{"y":751,"t":"2026-12-25","h":null},"xxczaki/oji":{"y":738,"t":"2026-12-25","h":null},"milesj/emojibase":{"y":645,"t":"2026-12-25","h":null},"isaced/ISEmojiView":{"y":549,"t":"2026-12-25","h":null},"xuxueli/xxl-tool":{"y":484,"t":"2026-12-25","h":null},"kreativekorp/bitsnpicas":{"y":481,"t":"2026-12-25","h":null},"mijorus/smile":{"y":468,"t":"2026-12-25","h":null},"spatie/emoji":{"y":467,"t":"2026-12-25","h":null},"jpanther/lynx":{"y":462,"t":"2026-12-25","h":null},"muan/unicode-emoji-json":{"y":435,"t":"2026-12-25","h":null},"Wscats/emoji":{"y":432,"t":"2026-12-25","h":null},"anyascii/anyascii":{"y":430,"t":"2026-12-25","h":null},"rickstaa/github-emoji-picker":{"y":408,"t":"2026-12-25","h":null},"arfct/emoji-supply":{"y":397,"t":"2026-12-25","h":null},"folke/devmoji":{"y":392,"t":"2026-12-25","h":null},"javierbyte/emoji-to-scale":{"y":382,"t":"2026-12-25","h":null},"peaceiris/emoji-ime-dictionary":{"y":378,"t":"2026-12-25","h":null},"joaoeudes7/V-Emoji-Picker":{"y":363,"t":"2026-12-25","h":null},"JoshuaKGoldberg/emoji-blast":{"y":337,"t":"2026-12-25","h":null},"hugovk/em-keyboard":{"y":335,"t":"2026-12-25","h":null},"Loping151/dsh-nekowhale-stickers":{"y":224,"t":"2026-12-25","h":3.5},"Makio64/ultra-text":{"y":125,"t":"2026-12-25","h":2.0},"Anko3o/cute-chat-stickers":{"y":37,"t":"2026-12-25","h":0.4},"m-bain/whisperX":{"y":27138,"t":"2026-12-25","h":null},"linto-ai/whisper-timestamped":{"y":2868,"t":"2026-12-25","h":null},"nyrahealth/CrisperWhisper":{"y":1529,"t":"2026-12-25","h":null},"yeyupiaoling/Whisper-Finetune":{"y":1221,"t":"2026-12-25","h":null},"JimmySadek/video-fetcher-to-markdown":{"y":564,"t":"2026-12-25","h":null},"jim60105/docker-whisperX":{"y":462,"t":"2026-12-25","h":null},"Dicklesworthstone/franken_whisper":{"y":101,"t":"2026-12-25","h":null},"kzkhykw/AlwaysWhisper":{"y":49,"t":"2026-12-25","h":0.4},"Leonxlnx/earshot":{"y":7790,"t":"2026-12-25","h":109.7},"romainsimon/uisfx":{"y":1002,"t":"2026-12-25","h":6.0},"kapishdima/soundcn":{"y":1001,"t":"2026-12-25","h":null},"surikov/webaudiofont":{"y":991,"t":"2026-12-25","h":null},"kanaworksai-hue/audio-studio-mcp":{"y":774,"t":"2026-12-25","h":11.4},"Huu-Yuu/PixelSRPG-Forge":{"y":530,"t":"2026-12-25","h":null},"ttencate/jfxr":{"y":470,"t":"2026-12-25","h":null},"ETRNLIAM/GrainBrick":{"y":428,"t":"2026-12-25","h":7.5},"hassancs91/claude-youtube-editor":{"y":424,"t":"2026-12-25","h":2.7},"eegsynth/eegsynth":{"y":417,"t":"2026-12-25","h":null},"robclouth/noise-canvas":{"y":344,"t":"2026-12-25","h":null},"e3ntity/react-sounds":{"y":278,"t":"2026-12-25","h":null},"MincraftEinstein/SubtleEffects":{"y":245,"t":"2026-12-25","h":null},"typeonce-dev/ritmo":{"y":218,"t":"2026-12-25","h":null},"markrussinovich/DoomPaint":{"y":193,"t":"2026-12-25","h":1.2},"maximilianfeix/plinkfx":{"y":179,"t":"2026-12-25","h":4.2},"polarity/bitwig-community-presets":{"y":172,"t":"2026-12-25","h":null},"AudioKit/SoundpipeAudioKit":{"y":159,"t":"2026-12-25","h":null},"vibe-motion/sound":{"y":158,"t":"2026-12-25","h":2.7},"eakbulut/foley":{"y":131,"t":"2026-12-25","h":0.9},"webprofusion/soundshed-guitar":{"y":120,"t":"2026-12-25","h":null},"sonilo-ai/skills":{"y":120,"t":"2026-12-25","h":0.8},"owoevan-dev/sfx-skill":{"y":115,"t":"2026-12-25","h":3.5},"citedy/game-sounds":{"y":114,"t":"2026-12-25","h":null},"GRiMMBIENT/grimm":{"y":76,"t":"2026-12-25","h":1.1},"Snodrod/AstraForge":{"y":75,"t":"2026-12-25","h":1.1},"YoctoConsultant7/soundpad-pro-steam-version":{"y":72,"t":"2026-12-25","h":3.8},"photogeen/machinista":{"y":67,"t":"2026-12-25","h":1.1},"hiroki-abe-58/ComfyUI-DBS":{"y":65,"t":"2026-12-25","h":1.0},"DECRUX9812/hermes-plugin-gameforge":{"y":60,"t":"2026-12-25","h":0.9},"Keys-Wasserman/hermes-imagination-studio":{"y":58,"t":"2026-12-25","h":1.3},"AIEGOBOT/agent-audio":{"y":56,"t":"2026-12-25","h":0.6},"uilianks/chirp":{"y":47,"t":"2026-12-25","h":0.7},"adamgodigital/claude-reel-effects":{"y":41,"t":"2026-12-25","h":0.9},"DreamNicheInnovations/Victory-VF50":{"y":41,"t":"2026-12-25","h":1.4},"BeRo1985/pasllm":{"y":113,"t":"2026-12-25","h":null},"WPFDevelopersOrg/WPFDevelopers":{"y":1927,"t":"2026-12-25","h":null},"shu223/Pulsator":{"y":1432,"t":"2026-12-25","h":null},"Viglino/ol-ext":{"y":1363,"t":"2026-12-25","h":null},"skydoves/FlexibleBottomSheet":{"y":1129,"t":"2026-12-25","h":null},"Sollumz/Sollumz":{"y":706,"t":"2026-12-25","h":null},"JaySpiffy/GameAssetStudio":{"y":563,"t":"2026-12-25","h":17.1},"amalChandran/trail-android":{"y":517,"t":"2026-12-25","h":null},"maximeh/leaflet.bouncemarker":{"y":150,"t":"2026-12-25","h":null},"rainviewer/rainviewer-api-example":{"y":128,"t":"2026-12-25","h":null},"MapStudioProject/Track-Studio":{"y":124,"t":"2026-12-25","h":null},"RetroNick2020/raster-master":{"y":111,"t":"2026-12-25","h":null},"dvt3d/maplibre-three-plugin":{"y":104,"t":"2026-12-25","h":null},"brunocpf/spritekiln":{"y":83,"t":"2026-12-25","h":1.3},"Psychronic-Games/RPGReactor":{"y":77,"t":"2026-12-25","h":null},"joby-aviation/noodles.gl":{"y":67,"t":"2026-12-25","h":null},"TesteurManiak/flutter_map_animations":{"y":59,"t":"2026-12-25","h":null},"iart-ai/map-animation-skills":{"y":52,"t":"2026-12-25","h":null},"mapeditor/tiled-bulk-animations":{"y":51,"t":"2026-12-25","h":null},"robin38n/human-muscle-rig":{"y":51,"t":"2026-12-25","h":1.8},"Caesarscales/Geography-Map-Style-Animations":{"y":43,"t":"2026-12-25","h":1.0},"21prnv/mapcast":{"y":33,"t":"2026-12-25","h":0.6},"SandeshYaar/antigravity-animation-skills":{"y":30,"t":"2026-12-25","h":1.6},"hf:Lightricks/LTX-2.5":{"g":"2026-12-25","gh":null},"hf:DataifyResearch/Minimax-h3_Singularity_V3":{"g":"2026-12-25","gh":null},"hf:ACE-Music/ACE-Music-V1-Flash":{"g":"2026-12-25","gh":null},"hf:neuphonic/neutts":{"g":"2026-12-25","gh":null}}
+}

@@ -1344,6 +1344,18 @@
       "added_at": "2026-12-26T20:48:04Z",
       "uploaded_at": "2026-12-26T20:48:04Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep199",
+      "status": "scheduled",
+      "publish_at": "2027-03-28T15:00:00Z",
+      "video_id": "tBEe9NwOELY",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Why Easter Has 35 Possible Dates #Shorts",
+      "added_at": "2026-12-26T20:48:55Z",
+      "uploaded_at": "2026-12-26T20:48:55Z",
+      "attempts": 0
     }
   ]
 }

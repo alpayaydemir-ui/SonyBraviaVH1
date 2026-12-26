@@ -1260,6 +1260,18 @@
       "added_at": "2026-12-26T16:45:56Z",
       "uploaded_at": "2026-12-26T16:45:56Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep193",
+      "status": "scheduled",
+      "publish_at": "2027-02-06T15:00:00Z",
+      "video_id": "ebezy2_6g_4",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Why Lunar New Year Keeps Moving #Shorts",
+      "added_at": "2026-12-26T16:47:27Z",
+      "uploaded_at": "2026-12-26T16:47:27Z",
+      "attempts": 0
     }
   ]
 }

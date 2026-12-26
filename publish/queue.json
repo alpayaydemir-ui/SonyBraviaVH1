@@ -1380,6 +1380,18 @@
       "added_at": "2026-12-26T20:50:38Z",
       "uploaded_at": "2026-12-26T20:50:38Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep202",
+      "status": "scheduled",
+      "publish_at": "2027-05-05T15:00:00Z",
+      "video_id": "-Ba7cP6gME0",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Cinco de Mayo Isn't Independence Day #Shorts",
+      "added_at": "2026-12-26T20:55:11Z",
+      "uploaded_at": "2026-12-26T20:55:11Z",
+      "attempts": 0
     }
   ]
 }

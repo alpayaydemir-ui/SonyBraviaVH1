@@ -1224,6 +1224,18 @@
       "added_at": "2026-12-26T10:14:05Z",
       "uploaded_at": "2026-12-26T10:14:05Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep081",
+      "status": "scheduled",
+      "publish_at": "2026-12-29T23:00:00Z",
+      "video_id": "h2kWp0c9GGE",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The New Year Used to Start in March 📅 #Shorts",
+      "added_at": "2026-12-26T10:16:00Z",
+      "uploaded_at": "2026-12-26T10:16:00Z",
+      "attempts": 0
     }
   ]
 }

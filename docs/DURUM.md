@@ -37,6 +37,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **Uzun video süresi (10.12):** 5–10 dk (sert sınır 10). İstisna: konuk öykü videoları öykünün tamamı (Darağacı 13:48).
 - **Konuk öykü videoları (Bülent Ersin):** kararlar ve reddedilenler `docs/STORY_VIDEO.md` (geri oynatma yok, öyküye göre film müziği, Pixabay + Wan AI, önce önizleme sonra "yükle").
 - **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:09 UTC, Sonnet (Alpay kararı; model yalnız Alpay isterse değişir).
+- **Arşiv filmi (26.12, Alpay isteği):** 1920–70'lerin gerçek filmi Internet Archive'dan `stock-clips.yml provider=archive` ile gelir (Prelinger, NASA, ABD Ulusal Arşivi; ücretsiz, anahtarsız). Kullanım ve kurallar: `tools/arsiv/README.md`.
 - **Araç radarı (25.12, Alpay isteği):** video araçları için GitHub ve Hugging Face her Çarşamba kodla taranır (`tools/radar/`), Perşembe taraması listeyi değerlendirip en iyi 1–3 adayı önerir. Bu belgede adı geçen araç yeniden listelenmez.
 - **Hedef:** Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
 

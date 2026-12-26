@@ -116,7 +116,7 @@ Yalnızca API anahtarı gerektirmeyen, telifsiz kaynaklar:
 
 **İstisna — dış üretimli hikâye videoları (Alpay onayı, 2026-12-02):** sahne betimleyen
 kısa video klipler **Pixabay** ya da **Pexels**'ten (ikisinin lisansı da ücretsiz, ticari kullanım
-serbest) gelebilir; `stock-clips.yml` + depo sırrı `PIXABAY_API_KEY` / `PEXELS_API_KEY`. Atıf zorunlu değildir ama açıklamaya yazılır.
+serbest) gelebilir; `stock-clips.yml` + depo sırrı `PIXABAY_API_KEY` / `PEXELS_API_KEY`; gerçek dönem filmi için aynı iş akışında anahtarsız `provider=archive` (`tools/arsiv/README.md`). Atıf zorunlu değildir ama açıklamaya yazılır.
 
 Ücretli / "all rights reserved" görsel kullanılmaz. Seçilen her görselin
 atfı `images/credits.json`'a, YouTube açıklamasının *Image credits* bölümüne ve

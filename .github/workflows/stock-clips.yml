@@ -1,11 +1,15 @@
-name: Stock clips (Pixabay / Pexels)
+name: Stock clips (Pixabay / Pexels / Internet Archive)
 
 # Story footage for external videos from Pixabay or Pexels (free licences, commercial use allowed).
 #   mode=search: for every query in episodes/<ep>/clips.json, the first candidates' poster
 #                images + metadata (small) -> branch clips/<ep>-search
 #   mode=fetch : the chosen Pexels video ids, trimmed and re-encoded to 1080p (no audio)
 #                -> branch clips/<ep>
-# Needs the repository secret PIXABAY_API_KEY (pixabay.com/api/docs) or PEXELS_API_KEY. Delete the clips/*
+#   provider=archive: real period film from the Internet Archive (Prelinger, NASA, U.S. National Archives only;
+#                licence checked per film, no key). search = timestamped contact sheet per film,
+#                mode=frames ids="AboutBan1935@280-340" = dense frames of one part,
+#                fetch ids="AboutBan1935@300+8" = silent clip. See tools/arsiv/README.md
+# Pixabay / Pexels need the repository secret PIXABAY_API_KEY (pixabay.com/api/docs) or PEXELS_API_KEY. Delete the clips/*
 # branches when the video is uploaded.
 
 on:
@@ -17,18 +21,26 @@ on:
         required: true
       provider:
         type: choice
-        options: [pixabay, pexels]
+        options: [pixabay, pexels, archive]
         default: pixabay
       mode:
         type: choice
-        options: [search, fetch]
+        options: [search, frames, fetch]
         default: search
       keys:
         description: "search: yalnızca bu clips.json anahtarları (boş = hepsi)"
         type: string
         required: false
       ids:
-        description: "fetch: video id listesi, boşlukla ayrılmış"
+        description: "fetch: video id listesi, boşlukla ayrılmış (archive: kimlik@başlangıç+süre)"
+        type: string
+        required: false
+      query:
+        description: "yalnız archive: clips.json yerine doğrudan arama; birden çoksa ; ile ayır"
+        type: string
+        required: false
+      years:
+        description: "yalnız archive: yıl aralığı, ör. 1920-1960"
         type: string
         required: false
 
@@ -45,12 +57,27 @@ jobs:
       IDS: ${{ inputs.ids }}
       KEYS: ${{ inputs.keys }}
       PROVIDER: ${{ inputs.provider }}
+      QUERY: ${{ inputs.query }}
+      YEARS: ${{ inputs.years }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Internet Archive
+        if: inputs.provider == 'archive'
+        run: |
+          [[ "$EP" =~ ^ep[0-9]{3}$ ]] || { echo "::error::episode epNNN biçiminde olmalı"; exit 1; }
+          if [ "$MODE" != search ] && ! [[ "$IDS" =~ ^[A-Za-z0-9._@+\ -]+$ ]]; then
+            echo "::error::$MODE için ids gerekli (ör. AboutBan1935@300+8)"; exit 1
+          fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+          read -ra SECIM <<< "$IDS"; [ "$MODE" = search ] && SECIM=()
+          python3 tools/arsiv/arsiv_klip.py "$MODE" "$RUNNER_TEMP/out" "${SECIM[@]}" \
+            --sorgu="$QUERY" --yil="$YEARS" --plan="episodes/$EP/clips.json" --anahtar="$KEYS"
+
       - name: Check input
+        if: inputs.provider != 'archive'
         run: |
           if ! [[ "$EP" =~ ^ep[0-9]{3}$ ]] || [ ! -f "episodes/$EP/clips.json" ]; then
             echo "::error::episodes/$EP/clips.json bulunamadı"; exit 1
@@ -59,12 +86,14 @@ jobs:
           if [ -z "${!KEYVAR}" ]; then
             echo "::error::$KEYVAR depo sırrı yok (Settings → Secrets and variables → Actions)"; exit 1
           fi
+          if [ "$MODE" = frames ]; then echo "::error::frames yalnız archive içindir"; exit 1; fi
           if [ "$MODE" = fetch ] && ! [[ "$IDS" =~ ^[0-9\ ]+$ ]]; then
             echo "::error::fetch için ids gerekli (yalnızca rakam ve boşluk)"; exit 1
           fi
           command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
 
       - name: Search / fetch
+        if: inputs.provider != 'archive'
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           python3 - <<'PY'
@@ -143,7 +172,7 @@ jobs:
       - name: Push to clips/<ep> branch
         run: |
           cd "$RUNNER_TEMP/out"
-          BR="clips/$EP"; [ "$MODE" = search ] && BR="clips/$EP-search"
+          BR="clips/$EP"; [ "$MODE" != fetch ] && BR="clips/$EP-$MODE"
           git init -q -b "$BR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

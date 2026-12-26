@@ -43,6 +43,7 @@ ep068/ep069 + KeyfiZar 061/060 "Darağacı" (16.12.2026, `tools/story/ep068.json
      rakam ("18" ↔ "on sekiz"), "bende/ben de" yanlış alarm; fazladan kelime gerçek hata → o cümlenin `say`'ini değiştirip yalnız onu yeniden üret.
 3. **Klipler:** `episodes/epNNN/clips.json` (satır id → sorgular) → `stock-clips.yml mode=search [keys=]`
    (kapak resimleri, `clips/epNNN-search`) → temas kartına bakıp seç → `mode=fetch ids=…` (`clips/epNNN`).
+   Gerçek dönem filmi gerekirse aynı iş akışında `provider=archive` (Internet Archive; `tools/arsiv/README.md`).
    Fotoğraf gerekirse `tools/story/find_photos.py` (Commons, depo lisans filtresi; 429'da yavaşla).
 4. **Kurgu:** `tools/story/build_story[_tr].py` (zaman çizelgesi + sentez müzik miksi) →
    `tools/story/build_clips[_tr].py` (klipler + ASS katmanı; `picks.json`: anahtar → Pixabay id,

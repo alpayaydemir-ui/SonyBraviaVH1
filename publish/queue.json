@@ -1548,6 +1548,18 @@
       "added_at": "2026-12-26T21:17:29Z",
       "uploaded_at": "2026-12-26T21:17:29Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep216",
+      "status": "scheduled",
+      "publish_at": "2027-12-25T15:00:00Z",
+      "video_id": "MgGEd3bxudE",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Christmas 1914: What Really Happened #Shorts",
+      "added_at": "2026-12-26T21:18:36Z",
+      "uploaded_at": "2026-12-26T21:18:36Z",
+      "attempts": 0
     }
   ]
 }

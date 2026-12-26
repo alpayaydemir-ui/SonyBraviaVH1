@@ -1212,6 +1212,18 @@
       "added_at": "2026-12-26T09:42:05Z",
       "uploaded_at": "2026-12-26T09:42:05Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep079",
+      "status": "scheduled",
+      "publish_at": "2026-12-28T23:00:00Z",
+      "video_id": "xozXfDedMVA",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "No, 'Dead Ringer' Isn't About Bells on Graves 🔔 #Shorts",
+      "added_at": "2026-12-26T10:14:05Z",
+      "uploaded_at": "2026-12-26T10:14:05Z",
+      "attempts": 0
     }
   ]
 }

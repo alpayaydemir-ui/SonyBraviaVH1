@@ -9,11 +9,11 @@ Ses: Chatterbox `N`, mevcut Modal hattı. Shorts tarifesi haftada 7 short ≈ 0,
 | # | Day | Date | Angle | Look |
 |---|---|---|---|---|
 | 1 | New Year's Day | Fri 01.01 | **zaten zamanlı:** ep064 (31.12, top), ep081 (29.12, Mart'ta başlayan yıl) | — |
-| 2 | MLK Day | Mon 18.01 | How a birthday became a federal holiday | archive film, serious |
-| 3 | Groundhog Day | Tue 02.02 | How often is the groundhog right? (NOAA) | paper diorama |
-| 4 | Lunar New Year | Sat 06.02 ? | Why the date moves every year | paper-cut |
-| 5 | Valentine's Day | Sun 14.02 | Before chocolate boxes: the insulting "vinegar valentines" | paper-cut |
-| 6 | Presidents' Day | Mon 15.02 | Its legal name is still Washington's Birthday | archive film |
+| 2 ✅ | MLK Day | Mon 18.01 | How a birthday became a federal holiday | **ep191** gazete sayfası (dikey) |
+| 3 ✅ | Groundhog Day | Tue 02.02 | How often is the groundhog right? (NOAA: %35, 17./19) | **ep192** gazete sayfası (dikey) |
+| 4 ✅ | Lunar New Year | Sat 06.02 (doğrulandı) | Why the date moves every year | **ep193** gazete sayfası (dikey) |
+| 5 ✅ | Valentine's Day | Sun 14.02 | Before chocolate boxes: the insulting "vinegar valentines" | **ep194** gazete sayfası (dikey) |
+| 6 ✅ | Presidents' Day | Mon 15.02 | Its legal name is still Washington's Birthday | **ep195** gazete sayfası (dikey) |
 | 7 | Women's Day | Mon 08.03 | The strike behind the date | archive film |
 | 8 | Pi Day | Sun 14.03 | How few digits NASA needs | hareket / Manim |
 | 9 | St. Patrick's Day | Wed 17.03 | He was not Irish-born, and green was not his color | paper-cut |

@@ -63,6 +63,14 @@ SHORT_EXTRA_DOMAINS: tuple[str, ...] = (
     "skyscrapercenter.com", "aci.aero", "formula1.com", "24h-lemans.com",
     "jb-honshi.co.jp", "ford.com", "global.toyota", "rmsothebys.com",
 )
+# A year in review reports news: large news agencies/broadcasters and the bodies that keep a record.
+ALMANAC_EXTRA_DOMAINS: tuple[str, ...] = (
+    "apnews.com", "reuters.com", "npr.org", "pbs.org", "bbc.com", "bbc.co.uk", "cbsnews.com",
+    "cbssports.com", "abcnews.com", "aljazeera.com", "euronews.com", "worldathletics.org",
+    "olympics.com", "fifa.com", "mlb.com", "wmo.int", "nobelprize.org", "sagradafamilia.org",
+)
+ALMANAC_ITEM_MIN_WORDS = 20
+ALMANAC_ITEM_MAX_WORDS = 160
 SHORT_MIN_WORDS = 60  # ~20 s of narration
 SHORT_MAX_WORDS = 110  # ~45 s
 SHORT_TAG = "#Shorts"
@@ -221,7 +229,8 @@ def check_total(ep: Episode) -> Result:
 
 
 def check_sources(ep: Episode) -> list[Result]:
-    extra = SHORT_EXTRA_DOMAINS if ep.is_short else ()
+    extra = (SHORT_EXTRA_DOMAINS if ep.is_short
+             else SHORT_EXTRA_DOMAINS + ALMANAC_EXTRA_DOMAINS if ep.is_almanac else ())
     not_https = [f"#{it.rank}" for it in ep.items if urlparse(it.source).scheme != "https"]
     bad_domain = [f"#{it.rank} ({urlparse(it.source).hostname})" for it in ep.items
                   if not domain_allowed(it.source, extra)]
@@ -380,6 +389,18 @@ def check_story(ep: Episode) -> list[Result]:
     ]
 
 
+def check_almanac(ep: Episode) -> list[Result]:
+    """Rules for a year in review: every month 20-160 words."""
+    out = []
+    for item in ep.items:
+        n = words(item.text["en"])
+        if not ALMANAC_ITEM_MIN_WORDS <= n <= ALMANAC_ITEM_MAX_WORDS:
+            out.append(Result("fail", f"#{item.rank} metni {n} kelime",
+                              f"{ALMANAC_ITEM_MIN_WORDS}-{ALMANAC_ITEM_MAX_WORDS} kelime olmalı"))
+    return out or [Result("ok", f"{len(ep.items)} sayfa {ALMANAC_ITEM_MIN_WORDS}-"
+                                f"{ALMANAC_ITEM_MAX_WORDS} kelime")]
+
+
 def _other_episodes(ep_dir: Path) -> list[tuple[str, dict[str, Any]]]:
     parent = ep_dir.parent
     others = []
@@ -447,6 +468,11 @@ def check_episode(ep_dir: Path) -> tuple[str, list[Result]]:
     if ep.is_short:
         results = [Result("ok", "Şema geçerli (load_episode, short)"), check_hook(ep),
                    *check_short(ep), *check_sources(ep), *check_repeats(ep)]
+        return f"{ep.id} — {ep.title['en']}", results
+    if ep.is_almanac:
+        results = [Result("ok", "Şema geçerli (load_episode, almanac)"), check_hook(ep),
+                   check_intro(ep), check_headlines(ep), check_outro(ep), *check_almanac(ep),
+                   *check_sources(ep), *check_titles(ep), *check_repeats(ep)]
         return f"{ep.id} — {ep.title['en']}", results
     if ep.is_story:
         results = [Result("ok", "Şema geçerli (load_episode, story)"), check_hook(ep),

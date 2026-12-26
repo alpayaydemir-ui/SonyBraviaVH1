@@ -283,3 +283,34 @@ def test_record_keepers_are_sources_for_shorts_only():
     assert check.domain_allowed(url, check.SHORT_EXTRA_DOMAINS)
     assert not check.domain_allowed(url)
     assert not check.domain_allowed("https://riaa.com.example.net/", check.SHORT_EXTRA_DOMAINS)
+
+
+def _almanac_ep() -> dict[str, Any]:
+    data = _story_ep()
+    text = " ".join(["word"] * 40)
+    data.update({"id": "ep902", "topic": "Year in review", "format": "almanac", "items": [
+        {"rank": r, "headline": {"en": f"Month {r}"}, "text": {"en": text},
+         "source": "https://www.npr.org/2026/01/01/x"} for r in range(1, 13)]})
+    return data
+
+
+def test_almanac_accepts_twelve_months_and_news_sources(write_ep: Callable[..., Path]) -> None:
+    assert main([str(write_ep(_almanac_ep()))]) == 0
+
+
+def test_almanac_rejects_blogs_missing_months_and_long_pages(write_ep: Callable[..., Path]) -> None:
+    data = _almanac_ep()
+    data["items"][0]["source"] = "https://someblog.example.com/x"
+    assert main([str(write_ep(data))]) == 1
+    data = _almanac_ep()
+    data["items"] = data["items"][:6]
+    assert main([str(write_ep(data))]) == 1
+    data = _almanac_ep()
+    data["items"][3]["text"] = {"en": " ".join(["word"] * 200)}
+    assert main([str(write_ep(data))]) == 1
+
+
+def test_news_sources_stay_rejected_for_other_formats(write_ep: Callable[..., Path]) -> None:
+    data = _story_ep()
+    data["items"][0]["source"] = "https://www.npr.org/2026/01/01/x"
+    assert main([str(write_ep(data))]) == 1

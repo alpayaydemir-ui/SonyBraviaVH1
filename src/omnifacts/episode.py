@@ -51,11 +51,16 @@ FORMAT_STORY = "story"
 sourced "could this really happen?" coda (needs ``"build": "external"``). The story itself is
 fiction and lives in the video only; ``items`` are the coda's fact parts
 (``STORY_ITEM_COUNTS``), each with a source like any other item."""
-FORMATS = (FORMAT_SHORT, FORMAT_STORY)
+FORMAT_ALMANAC = "almanac"
+"""``"format": "almanac"``: a year in review, month by month (needs ``"build": "external"``).
+``items`` are the months (``ALMANAC_ITEM_COUNTS``, plus an optional farewell page), rank 1 = the
+first one shown; news organisations are accepted as sources (check.ALMANAC_EXTRA_DOMAINS)."""
+FORMATS = (FORMAT_SHORT, FORMAT_STORY, FORMAT_ALMANAC)
 PLAYLIST_TITLE_MAX = 150  # YouTube playlist title limit
 """``"playlist"``: exact title of a channel playlist; after upload the video is added to it
 (created public if missing). See omnifacts.playlist, docs/PUBLISH.md."""
 STORY_ITEM_COUNTS = range(1, 6)
+ALMANAC_ITEM_COUNTS = range(12, 15)
 _ITEM_FIELDS = frozenset({"rank", "headline", "text", "source"})
 _OPTIONAL_ITEM_FIELDS = frozenset({"image", "teaser", "clip"})
 # our own rendered clip (tools/three3d) shown as one of the item's shots: assets/clips/<name>.mp4
@@ -131,6 +136,10 @@ class Episode:
     @property
     def is_story(self) -> bool:
         return self.format == FORMAT_STORY
+
+    @property
+    def is_almanac(self) -> bool:
+        return self.format == FORMAT_ALMANAC
 
     @property
     def narration_langs(self) -> tuple[str, ...]:
@@ -229,8 +238,8 @@ def _parse_episode(data: Any, root: Path) -> Episode:
                            f"(got {fmt!r})")
     if fmt is not None and data.get("build") != BUILD_EXTERNAL:
         raise EpisodeError(f"format {fmt!r} needs \"build\": {BUILD_EXTERNAL!r}")
-    counts = (range(1, 2) if fmt == FORMAT_SHORT else STORY_ITEM_COUNTS if fmt == FORMAT_STORY
-              else range(ITEM_COUNT, ITEM_COUNT + 1))
+    counts = {FORMAT_SHORT: range(1, 2), FORMAT_STORY: STORY_ITEM_COUNTS,
+              FORMAT_ALMANAC: ALMANAC_ITEM_COUNTS}.get(fmt, range(ITEM_COUNT, ITEM_COUNT + 1))
     items = _items(data["items"], counts=counts)
     midroll = _midroll(data["midroll_prompt"]) if "midroll_prompt" in data else None
     build = data.get("build")

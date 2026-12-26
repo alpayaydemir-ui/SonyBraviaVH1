@@ -1,0 +1,220 @@
+{
+ "lines": [
+  {
+   "id": "00-press",
+   "text": "A man ran a marathon in under two hours. A new kind of cat was found. And four people flew farther from home than anyone in history."
+  },
+  {
+   "id": "01-cover",
+   "text": "There was war, loss, and argument, too. This is twenty twenty-six, in twelve front pages."
+  },
+  {
+   "id": "02-maduro",
+   "text": "January. On the third, U.S. forces captured Venezuela's president, Nicolas Maduro, and flew him to New York to face drug charges."
+  },
+  {
+   "id": "03-minneapolis",
+   "text": "In Minneapolis, federal immigration agents shot and killed two American citizens, seventeen days apart. Protests followed."
+  },
+  {
+   "id": "04-hoosiers",
+   "text": "In college football, Indiana finished a perfect season: sixteen wins, no losses."
+  },
+  {
+   "id": "05-penny",
+   "text": "And at the Westminster Dog Show, a Doberman named Penny was named Best in Show."
+  },
+  {
+   "id": "06-olympics",
+   "text": "February. The Winter Olympics came to Italy. Norway led the table, and skier Johannes Klaybo won six gold medals. The most ever at one Winter Games."
+  },
+  {
+   "id": "07-superbowl",
+   "text": "The Seattle Seahawks won the Super Bowl, twenty-nine to thirteen."
+  },
+  {
+   "id": "08-newstart",
+   "text": "The last treaty limiting American and Russian nuclear weapons ran out, with nothing to replace it."
+  },
+  {
+   "id": "09-iran",
+   "text": "On February twenty-eighth, the U.S. and Israel attacked Iran, killing its supreme leader. Iran struck back across the Middle East."
+  },
+  {
+   "id": "10-hormuz",
+   "text": "March. The war choked the Strait of Hormuz, one of the world's most important oil routes. U.S. gas reached four dollars a gallon."
+  },
+  {
+   "id": "11-meta",
+   "text": "In Los Angeles, a jury found Meta and YouTube negligent. It said their platforms had been designed in a way that harmed a young user."
+  },
+  {
+   "id": "12-artemiswait",
+   "text": "And as the month ended, a rocket stood ready in Florida."
+  },
+  {
+   "id": "13-artemis",
+   "text": "April. Artemis Two carried four astronauts around the Moon. The first crew to go there since nineteen seventy-two."
+  },
+  {
+   "id": "14-record",
+   "text": "They reached more than two hundred fifty-two thousand miles from Earth. No human being has ever been farther from home."
+  },
+  {
+   "id": "15-splash",
+   "text": "Nearly ten days after launch, they splashed down in the Pacific, having hit the atmosphere at more than twenty-four thousand miles an hour."
+  },
+  {
+   "id": "16-hungary",
+   "text": "In Hungary, voters ended Viktor Orban's sixteen years in power."
+  },
+  {
+   "id": "17-ceasefire",
+   "text": "The U.S. and Iran agreed to a ceasefire. It would not be the end of the story."
+  },
+  {
+   "id": "18-sawe",
+   "text": "And in London, Sabastian Sah-way ran a marathon in one hour, fifty-nine minutes, and thirty seconds. The first official race under two hours."
+  },
+  {
+   "id": "19-ebola",
+   "text": "May. The World Health Organization declared an Ebola outbreak in central Africa a global health emergency."
+  },
+  {
+   "id": "20-heat",
+   "text": "Europe began a summer of deadly heat, with records broken in country after country."
+  },
+  {
+   "id": "21-devaux",
+   "text": "Cherie De-Voe became the first woman to train a Kentucky Derby winner."
+  },
+  {
+   "id": "22-indy",
+   "text": "And at the Indianapolis five hundred, the winner crossed the line about two hundredths of a second ahead. It was the closest finish in the history of the race."
+  },
+  {
+   "id": "23-gaudi",
+   "text": "June. In Barcelona, a century after Gaudi's death, the Sagrada Familia's highest tower was blessed. It is now the tallest church in the world."
+  },
+  {
+   "id": "24-musk",
+   "text": "Space X went public, and Elon Musk became, on paper, the first trillionaire in history."
+  },
+  {
+   "id": "25-knicks",
+   "text": "The New York Knicks won their first title since nineteen seventy-three."
+  },
+  {
+   "id": "26-quake",
+   "text": "And on June twenty-fourth, two powerful earthquakes struck Venezuela. More than three thousand people died."
+  },
+  {
+   "id": "27-uk",
+   "text": "In Britain, Prime Minister Keir Starmer resigned. A month later, Andy Burnham took his place."
+  },
+  {
+   "id": "28-america",
+   "text": "July. The United States turned two hundred and fifty."
+  },
+  {
+   "id": "29-worldcup",
+   "text": "The biggest World Cup ever, forty-eight teams in three countries, ended in New Jersey. Spain beat Argentina, one to nothing, in extra time."
+  },
+  {
+   "id": "30-kerr",
+   "text": "And Josh Kerr ran the fastest mile ever. Three minutes, forty-two point six six seconds."
+  },
+  {
+   "id": "31-iran2",
+   "text": "In the Gulf, the ceasefire broke down, and American strikes on Iran began again."
+  },
+  {
+   "id": "32-eclipse",
+   "text": "August. On the twelfth, the Moon covered the Sun. It was mainland Europe's first total eclipse since nineteen ninety-nine."
+  },
+  {
+   "id": "33-nepal",
+   "text": "Two weeks later, a glacier collapsed on the border of Nepal and China. The flood killed more than a thousand people."
+  },
+  {
+   "id": "34-roman",
+   "text": "Nassa launched the Nancy Grace Roman Space Telescope, built to study dark energy and distant planets."
+  },
+  {
+   "id": "35-naoero",
+   "text": "The tiny island nation of Nah-oo-roo took back its own name. It is now called Nah-oh-air-oh."
+  },
+  {
+   "id": "36-harald",
+   "text": "Norway said goodbye to King Harald the Fifth, Europe's oldest monarch. His son became King Haw-kon the Eighth."
+  },
+  {
+   "id": "37-cat",
+   "text": "September. In a cloud forest in Bolivia, scientists named a new cat. The teel-kai-oh. It weighs about three pounds. The last new cat species was named in nineteen twenty-three."
+  },
+  {
+   "id": "38-diesel",
+   "text": "In the U.S., diesel passed six dollars a gallon for the first time."
+  },
+  {
+   "id": "39-starship",
+   "text": "And Starship, the biggest rocket ever built, reached orbit for the first time."
+  },
+  {
+   "id": "40-leap",
+   "text": "October. The world's timekeepers voted to end the leap second. From May twenty twenty-seven, our clocks will stop waiting for the Earth."
+  },
+  {
+   "id": "41-fridge",
+   "text": "In France, hackers broke into the refrigerators of hundreds of supermarkets, and turned the cold into heat."
+  },
+  {
+   "id": "42-wreck",
+   "text": "Off the coast of Turkey, divers studied the oldest shipwreck ever found. More than four thousand years old."
+  },
+  {
+   "id": "43-nobel",
+   "text": "The Nobel Prize in Physics went to Francis Halzen. His telescope, buried in the ice of Antarctica, catches ghostly particles from space."
+  },
+  {
+   "id": "44-brewers",
+   "text": "The Milwaukee Brewers won the World Series. Their first title in fifty-seven seasons."
+  },
+  {
+   "id": "45-midterms",
+   "text": "November. In the U.S. midterms, Democrats won both the House and the Senate."
+  },
+  {
+   "id": "46-cop",
+   "text": "At the U.N. climate summit in Antalya, countries failed to agree on a final deal."
+  },
+  {
+   "id": "47-warm",
+   "text": "The planet, meanwhile, kept warming. The U.N. says twenty twenty-six will be one of the four hottest years on record."
+  },
+  {
+   "id": "48-israel",
+   "text": "December. In Israel, Benjamin Netanyahu lost power. Gadi Eisen-kot became prime minister."
+  },
+  {
+   "id": "49-prisoners",
+   "text": "Russia and Ukraine began what could be their biggest prisoner exchange of the war."
+  },
+  {
+   "id": "50-farewell",
+   "text": "Twenty twenty-six took some familiar voices from us. Robert Duvall. Catherine O'Hara. Jesse Jackson. Ted Turner. Dolly Parton. Warren Buffett. Michael Caine."
+  },
+  {
+   "id": "51-sum",
+   "text": "So that was twenty twenty-six. A year of war, and heat. And a year when we went farther, ran faster, and kept looking up."
+  },
+  {
+   "id": "52-ask",
+   "text": "What was the headline of your year? Tell us in the comments."
+  },
+  {
+   "id": "53-brand",
+   "text": "From Omni Facts, happy New Year."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ep193",
+  "topic": "Lunar New Year: why the date moves every year",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Why Lunar New Year Keeps Moving #Shorts",
+    "es": "Por qué el Año Nuevo Lunar cambia de fecha #Shorts",
+    "pt": "Por que o Ano Novo Lunar muda de data #Shorts"
+  },
+  "description": {
+    "en": "Twelve Moon months are eleven days shorter than a year. Here is how the calendar catches up.\n\n📚 Sources:\nhttps://eclipse.gsfc.nasa.gov/SEhelp/calendars.html\nhttps://www.nationalgeographic.com/history/article/lunar-new-year\nhttps://www.smithsonianmag.com/smithsonian-institution/lunar-new-year-explained-and-how-participate-180976971/\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #lunarnewyear #calendar",
+    "es": "Doce meses lunares duran once días menos que un año. Así se pone al día el calendario.\n\n📚 Fuentes:\nhttps://eclipse.gsfc.nasa.gov/SEhelp/calendars.html\nhttps://www.nationalgeographic.com/history/article/lunar-new-year\nhttps://www.smithsonianmag.com/smithsonian-institution/lunar-new-year-explained-and-how-participate-180976971/\n\nLa voz del narrador es generada por IA.\n\n#shorts #lunarnewyear #calendar",
+    "pt": "Doze meses lunares têm onze dias a menos que um ano. Veja como o calendário se ajusta.\n\n📚 Fontes:\nhttps://eclipse.gsfc.nasa.gov/SEhelp/calendars.html\nhttps://www.nationalgeographic.com/history/article/lunar-new-year\nhttps://www.smithsonianmag.com/smithsonian-institution/lunar-new-year-explained-and-how-participate-180976971/\n\nA voz do narrador é gerada por IA.\n\n#shorts #lunarnewyear #calendar"
+  },
+  "tags": {
+    "en": [
+      "lunar new year",
+      "lunar new year 2027",
+      "year of the goat",
+      "chinese new year",
+      "moon calendar",
+      "leap month"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "Why does Lunar New Year never seem to land on the same date?"
+  },
+  "intro": {
+    "en": "Because it follows the Moon. Every month begins at a new moon."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Why Lunar New Year moves"
+      },
+      "text": {
+        "en": "But twelve of those months make only about three hundred and fifty-four days. That is eleven days short of a year. So every two or three years, the calendar adds a whole extra month, to catch up with the seasons. That is why the new year slides back and forth, between late January and late February. This year it lands today, February sixth. Welcome to the Year of the Goat."
+      },
+      "source": "https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html"
+    }
+  ],
+  "outro": {
+    "en": "Which animal is your birth year?"
+  }
+}

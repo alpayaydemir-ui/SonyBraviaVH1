@@ -1416,6 +1416,18 @@
       "added_at": "2026-12-26T20:57:57Z",
       "uploaded_at": "2026-12-26T20:57:57Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep206",
+      "status": "scheduled",
+      "publish_at": "2027-06-19T15:00:00Z",
+      "video_id": "OPQEU1AgJO4",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Free by Law. Nobody Told Them. #Shorts",
+      "added_at": "2026-12-26T20:59:13Z",
+      "uploaded_at": "2026-12-26T20:59:13Z",
+      "attempts": 0
     }
   ]
 }

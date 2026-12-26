@@ -772,7 +772,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep059",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-26T14:00:00Z",
       "video_id": "S1YezSuezd4",
       "notes": "2026-12-15 playlist: eklendi | 2026-12-15 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1132,7 +1132,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep139",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-26T01:00:00Z",
       "video_id": "tRSVRiJvq30",
       "notes": "2026-12-24 playlist: eklendi | 2026-12-24 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1144,7 +1144,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep090",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-26T11:00:00Z",
       "video_id": "zMXxIZYcPno",
       "notes": "2026-12-24 playlist: eklendi | 2026-12-24 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

@@ -1440,6 +1440,18 @@
       "added_at": "2026-12-26T21:00:16Z",
       "uploaded_at": "2026-12-26T21:00:16Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep208",
+      "status": "scheduled",
+      "publish_at": "2027-07-04T15:00:00Z",
+      "video_id": "OEqLisJhN5Y",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "The Wrong Fourth of July #Shorts",
+      "added_at": "2026-12-26T21:01:18Z",
+      "uploaded_at": "2026-12-26T21:01:18Z",
+      "attempts": 0
     }
   ]
 }

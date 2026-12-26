@@ -1296,6 +1296,18 @@
       "added_at": "2026-12-26T16:50:17Z",
       "uploaded_at": "2026-12-26T16:50:17Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep194",
+      "status": "scheduled",
+      "publish_at": "2027-02-14T15:00:00Z",
+      "video_id": "ps0aBj0v0YE",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Valentine's Cards Used to Be Insults #Shorts",
+      "added_at": "2026-12-26T16:51:11Z",
+      "uploaded_at": "2026-12-26T16:51:11Z",
+      "attempts": 0
     }
   ]
 }

@@ -1536,6 +1536,18 @@
       "added_at": "2026-12-26T21:16:21Z",
       "uploaded_at": "2026-12-26T21:16:21Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep215",
+      "status": "scheduled",
+      "publish_at": "2027-12-21T15:00:00Z",
+      "video_id": "x1f-F9TMN8s",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "The Shortest Day Has a Secret #Shorts",
+      "added_at": "2026-12-26T21:17:29Z",
+      "uploaded_at": "2026-12-26T21:17:29Z",
+      "attempts": 0
     }
   ]
 }

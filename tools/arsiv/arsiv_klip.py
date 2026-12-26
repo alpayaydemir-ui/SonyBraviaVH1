@@ -7,6 +7,7 @@
 
 Yalnız üç güvenilir koleksiyon aranır ve lisans ayrıca denetlenir. Arşivin geri kalanında "public domain" etiketini
 yükleyen kişi yazar: 1982 yapımı ticari filmler bile öyle işaretli, bu yüzden etikete tek başına güvenilmez.
+ABD Ulusal Arşivi filmlerinde (FedFlix) CC0 etiketi de yanıltabilir: kullanım hakkı arşivin kendi kataloğundan sorulur.
 """
 from __future__ import annotations
 
@@ -64,6 +65,19 @@ def kaynak(m: dict) -> str | None:
     return None
 
 
+def ulusal_arsiv(kimlik: str) -> str:
+    """FedFlix filminin asıl kaydı (catalog.archives.gov). Yalnız "Unrestricted" kabul edilir; numarası yoksa film kullanılmaz."""
+    m = re.match(r"(?:gov\.archives\.arc\.|ARC-)(\d+)", kimlik)
+    if not m:
+        raise SystemExit(f"HATA: {kimlik} ulusal arşiv numarası taşımıyor, hakkı doğrulanamaz")
+    d = json.loads(getir(f"https://catalog.archives.gov/proxy/v3/records/search?naId_is={m.group(1)}"))
+    vurus = d["body"]["hits"]["hits"]
+    durum = (vurus[0]["_source"]["record"].get("useRestriction") or {}).get("status", "") if vurus else "kayıt yok"
+    if durum != "Unrestricted":
+        raise SystemExit(f"HATA: {kimlik} ulusal arşivde {durum or 'belirsiz'!r}; kullanılmaz")
+    return f"NARA {m.group(1)}: Unrestricted"
+
+
 def kelimeler(q: str) -> list[str]:
     return [w for w in re.findall(r"[a-z0-9]+", q.lower()) if len(w) > 2 and w not in ("the", "and", "for", "with")]
 
@@ -119,10 +133,11 @@ def film(kimlik: str) -> dict:
     kol = kaynak(m)
     if not kol:
         raise SystemExit(f"HATA: {kimlik} güvenilir koleksiyonda değil ya da hakkı belirsiz; kullanılmaz")
+    hak = ulusal_arsiv(kimlik) if kol == "FedFlix" else ""
     v = video(d["files"])
     baslik, tarih = " ".join(liste(m.get("title"))), yil_bul(m)
     sayfa = f"https://archive.org/details/{kimlik}"
-    lisans = (liste(m.get("licenseurl")) or ["NASA media, public domain (no endorsement)"])[0]
+    lisans = hak or (liste(m.get("licenseurl")) or ["NASA media, public domain (no endorsement)"])[0]
     return {"id": kimlik, "url": sayfa, "title": baslik, "year": tarih, "collection": kol, "license": lisans,
             "duration": round(float(v.get("length") or 0), 1), "provider": "Internet Archive", "author": KAYNAK[kol],
             "attribution": f'"{baslik}"{f" ({tarih})" if tarih else ""}, {KAYNAK[kol]} via Internet Archive, {sayfa}',

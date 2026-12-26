@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -31,6 +32,19 @@ PD = "http://creativecommons.org/licenses/publicdomain/"
 ])
 def test_kaynak(meta: dict, beklenen: str | None) -> None:
     assert ak.kaynak(meta) == beklenen
+
+
+@pytest.mark.parametrize(("durum", "gecer"), [("Unrestricted", True), ("Restricted - Possibly", False), (None, False)])
+def test_ulusal_arsiv(durum: str | None, gecer: bool, monkeypatch: pytest.MonkeyPatch) -> None:
+    kayit = {"useRestriction": {"status": durum}} if durum else {}
+    monkeypatch.setattr(ak, "getir", lambda url: json.dumps({"body": {"hits": {"hits": [{"_source": {"record": kayit}}]}}}).encode())
+    if gecer:
+        assert ak.ulusal_arsiv("gov.archives.arc.39131") == "NARA 39131: Unrestricted"
+    else:
+        with pytest.raises(SystemExit):
+            ak.ulusal_arsiv("gov.archives.arc.654133")
+    with pytest.raises(SystemExit):
+        ak.ulusal_arsiv("gov.ntis.ava12345")                                    # numarası yok, doğrulanamaz
 
 
 def test_puan_once_farkli_kelime() -> None:

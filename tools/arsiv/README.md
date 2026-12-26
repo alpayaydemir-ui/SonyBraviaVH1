@@ -11,6 +11,8 @@ Stok klip yerine 1920–70'lerin gerçek filmi: eğitim filmi, reklam, haber fil
 
 **Kurallar**
 - Yalnız **Prelinger, NASA ve ABD Ulusal Arşivi (FedFlix)** aranır; ayrıca filmin kaydında kamu malı/CC0 yazmalıdır (NASA'da yapımcı NASA olmalı).
+  Ulusal arşiv filmlerinde ek şart: `catalog.archives.gov` kaydında "Use Restriction: Unrestricted" (araç kendisi sorar). CC0 etiketi yetmez:
+  "Turkey" (1952, 1961, 1973) archive.org'da CC0, asıl kayıtta "Restricted - Possibly" → araç reddeder.
   Arşivin geri kalanındaki "public domain" etiketini yükleyen yazar: "Seytan" (1974) bile öyle işaretli. Listeye koleksiyon eklemek Alpay'ın kararıdır.
 - `meta.json` → `attribution` metni açıklamaya yazılır, ekrana `ARCHIVE FILM · <yıl>` konur. NASA görüntüsü onay/reklam gibi kullanılmaz.
 - Klipler **sessizdir**: filmin müziğinin hakkı ayrı olabilir.

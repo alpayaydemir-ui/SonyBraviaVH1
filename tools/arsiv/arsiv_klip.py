@@ -105,6 +105,12 @@ def video(dosyalar: list[dict]) -> dict:
     return min(mp4, key=lambda f: (-int(f.get("height") or 0), int(f.get("size") or 0)))
 
 
+def yil_bul(m: dict) -> str:
+    """"ca. 1949" ve "1949-05-02" → "1949"; yoksa boş."""
+    y = re.search(r"\b(1[89]\d\d|20\d\d)\b", " ".join(liste(m.get("year")) + liste(m.get("date"))))
+    return y.group(1) if y else ""
+
+
 def film(kimlik: str) -> dict:
     if not KIMLIK.fullmatch(kimlik):
         raise SystemExit(f"HATA: geçersiz kimlik {kimlik!r}")
@@ -114,7 +120,7 @@ def film(kimlik: str) -> dict:
     if not kol:
         raise SystemExit(f"HATA: {kimlik} güvenilir koleksiyonda değil ya da hakkı belirsiz; kullanılmaz")
     v = video(d["files"])
-    baslik, tarih = " ".join(liste(m.get("title"))), (liste(m.get("year")) or liste(m.get("date")) or [""])[0][:4]
+    baslik, tarih = " ".join(liste(m.get("title"))), yil_bul(m)
     sayfa = f"https://archive.org/details/{kimlik}"
     lisans = (liste(m.get("licenseurl")) or ["NASA media, public domain (no endorsement)"])[0]
     return {"id": kimlik, "url": sayfa, "title": baslik, "year": tarih, "collection": kol, "license": lisans,

@@ -50,6 +50,13 @@ def test_video_en_buyuk_mp4() -> None:
         ak.video(f[:1])
 
 
+def test_yil_bul() -> None:
+    assert ak.yil_bul({"date": "ca. 1949"}) == "1949"
+    assert ak.yil_bul({"year": "1935", "date": "1999"}) == "1935"
+    assert ak.yil_bul({"date": ["1944-08-01"]}) == "1944"
+    assert ak.yil_bul({}) == ""
+
+
 def test_aralik() -> None:
     assert ak.aralik("gov.archives.arc.39131@12.5+8", "+") == ("gov.archives.arc.39131", 12.5, 8.0)
     assert ak.aralik("4080_Turkey-A@60-120", "-") == ("4080_Turkey-A", 60.0, 120.0)

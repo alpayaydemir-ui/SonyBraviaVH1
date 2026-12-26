@@ -1,7 +1,7 @@
 # 2027 özel günleri: OmniFacts (ABD + dünya)
 İstek (Alpay, 26.12.2026): ABD'deki özel günler ve dünya genelini ilgilendiren günler için short'lar; Modal gerekirse kullanılabilir.
 
-**Durum: TASLAK, Alpay'ın onayını bekliyor.** ABD resmî tatil tarihleri 26.12.2026'da kontrol edildi (5 U.S.C. § 6103 listeleri). `?` = tarih üretimden önce ayrıca doğrulanacak.
+**Durum: ONAYLANDI (Alpay, 26.12.2026). Üretim tarih sırasıyla; biten satıra ✅ ve bölüm numarası yazılır.** ABD resmî tatil tarihleri 26.12.2026'da kontrol edildi (5 U.S.C. § 6103 listeleri). `?` = tarih üretimden önce ayrıca doğrulanacak.
 Konulardaki iddialar **henüz doğrulanmadı**; her biri senaryodan önce kaynaklanır, efsane çıkanlar "myth" diye anlatılır ya da çıkar.
 Yayın: günün kendisi **15:00 UTC** (ABD doğu sabahı; 17:00, 23:00, 11:00, 14:00 yuvaları başka serilerin).
 Ses: Chatterbox `N`, mevcut Modal hattı. Shorts tarifesi haftada 7 short ≈ 0,1 $ (`docs/CLOUD.md`) → 26 short için tahmin ≈ 0,4–1 $; yapay zekâ klip (Wan, ≈ 0,21 $/klip) planda **yok**.

@@ -85,6 +85,10 @@ KeyfiZar için kullandığımız skill ve araçlar OmniFacts'te, OmniFacts'inkil
   - KeyfiZar'ın numaralı stil seçme kuralı (`stiller.md`).
 - Ücretli araç onayı, kalite tabanı ve "depoya kopyalama yok" lisans kuralları iki kanalda da aynen geçerli.
 
+## 4e. Araç işaret listesi (Alpay kararı 26.12.2026, bütün sohbetlerde ve yeni başlıklarda geçerli)
+Bakılan bütün araçlar tek yerde işaretlidir: özel `keyfizar-cell/icerik-uretim` deposunda `arac_kutuphanesi.md` Bölüm 0 (oturumda yoksa `add_repo` read ile eklenir). ✅ kullanılıyor · 🟢 içeriğe uyunca **ayrıca sorulmadan** denenip kullanılır (ücretsiz, anahtarsız, lisansı uygun; kodu önce okunur) · 💰 "onaylıyorum" bekler · ❌ yeniden önerilmez. Yeni bakılan araç aynı gün oraya işaretlenir.
+Bu kanala en uygun 🟢'ler: `petergpt/cpp-3d-styles` (film gibi 3B ışık, MIT), `artemnovitckii/claude-animation-skills` içinden yalnız `/breakdown`, `/map-route`, `/graph` (MIT), `three.quarks` (ateş, duman), `matter.js` (yığılan nesneler).
+
 ## 4d. Görsel çeşitlilik (24.12.2026)
 Her yeni short'tan önce `research/gorsel-cesitlilik-2026-12-24.md` okunur: kadraj ≤3 sn'de bir değişir (yazı değişimi sayılmaz), ilk 1,5 sn'de olay görünür. Çok çekimli görüntü motoru `tools/sahne/` (`README.md`); yayından önce `python3 tools/sahne/kadraj_say.py video.mp4`.
 Olay ve nesne içeren konularda (tuhaf yasa, "gerçekten oldu mu?", icat) hareketli grafik şablonu `tools/hareket/` (Alpay onayı 25.12.2026; partide en çok 2, deneme planı README'de).

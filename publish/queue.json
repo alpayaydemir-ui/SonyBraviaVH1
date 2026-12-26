@@ -1476,6 +1476,18 @@
       "added_at": "2026-12-26T21:09:26Z",
       "uploaded_at": "2026-12-26T21:09:26Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep210",
+      "status": "scheduled",
+      "publish_at": "2027-08-01T15:00:00Z",
+      "video_id": "Q8mFo6Rnkxw",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Tomorrow: Six Minutes of Darkness #Shorts",
+      "added_at": "2026-12-26T21:10:39Z",
+      "uploaded_at": "2026-12-26T21:10:39Z",
+      "attempts": 0
     }
   ]
 }

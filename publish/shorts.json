@@ -240,6 +240,18 @@
       "added_at": "2026-12-25T20:33:49Z",
       "uploaded_at": "2026-12-25T20:33:49Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep006-r04",
+      "status": "scheduled",
+      "publish_at": "2026-12-28T17:00:00Z",
+      "video_id": "CEeNPlqRd0U",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 Short, ana video k2ZnWfoYKS0",
+      "title": "A 4-Inch Shrimp Smashed Through Aquarium Glass #Shorts",
+      "added_at": "2026-12-26T19:25:26Z",
+      "uploaded_at": "2026-12-26T19:25:26Z",
+      "attempts": 0
     }
   ]
 }

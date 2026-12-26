@@ -1284,6 +1284,18 @@
       "added_at": "2026-12-26T16:48:26Z",
       "uploaded_at": "2026-12-26T16:48:26Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep191",
+      "status": "scheduled",
+      "publish_at": "2027-01-18T15:00:00Z",
+      "video_id": "zLYQiceeXCI",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "It Took 15 Years to Make MLK Day a Holiday #Shorts",
+      "added_at": "2026-12-26T16:50:17Z",
+      "uploaded_at": "2026-12-26T16:50:17Z",
+      "attempts": 0
     }
   ]
 }

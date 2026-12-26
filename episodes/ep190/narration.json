@@ -18,19 +18,19 @@
   },
   {
    "id": "04-hoosiers",
-   "text": "In college football, Indiana finished a perfect season: sixteen wins, no losses."
+   "text": "In college football, Indiana ended the season with a perfect record: sixteen wins, no losses."
   },
   {
-   "id": "05-penny",
-   "text": "And at the Westminster Dog Show, a Doberman named Penny was named Best in Show."
-  },
-  {
-   "id": "06-olympics",
+   "id": "05-olympics",
    "text": "February. The Winter Olympics came to Italy. Norway led the table, and skier Johannes Klaybo won six gold medals. The most ever at one Winter Games."
   },
   {
-   "id": "07-superbowl",
+   "id": "06-superbowl",
    "text": "The Seattle Seahawks won the Super Bowl, twenty-nine to thirteen."
+  },
+  {
+   "id": "07-penny",
+   "text": "And at the Westminster Dog Show, a Doberman named Penny was named Best in Show."
   },
   {
    "id": "08-newstart",
@@ -66,7 +66,7 @@
   },
   {
    "id": "16-hungary",
-   "text": "In Hungary, voters ended Victor Orban's sixteen years in power."
+   "text": "Hungary voted for change. After sixteen years in power, Prime Minister Orban lost."
   },
   {
    "id": "17-ceasefire",
@@ -142,11 +142,11 @@
   },
   {
    "id": "35-naoero",
-   "text": "The tiny island nation of Nah-oo-roo took back its own name. It is now called Nah-oh-air-oh."
+   "text": "The tiny Pacific nation of Nauru took back the name its own people use."
   },
   {
    "id": "36-harald",
-   "text": "Norway said goodbye to King Harald the Fifth, Europe's oldest monarch. His son became King Haw-kon the Eighth."
+   "text": "Norway said goodbye to King Harald the Fifth, Europe's oldest monarch. His son, Hawkon, is now king."
   },
   {
    "id": "37-cat",

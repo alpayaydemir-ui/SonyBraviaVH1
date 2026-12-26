@@ -14,26 +14,26 @@ Ses: Chatterbox `N`, mevcut Modal hattı. Shorts tarifesi haftada 7 short ≈ 0,
 | 4 ✅ | Lunar New Year | Sat 06.02 (doğrulandı) | Why the date moves every year | **ep193** gazete sayfası (dikey) |
 | 5 ✅ | Valentine's Day | Sun 14.02 | Before chocolate boxes: the insulting "vinegar valentines" | **ep194** gazete sayfası (dikey) |
 | 6 ✅ | Presidents' Day | Mon 15.02 | Its legal name is still Washington's Birthday | **ep195** gazete sayfası (dikey) |
-| 7 | Women's Day | Mon 08.03 | The strike behind the date | archive film |
-| 8 | Pi Day | Sun 14.03 | How few digits NASA needs | hareket / Manim |
-| 9 | St. Patrick's Day | Wed 17.03 | He was not Irish-born, and green was not his color | paper-cut |
-| 10 | Easter | Sun 28.03 ? | Why Easter follows the Moon | paper diorama |
-| 11 | April Fools' Day | Thu 01.04 | The spaghetti-tree broadcast | paper diorama |
-| 12 | Earth Day | Thu 22.04 | What the first Earth Day changed | archive film + NASA |
-| 13 | Cinco de Mayo | Wed 05.05 | Not Mexico's Independence Day | harita |
-| 14 | Mother's Day | Sun 09.05 | Its founder tried to abolish it | paper-cut |
-| 15 | Memorial Day | Mon 31.05 | It began as Decoration Day | archive film, serious |
-| 16 | Oceans Day | Tue 08.06 | The deepest place in one scroll | hareket |
-| 17 | Juneteenth | Sat 19.06 | Why the news took so long | archive photo, serious |
-| 18 | Father's Day | Sun 20.06 | It took until 1972 to be official | paper-cut |
-| 19 | Independence Day | Sun 04.07 | Why John Adams expected July 2 | archive film |
-| 20 | Moon landing | Tue 20.07 | The alarm that almost stopped Apollo 11 | NASA archive |
-| 21 | **Total solar eclipse** | Mon 02.08 | Over 6 minutes of darkness near Luxor; uzun video ep065'e yönlendirir (27.12.2026) | harita + 3D |
-| 22 | Labor Day | Mon 06.09 | Why the U.S. picked September, not May | archive film |
-| 23 | Halloween | Sun 31.10 | The first jack-o'-lanterns were turnips | paper diorama, night |
-| 24 | Veterans Day | Thu 11.11 | The eleventh hour of the eleventh day | archive film, serious |
-| 25 | Thanksgiving | Thu 25.11 | The year America had two Thanksgivings | archive film |
-| 26 | Winter solstice | Tue 21.12 ? | Shortest day, but not the earliest sunset | 3D / hareket |
-| 27 | Christmas | Sat 25.12 | The 1914 truce: what is documented | archive photo, serious |
+| 7 ✅ | Women's Day | Mon 08.03 | The strike behind the date | **ep196** gazete sayfası (dikey) |
+| 8 ✅ | Pi Day | Sun 14.03 | How few digits NASA needs | **ep197** gazete sayfası (dikey) |
+| 9 ✅ | St. Patrick's Day | Wed 17.03 | He was not Irish-born, and green was not his color | **ep198** gazete sayfası (dikey) |
+| 10 ✅ | Easter | Sun 28.03 (doğrulandı) | Why Easter follows the Moon | **ep199** gazete sayfası (dikey) |
+| 11 ✅ | April Fools' Day | Thu 01.04 | The spaghetti-tree broadcast | **ep200** gazete sayfası (dikey) |
+| 12 ✅ | Earth Day | Thu 22.04 | What the first Earth Day changed | **ep201** gazete sayfası (dikey) |
+| 13 ✅ | Cinco de Mayo | Wed 05.05 | Not Mexico's Independence Day | **ep202** gazete sayfası (dikey) |
+| 14 ✅ | Mother's Day | Sun 09.05 | Its founder tried to abolish it | **ep203** gazete sayfası (dikey) |
+| 15 ✅ | Memorial Day | Mon 31.05 | It began as Decoration Day | **ep204** gazete sayfası (dikey) |
+| 16 ✅ | Oceans Day | Tue 08.06 | The deepest place in one scroll | **ep205** gazete sayfası (dikey) |
+| 17 ✅ | Juneteenth | Sat 19.06 | Why the news took so long | **ep206** gazete sayfası (dikey) |
+| 18 ✅ | Father's Day | Sun 20.06 | It took until 1972 to be official | **ep207** gazete sayfası (dikey) |
+| 19 ✅ | Independence Day | Sun 04.07 | Why John Adams expected July 2 | **ep208** gazete sayfası (dikey) |
+| 20 ✅ | Moon landing | Tue 20.07 | The alarm that almost stopped Apollo 11 | **ep209** gazete sayfası (dikey) |
+| 21 ✅ | **Total solar eclipse** | Mon 02.08 | Over 6 minutes of darkness near Luxor; uzun video ep065'e yönlendirir (27.12.2026) | **ep210** gazete sayfası (dikey) |
+| 22 ✅ | Labor Day | Mon 06.09 | Why the U.S. picked September, not May | **ep211** gazete sayfası (dikey) |
+| 23 ✅ | Halloween | Sun 31.10 | The first jack-o'-lanterns were turnips | **ep212** gazete sayfası (dikey) |
+| 24 ✅ | Veterans Day | Thu 11.11 | The eleventh hour of the eleventh day | **ep213** gazete sayfası (dikey) |
+| 25 ✅ | Thanksgiving | Thu 25.11 | The year America had two Thanksgivings | **ep214** gazete sayfası (dikey) |
+| 26 ✅ | Winter solstice | Tue 21.12 (ABD saatiyle, doğrulandı) | Shortest day, but not the earliest sunset | **ep215** gazete sayfası (dikey) |
+| 27 ✅ | Christmas | Sat 25.12 | The 1914 truce: what is documented | **ep216** gazete sayfası (dikey) |
 
 Yapılmayanlar: Super Bowl (marka ve telif), Star Wars Day (marka), Columbus / Indigenous Peoples' Day (tartışmalı; istenirse eklenir), Black Friday (11.2026 bölümünde vardı mı bakılacak).

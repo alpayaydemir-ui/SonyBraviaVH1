@@ -1272,6 +1272,18 @@
       "added_at": "2026-12-26T16:47:27Z",
       "uploaded_at": "2026-12-26T16:47:27Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep195",
+      "status": "scheduled",
+      "publish_at": "2027-02-15T15:00:00Z",
+      "video_id": "YaAYOkuJXBY",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "Presidents' Day Is Not Its Real Name #Shorts",
+      "added_at": "2026-12-26T16:48:26Z",
+      "uploaded_at": "2026-12-26T16:48:26Z",
+      "attempts": 0
     }
   ]
 }

@@ -1,0 +1,39 @@
+# 2027 özel günleri: OmniFacts (ABD + dünya)
+İstek (Alpay, 26.12.2026): ABD'deki özel günler ve dünya genelini ilgilendiren günler için short'lar; Modal gerekirse kullanılabilir.
+
+**Durum: TASLAK, Alpay'ın onayını bekliyor.** ABD resmî tatil tarihleri 26.12.2026'da kontrol edildi (5 U.S.C. § 6103 listeleri). `?` = tarih üretimden önce ayrıca doğrulanacak.
+Konulardaki iddialar **henüz doğrulanmadı**; her biri senaryodan önce kaynaklanır, efsane çıkanlar "myth" diye anlatılır ya da çıkar.
+Yayın: günün kendisi **15:00 UTC** (ABD doğu sabahı; 17:00, 23:00, 11:00, 14:00 yuvaları başka serilerin).
+Ses: Chatterbox `N`, mevcut Modal hattı. Shorts tarifesi haftada 7 short ≈ 0,1 $ (`docs/CLOUD.md`) → 27 short için tahmin ≈ 0,4–1 $; yapay zekâ klip (Wan, ≈ 0,21 $/klip) planda **yok**.
+
+| # | Day | Date | Angle | Look |
+|---|---|---|---|---|
+| 1 | New Year's Day | Fri 01.01 | Why a ball drops at midnight | archive film |
+| 2 | MLK Day | Mon 18.01 | How a birthday became a federal holiday | archive film, serious |
+| 3 | Groundhog Day | Tue 02.02 | How often is the groundhog right? (NOAA) | paper diorama |
+| 4 | Lunar New Year | Sat 06.02 ? | Why the date moves every year | paper-cut |
+| 5 | Valentine's Day | Sun 14.02 | Before chocolate boxes: the insulting "vinegar valentines" | paper-cut |
+| 6 | Presidents' Day | Mon 15.02 | Its legal name is still Washington's Birthday | archive film |
+| 7 | Women's Day | Mon 08.03 | The strike behind the date | archive film |
+| 8 | Pi Day | Sun 14.03 | How few digits NASA needs | hareket / Manim |
+| 9 | St. Patrick's Day | Wed 17.03 | He was not Irish-born, and green was not his color | paper-cut |
+| 10 | Easter | Sun 28.03 ? | Why Easter follows the Moon | paper diorama |
+| 11 | April Fools' Day | Thu 01.04 | The spaghetti-tree broadcast | paper diorama |
+| 12 | Earth Day | Thu 22.04 | What the first Earth Day changed | archive film + NASA |
+| 13 | Cinco de Mayo | Wed 05.05 | Not Mexico's Independence Day | harita |
+| 14 | Mother's Day | Sun 09.05 | Its founder tried to abolish it | paper-cut |
+| 15 | Memorial Day | Mon 31.05 | It began as Decoration Day | archive film, serious |
+| 16 | Oceans Day | Tue 08.06 | The deepest place in one scroll | hareket |
+| 17 | Juneteenth | Sat 19.06 | Why the news took so long | archive photo, serious |
+| 18 | Father's Day | Sun 20.06 | It took until 1972 to be official | paper-cut |
+| 19 | Independence Day | Sun 04.07 | Why John Adams expected July 2 | archive film |
+| 20 | Moon landing | Tue 20.07 | The alarm that almost stopped Apollo 11 | NASA archive |
+| 21 | **Total solar eclipse** | Mon 02.08 | Over 6 minutes of darkness near Luxor | harita + 3D |
+| 22 | Labor Day | Mon 06.09 | Why the U.S. picked September, not May | archive film |
+| 23 | Halloween | Sun 31.10 | The first jack-o'-lanterns were turnips | paper diorama, night |
+| 24 | Veterans Day | Thu 11.11 | The eleventh hour of the eleventh day | archive film, serious |
+| 25 | Thanksgiving | Thu 25.11 | The year America had two Thanksgivings | archive film |
+| 26 | Winter solstice | Tue 21.12 ? | Shortest day, but not the earliest sunset | 3D / hareket |
+| 27 | Christmas | Sat 25.12 | The 1914 truce: what is documented | archive photo, serious |
+
+Yapılmayanlar: Super Bowl (marka ve telif), Star Wars Day (marka), Columbus / Indigenous Peoples' Day (tartışmalı; istenirse eklenir), Black Friday (11.2026 bölümünde vardı mı bakılacak).

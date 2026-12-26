@@ -1500,6 +1500,18 @@
       "added_at": "2026-12-26T21:12:38Z",
       "uploaded_at": "2026-12-26T21:12:38Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep212",
+      "status": "scheduled",
+      "publish_at": "2027-10-31T15:00:00Z",
+      "video_id": "ibefnsS5oRs",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "The First Jack-o'-Lantern Was a Turnip #Shorts",
+      "added_at": "2026-12-26T21:14:01Z",
+      "uploaded_at": "2026-12-26T21:14:01Z",
+      "attempts": 0
     }
   ]
 }

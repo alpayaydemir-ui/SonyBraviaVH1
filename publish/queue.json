@@ -1524,6 +1524,18 @@
       "added_at": "2026-12-26T21:15:05Z",
       "uploaded_at": "2026-12-26T21:15:05Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep214",
+      "status": "scheduled",
+      "publish_at": "2027-11-25T15:00:00Z",
+      "video_id": "8jCR0g1Jl9I",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "The Year America Had Two Thanksgivings #Shorts",
+      "added_at": "2026-12-26T21:16:21Z",
+      "uploaded_at": "2026-12-26T21:16:21Z",
+      "attempts": 0
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "id": "ep205",
+  "topic": "World Oceans Day: how deep is the ocean",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Mount Everest Would Drown Down Here #Shorts",
+    "es": "El Everest quedaría bajo el agua aquí #Shorts",
+    "pt": "O Everest ficaria debaixo d'água aqui #Shorts"
+  },
+  "description": {
+    "en": "A dive to the deepest known point on Earth: the Challenger Deep.\n\n📚 Sources:\nhttps://oceanexplorer.noaa.gov/facts/light-distributed.html\nhttps://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean\nhttps://www.guinnessworldrecords.com/world-records/600623-first-dive-to-the-challenger-deep-by-a-crewed-vessel\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #worldoceansday",
+    "es": "Un descenso al punto más profundo conocido de la Tierra: el abismo Challenger.\n\n📚 Fuentes:\nhttps://oceanexplorer.noaa.gov/facts/light-distributed.html\nhttps://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean\nhttps://www.guinnessworldrecords.com/world-records/600623-first-dive-to-the-challenger-deep-by-a-crewed-vessel\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #worldoceansday",
+    "pt": "Um mergulho até o ponto mais profundo conhecido da Terra: a Depressão Challenger.\n\n📚 Fontes:\nhttps://oceanexplorer.noaa.gov/facts/light-distributed.html\nhttps://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean\nhttps://www.guinnessworldrecords.com/world-records/600623-first-dive-to-the-challenger-deep-by-a-crewed-vessel\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #worldoceansday"
+  },
+  "tags": {
+    "en": [
+      "world oceans day",
+      "challenger deep",
+      "mariana trench",
+      "how deep is the ocean",
+      "titanic depth"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "How deep is the ocean? Come down with me."
+  },
+  "intro": {
+    "en": "At two hundred meters, almost all the sunlight is gone."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "How deep is the ocean?"
+      },
+      "text": {
+        "en": "At three thousand eight hundred, you pass the Titanic. At eight thousand eight hundred and forty-nine, Mount Everest would be completely under water. And you are still falling. The Challenger Deep, in the Pacific, goes down almost eleven thousand meters. Two people got there first, in nineteen sixty, in a steel ball hanging under a tank of gasoline."
+      },
+      "source": "https://oceanexplorer.noaa.gov/facts/light-distributed.html"
+    }
+  ],
+  "outro": {
+    "en": "Would you go down there?"
+  }
+}

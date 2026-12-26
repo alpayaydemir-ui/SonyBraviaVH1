@@ -1,0 +1,47 @@
+{
+  "id": "ep213",
+  "topic": "Veterans Day: the eleventh hour",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Why Veterans Day Never Moves #Shorts",
+    "es": "Por qué el Día de los Veteranos no se mueve #Shorts",
+    "pt": "Por que o Dia dos Veteranos não muda #Shorts"
+  },
+  "description": {
+    "en": "The eleventh hour, the eleventh day, the eleventh month.\n\n📚 Sources:\nhttps://www.archives.gov/news/articles/last-american-death-wwi\nhttps://history.army.mil/Research/Reference-Topics/Veterans-Day/-History-of-Veterans-Day/\nhttps://news.va.gov/125629/the-history-of-veterans-day/\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #veteransday",
+    "es": "La hora once, del día once, del mes once.\n\n📚 Fuentes:\nhttps://www.archives.gov/news/articles/last-american-death-wwi\nhttps://history.army.mil/Research/Reference-Topics/Veterans-Day/-History-of-Veterans-Day/\nhttps://news.va.gov/125629/the-history-of-veterans-day/\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #veteransday",
+    "pt": "A hora onze, do dia onze, do mês onze.\n\n📚 Fontes:\nhttps://www.archives.gov/news/articles/last-american-death-wwi\nhttps://history.army.mil/Research/Reference-Topics/Veterans-Day/-History-of-Veterans-Day/\nhttps://news.va.gov/125629/the-history-of-veterans-day/\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #veteransday"
+  },
+  "tags": {
+    "en": [
+      "veterans day",
+      "armistice day",
+      "november 11",
+      "veterans day history",
+      "world war 1"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "Why is Veterans Day always on November eleventh, even in the middle of the week?"
+  },
+  "intro": {
+    "en": "Because of one minute, in nineteen eighteen. The eleventh hour, of the eleventh day, of the eleventh month."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Why it is always November 11"
+      },
+      "text": {
+        "en": "That is when the First World War fell silent. The last American to die, Henry Gunther, was killed one minute before. It was called Armistice Day. In nineteen fifty-four, it was renamed, for the veterans of every war. In the nineteen seventies, it was moved to a Monday in October. People did not accept it. So the day came home, to the eleventh of November."
+      },
+      "source": "https://www.archives.gov/news/articles/last-american-death-wwi"
+    }
+  ],
+  "outro": {
+    "en": "Who is the veteran you are thinking of today?"
+  }
+}

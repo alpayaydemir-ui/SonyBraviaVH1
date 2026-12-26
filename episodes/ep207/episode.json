@@ -1,0 +1,47 @@
+{
+  "id": "ep207",
+  "topic": "Father's Day: 62 years to become official",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Father's Day Took 62 Years. Mother's Took 6. #Shorts",
+    "es": "El Día del Padre tardó 62 años #Shorts",
+    "pt": "O Dia dos Pais levou 62 anos #Shorts"
+  },
+  "description": {
+    "en": "Mother's Day became official in six years. Father's Day needed sixty-two.\n\n📚 Sources:\nhttps://history.house.gov/Historical-Highlights/1951-2000/Father-s-Day-Becomes-a-National-Holiday/\nhttps://www.nationalgeographic.com/culture/article/fathers-day-campaign-daughter-create-holiday\nhttps://www.mentalfloss.com/article/64793/why-fathers-day-was-58-years-making\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #fathersday",
+    "es": "El Día de la Madre fue oficial en seis años. El del Padre tardó sesenta y dos.\n\n📚 Fuentes:\nhttps://history.house.gov/Historical-Highlights/1951-2000/Father-s-Day-Becomes-a-National-Holiday/\nhttps://www.nationalgeographic.com/culture/article/fathers-day-campaign-daughter-create-holiday\nhttps://www.mentalfloss.com/article/64793/why-fathers-day-was-58-years-making\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #fathersday",
+    "pt": "O Dia das Mães virou oficial em seis anos. O dos Pais levou sessenta e dois.\n\n📚 Fontes:\nhttps://history.house.gov/Historical-Highlights/1951-2000/Father-s-Day-Becomes-a-National-Holiday/\nhttps://www.nationalgeographic.com/culture/article/fathers-day-campaign-daughter-create-holiday\nhttps://www.mentalfloss.com/article/64793/why-fathers-day-was-58-years-making\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #fathersday"
+  },
+  "tags": {
+    "en": [
+      "father's day",
+      "fathers day history",
+      "sonora smart dodd",
+      "spokane",
+      "why fathers day"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "Mother's Day became official in six years. Father's Day took sixty-two."
+  },
+  "intro": {
+    "en": "It was a daughter's idea. Sonora Smart Dodd was raised by her father, after her mother died."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Why Father's Day took so long"
+      },
+      "text": {
+        "en": "In June nineteen ten, her city, Spokane, held the first celebration. But many men laughed. Flowers, for fathers? Others saw a trick to sell more neckties. So it waited. And waited. Until nineteen seventy-two, when President Nixon made it official. So call him today. He has waited long enough."
+      },
+      "source": "https://history.house.gov/Historical-Highlights/1951-2000/Father-s-Day-Becomes-a-National-Holiday/"
+    }
+  ],
+  "outro": {
+    "en": "What is the best thing your dad ever taught you?"
+  }
+}

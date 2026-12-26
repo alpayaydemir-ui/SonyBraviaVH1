@@ -1,0 +1,47 @@
+{
+  "id": "ep204",
+  "topic": "Memorial Day: it began as Decoration Day",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Memorial Day Used to Be Decoration Day #Shorts",
+    "es": "El Memorial Day se llamaba Decoration Day #Shorts",
+    "pt": "O Memorial Day se chamava Decoration Day #Shorts"
+  },
+  "description": {
+    "en": "How flowers on Civil War graves became a national day of remembrance.\n\n📚 Sources:\nhttps://www.cem.va.gov/history/Memorial-Day-history.asp\nhttps://www.nps.gov/articles/memorial-day-history.htm\nhttps://www.congress.gov/106/plaws/publ579/PLAW-106publ579.htm\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #memorialday",
+    "es": "Cómo las flores en las tumbas de la Guerra Civil se convirtieron en un día nacional.\n\n📚 Fuentes:\nhttps://www.cem.va.gov/history/Memorial-Day-history.asp\nhttps://www.nps.gov/articles/memorial-day-history.htm\nhttps://www.congress.gov/106/plaws/publ579/PLAW-106publ579.htm\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #memorialday",
+    "pt": "Como as flores nos túmulos da Guerra Civil se tornaram um dia nacional.\n\n📚 Fontes:\nhttps://www.cem.va.gov/history/Memorial-Day-history.asp\nhttps://www.nps.gov/articles/memorial-day-history.htm\nhttps://www.congress.gov/106/plaws/publ579/PLAW-106publ579.htm\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #memorialday"
+  },
+  "tags": {
+    "en": [
+      "memorial day",
+      "decoration day",
+      "arlington",
+      "memorial day history",
+      "civil war"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "Memorial Day once had another name. Decoration Day."
+  },
+  "intro": {
+    "en": "After the Civil War, people in many towns, North and South, began to lay flowers on soldiers' graves."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "How Memorial Day began"
+      },
+      "text": {
+        "en": "In eighteen sixty-eight, General John Logan asked for one day, for the whole country. At Arlington, five thousand people decorated more than twenty thousand graves. Since nineteen seventy-one, it has been the last Monday in May. This afternoon, at three o'clock, Americans are asked to stop for one minute."
+      },
+      "source": "https://www.cem.va.gov/history/Memorial-Day-history.asp"
+    }
+  ],
+  "outro": {
+    "en": "One minute, to remember."
+  }
+}

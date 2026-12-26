@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "00",
+   "text": "How many digits of pi does NASA need to fly between the planets?"
+  },
+  {
+   "id": "01",
+   "text": "Computers have worked out more than a hundred trillion of them."
+  },
+  {
+   "id": "02",
+   "text": "NASA's Jet Propulsion Laboratory uses fifteen, after the decimal point."
+  },
+  {
+   "id": "03",
+   "text": "Try it on a circle forty billion miles across. Your answer would be off by about half an inch."
+  },
+  {
+   "id": "04",
+   "text": "And a circle as big as the visible universe? Thirty-seven decimal places, and you are off by the width of one atom."
+  },
+  {
+   "id": "05",
+   "text": "So relax. Three point one four is a fine start. Now, have some pie."
+  },
+  {
+   "id": "06",
+   "text": "How many digits do you know by heart?"
+  }
+ ]
+}

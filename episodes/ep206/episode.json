@@ -1,0 +1,47 @@
+{
+  "id": "ep206",
+  "topic": "Juneteenth: why freedom came late to Texas",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Free by Law. Nobody Told Them. #Shorts",
+    "es": "Libres por ley. Nadie se lo dijo. #Shorts",
+    "pt": "Livres por lei. Ninguém lhes contou. #Shorts"
+  },
+  "description": {
+    "en": "June 19, 1865: how news of freedom reached Texas two and a half years late.\n\n📚 Sources:\nhttps://rediscovering-black-history.blogs.archives.gov/2021/06/16/juneteenth-the-celebration-of-a-new-freedom-in-america\nhttps://www.history.com/articles/juneteenth-emancipation-proclamation-texas\nhttps://daily.jstor.org/the-story-of-juneteenth\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #juneteenth",
+    "es": "19 de junio de 1865: la libertad llegó a Texas con dos años y medio de retraso.\n\n📚 Fuentes:\nhttps://rediscovering-black-history.blogs.archives.gov/2021/06/16/juneteenth-the-celebration-of-a-new-freedom-in-america\nhttps://www.history.com/articles/juneteenth-emancipation-proclamation-texas\nhttps://daily.jstor.org/the-story-of-juneteenth\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #juneteenth",
+    "pt": "19 de junho de 1865: a liberdade chegou ao Texas com dois anos e meio de atraso.\n\n📚 Fontes:\nhttps://rediscovering-black-history.blogs.archives.gov/2021/06/16/juneteenth-the-celebration-of-a-new-freedom-in-america\nhttps://www.history.com/articles/juneteenth-emancipation-proclamation-texas\nhttps://daily.jstor.org/the-story-of-juneteenth\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #juneteenth"
+  },
+  "tags": {
+    "en": [
+      "juneteenth",
+      "june 19 1865",
+      "galveston",
+      "juneteenth history",
+      "emancipation"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "On June nineteenth, eighteen sixty-five, enslaved people in Texas learned that they were free."
+  },
+  "intro": {
+    "en": "President Lincoln had declared it two and a half years before."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Why Juneteenth is June 19"
+      },
+      "text": {
+        "en": "But a promise needs someone to enforce it. Texas was far away, and there were almost no Union soldiers there. Then General Gordon Granger landed in Galveston, with an order. It said: all slaves are free. Even then, some owners said nothing until the harvest was in. One year later, people in Texas held the first celebration. In twenty twenty-one, it became a national holiday."
+      },
+      "source": "https://rediscovering-black-history.blogs.archives.gov/2021/06/16/juneteenth-the-celebration-of-a-new-freedom-in-america"
+    }
+  ],
+  "outro": {
+    "en": "Freedom came late. So it is remembered every year."
+  }
+}

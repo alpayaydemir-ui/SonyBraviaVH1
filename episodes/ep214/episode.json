@@ -1,0 +1,47 @@
+{
+  "id": "ep214",
+  "topic": "Thanksgiving: the year America had two",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Year America Had Two Thanksgivings #Shorts",
+    "es": "El año con dos Días de Acción de Gracias #Shorts",
+    "pt": "O ano com dois Dias de Ação de Graças #Shorts"
+  },
+  "description": {
+    "en": "In 1939, a shopping season split the country's dinner table.\n\n📚 Sources:\nhttps://www.archives.gov/publications/prologue/fdr-thanksgiving-experiment\nhttps://fdr.blogs.archives.gov/2022/11/14/the-year-of-two-thanksgivings/\nhttps://www.archives.gov/legislative/features/thanksgiving\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #thanksgiving",
+    "es": "En 1939, la temporada de compras partió en dos la cena del país.\n\n📚 Fuentes:\nhttps://www.archives.gov/publications/prologue/fdr-thanksgiving-experiment\nhttps://fdr.blogs.archives.gov/2022/11/14/the-year-of-two-thanksgivings/\nhttps://www.archives.gov/legislative/features/thanksgiving\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #thanksgiving",
+    "pt": "Em 1939, a temporada de compras dividiu o jantar do país.\n\n📚 Fontes:\nhttps://www.archives.gov/publications/prologue/fdr-thanksgiving-experiment\nhttps://fdr.blogs.archives.gov/2022/11/14/the-year-of-two-thanksgivings/\nhttps://www.archives.gov/legislative/features/thanksgiving\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #thanksgiving"
+  },
+  "tags": {
+    "en": [
+      "thanksgiving",
+      "franksgiving",
+      "thanksgiving 1939",
+      "fdr",
+      "thanksgiving history"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "In nineteen thirty-nine, America had two Thanksgivings."
+  },
+  "intro": {
+    "en": "There were five Thursdays that November. Stores were afraid of a short Christmas season."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The two Thanksgivings of 1939"
+      },
+      "text": {
+        "en": "So President Roosevelt moved the holiday, one week earlier. The country split. Some states followed the president. Others kept the old date. People called the new one Franksgiving. The sales did not even go up. So in nineteen forty-one, Congress settled it: the fourth Thursday in November."
+      },
+      "source": "https://www.archives.gov/publications/prologue/fdr-thanksgiving-experiment"
+    }
+  ],
+  "outro": {
+    "en": "Two turkeys, or one? What would you choose?"
+  }
+}

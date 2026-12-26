@@ -1,0 +1,46 @@
+{
+  "id": "ep203",
+  "topic": "Mother's Day: the founder who fought it",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "She Invented Mother's Day, Then Fought It #Shorts",
+    "es": "Inventó el Día de la Madre y luego lo combatió #Shorts",
+    "pt": "Ela criou o Dia das Mães e depois lutou contra #Shorts"
+  },
+  "description": {
+    "en": "Anna Jarvis created Mother's Day, and spent the rest of her life trying to stop what it became.\n\n📚 Sources:\nhttps://www.nationalgeographic.com/culture/article/mothers-day-history-holidays-anna-jarvis\nhttps://blogs.loc.gov/loc/2016/05/lcm-trending-the-mother-of-mothers-day/\nhttps://www.nps.gov/people/anna-maria-jarvis.htm\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #mothersday",
+    "es": "Anna Jarvis creó el Día de la Madre y luchó contra aquello en lo que se convirtió.\n\n📚 Fuentes:\nhttps://www.nationalgeographic.com/culture/article/mothers-day-history-holidays-anna-jarvis\nhttps://blogs.loc.gov/loc/2016/05/lcm-trending-the-mother-of-mothers-day/\nhttps://www.nps.gov/people/anna-maria-jarvis.htm\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #mothersday",
+    "pt": "Anna Jarvis criou o Dia das Mães e lutou contra aquilo em que ele se transformou.\n\n📚 Fontes:\nhttps://www.nationalgeographic.com/culture/article/mothers-day-history-holidays-anna-jarvis\nhttps://blogs.loc.gov/loc/2016/05/lcm-trending-the-mother-of-mothers-day/\nhttps://www.nps.gov/people/anna-maria-jarvis.htm\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #mothersday"
+  },
+  "tags": {
+    "en": [
+      "mother's day",
+      "anna jarvis",
+      "mothers day history",
+      "who invented mothers day"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "The woman who invented Mother's Day spent years trying to end it."
+  },
+  "intro": {
+    "en": "Her name was Anna Jarvis. She held the first one in nineteen oh eight, in memory of her own mother."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The founder who hated Mother's Day"
+      },
+      "text": {
+        "en": "In nineteen fourteen, the president made it a national day. Then came the cards, the candy, and the expensive flowers. Jarvis was furious. She crashed a candy makers' convention. Later, she was arrested at a carnation sale. She had wanted something simple. A letter, in your own words."
+      },
+      "source": "https://www.nationalgeographic.com/culture/article/mothers-day-history-holidays-anna-jarvis"
+    }
+  ],
+  "outro": {
+    "en": "So, what would you write to your mom today?"
+  }
+}

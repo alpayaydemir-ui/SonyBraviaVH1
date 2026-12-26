@@ -1,0 +1,47 @@
+{
+  "id": "ep212",
+  "topic": "Halloween: the first jack-o'-lanterns were turnips",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The First Jack-o'-Lantern Was a Turnip #Shorts",
+    "es": "La primera calabaza de Halloween era un nabo #Shorts",
+    "pt": "A primeira abóbora de Halloween era um nabo #Shorts"
+  },
+  "description": {
+    "en": "Before pumpkins, people in Ireland and Scotland carved faces into turnips.\n\n📚 Sources:\nhttps://www.smithsonianmag.com/smart-news/when-people-carved-turnips-instead-of-pumpkins-for-halloween-180978922/\nhttps://www.nationalgeographic.com/history/article/the-twisted-transatlantic-tale-of-american-jack-o-lanterns\nhttps://www.history.com/articles/history-of-the-jack-o-lantern-irish-origins\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #halloween",
+    "es": "Antes de las calabazas, en Irlanda y Escocia tallaban nabos.\n\n📚 Fuentes:\nhttps://www.smithsonianmag.com/smart-news/when-people-carved-turnips-instead-of-pumpkins-for-halloween-180978922/\nhttps://www.nationalgeographic.com/history/article/the-twisted-transatlantic-tale-of-american-jack-o-lanterns\nhttps://www.history.com/articles/history-of-the-jack-o-lantern-irish-origins\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #halloween",
+    "pt": "Antes das abóboras, na Irlanda e na Escócia esculpiam nabos.\n\n📚 Fontes:\nhttps://www.smithsonianmag.com/smart-news/when-people-carved-turnips-instead-of-pumpkins-for-halloween-180978922/\nhttps://www.nationalgeographic.com/history/article/the-twisted-transatlantic-tale-of-american-jack-o-lanterns\nhttps://www.history.com/articles/history-of-the-jack-o-lantern-irish-origins\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #halloween"
+  },
+  "tags": {
+    "en": [
+      "halloween",
+      "jack o lantern",
+      "turnip",
+      "stingy jack",
+      "halloween history"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "The first jack-o'-lantern was not a pumpkin. It was a turnip."
+  },
+  "intro": {
+    "en": "In Ireland and Scotland, people carved scary faces into turnips, and put a light inside."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Before the pumpkin, the turnip"
+      },
+      "text": {
+        "en": "The story says a man called Stingy Jack tricked the Devil. So he had to walk the night forever, with a burning coal in a turnip. The faces in the windows were there to scare him away. Irish families took the custom to America. And there, they met the pumpkin. Bigger, softer, and much easier to carve. A museum in Ireland still keeps a copy of an old ghost turnip. It is worse than any pumpkin."
+      },
+      "source": "https://www.smithsonianmag.com/smart-news/when-people-carved-turnips-instead-of-pumpkins-for-halloween-180978922/"
+    }
+  ],
+  "outro": {
+    "en": "Which one would you put in your window?"
+  }
+}

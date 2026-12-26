@@ -1,0 +1,47 @@
+{
+  "id": "ep208",
+  "topic": "Independence Day: why Adams expected July 2",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Wrong Fourth of July #Shorts",
+    "es": "El 4 de julio debía ser el 2 #Shorts",
+    "pt": "O 4 de julho deveria ser dia 2 #Shorts"
+  },
+  "description": {
+    "en": "John Adams predicted the parades and fireworks. He just got the date wrong.\n\n📚 Sources:\nhttps://founders.archives.gov/documents/Adams/04-02-02-0016\nhttps://annotation.blogs.archives.gov/2014/07/02/declaring-our-independence-3\nhttps://www.masshist.org/database/102\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #4thofjuly",
+    "es": "John Adams predijo los desfiles y los fuegos. Solo falló en la fecha.\n\n📚 Fuentes:\nhttps://founders.archives.gov/documents/Adams/04-02-02-0016\nhttps://annotation.blogs.archives.gov/2014/07/02/declaring-our-independence-3\nhttps://www.masshist.org/database/102\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #4thofjuly",
+    "pt": "John Adams previu os desfiles e os fogos. Só errou a data.\n\n📚 Fontes:\nhttps://founders.archives.gov/documents/Adams/04-02-02-0016\nhttps://annotation.blogs.archives.gov/2014/07/02/declaring-our-independence-3\nhttps://www.masshist.org/database/102\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #4thofjuly"
+  },
+  "tags": {
+    "en": [
+      "4th of july",
+      "independence day",
+      "john adams",
+      "july 2 1776",
+      "declaration of independence"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "John Adams was sure America would celebrate the second of July."
+  },
+  "intro": {
+    "en": "That was the day, in seventeen seventy-six, when Congress voted for independence."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Why John Adams expected July 2"
+      },
+      "text": {
+        "en": "He told his wife, Abigail, all about it. There would be parades, games, bells and bonfires, from one end of the continent to the other. He was right about everything. Except the date. Congress approved the final text two days later. So the paper says July fourth. And the date on the paper won."
+      },
+      "source": "https://founders.archives.gov/documents/Adams/04-02-02-0016"
+    }
+  ],
+  "outro": {
+    "en": "Happy birthday, America. Two days late. Where are you watching the fireworks?"
+  }
+}

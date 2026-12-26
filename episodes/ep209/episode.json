@@ -1,0 +1,47 @@
+{
+  "id": "ep209",
+  "topic": "Moon landing: the 1202 alarm",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The Alarm That Almost Stopped Apollo 11 #Shorts",
+    "es": "La alarma que casi detuvo el Apolo 11 #Shorts",
+    "pt": "O alarme que quase parou a Apollo 11 #Shorts"
+  },
+  "description": {
+    "en": "Minutes before the first Moon landing, the computer showed a code almost nobody knew.\n\n📚 Sources:\nhttps://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-11-4.html\nhttps://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/\nhttps://www.space.com/apollo-11-guidance-officer-remembers-moon-landing-drama.html\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #apollo11",
+    "es": "Minutos antes del primer alunizaje, el ordenador mostró un código que casi nadie conocía.\n\n📚 Fuentes:\nhttps://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-11-4.html\nhttps://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/\nhttps://www.space.com/apollo-11-guidance-officer-remembers-moon-landing-drama.html\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #apollo11",
+    "pt": "Minutos antes do primeiro pouso na Lua, o computador mostrou um código que quase ninguém conhecia.\n\n📚 Fontes:\nhttps://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-11-4.html\nhttps://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/\nhttps://www.space.com/apollo-11-guidance-officer-remembers-moon-landing-drama.html\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #apollo11"
+  },
+  "tags": {
+    "en": [
+      "apollo 11",
+      "1202 alarm",
+      "moon landing",
+      "jack garman",
+      "neil armstrong"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "Minutes before the first Moon landing, the computer raised an alarm. Twelve oh two."
+  },
+  "intro": {
+    "en": "Neil Armstrong asked Houston what it meant. Almost nobody knew."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The 1202 alarm"
+      },
+      "text": {
+        "en": "But a young engineer, Jack Garman, had written every alarm by hand, on one sheet, under the glass of his desk. This one meant: I have too much to do. So the computer dropped the small jobs, and kept the important ones. Garman told Steve Bales, who was twenty-six. And Bales said: go. Minutes later, the Eagle was on the Moon."
+      },
+      "source": "https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-11-4.html"
+    }
+  ],
+  "outro": {
+    "en": "Would you have said go?"
+  }
+}

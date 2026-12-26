@@ -1,0 +1,47 @@
+{
+  "id": "ep199",
+  "topic": "Easter: why the date follows the Moon",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Why Easter Has 35 Possible Dates #Shorts",
+    "es": "Por qué la Pascua tiene 35 fechas posibles #Shorts",
+    "pt": "Por que a Páscoa tem 35 datas possíveis #Shorts"
+  },
+  "description": {
+    "en": "Easter follows the Moon, a fixed first day of spring, and a very old table.\n\n📚 Sources:\nhttps://aa.usno.navy.mil/faq/easter\nhttps://www.rmg.co.uk/stories/time/when-easter\nhttps://www.timeanddate.com/calendar/determining-easter-date.html\n\nDrawn and animated in code. Narration voice is AI-generated. Music and sound effects are original.\n\n🔔 Follow for more: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#shorts #history #easter",
+    "es": "La Pascua sigue a la Luna, un equinoccio fijo y una tabla muy antigua.\n\n📚 Fuentes:\nhttps://aa.usno.navy.mil/faq/easter\nhttps://www.rmg.co.uk/stories/time/when-easter\nhttps://www.timeanddate.com/calendar/determining-easter-date.html\n\nLa voz del narrador es generada por IA.\n\n#shorts #history #easter",
+    "pt": "A Páscoa segue a Lua, um equinócio fixo e uma tabela muito antiga.\n\n📚 Fontes:\nhttps://aa.usno.navy.mil/faq/easter\nhttps://www.rmg.co.uk/stories/time/when-easter\nhttps://www.timeanddate.com/calendar/determining-easter-date.html\n\nA voz do narrador é gerada por IA.\n\n#shorts #history #easter"
+  },
+  "tags": {
+    "en": [
+      "easter",
+      "easter 2027",
+      "why easter changes",
+      "full moon",
+      "easter date"
+    ]
+  },
+  "playlist": "Holidays: The Real Stories",
+  "hook": {
+    "en": "Easter can fall on thirty-five different days. And the Moon decides which one."
+  },
+  "intro": {
+    "en": "The rule is simple. Take the first full moon of spring. Easter is the Sunday after it."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Why Easter moves"
+      },
+      "text": {
+        "en": "But the church uses its own Moon, from a table, and a spring that always starts on March twenty-first. So the earliest Easter is March twenty-second. The latest is April twenty-fifth. This year, the full moon came on a Monday, the twenty-second. So Easter is today. Orthodox churches use an older calendar. Their Easter comes on May second."
+      },
+      "source": "https://aa.usno.navy.mil/faq/easter"
+    }
+  ],
+  "outro": {
+    "en": "What is on your table today?"
+  }
+}

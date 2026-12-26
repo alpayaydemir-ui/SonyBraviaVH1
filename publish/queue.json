@@ -1308,6 +1308,18 @@
       "added_at": "2026-12-26T16:51:11Z",
       "uploaded_at": "2026-12-26T16:51:11Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep196",
+      "status": "scheduled",
+      "publish_at": "2027-03-08T15:00:00Z",
+      "video_id": "30rlACTU3CM",
+      "notes": "2026-12-26 playlist: eklendi | 2026-12-26 dosyadan yüklendi (upload-file) (thumbnail: skipped: dosya yok; caption: skipped: dosya yok)",
+      "title": "The Women's Strike That Toppled a Tsar #Shorts",
+      "added_at": "2026-12-26T20:46:02Z",
+      "uploaded_at": "2026-12-26T20:46:02Z",
+      "attempts": 0
     }
   ]
 }

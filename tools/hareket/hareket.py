@@ -114,14 +114,16 @@ def sayfa(film, js: str, zaman: list[dict], sesli: bool = True) -> str:
 
 
 def denetle(html: str) -> list[str]:
-    """Render'dan önce yakalanan hatalar: sahne boşluğu, geç açılan sahne, olmayan nesneye hareket."""
+    """Render'dan önce yakalanan hatalar: sahne boşluğu, geç açılan sahne, olmayan nesneye hareket, iki kez kullanılan kimlik."""
     hata, son = [], float(re.search(r'id="root"[^>]*data-duration="([\d.]+)"', html).group(1))
     s = [(m[0], float(m[1]), float(m[1]) + float(m[2])) for m in re.findall(r'<div id="(\w+)" class="clip sahne" data-start="([\d.]+)" data-duration="([\d.]+)"', html)]
     if s[0][1] > 0 or s[-1][2] < son - .01:
         hata.append("ilk sahne 0'da başlamalı, son sahne videonun sonuna kadar sürmeli")
     hata += [f"{a[0]} → {b[0]}: örtüşme {a[2] - b[1]:.2f} sn (en az 0,1; geçiş sırasında arka plan görünür)" for a, b in zip(s, s[1:]) if a[2] - b[1] < .1 - 1e-6]
     govde, js = html.split("<script>const C=", 1)
-    kimlik = set(re.findall(r'\bid="([\w]+)"', govde))
+    hepsi = re.findall(r'\bid="([\w]+)"', govde)
+    kimlik = set(hepsi)
+    hata += [f"#{k} kimliği {hepsi.count(k)} kez kullanılmış (JS hepsini birden oynatır)" for k in kimlik if hepsi.count(k) > 1]
     for q, ek in set(re.findall(r'["\',]#(\w+)["\',](\s*\+)?', js)):  # "#d" + i → d ile başlayan bir kimlik yeter
         if not re.fullmatch(r"[0-9A-Fa-f]{6}", q) and not (any(k.startswith(q) for k in kimlik) if ek else q in kimlik):
             hata.append(f"JS'te geçen #{q} sayfada yok")
@@ -133,7 +135,7 @@ def calis(*k, cwd=None, **kw):
     return subprocess.run([str(x) for x in k], cwd=cwd, env=CORT, check=True, **kw)
 
 
-def kur(film_adi: str, ses: Path | None, zaman: Path | None, muzik: bool) -> tuple[Path, object, float]:
+def kur(film_adi: str, ses: Path | None, zaman: Path | None, muzik: bool | Path) -> tuple[Path, object, float]:
     sys.path.insert(0, str(BURASI))
     yer = importlib.util.spec_from_file_location(film_adi, BURASI / "filmler" / f"{film_adi}.py")
     film = importlib.util.module_from_spec(yer)
@@ -162,8 +164,8 @@ def kur(film_adi: str, ses: Path | None, zaman: Path | None, muzik: bool) -> tup
     return w, film, son
 
 
-def karistir(film, C: dict, w: Path, son: float, muzik: bool) -> None:
-    """Anlatım + efekt + (varsa) kanalın müzik yatağı → -14 LUFS, TP ≤ -2."""
+def karistir(film, C: dict, w: Path, son: float, muzik: bool | Path) -> None:
+    """Anlatım + efekt + müzik → -14 LUFS, TP ≤ -2. muzik: False yok, True kodla üretilen fon, Path hazır parça."""
     import wave
 
     import efekt
@@ -177,8 +179,8 @@ def karistir(film, C: dict, w: Path, son: float, muzik: bool) -> None:
     if muzik:
         sys.path.insert(0, str(KOK / "src"))
         from omnifacts import music
-        music.make_ambient(son, w / "muzik.wav", mood=getattr(film, "MOD", "neutral"), seed=len(film.SATIR))
-        kaynak = music.mix_music(w / "karisik.wav", w / "muzik.wav", w / "muzikli.wav")
+        yatak = muzik if isinstance(muzik, Path) else music.make_ambient(son, w / "muzik.wav", mood=getattr(film, "MOD", "neutral"), seed=len(film.SATIR))
+        kaynak = music.mix_music(w / "karisik.wav", yatak, w / "muzikli.wav", music_db=-17 if yatak is muzik else -20)
     olc = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(kaynak), "-af", "loudnorm=I=-14:TP=-2:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     m = json.loads(olc[olc.rindex("{"):olc.rindex("}") + 1])
     calis("ffmpeg", "-v", "error", "-y", "-i", kaynak, "-af", f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
@@ -207,10 +209,11 @@ def main() -> int:
     ap.add_argument("--an", help="virgülle saniyeler; boşsa her geçişin ortası + sahne ortaları")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--muziksiz", action="store_true")
+    ap.add_argument("--muzik", type=Path, help="hazır sözsüz parça (ör. ACE-Step); yoksa kodla üretilen fon")
     a = ap.parse_args()
     if bool(a.ses) == bool(a.zaman):
         ap.error("--ses KLASOR ya da --zaman DOSYA ver")
-    w, film, son = kur(a.film, a.ses, a.zaman, not a.muziksiz)
+    w, film, son = kur(a.film, a.ses, a.zaman, a.muzik or not a.muziksiz)
     if a.is_ == "kareler":
         bas = [float(x) for x in re.findall(r'class="clip sahne" data-start="([\d.]+)"', (w / "index.html").read_text(encoding="utf-8"))]
         anlar = [float(x) for x in a.an.split(",")] if a.an else sorted({.05, *(b + d for b in bas[1:] for d in (.1, .2, .35)), *((p + q) / 2 for p, q in zip(bas, [*bas[1:], son]))})

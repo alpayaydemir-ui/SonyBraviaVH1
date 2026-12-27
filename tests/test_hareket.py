@@ -60,6 +60,8 @@ def test_checker_finds_gaps_and_missing_ids() -> None:
     film = _load(DIR / "filmler" / "ekmek.py")
     html = hareket.sayfa(film, 'ft("#yokboyle",{},{},0);', _timing(film))
     assert hareket.denetle(html) == ["JS'te geçen #yokboyle sayfada yok"]
+    twice = hareket.denetle(hareket.sayfa(film, "", _timing(film)).replace("<script>const C=", '<i id="damga"></i><script>const C=', 1))
+    assert twice == ["#damga kimliği 2 kez kullanılmış (JS hepsini birden oynatır)"]
     assert any(e.startswith("s2 → s3") for e in hareket.denetle(html.replace('id="s2" class="clip sahne" data-start="', 'id="s2" class="clip sahne" data-start="0')
                                                                  .replace('<div id="s3" class="clip sahne" data-start="', '<div id="s3" class="clip sahne" data-start="9')))
 
@@ -78,3 +80,25 @@ def test_effects_track_length() -> None:
     pytest.importorskip("numpy")
     efekt = _load(DIR / "efekt.py")
     assert len(efekt.iz([("gum", 0.1, 1.0), ("zil", 1.9, 0.3, {"f": 900})], 2.0)) == 2 * efekt.SR
+
+
+def test_ready_music_replaces_generated_bed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """--muzik FILE: the given piece is mixed in and the synthetic pad is never made."""
+    np = pytest.importorskip("numpy")
+    from omnifacts import music
+
+    monkeypatch.syspath_prepend(str(DIR))
+    film = ModuleType("film")
+    film.efektler = lambda C: [("tik", 0.5, 0.2)]
+    (tmp_path / "assets").mkdir()
+    t = np.arange(48000 * 2) / 48000
+    hareket._wav(tmp_path / "anlatim.wav", 0.5 * np.sin(2 * np.pi * 220 * t), 48000)
+    piece = tmp_path / "parca.wav"
+    hareket._wav(piece, 0.3 * np.sin(2 * np.pi * 330 * t), 48000)
+    used = []
+    real = music.mix_music
+    monkeypatch.setattr(music, "make_ambient", lambda *a, **k: pytest.fail("synthetic bed made"))
+    monkeypatch.setattr(music, "mix_music", lambda v, m, o, **k: used.append(m) or real(v, m, o, **k))
+    hareket.karistir(film, {}, tmp_path, 2.0, piece)
+    assert used == [piece]
+    assert (tmp_path / "assets" / "ses.wav").stat().st_size > 48000 * 2

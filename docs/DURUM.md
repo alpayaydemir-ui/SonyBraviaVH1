@@ -39,6 +39,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
 - **Haftalık rutin:** `trig_01EjdqJHDrEq7bcctVtWG58k`, Pazar 07:09 UTC, Sonnet (Alpay kararı; model yalnız Alpay isterse değişir).
 - **2027 özel günleri (26.12, Alpay onayı):** ABD ve dünya günleri için 26 short, günün kendisinde 15:00 UTC. Plan ve durum: `research/special-days-2027.md`. Ses için Modal kullanımı onaylı (tahmin yılda ≤1 $); yapay zekâ klip yok.
 - **Arşiv filmi (26.12, Alpay isteği):** 1920–70'lerin gerçek filmi Internet Archive'dan `stock-clips.yml provider=archive` ile gelir (Prelinger, NASA, ABD Ulusal Arşivi; ücretsiz, anahtarsız). Kullanım ve kurallar: `tools/arsiv/README.md`.
+- **Belgesel müziği (27.12, Alpay onayı):** ACE-Step 1.5 ile üretilen sözsüz özgün müzik (piyano, yaylı, marimba) dış üretimli short'larda kullanılır; ilki ep217. `tools/hareket/README.md` (`--muzik`). Özel gün ve anma videosunda parça konuya göre seçilir.
 - **Araç radarı (25.12, Alpay isteği):** video araçları için GitHub ve Hugging Face her Çarşamba kodla taranır (`tools/radar/`), Perşembe taraması listeyi değerlendirip en iyi 1–3 adayı önerir. Bu belgede adı geçen araç yeniden listelenmez.
 - **Hedef:** Partner Programı. 01.02.2027'den itibaren 1k abone + 8k saat ya da 90 günde 20M short izlenmesi.
 

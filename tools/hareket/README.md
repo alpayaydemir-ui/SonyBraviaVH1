@@ -20,6 +20,7 @@ python3 tools/hareket/hareket.py yap ep190 --ses /tmp/voice/ep190 --out /tmp/out
 2. Ses: `gh workflow run narrate.yml -f episode=epNNN` (kanalın anlatıcısı) → `git fetch origin voice/epNNN` → `<id>.mp3` + `<id>.json` klasörü. Başka ses kullanılmaz.
 3. `filmler/epNNN.py` ve `.js` yaz (örneği kopyala, sahneleri **yeni konuya göre** çiz): `SATIR`, `isaretler`, `sahneler`, `efektler`.
 4. `kareler` ile bak (her geçişin içinden 3 kare alınır), düzelt, sonra `yap`. Çıktı: 1080x1920 `video.mp4` (-14 LUFS, müzik yatağı + kodla üretilen efekt), `thumbnail.jpg`, kadraj denetimi.
+   - **Müzik (27.12, Alpay onayı):** `--muzik parca.wav` ile hazır sözsüz parça kullanılır; verilmezse kodla üretilen fon. Parçayı ACE-Step üretir (özel `icerik-uretim` deposu, `sablonlar/ace-muzik/`: `uret.sh`, short'a göre uzatma `uzat.py`). Müzik dosyası bu depoya konmaz.
 5. `media/epNNN` dalı + `daily-publish.yml mode=upload-file` (`docs/PUBLISH.md`).
 
 ## Dosyalar

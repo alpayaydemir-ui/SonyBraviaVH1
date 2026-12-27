@@ -1560,6 +1560,18 @@
       "added_at": "2026-12-26T21:18:36Z",
       "uploaded_at": "2026-12-26T21:18:36Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep092",
+      "status": "scheduled",
+      "publish_at": "2026-12-28T11:00:00Z",
+      "video_id": "M6iqRFdlCFQ",
+      "notes": "2026-12-27 playlist: eklendi | 2026-12-27 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The World's Fastest Computer in 1996 vs 2025 ⚡ 1.8 Million Times Faster #Shorts",
+      "added_at": "2026-12-27T09:42:26Z",
+      "uploaded_at": "2026-12-27T09:42:26Z",
+      "attempts": 0
     }
   ]
 }

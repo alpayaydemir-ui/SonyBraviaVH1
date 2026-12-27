@@ -1584,6 +1584,18 @@
       "added_at": "2026-12-27T09:43:30Z",
       "uploaded_at": "2026-12-27T09:43:30Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep093",
+      "status": "scheduled",
+      "publish_at": "2026-12-29T11:00:00Z",
+      "video_id": "Cm4DpRb6jyQ",
+      "notes": "2026-12-27 playlist: eklendi | 2026-12-27 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The Famous Cloned Sheep Was Named After a Singer 🐑 90s Science Quiz #Shorts",
+      "added_at": "2026-12-27T09:44:32Z",
+      "uploaded_at": "2026-12-27T09:44:32Z",
+      "attempts": 0
     }
   ]
 }

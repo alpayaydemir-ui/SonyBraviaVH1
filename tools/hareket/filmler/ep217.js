@@ -8,7 +8,7 @@ ft("#d1g", { x: -330 }, { x: 0, duration: C.bahce - .1, ease: "power1.out" }, 0)
 ft("#d1b", { rotation: -4 }, { rotation: 6, duration: .3, repeat: Math.max(1, Math.floor((C.bahce - .2) / .3)), yoyo: true, ease: "sine.inOut" }, 0); tl.to("#d1b", { rotation: 34, y: 26, duration: .16, ease: "power3.in" }, C.bahce); [28, 38, 28, 38, 30].forEach((r, i) => tl.to("#d1b", { rotation: r, duration: .12, ease: "sine.inOut" }, C.bahce + .16 + i * .12));
 firla(".pt", C.bahce + .12, 1); tl.to("#f2", { rotation: 24, x: 40, duration: .2, ease: "power2.out" }, C.bahce + .1);
 ft("#e59", { scale: 0, rotation: 20 }, { scale: 1, rotation: 7, duration: .24, ease: "back.out(2)" }, C.yil - .04);
-yakin("#s1c", C.bahce - .06, 640, 940, 1.6, 800); tl.set("#bslk", { opacity: 0 }, C.bahce - .06); // kesme: burun ve patatesler
+yakin("#s1c", C.bahce - .06, 690, 925, 2.3, 830); tl.set("#bslk", { opacity: 0 }, C.bahce - .06); ft("#s1b", { opacity: 0 }, { opacity: 1, duration: .03, ease: "none" }, C.bahce - .09); // kesme: burun ve patatesler
 savur("#s1k", "#s2k", C.s2 - .22);
 // 2 — gemiler
 ["#w0", "#w1", "#w2", "#w3", "#w4"].forEach((w, i) => dalgalan(w, C.s2 - .3, C.s3 - C.s2 + .8, 70 + 25 * i));
@@ -54,7 +54,7 @@ ac("#s12k", C.s12 - .1, 50, 40);
 // 12 — tokmak iner, bayrak belgede belirir
 ft("#y72", { scale: 0 }, { scale: 1, duration: .24, ease: "back.out(1.8)" }, C.y72 - .06); ft("#belge", { y: 1000, rotation: 10 }, { y: 0, rotation: -2, duration: .4, ease: "expo.out" }, C.s12); ft("#tok", { rotation: 60, x: 500 }, { rotation: 34, x: 0, duration: .3, ease: "power2.out" }, C.karar - .5);
 [0, .22].forEach(d => { tl.to("#tok", { rotation: -24, duration: .09, ease: "power4.in" }, C.karar - .09 + d); tl.to("#tok", { rotation: 20, duration: .12, ease: "power2.out" }, C.karar + d); sars("#belge", C.karar + d, 16); }); tl.to("#tok", { x: 700, duration: .22, ease: "power2.in" }, C.abd - .22);
-yakin("#s12c", C.karar - .55, 640, 800, 1.45, 760); tl.set("#y72", { opacity: 0 }, C.karar - .55); tl.set("#s12c", { scale: 1, x: 0, y: 0 }, C.abd - .02); tl.set("#y72", { opacity: 1 }, C.abd - .02); // kesme: tokmak yakın, karar geniş
+yakin("#s12c", C.karar - .55, 640, 800, 1.45, 760); tl.set("#y72", { opacity: 0 }, C.karar - .55); ft("#s12b", { opacity: 0 }, { opacity: 1, duration: .04, ease: "none" }, C.karar - .59); tl.set("#s12b", { opacity: 0 }, C.abd - .02); tl.set("#s12c", { scale: 1, x: 0, y: 0 }, C.abd - .02); tl.set("#y72", { opacity: 1 }, C.abd - .02); // kesme: tokmak yakın, karar geniş
 ft("#bab", { scale: 0 }, { scale: 1.3, duration: .28, ease: "back.out(1.4)" }, C.abd + .02);
 savur("#s12k", "#s13k", C.s13 - .16);
 // 13 — skor: domuz hanesi 0 → 1

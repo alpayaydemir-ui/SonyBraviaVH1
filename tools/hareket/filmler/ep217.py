@@ -124,8 +124,8 @@ def sahneler(C, son):
                        f'<path d="M-26 12 Q4 0 26 14" stroke="#E7A79C" stroke-width="7" fill="none" stroke-linecap="round"/>')
     return [
         # 1 domuz bahçeye girer
-        sahne("s1", 0, C["s2"] + A, bahce("f") + g("d1g", domuz("d1", 1.18), 430, 900) + "".join(g(f"p{i}", patates(26 + i % 3 * 5), 760, 1040, "a pt") for i in range(5))
-              + g("bslk", boya("THE WAR", 0, 350, 190) + boya("OVER A PIG", 0, 560, 206, HARDAL), 540) + g("e59", dik(-150, -64, 300, 128, KIRMIZI, 22) + yazi("1859", 0, 42, 112, KREM), 885, 690), 1, GOK, desen("s1", yaprak, "#3F7A3A")),
+        sahne("s1", 0, C["s2"] + A, bahce("f") + g("s1b", dik(-60, -60, 1200, 1000, HARDAL) + isinlar("#E09F2B", 690, 880, 30, .1) + dik(-60, 880, 1200, 1100, TOPRAK) + dik(-60, 940, 1200, 16, "#7C5836") + dik(-60, 1080, 1200, 16, "#7C5836")) + g("d1g", domuz("d1", 1.18), 430, 900) + "".join(g(f"p{i}", patates(26 + i % 3 * 5), 760, 1040, "a pt") for i in range(5))
+              + g("bslk", boya("THE WAR", 0, 350, 190) + boya("OVER A PIG", 0, 560, 206, HARDAL), 540) + g("e59", dik(-88, -40, 176, 80, KIRMIZI, 14) + yazi("1859", 0, 27, 70, KREM), 800, 700), 1, GOK, desen("s1", yaprak, "#3F7A3A")),
         # 2 savaş gemileri ufukta
         sahne("s2", C["s2"] - .3, C["s3"] + A, daire(860, 520, 104, "#F7D98B") + dalga("w0", 900, "#3D86A0") + g("g1", savasgemisi("q1", .62), 250, 900) + g("g2", savasgemisi("q2", .62), 830, 930) + dalga("w1", 960, "#34788F", -60)
               + g("g3", savasgemisi("q3", 1.06), 440, 1120) + dalga("w2", 1130, DENIZ, -20) + dalga("w3", 1420, "#255F77") + dalga("w4", 1680, "#1F5268", -40) + boya("WARSHIPS", 540, 330, 214, KIRMIZI, KREM), 2, "#BFE0E4", desen("s2", dlg, KREM)),
@@ -162,7 +162,7 @@ def sahneler(C, son):
         sahne("s11", C["s11"] - .12, C["s12"] + A, isinlar("#4B3157", 540, 700, 24, .13) + kirp("onk", 190, 420, 700, 498, '<g transform="translate(540,420)">' + cark("on", [str(i) for i in range(1, 13)], 0, 520, 520, HARDAL) + "</g>")
               + g("yrs", yazi("YEARS", 0, 0, 230, KREM), 540, 1150), 11, MOR, desen("s11", yaprak, KREM)),
         # 12 karar
-        sahne("s12", C["s12"] - .12, C["s13"] + A, g("y72", dik(-250, -110, 500, 220, KIRMIZI, 28) + yazi("1872", 0, 72, 196, KREM), 540, 330) + g("belge", dik(-330, -260, 660, 560, "#0002", 14, 'transform="translate(14,18)"') + dik(-330, -260, 660, 560, "#FFFDF3", 14) + yazi("DECISION", 0, -140, 120)
+        sahne("s12", C["s12"] - .12, C["s13"] + A, g("s12b", dik(-60, -60, 1200, 2040, MOR) + isinlar("#4B3157", 640, 760, 24, .13)) + g("y72", dik(-250, -110, 500, 220, KIRMIZI, 28) + yazi("1872", 0, 72, 196, KREM), 540, 330) + g("belge", dik(-330, -260, 660, 560, "#0002", 14, 'transform="translate(14,18)"') + dik(-330, -260, 660, 560, "#FFFDF3", 14) + yazi("DECISION", 0, -140, 120)
               + "".join(dik(-260, -90 + i * 44, 520 - (i % 3) * 70, 14, "#C9C2B2", 7) for i in range(4)), 540, 790) + g("bab", f'<g transform="translate(-150,100) scale(.84)">{amerikan((8, 7, 7, 7, 8))}</g>', 540, 780)
               + g("tok", dik(-24, -10, 48, 430, AHSAP, 20) + dik(-170, -120, 340, 150, "#7A4A28", 26) + dik(-186, -128, 34, 166, HARDAL, 10) + dik(152, -128, 34, 166, HARDAL, 10), 800, 760), 12, GOK, desen("s12", yaprak, YESIL)),
         # 13 skor

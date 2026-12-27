@@ -94,9 +94,10 @@ def main(channel: str = schedule.DEFAULT_CHANNEL) -> int:
         youtube = ctx.connect(channel, ctx.console)
         records = {i.video_id: i for i in schedule._uploaded(ctx, channel)}
         videos = channel_videos(youtube, records, ctx.console)
+        found = list(_pages(youtube.playlists(), "playlists.list", ctx.console,
+                            part="snippet,status", mine=True))
         lists = {p["snippet"]["title"]: playlist.list_videos(youtube, p["id"], ctx.console, ctx.sleep)
-                 for p in _pages(youtube.playlists(), "playlists.list", ctx.console,
-                                 part="snippet", mine=True)}
+                 for p in found}
     except Exception as exc:  # noqa: BLE001 - never a traceback (could hold secrets)
         ctx.console.error(f"denetim yapılamadı: {type(exc).__name__}")
         return 1
@@ -105,9 +106,12 @@ def main(channel: str = schedule.DEFAULT_CHANNEL) -> int:
               for v, i in records.items()}
     print(f"kanalda {len(videos)} video, kayıtta {len(records)}; listeler: "
           + ", ".join(f"{t} ({len(v)})" for t, v in lists.items()))
-    for name, found in compare(videos, lists, records, wanted).items():
-        print(f"\n## {name}: {len(found)}")
-        for f in found:
+    print("herkese açık olmayan listeler: " + (", ".join(
+        f"{p['snippet']['title']} ({p['status']['privacyStatus']})" for p in found
+        if p["status"]["privacyStatus"] != "public") or "yok"))
+    for name, rows in compare(videos, lists, records, wanted).items():
+        print(f"\n## {name}: {len(rows)}")
+        for f in rows:
             print("- " + json.dumps(f, ensure_ascii=False))
     coming = sorted((v for v in videos if v["at"]), key=lambda v: v["at"])
     print(f"\n## planlı: {len(coming)}")

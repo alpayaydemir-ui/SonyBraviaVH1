@@ -270,6 +270,8 @@ Token'ın `youtube.force-ssl` izni yeterli, yeniden yetki gerekmez.
 Önceden yüklenmişleri eklemek: `daily-publish.yml` → `mode=playlist-sync` (episode boş = hepsi
 ya da `ep041 ep042`). Dış üretim (`"build": "external"`) bölümünde alanı eklemek cloud-build'i
 tetikler ama iş bölümü atlar (Modal yok, yeniden yükleme yok).
+**Kanal denetimi (salt okunur):** `daily-publish.yml mode=audit` kanalı kayıtla karşılaştırır: tekrar yükleme, kayıtsız/eksik video, yanlış saat, aynı saatte iki yayın, liste hataları (`src/omnifacts/audit.py`).
+
 Alanı olmayan eski bölümler `publish/playlist_map.json`'dan okunur (dosyayı değiştirmek build tetiklemez); otomatik short `epNNN-rNN` ana bölümün listesine girer, `playlist-sync` `shorts.json`'u da kapsar ve yalnız `remove` altında açıkça yazılı videoları listeden çıkarır.
 
 ## Uzun bölümlerden kesilen Shorts (shorts.yml)

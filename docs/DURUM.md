@@ -22,7 +22,7 @@ Bu dosya iki şeyi saklar: **alınan kararlar** ve **kullanmamaya karar verdikle
   | 90s Magazine Quiz | 11:00 | her gün (19.12–01.01: ep083–096) |
   | Gen Z "Only Real Ones Know" | 01:00 | her gün (17–30.12: ep130–143) |
   | Advent Calendar | 14:00 | 08–31.12 (bitti; hepsi yüklü) |
-- **Kota:** günde ≤4 yükleme (1600 birim; 10k/gün; sıfırlanma 08:00 UTC). Videolar boş günlerde önceden yüklenip zamanlanır. İki daily-publish koşusu aynı anda çalıştırılmaz.
+- **Kota:** günde ≤4 yükleme (1600 birim; 10k/gün; sıfırlanma 08:00 UTC). **27.12 ölçümü:** 26.12 kota gününde 31 video hatasız yüklendi, yani gerçek sınır 4'ün çok üstünde; 4 düzenli tempo içindir, gerekince aşılabilir (YouTube'un güncel resmî sayısı doğrulanmadı). Videolar boş günlerde önceden yüklenip zamanlanır. İki daily-publish koşusu aynı anda çalıştırılmaz.
 - **Yükleme yolları:** klasik bölüm `episodes/**` push → Modal; dış üretim `"build":"external"` + `media/epNNN` dalı + `daily-publish.yml mode=upload-file` (`inputs[at]`). Liste eksikse `mode=playlist-sync`.
 - **Oynatma listeleri (22.12):** her video bir listede. Yeni bölümde `"playlist"` zorunlu; eskiler `publish/playlist_map.json`, auto short ana bölümü izler.
 - **Strateji (13.12, 2 haftalık analiz):** izlenmenin ~%96'sı Shorts → önce short; uzun video haftada 2; seriler ve oynatma listeleri; kalıp başlık yok. Yaşayan strateji ve konu havuzu `research/strateji.md` (haftalık rutin günceller).

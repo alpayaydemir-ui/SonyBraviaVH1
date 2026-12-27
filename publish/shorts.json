@@ -252,6 +252,18 @@
       "added_at": "2026-12-26T19:25:26Z",
       "uploaded_at": "2026-12-26T19:25:26Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep007-r06",
+      "status": "scheduled",
+      "publish_at": "2026-12-29T17:00:00Z",
+      "video_id": "3z7p6DIIwtI",
+      "notes": "2026-12-27 playlist: eklendi | 2026-12-27 Short, ana video 2QQ73iIsoKk",
+      "title": "When Nearly 20,000 Emus Outlasted Australia's Soldiers #Shorts",
+      "added_at": "2026-12-27T19:46:03Z",
+      "uploaded_at": "2026-12-27T19:46:03Z",
+      "attempts": 0
     }
   ]
 }

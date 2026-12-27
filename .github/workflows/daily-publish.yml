@@ -16,9 +16,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = sıradakini yükle, hold = durdur, release = tekrar zamanla, preview = önizleme, upload-file = media/<bölüm> dalındaki videoyu yükle, playlist-sync = yüklenmiş bölümleri oynatma listesine ekle"
+        description: "run = sıradakini yükle, hold = durdur, release = tekrar zamanla, preview = önizleme, upload-file = media/<bölüm> dalındaki videoyu yükle, playlist-sync = yüklenmiş bölümleri oynatma listesine ekle, audit = kanalı kayıtla karşılaştır (salt okunur)"
         type: choice
-        options: [run, hold, release, preview, upload-file, playlist-sync]
+        options: [run, hold, release, preview, upload-file, playlist-sync, audit]
         default: run
       episode:
         description: "hold / release / upload-file için bölüm (ör. ep003); playlist-sync: boş = hepsi ya da boşlukla ayrılmış liste"
@@ -55,6 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}  # newest commit, not the one at dispatch: a queued run must see the previous run's record
           persist-credentials: true
 
       - uses: actions/setup-python@v5
@@ -120,6 +121,7 @@ jobs:
             playlist-sync)
                      # EPISODE: optional, space-separated (names validated by the command)
                      python -m omnifacts schedule playlist-sync $EPISODE ;;
+            audit)   python -m omnifacts.audit | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}" ;;
             preview) : ;;
           esac
 

@@ -46,6 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}  # newest commit: a queued run must see the previous record
           persist-credentials: true
 
       - uses: actions/setup-python@v5

@@ -1,0 +1,51 @@
+{
+  "id": "ep220",
+  "topic": "Mind trick: the Baader-Meinhof phenomenon, the frequency illusion",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Learn a Word, Then See It Everywhere. Why? 👀 #Shorts",
+    "es": "Aprendes una palabra y la ves en todas partes. ¿Por qué? 👀 #Shorts",
+    "pt": "Aprende uma palavra e a vê em todo lugar. Por quê? 👀 #Shorts"
+  },
+  "description": {
+    "en": "Mind Tricks #3 · After you learn something new, it can seem to show up everywhere. A UC Denver attention researcher explains why: recently important things get more attentional processing, so you notice them more, even without a true increase. What did you start seeing everywhere? Tell us!\n\n📚 Sources:\nhttps://news.ucdenver.edu/what-is-the-frequency-illusion/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next part of the series: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psychology #brain",
+    "es": "Mind Tricks #3 · Después de aprender algo nuevo, parece aparecer en todas partes. Una investigadora de la atención de UC Denver explica por qué: lo que acaba de ser importante recibe más procesamiento atencional, así que lo notas más, aunque no haya un aumento real. ¿Qué empezaste a ver en todas partes? ¡Cuéntanos!\n\n📚 Fuentes:\nhttps://news.ucdenver.edu/what-is-the-frequency-illusion/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para la siguiente parte de la serie: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psicología #cerebro",
+    "pt": "Mind Tricks #3 · Depois de aprender algo novo, parece que isso aparece em todo lugar. Uma pesquisadora de atenção da UC Denver explica por quê: o que acabou de ficar importante recebe mais processamento atencional, então você nota mais, mesmo sem aumento real. O que você começou a ver em todo lugar? Conte!\n\n📚 Fontes:\nhttps://news.ucdenver.edu/what-is-the-frequency-illusion/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima parte da série: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #psicologia #cérebro"
+  },
+  "tags": {
+    "en": [
+      "baader meinhof phenomenon",
+      "frequency illusion",
+      "selective attention",
+      "mind tricks",
+      "psychology facts",
+      "brain facts",
+      "why do i see things everywhere",
+      "cognitive bias",
+      "attention"
+    ]
+  },
+  "playlist": "Mind Tricks (Why Your Brain Does That)",
+  "hook": {
+    "en": "Learn a new word, and suddenly it's everywhere. Did the world change, or did you?"
+  },
+  "intro": {
+    "en": "Mind Tricks, part three. The frequency illusion."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The Frequency Illusion"
+      },
+      "text": {
+        "en": "It has several names: the frequency illusion, the recency illusion, the Baader-Meinhof phenomenon. A psychologist at UC Denver, Carly Leonard, bought a purple jacket and started seeing purple jackets everywhere. She explains that things recently important to you get more attentional processing, so you notice them more, even if there's no true increase. So the world may not have changed. Your attention did."
+      },
+      "source": "https://news.ucdenver.edu/what-is-the-frequency-illusion/"
+    }
+  ],
+  "outro": {
+    "en": "Follow for part four: why yawns are contagious."
+  }
+}

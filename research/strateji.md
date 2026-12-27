@@ -114,8 +114,8 @@ Sayılar: hayvanlı deyim, tuhaf yasa ve "gerçekten oldu mu?" 550–1.426 izlen
 **Sayaç ve plan** (rutin her hafta günceller; "n/10" = bu blokta yazılan bölüm sayısı)
 | Biçim | Aktif blok | İlk bölüm | Durum | Plan (sıradaki bloklar) |
 |---|---|---|---|---|
-| Short · Ağırlık (haftada 3) | S2 Wait, That Really Happened? | yazılmadı | 0/10 | S11 → S1 (hayvanlı) → S2 → … |
-| Short · Çeşit (haftada 1) | S10 Mind Tricks | ep148 | 2/10 (ep148–149) | S3 → S8 → S6 → S7 → S9 → S4 → S5 (S1 Idiom Origins 10/10 bitti: ep073–080 + ep146–147) |
+| Short · Ağırlık (haftada 3) | S2 Wait, That Really Happened? | ep217 | 3/10 (ep217–219) | S11 → S1 (hayvanlı) → S2 → … |
+| Short · Çeşit (haftada 1) | S10 Mind Tricks | ep148 | 3/10 (ep148–149, ep220) | S3 → S8 → S6 → S7 → S9 → S4 → S5 (S1 Idiom Origins 10/10 bitti: ep073–080 + ep146–147) |
 | Uzun (24.01.2027'ye kadar durdu) | L5 Records & Extremes | ep144 | 2/10 (ep144–145) | L2 → L1 → L3 → L5 → L4 (Alpay 18.12: rekorlar önce; L4 kural gereği L1'den 3 blok sonra). L5 yazılanlar: ep144 en yaşlı canlılar, ep145 en büyük canlılar ve rekor boyutlar |
 
 ## 4. Başlık ve kanca kuralları
@@ -192,8 +192,8 @@ toplam şöyle hesaplanır: otomatik short (1) + uzun video yüklemesi (Pzt ve C
 |---|---|---|---|
 | 1 | Earworm (şarkı kafada kalır) | Jakubowski 2016, 3.000 kişi | ✓ ep148 |
 | 2 | Déjà vu | Cleary, sanal köy | ✓ ep149 |
-| 3 | Baader-Meinhof / frekans yanılsaması | ep149 kapanışında duyuruldu | açık |
-| 4 | Esneme neden bulaşıcı | Hayvan bağı (köpek) | açık |
+| 3 | Baader-Meinhof / frekans yanılsaması | ep149 kapanışında duyuruldu | ✓ ep220 |
+| 4 | Esneme neden bulaşıcı | Hayvan bağı (köpek); ep220 kapanışında duyuruldu | açık |
 | 5 | Dilinin ucunda (tip-of-the-tongue) | Kısa, soru kalıbı | açık |
 | 6 | Mandela etkisi | Efsane/gerçek ayrımı | açık |
 | 7 | McGurk etkisi | Video + ses, kodla çizilir | açık |
@@ -203,7 +203,7 @@ toplam şöyle hesaplanır: otomatik short (1) + uzun video yüklemesi (Pzt ve C
 Hepsi **aday**: yazılmadan önce kaynağı açılıp doğrulanır, doğrulanamayan atlanır. `episodes/` içinde kullanılmadıkları tarandı.
 - **S2 gerçekten oldu mu?** Başsız Mike (1945, Colorado) · Domuz Savaşı (1859, San Juan Adası) · Michigan pizza cenazesi (1973) ·
   Kentucky et yağmuru (1876) · Borneo'ya paraşütle kedi (1960'lar; ayrıntısı tartışmalı) · asker ayı Wojtek · Kova Savaşı (1325; kova
-  hikâyesi efsane olabilir) · 1518 dans salgını · Boston pekmez seli (1919; ölenler var, espri yapılmaz). Emu Savaşı ep007'de geçti.
+  hikâyesi efsane olabilir) · 1518 dans salgını · Boston pekmez seli (1919; ölenler var, espri yapılmaz). Emu Savaşı ep007'de geçti. **Yazıldı (27.12):** Domuz Savaşı ep217, Kentucky et yağmuru ep218, Başsız Mike ep219. Wojtek: kaynak izin listesinde yalnız Smithsonian (cephede mühimmat taşıma iddiası tek haber kaynaklı) → daha sağlam kaynak bulunana dek bekler.
 - **S11 tuhaf yasa:** İsviçre'de tek başına kobay beslemek · Singapur'da sakız · İngiltere'de "şüpheli koşullarda somon" (Salmon Act 1986) ·
   Mackinac Adası'nda otomobil yasağı · Longyearbyen'de "ölmek yasak" · Fransa'da domuza Napolyon adı · Gainesville'de kızarmış tavuğu
   elle yemek · ABD notundan kullanılmayanlar (Indiana pi tasarısı, Quitman tavukları, Kuzey Carolina fil efsanesi).
@@ -232,6 +232,12 @@ rule of thumb, cold turkey. Hassas olan bury the hatchet konusu yalnız dikkatli
      short olunca medyan izlenme oranı diğer Ağırlık short'larıyla karşılaştırılır. -->
 <!-- Haftalık rutin buraya en yeni üstte olacak şekilde 3–5 satır ekler: tarih, en iyi/kötü short (sayı),
      öğrenilen bir şey, havuza eklenen/çıkarılan konu. -->
+- 27.12.2026 (Pazar, haftalık rutin): Analiz #12 (13–19.12): 4.801 izlenme (−%34), +2/−1 abone, %92,9 Shorts akışı. Ağırlık short'ları (ABD yasası: ekmek 640, çorba 552) medyanı ~600; 90'lar/internet/Gen Z quizleri 44–151. Hayvanlı deyim (Gift Horse 280, White Elephant 62) dağınık: S1'de yalnız soru kalıbı + güçlü hayvan işe yarıyor. Abone +1 yalnız Dünya-Güneş (834) ve güvercin (347).
+- Açık fark: izlenme oranı yüksek olanlar (%66–75) hep tek sayı/şaşırtıcı iddia kancası ("closest to the Sun in January", "banned sliced bread"). S2'de kancayı tek sayı + şok ile aç (ör. "one casualty", "18 months").
+- Trend (`omnifacts trends "strange history really happened"`): en çok izlenenler "Wrong history facts you still believe" (3,7 M), "Events that never actually happened" (2,1 M), "Year 536" (11,4 M): "yanlış bilinen/çürütülen tarih" ve tek yıllık felaket kalıbı. S2 başlıkları soru ("Did It Really…?") ve tek sayı ("Exactly One Casualty") karışık.
+- Takvim (önümüzdeki 2 hafta): Yılbaşı (31.12–01.01) ve Quadrantid (ep082) dolu; MLK Günü 18.01 ve Groundhog 02.02 zaten özel günlerde (ep191–192). Yeni gündem short'u yazılmadı. ABD'de yılbaşı sonrası "yeni yıl kararı / January" kalıbı yüksek, ama blok kuralı gereği yalnız S2/S10 yazıldı.
+- Bu hafta (ep217–220): S2 #1–3 (Pig War, Kentucky et yağmuru, Başsız Mike), S10 #3 (frekans yanılsaması). S2 plan: 1518 dans salgını, Kova Savaşı, Başsız Mike sonrası sırada Londra bira seli (1814; ölenler var, ciddi dil). Wojtek bekliyor (kaynak).
+- Denenecek (gelecek hafta): S2'de 3 yeni konu + S10 #4 esneme; ilk 1,5 sn'de olay + ≤3 sn kadraj (`research/gorsel-cesitlilik-2026-12-24.md`); ep217/ep218/ep219 hareketli grafik adayı ("hareket: evet" — olay/nesne hikâyesi); 48 saatlik izlenme ve oran §7'ye işlenecek.
 - 24.12.2026 (Alpay kararı): Uzun video yazımına 4 hafta ara (§3b başı): 27.12–17.01 partileri yalnız 4 short; kuyruktaki 9 uzun video
   yayınlanır; 24.01'de sayılarla yeniden sorulur.
 - 24.12.2026 (Alpay kararı): Konu ağırlığı değişti (§3b başı): haftada 3 Ağırlık (S2, S11, hayvanlı S1) + 1 Çeşit short'u; 90'lar/internet/Gen Z

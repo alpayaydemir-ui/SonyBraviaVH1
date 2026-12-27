@@ -1,0 +1,51 @@
+{
+  "id": "ep218",
+  "topic": "Strange history: the Kentucky meat shower of 1876",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "Did It Really Rain Meat in Kentucky? 🥩 #Shorts",
+    "es": "¿Llovió carne de verdad en Kentucky? 🥩 #Shorts",
+    "pt": "Choveu carne de verdade em Kentucky? 🥩 #Shorts"
+  },
+  "description": {
+    "en": "Wait, That Really Happened? #2 · On March 3, 1876, chunks of flesh fell from the sky near Olympia Springs, Kentucky. Samples were examined under a microscope, and the best-known explanation is vulture vomit. It's a leading theory, not a proven one. Which explanation do you believe? Tell us!\n\n📚 Sources:\nhttps://www.scientificamerican.com/article/the-great-kentucky-meat-shower-mystery-unwound-by-projectile-vulture-vomit/\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next part of the series: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #history #strangehistory",
+    "es": "Wait, That Really Happened? #2 · El 3 de marzo de 1876 cayeron trozos de carne del cielo cerca de Olympia Springs, Kentucky. Se examinaron muestras al microscopio y la explicación más conocida es el vómito de buitres. Es una teoría destacada, no una demostrada. ¿Qué explicación crees? ¡Cuéntanos!\n\n📚 Fuentes:\nhttps://www.scientificamerican.com/article/the-great-kentucky-meat-shower-mystery-unwound-by-projectile-vulture-vomit/\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para la siguiente parte de la serie: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #historia #historiaextraña",
+    "pt": "Wait, That Really Happened? #2 · Em 3 de março de 1876, pedaços de carne caíram do céu perto de Olympia Springs, Kentucky. Amostras foram examinadas ao microscópio e a explicação mais conhecida é vômito de urubus. É uma teoria importante, não comprovada. Qual explicação você acredita? Conte!\n\n📚 Fontes:\nhttps://www.scientificamerican.com/article/the-great-kentucky-meat-shower-mystery-unwound-by-projectile-vulture-vomit/\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima parte da série: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #história #históriaestranha"
+  },
+  "tags": {
+    "en": [
+      "kentucky meat shower",
+      "meat shower 1876",
+      "strange history",
+      "weird history",
+      "did it really happen",
+      "vulture vomit",
+      "olympia springs",
+      "history mysteries",
+      "unexplained history"
+    ]
+  },
+  "playlist": "Wait, That Really Happened? (Strange History)",
+  "hook": {
+    "en": "In 1876, chunks of meat fell on a Kentucky farm. The sky was clear."
+  },
+  "intro": {
+    "en": "Wait, That Really Happened, part two. The Kentucky meat shower."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The Kentucky Meat Shower"
+      },
+      "text": {
+        "en": "On March third, 1876, large hunks of flesh fell near Allen Crouch's house in Bath County, Kentucky. Most pieces were about five centimeters square. Brandeis called it a cyanobacterium, nostoc, but the family reported a clear sky. Later, seven samples were examined: two were lung tissue, three muscle. The leading idea is vomit from vultures overhead. It's a best guess, still unproven."
+      },
+      "source": "https://www.scientificamerican.com/article/the-great-kentucky-meat-shower-mystery-unwound-by-projectile-vulture-vomit/"
+    }
+  ],
+  "outro": {
+    "en": "Follow for part three: a chicken that lived without its head."
+  }
+}

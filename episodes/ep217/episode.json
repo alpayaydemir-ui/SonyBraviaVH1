@@ -1,0 +1,51 @@
+{
+  "id": "ep217",
+  "topic": "Strange history: the Pig War of 1859, a pig that nearly started a war",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "The War With Exactly One Casualty: a Pig 🐖 #Shorts",
+    "es": "La guerra con una sola baja: un cerdo 🐖 #Shorts",
+    "pt": "A guerra com uma única baixa: um porco 🐖 #Shorts"
+  },
+  "description": {
+    "en": "Wait, That Really Happened? #1 · On June 15, 1859, an American on San Juan Island shot a company pig that was rooting in his garden. The standoff that followed put American soldiers and British warships face to face, and the National Park Service says the only casualty was a pig. Would you have sent in the warships? Tell us!\n\n📚 Sources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next part of the series: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #history #strangehistory",
+    "es": "Wait, That Really Happened? #1 · El 15 de junio de 1859, un estadounidense de la isla San Juan mató a un cerdo de una compañía que hurgaba en su huerto. El enfrentamiento que siguió puso frente a frente a soldados estadounidenses y buques de guerra británicos, y el Servicio de Parques Nacionales dice que la única baja fue un cerdo. ¿Habrías enviado los buques de guerra? ¡Cuéntanos!\n\n📚 Fuentes:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para la siguiente parte de la serie: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #historia #historiaextraña",
+    "pt": "Wait, That Really Happened? #1 · Em 15 de junho de 1859, um americano na ilha San Juan matou um porco de uma companhia que fuçava em sua horta. O impasse que se seguiu colocou soldados americanos e navios de guerra britânicos frente a frente, e o Serviço de Parques Nacionais diz que a única baixa foi um porco. Você teria mandado os navios de guerra? Conte!\n\n📚 Fontes:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima parte da série: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #história #históriaestranha"
+  },
+  "tags": {
+    "en": [
+      "pig war",
+      "pig war 1859",
+      "san juan island",
+      "history facts",
+      "strange history",
+      "did it really happen",
+      "us british border",
+      "weird history",
+      "war with one casualty"
+    ]
+  },
+  "playlist": "Wait, That Really Happened? (Strange History)",
+  "hook": {
+    "en": "A pig wandered into a garden in 1859. Soon, warships were on their way."
+  },
+  "intro": {
+    "en": "Wait, That Really Happened, part one. The Pig War."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "The Pig War"
+      },
+      "text": {
+        "en": "On June 15, 1859, an American on San Juan Island shot a company pig rooting in his garden. Captain George Pickett landed a sixty-four-man unit. Three British warships arrived. Both sides dug in, but nobody fired. General Winfield Scott proposed joint occupation, and it lasted twelve years. In 1872 a commission ruled for the United States. The National Park Service says the only casualty was a pig."
+      },
+      "source": "https://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm"
+    }
+  ],
+  "outro": {
+    "en": "Follow for part two: the day meat fell from a Kentucky sky."
+  }
+}

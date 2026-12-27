@@ -1,0 +1,51 @@
+{
+  "id": "ep219",
+  "topic": "Strange history: Mike the Headless Chicken, 1945, Fruita Colorado",
+  "format": "short",
+  "build": "external",
+  "title": {
+    "en": "A Chicken Lost Its Head and Lived 18 Months 🐔 #Shorts",
+    "es": "Una gallina perdió la cabeza y vivió 18 meses 🐔 #Shorts",
+    "pt": "Uma galinha perdeu a cabeça e viveu 18 meses 🐔 #Shorts"
+  },
+  "description": {
+    "en": "Wait, That Really Happened? #3 · On September 10, 1945, on a farm in Fruita, Colorado, a chicken named Mike was beheaded and kept living for about 18 months. Guinness recognizes him as the longest surviving headless chicken. Did you know this one? Tell us!\n\n📚 Sources:\nhttps://www.guinnessworldrecords.com/news/2024/2/the-unbelievable-tale-of-the-chicken-that-lived-headless-for-over-a-year-764825.html\n\nAnimation drawn entirely in code. Narration voice is AI-generated.\n\n🔔 Follow for the next part of the series: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #history #animals",
+    "es": "Wait, That Really Happened? #3 · El 10 de septiembre de 1945, en una granja de Fruita, Colorado, decapitaron a un pollo llamado Mike y siguió viviendo unos 18 meses. Guinness lo reconoce como el pollo sin cabeza que más tiempo ha sobrevivido. ¿Conocías este caso? ¡Cuéntanos!\n\n📚 Fuentes:\nhttps://www.guinnessworldrecords.com/news/2024/2/the-unbelievable-tale-of-the-chicken-that-lived-headless-for-over-a-year-764825.html\n\nAnimación dibujada íntegramente con código. La voz del narrador es generada por IA.\n\n🔔 Síguenos para la siguiente parte de la serie: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #historia #animales",
+    "pt": "Wait, That Really Happened? #3 · Em 10 de setembro de 1945, numa fazenda em Fruita, Colorado, uma galinha chamada Mike foi decapitado e continuou vivo por cerca de 18 meses. O Guinness o reconhece como a galinha sem cabeça que viveu por mais tempo. Você conhecia essa história? Conte!\n\n📚 Fontes:\nhttps://www.guinnessworldrecords.com/news/2024/2/the-unbelievable-tale-of-the-chicken-that-lived-headless-for-over-a-year-764825.html\n\nAnimação desenhada inteiramente em código. A voz do narrador é gerada por IA.\n\n🔔 Siga para a próxima parte da série: https://www.youtube.com/@OmniFacts_1907?sub_confirmation=1\n\n#Shorts #história #animais"
+  },
+  "tags": {
+    "en": [
+      "mike the headless chicken",
+      "headless chicken",
+      "fruita colorado",
+      "1945",
+      "strange history",
+      "weird history",
+      "did it really happen",
+      "guinness world records",
+      "animal facts"
+    ]
+  },
+  "playlist": "Wait, That Really Happened? (Strange History)",
+  "hook": {
+    "en": "A farmer beheaded a chicken in 1945. The chicken kept living for 18 months."
+  },
+  "intro": {
+    "en": "Wait, That Really Happened, part three. Mike, the headless chicken."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "headline": {
+        "en": "Mike the Headless Chicken"
+      },
+      "text": {
+        "en": "On September tenth, 1945, Lloyd Olsen beheaded a chicken on his farm in Fruita, Colorado. The axe spared the part of the brain controlling breathing and digestion, and a blood clot stopped fatal bleeding. Olsen fed Mike water and liquid food with an eyedropper. He lived about eighteen months, until choking on March seventeenth, 1947. Guinness recognizes him as the longest surviving headless chicken."
+      },
+      "source": "https://www.guinnessworldrecords.com/news/2024/2/the-unbelievable-tale-of-the-chicken-that-lived-headless-for-over-a-year-764825.html"
+    }
+  ],
+  "outro": {
+    "en": "Follow for part four: another true story that sounds fake."
+  }
+}

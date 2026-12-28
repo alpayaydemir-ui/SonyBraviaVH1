@@ -1608,6 +1608,18 @@
       "added_at": "2026-12-27T11:05:25Z",
       "uploaded_at": "2026-12-27T11:05:25Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep143",
+      "status": "scheduled",
+      "publish_at": "2026-12-30T01:00:00Z",
+      "video_id": "uCQER4i3MAA",
+      "notes": "2026-12-28 playlist: eklendi | 2026-12-28 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Phone Calls Almost Started With 'Ahoy!' ☎️ #Shorts",
+      "added_at": "2026-12-28T09:42:15Z",
+      "uploaded_at": "2026-12-28T09:42:15Z",
+      "attempts": 0
     }
   ]
 }

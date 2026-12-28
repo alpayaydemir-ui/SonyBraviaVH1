@@ -1620,6 +1620,18 @@
       "added_at": "2026-12-28T09:42:15Z",
       "uploaded_at": "2026-12-28T09:42:15Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep080",
+      "status": "scheduled",
+      "publish_at": "2026-12-31T23:00:00Z",
+      "video_id": "BSFOBLk3rCo",
+      "notes": "2026-12-28 playlist: eklendi | 2026-12-28 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "What Does 'Auld Lang Syne' Even Mean? 🥂 #Shorts",
+      "added_at": "2026-12-28T10:14:08Z",
+      "uploaded_at": "2026-12-28T10:14:08Z",
+      "attempts": 0
     }
   ]
 }

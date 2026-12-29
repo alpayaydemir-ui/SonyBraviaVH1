@@ -264,6 +264,18 @@
       "added_at": "2026-12-27T19:46:03Z",
       "uploaded_at": "2026-12-27T19:46:03Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep004-r03",
+      "status": "scheduled",
+      "publish_at": "2026-12-30T17:00:00Z",
+      "video_id": "dkWPvgIBooo",
+      "notes": "2026-12-29 playlist: eklendi | 2026-12-29 Short, ana video nmKuXq8CWIs",
+      "title": "On Titan, the Rain Isn't Water #Shorts",
+      "added_at": "2026-12-29T00:11:59Z",
+      "uploaded_at": "2026-12-29T00:11:59Z",
+      "attempts": 0
     }
   ]
 }

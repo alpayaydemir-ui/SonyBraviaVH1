@@ -1240,13 +1240,13 @@
     {
       "channel": "omnifacts",
       "episode": "ep190",
-      "status": "held",
-      "publish_at": null,
-      "video_id": "Xl42gVrh2lA",
-      "notes": "2026-12-29 durduruldu (scheduled → held) | 2026-12-26 dosyadan yüklendi (upload-file)",
+      "status": "scheduled",
+      "publish_at": "2026-12-31T11:00:00Z",
+      "video_id": "A5ZBFf39ja8",
+      "notes": "2026-12-29 playlist: eklendi | 2026-12-29 düzeltilmiş sürümle değiştirildi; eski video Xl42gVrh2lA gizli kaldı, Studio'dan sil | 2026-12-29 dosyadan yüklendi (upload-file) | 2026-12-29 durduruldu (scheduled → held) | 2026-12-26 dosyadan yüklendi (upload-file)",
       "title": "2026 in 8 Minutes: The Year in 12 Front Pages",
       "added_at": "2026-12-26T16:44:10Z",
-      "uploaded_at": "2026-12-26T16:44:10Z",
+      "uploaded_at": "2026-12-29T20:01:48Z",
       "attempts": 0
     },
     {

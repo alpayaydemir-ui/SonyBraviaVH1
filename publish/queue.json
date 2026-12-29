@@ -1656,6 +1656,18 @@
       "added_at": "2026-12-29T09:42:05Z",
       "uploaded_at": "2026-12-29T09:42:05Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep147",
+      "status": "scheduled",
+      "publish_at": "2026-12-30T23:00:00Z",
+      "video_id": "x5fCuFNtUF0",
+      "notes": "2026-12-29 playlist: eklendi | 2026-12-29 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Did a Lord Really Paint a Town Red? 🎨 #Shorts",
+      "added_at": "2026-12-29T09:43:23Z",
+      "uploaded_at": "2026-12-29T09:43:23Z",
+      "attempts": 0
     }
   ]
 }

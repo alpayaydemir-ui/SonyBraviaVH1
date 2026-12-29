@@ -276,6 +276,18 @@
       "added_at": "2026-12-29T00:11:59Z",
       "uploaded_at": "2026-12-29T00:11:59Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep003-r10",
+      "status": "scheduled",
+      "publish_at": "2026-12-31T17:00:00Z",
+      "video_id": "c1WwM-bHMPo",
+      "notes": "2026-12-29 playlist: eklendi | 2026-12-29 Short, ana video 3NRl49HZTGQ",
+      "title": "Anglerfish Males Fuse With Their Mates for Life #Shorts",
+      "added_at": "2026-12-29T21:50:34Z",
+      "uploaded_at": "2026-12-29T21:50:34Z",
+      "attempts": 0
     }
   ]
 }

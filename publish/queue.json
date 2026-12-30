@@ -1704,6 +1704,18 @@
       "added_at": "2026-12-30T09:43:00Z",
       "uploaded_at": "2026-12-30T09:43:00Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep096",
+      "status": "scheduled",
+      "publish_at": "2027-01-01T11:00:00Z",
+      "video_id": "NK480j-IMRA",
+      "notes": "2026-12-30 playlist: eklendi | 2026-12-30 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "1995 Cars vs 2024 Cars: 0-60, Horsepower, MPG 🚗 Guess the Numbers #Shorts",
+      "added_at": "2026-12-30T09:44:51Z",
+      "uploaded_at": "2026-12-30T09:44:51Z",
+      "attempts": 0
     }
   ]
 }

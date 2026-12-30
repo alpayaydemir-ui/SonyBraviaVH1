@@ -21,7 +21,7 @@ from omnifacts import schedule
 from omnifacts.schedule import Context, Item, Queue, load_queue, next_slot, save_queue
 from omnifacts.upload import Console
 
-from test_upload import FakeHttpError, FakeYouTube, fake_media, make_out_dir
+from test_upload import FakeHttpError, FakeRequest, FakeYouTube, fake_media, make_out_dir
 
 NOW = datetime(2026, 11, 18, 13, 0, tzinfo=UTC)  # a Wednesday, 08:00 New York
 
@@ -736,6 +736,71 @@ def test_upload_file_replace_held_episode(world: World) -> None:
     assert (item.status, item.publish_at) == ("scheduled", "2026-11-19T20:00:00Z")
     assert old and old in item.notes and "gizli kaldı" in item.notes
 
+
+
+class Channel(FakeYouTube):
+    """Channel with known videos: ``{id: status}``; ``videos.delete`` really removes one."""
+
+    def __init__(self, there: dict[str, dict[str, Any]]) -> None:
+        super().__init__()
+        self.there = there
+
+    def request(self, name: str, method: str, kwargs: dict[str, Any]) -> Any:
+        if (name, method) == ("videos", "list"):
+            self.calls.append(("videos.list", kwargs))
+            found = [{"id": i, "status": s} for i, s in self.there.items() if i == kwargs["id"]]
+            return FakeRequest({"items": found}, [])
+        if (name, method) == ("videos", "delete"):
+            self.calls.append(("videos.delete", kwargs))
+            del self.there[kwargs["id"]]
+            return FakeRequest(None, [])
+        return super().request(name, method, kwargs)
+
+
+OLD, NEW = "OLDvideo-_1", "NEWvideo-_2"
+PRIVATE = {"privacyStatus": "private"}
+PLANNED = {"privacyStatus": "private", "publishAt": "2026-11-19T20:00:00Z"}
+
+
+def _replaced(tmp_path: Path, there: dict[str, dict[str, Any]], *extra: Item) -> World:
+    w = World(tmp_path, yt=Channel(there))
+    note = f"düzeltilmiş sürümle değiştirildi; eski video {OLD} gizli kaldı, Studio'dan sil"
+    schedule.save_queue(w.ctx.queue_path, Queue([Item(
+        "omnifacts", "ep020", "scheduled", publish_at="2026-11-19T20:00:00Z", video_id=NEW,
+        notes=note), *extra]))
+    return w
+
+
+def test_delete_old_removes_only_the_replaced_cut(tmp_path: Path) -> None:
+    w = _replaced(tmp_path, {OLD: PRIVATE, NEW: PLANNED, "OTHERvideo1": PRIVATE})
+    assert w.run("delete-old", "ep020") == 0, text(w.console)
+    assert set(w.yt.there) == {NEW, "OTHERvideo1"}
+    (item,) = w.queue().items
+    assert (item.video_id, item.status) == (NEW, "scheduled")
+    assert f"eski video {OLD} silindi" in item.notes and not schedule.old_versions(item)
+    assert w.run("delete-old", "ep020") == 1  # nothing left to delete
+
+
+def test_delete_old_already_gone(tmp_path: Path) -> None:
+    w = _replaced(tmp_path, {NEW: PLANNED})
+    assert w.run("delete-old", "ep020") == 0, text(w.console)
+    assert "zaten silinmiş" in w.queue().items[0].notes
+    assert "videos.delete" not in w.yt.names()
+
+
+@pytest.mark.parametrize(("there", "extra", "why"), [
+    ({OLD: PRIVATE}, [], "yeni sürüm"),                                    # new cut is missing
+    ({OLD: {"privacyStatus": "public"}, NEW: PLANNED}, [], "yayında"),
+    ({OLD: PLANNED, NEW: PLANNED}, [], "planlı"),
+    ({OLD: PRIVATE, NEW: PLANNED},
+     [Item("omnifacts", "ep021", "published", video_id=OLD)], "kullanılıyor"),
+])
+def test_delete_old_refusals(tmp_path: Path, there: dict[str, dict[str, Any]], extra: list[Item],
+                             why: str) -> None:
+    w = _replaced(tmp_path, dict(there), *extra)
+    assert w.run("delete-old", "ep020") == 1
+    assert why in text(w.console) and "videos.delete" not in w.yt.names()
+    assert set(w.yt.there) == set(there)
 
 
 def test_upload_file_media_metadata_overrides(world: World) -> None:

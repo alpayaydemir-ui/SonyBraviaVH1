@@ -178,7 +178,9 @@ Yayın saati geçmiş bir videoyu bu araç gizlemez; Studio'dan elle *Private* y
 
 **Düzeltilmiş sürümle değiştirmek (replace):** önce `hold`, sonra yeni videoyu `media/<bölüm>`
 dalına koyup `upload-file` + `-f replace=true` (yerelde `--replace`). Yeni video yüklenir ve
-zamanlanır; eski video gizli kalır, kimliği kuyruk notuna yazılır, Studio'dan elle silinir.
+zamanlanır; eski video gizli kalır, kimliği kuyruk notuna yazılır. Silmek için (geri alınamaz, önce Alpay'ın
+onayı): `-f mode=delete-old -f episode=ep190`. Yalnız nottaki eski kimlik silinir; yeni sürüm
+kanalda yoksa ya da eski video yayında / planlıysa işlem durur.
 
 ### Dışarıda render edilmiş tek bir videoyu yüklemek (upload-file)
 

@@ -16,6 +16,7 @@ Subcommands::
     run [--channel C]         fetch the next queued build (omnifacts.cloud),
                               upload it private with publishAt → scheduled
     hold EP                   keep it private, remove publishAt → held
+    delete-old EP             delete the replaced, still private cut of a corrected episode
     release EP                schedule a held video again (failed → queued)
     preview [--days 7]        Turkish overview of the coming days
     upload-file EP --media DIR [--at ISO]
@@ -677,6 +678,52 @@ def _uploaded(ctx: Context, channel: str, *extra: Queue) -> list[Item]:
     return list({i.video_id: i for i in items if i.video_id}.values())
 
 
+_OLD_RE = re.compile(r"eski video ([A-Za-z0-9_-]{11}) gizli kaldı, Studio'dan sil")
+
+
+def old_versions(item: Item) -> list[str]:
+    """Ids of the replaced cuts of ``item`` (``upload-file --replace``) not deleted yet."""
+    return _OLD_RE.findall(item.notes or "")
+
+
+def cmd_delete_old(ctx: Context, episode: str, channel: str | None) -> int:
+    """Permanently delete the replaced cut(s) of an episode. Only ids that ``--replace``
+    noted; never a recorded video, a public / scheduled one, or while the new cut is missing."""
+    queue = load_queue(ctx.queue_path)
+    item = queue.find(episode, channel)
+    ids = old_versions(item)
+    if not ids:
+        raise ScheduleError(f"{episode}: silinecek eski sürüm kaydı yok")
+    used = {i.video_id for i in _uploaded(ctx, item.channel)}
+    youtube = ctx.connect(item.channel, ctx.console)
+
+    def status(vid: str) -> dict[str, Any] | None:
+        resp = upload.execute(youtube.videos().list(part="status", id=vid), "videos.list",
+                              ctx.console, ctx.sleep)
+        found = (resp or {}).get("items") or []
+        return dict(found[0].get("status") or {}) if found else None
+
+    if not item.video_id or status(item.video_id) is None:
+        raise ScheduleError(f"{episode}: yeni sürüm ({item.video_id or '-'}) kanalda yok; "
+                            "eskisi silinmedi")
+    for vid in ids:
+        if vid in used:
+            raise ScheduleError(f"{vid} kuyrukta kullanılıyor; silinmedi")
+        state = status(vid)
+        if state is None:
+            result = "zaten silinmiş"
+        elif state.get("privacyStatus") != "private" or state.get("publishAt"):
+            raise ScheduleError(f"{vid} yayında ya da yayına planlı; silinmedi")
+        else:
+            upload.execute(youtube.videos().delete(id=vid), "videos.delete", ctx.console, ctx.sleep)
+            result = "silindi"
+        item.notes = item.notes.replace(f"eski video {vid} gizli kaldı, Studio'dan sil",
+                                        f"eski video {vid} {result}")
+        save_queue(ctx.queue_path, queue)
+        ctx.console.info(f"{episode}: eski sürüm {vid} {result}; yeni sürüm {item.video_id} yerinde")
+    return 0
+
+
 def cmd_playlist_sync(ctx: Context, episodes: Sequence[str], channel: str) -> int:
     """Add already uploaded videos (long + shorts) to their playlists, in episode order, and
     apply the map's explicit ``remove`` list. Present videos are skipped. Queues unchanged."""
@@ -857,6 +904,9 @@ def make_parser() -> argparse.ArgumentParser:
                    help="zamanlı (private + publishAt); boş: şimdi herkese açık")
     f.add_argument("--replace", action="store_true",
                    help="beklemedeki (held) bölümü düzeltilmiş videoyla yeniden yükle")
+    do = sub.add_parser("delete-old", help="değiştirilmiş bölümün gizli kalan eski sürümünü sil")
+    do.add_argument("episode", metavar="EP")
+    do.add_argument("--channel", choices=channels, default=None)
     pl = sub.add_parser("playlist-sync",
                         help="yüklenmiş videoları oynatma listelerine ekle")
     pl.add_argument("episodes", nargs="*", metavar="EP", help="boş: kuyruktaki hepsi")
@@ -888,6 +938,8 @@ def main(argv: Sequence[str] | None = None, *, context: Context | None = None) -
         if args.cmd == "upload-file":
             return cmd_upload_file(ctx, args.episode, args.media, args.channel, args.at,
                                    replace=args.replace)
+        if args.cmd == "delete-old":
+            return cmd_delete_old(ctx, args.episode, args.channel)
         if args.cmd == "playlist-sync":
             return cmd_playlist_sync(ctx, args.episodes, args.channel)
         if args.cmd == "preview":

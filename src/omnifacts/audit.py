@@ -93,7 +93,8 @@ def main(channel: str = schedule.DEFAULT_CHANNEL) -> int:
     try:
         youtube = ctx.connect(channel, ctx.console)
         records = {i.video_id: i for i in schedule._uploaded(ctx, channel)}
-        videos = channel_videos(youtube, records, ctx.console)
+        old = [v for i in records.values() for v in schedule.old_versions(i)]  # replaced cuts
+        videos = channel_videos(youtube, [*records, *old], ctx.console)
         found = list(_pages(youtube.playlists(), "playlists.list", ctx.console,
                             part="snippet,status", mine=True))
         lists = {p["snippet"]["title"]: playlist.list_videos(youtube, p["id"], ctx.console, ctx.sleep)

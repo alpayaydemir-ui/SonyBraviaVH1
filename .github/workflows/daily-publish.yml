@@ -5,6 +5,7 @@
 #   - every Monday: open an issue with the Turkish preview of the coming 7 days (+ Shorts)
 #   - by hand (Run workflow): run / hold / release / preview / upload-file
 #     (upload-file: a video rendered outside the pipeline, from branch media/<episode>)
+#     (delete-old: permanently delete the replaced, still private cut of a corrected episode)
 #     (playlist-sync: add uploaded episodes to their episode.json "playlist"; episode = optional list)
 # Scheduled runs use the default branch; publish/queue.json is committed back by the bot.
 name: Daily publish
@@ -18,7 +19,7 @@ on:
       mode:
         description: "run = sıradakini yükle, hold = durdur, release = tekrar zamanla, preview = önizleme, upload-file = media/<bölüm> dalındaki videoyu yükle, playlist-sync = yüklenmiş bölümleri oynatma listesine ekle, audit = kanalı kayıtla karşılaştır (salt okunur)"
         type: choice
-        options: [run, hold, release, preview, upload-file, playlist-sync, audit]
+        options: [run, hold, release, preview, upload-file, playlist-sync, audit, delete-old]
         default: run
       episode:
         description: "hold / release / upload-file için bölüm (ör. ep003); playlist-sync: boş = hepsi ya da boşlukla ayrılmış liste"
@@ -75,7 +76,7 @@ jobs:
         run: pip install --no-deps .
 
       - name: Check input
-        if: env.MODE == 'hold' || env.MODE == 'release' || env.MODE == 'upload-file'
+        if: env.MODE == 'hold' || env.MODE == 'release' || env.MODE == 'upload-file' || env.MODE == 'delete-old'
         run: |
           if ! [[ "$EPISODE" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$ ]]; then
             echo "::error::episode girişi gerekli (ör. ep003)"; exit 1
@@ -106,6 +107,7 @@ jobs:
           case "$MODE" in
             run)     python -m omnifacts schedule run ;;
             hold)    python -m omnifacts schedule hold "$EPISODE" ;;
+            delete-old) python -m omnifacts schedule delete-old "$EPISODE" ;;
             release) if [ -n "$AT" ]; then
                        python -m omnifacts schedule release "$EPISODE" --at "$AT"
                      else

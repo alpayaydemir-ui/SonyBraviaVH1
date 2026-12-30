@@ -1680,6 +1680,18 @@
       "added_at": "2026-12-29T09:44:22Z",
       "uploaded_at": "2026-12-29T09:44:22Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep095",
+      "status": "scheduled",
+      "publish_at": "2026-12-31T11:00:00Z",
+      "video_id": "8Xu-wyst-jA",
+      "notes": "2026-12-30 playlist: eklendi | 2026-12-30 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "In 1994, a Comet Smashed Into a Planet ☄️ 90s Sky Quiz #Shorts",
+      "added_at": "2026-12-30T09:42:09Z",
+      "uploaded_at": "2026-12-30T09:42:09Z",
+      "attempts": 0
     }
   ]
 }

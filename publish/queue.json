@@ -868,7 +868,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep064",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-31T14:00:00Z",
       "video_id": "AtE6dUsa1EQ",
       "notes": "2026-12-17 playlist: eklendi | 2026-12-17 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1240,7 +1240,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep190",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-31T10:00:00Z",
       "video_id": "A5ZBFf39ja8",
       "notes": "2026-12-30 tekrar zamanlandı | 2026-12-30 durduruldu (scheduled → held) | 2026-12-29 playlist: eklendi | 2026-12-29 düzeltilmiş sürümle değiştirildi; eski video Xl42gVrh2lA zaten silinmiş | 2026-12-29 dosyadan yüklendi (upload-file) | 2026-12-29 durduruldu (scheduled → held) | 2026-12-26 dosyadan yüklendi (upload-file)",
@@ -1660,7 +1660,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep147",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-30T23:00:00Z",
       "video_id": "x5fCuFNtUF0",
       "notes": "2026-12-29 playlist: eklendi | 2026-12-29 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1672,7 +1672,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep150",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-31T01:00:00Z",
       "video_id": "8wpxXAxfGU4",
       "notes": "2026-12-29 playlist: eklendi | 2026-12-29 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1684,7 +1684,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep095",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-31T11:00:00Z",
       "video_id": "8Xu-wyst-jA",
       "notes": "2026-12-30 playlist: eklendi | 2026-12-30 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

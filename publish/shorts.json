@@ -300,6 +300,18 @@
       "added_at": "2026-12-30T21:22:51Z",
       "uploaded_at": "2026-12-30T21:22:51Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep005-r05",
+      "status": "scheduled",
+      "publish_at": "2027-01-02T17:00:00Z",
+      "video_id": "1YuALySp4tU",
+      "notes": "2026-12-31 playlist: eklendi | 2026-12-31 Short, ana video AKvQG-G4zZE",
+      "title": "Your Bones Make 2 Million Blood Cells Every Second #Shorts",
+      "added_at": "2026-12-31T21:24:18Z",
+      "uploaded_at": "2026-12-31T21:24:18Z",
+      "attempts": 0
     }
   ]
 }

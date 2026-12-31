@@ -1740,6 +1740,18 @@
       "added_at": "2026-12-31T09:43:22Z",
       "uploaded_at": "2026-12-31T09:43:22Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep152",
+      "status": "scheduled",
+      "publish_at": "2027-01-02T01:00:00Z",
+      "video_id": "ek2Ih2wInRg",
+      "notes": "2026-12-31 playlist: eklendi | 2026-12-31 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Stuck in a Giant Pickle Jar 🥒 What 'In a Pickle' Means #Shorts",
+      "added_at": "2026-12-31T09:44:19Z",
+      "uploaded_at": "2026-12-31T09:44:19Z",
+      "attempts": 0
     }
   ]
 }

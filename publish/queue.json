@@ -1728,6 +1728,18 @@
       "added_at": "2026-12-31T09:41:55Z",
       "uploaded_at": "2026-12-31T09:41:55Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep149",
+      "status": "scheduled",
+      "publish_at": "2027-01-01T23:00:00Z",
+      "video_id": "6bvUO3wwHDc",
+      "notes": "2026-12-31 playlist: eklendi | 2026-12-31 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Déjà Vu Might Be a Layout Your Brain Recognized 🌀 #Shorts",
+      "added_at": "2026-12-31T09:43:22Z",
+      "uploaded_at": "2026-12-31T09:43:22Z",
+      "attempts": 0
     }
   ]
 }

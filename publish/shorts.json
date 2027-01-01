@@ -312,6 +312,18 @@
       "added_at": "2026-12-31T21:24:18Z",
       "uploaded_at": "2026-12-31T21:24:18Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep008-r07",
+      "status": "scheduled",
+      "publish_at": "2027-01-03T17:00:00Z",
+      "video_id": "-XW2NbJ3gec",
+      "notes": "2027-01-01 playlist: eklendi | 2027-01-01 Short, ana video khB5LkBq_QQ",
+      "title": "The Lightning Capital of the World Is a Lake #Shorts",
+      "added_at": "2027-01-01T21:42:16Z",
+      "uploaded_at": "2027-01-01T21:42:16Z",
+      "attempts": 0
     }
   ]
 }

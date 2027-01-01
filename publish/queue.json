@@ -520,14 +520,14 @@
     {
       "channel": "omnifacts",
       "episode": "ep001",
-      "status": "queued",
-      "publish_at": null,
-      "video_id": null,
-      "notes": "",
+      "status": "scheduled",
+      "publish_at": "2027-01-03T20:00:00Z",
+      "video_id": "fFlDuDpxiXM",
+      "notes": "2027-01-01 playlist: eklendi | 2027-01-01 zamanlandı",
       "title": "Underwater Waterfalls, Lakes and Mountains: 10 Ocean Secrets",
       "added_at": "2026-12-09T09:33:31Z",
-      "uploaded_at": null,
-      "attempts": 0
+      "uploaded_at": "2027-01-01T20:46:43Z",
+      "attempts": 1
     },
     {
       "channel": "omnifacts",
@@ -1624,7 +1624,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep080",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2026-12-31T23:00:00Z",
       "video_id": "BSFOBLk3rCo",
       "notes": "2026-12-28 playlist: eklendi | 2026-12-28 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1696,7 +1696,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep151",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2027-01-01T01:00:00Z",
       "video_id": "OFl1zJkIcXU",
       "notes": "2026-12-30 playlist: eklendi | 2026-12-30 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1708,7 +1708,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep096",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2027-01-01T11:00:00Z",
       "video_id": "NK480j-IMRA",
       "notes": "2026-12-30 playlist: eklendi | 2026-12-30 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
@@ -1720,7 +1720,7 @@
     {
       "channel": "omnifacts",
       "episode": "ep170",
-      "status": "scheduled",
+      "status": "published",
       "publish_at": "2027-01-01T14:00:00Z",
       "video_id": "x5nF2w6XEJw",
       "notes": "2026-12-31 playlist: eklendi | 2026-12-31 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",

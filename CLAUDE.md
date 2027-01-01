@@ -63,27 +63,17 @@ Kaynak: https://lemomo-ai.github.io/lemo-opuscar/ (github.com/lemomo-ai/lemo-opu
 - **Takip:** kullanılan stil (Lemo no + ad) `episode.json` açıklamasına değil, `research/` notuna ve commit mesajına yazılır. Aynı stil art arda iki videoda kullanılmaz. Şimdiye kadar: 62 Sci-Fi Sitcom Toon (ep020).
 - **Kanal ayrımı (Alpay kararı 17.12.2026):** iki kanalın short'ları birbirinin kopyası gibi görünüyordu. Lemo kategorileri bölündü. Numaralar Lemo sırasıdır (KeyfiZar `stiller.md` no = Lemo no + 8).
   - **OmniFacts:** Graphic & Type, Line Diagrams, Games, Screens & Interfaces, Light & Lines, 3D & Miniature, Instruments & Evidence, Data & Maps = **Lemo 36–51, 58–61, 67–99**.
-  - **KeyfiZar'ın (burada kullanılmaz):** Edit & Documentary, Painting, Sketch & Board, Traditional Crafts, Print, Cartoons, Film & Tape = Lemo 1–35, 52–57, 62–66. Yalnız Alpay açıkça isterse.
+  - **KeyfiZar'ın (burada ikinci seçenek; alınırsa çizim, renk ve yazı baştan yapılır, 01.01.2027):** Edit & Documentary, Painting, Sketch & Board, Traditional Crafts, Print, Cartoons, Film & Tape = Lemo 1–35, 52–57, 62–66. Aynı stil aynı hafta iki kanalda kullanılmaz.
   - Konu ayrımı: OmniFacts küresel/İngilizce (internet, bilim, ABD/dünya karşılaştırması); Türkiye'ye özgü konu ve görünüm (optik form, Türk deyimi) KeyfiZar'ındır.
 - **Manim (17.12.2026):** ManimCE (MIT) bilim/karşılaştırma/veri short'ları için OmniFacts'in ikinci kodla film motoru. Şablon ve kurulum: `tools/manim/README.md`. LaTeX kurulmaz; sayılar `Text` ile yazılır.
 - Ortam: `fonts.gstatic.com` kapalıysa yazı tipleri raw.githubusercontent.com'dan; tarayıcı /opt/pw-browsers.
 
-## 4c. Kanallar arası skill paylaşımı (Alpay kararı 04.12.2026)
-KeyfiZar için kullandığımız skill ve araçlar OmniFacts'te, OmniFacts'inkiler KeyfiZar'da **her zaman, ayrıca onay sormadan** kullanılabilir. İstisna: Lemo stil kategorileri ve görünüm şablonları kanala aittir (4b kanal ayrımı; KeyfiZar'ın optik form anket şablonu burada kullanılmaz, OmniFacts'in mag90 dergi görünümü KeyfiZar'da kullanılmaz).
-- **KeyfiZar tarafı:** özel `keyfizar-cell/icerik-uretim` deposunun `.claude/skills/` klasöründe (24.12.2026'da borsa deposundan ayrıldı; `bist-tarama` artık yalnız borsa):
-  - `cinematic-film` ve betikleri: `kalite_kontrol.py`, `ses_duzen.py`, `render.py`, `marka.py`;
-  - `hyperframes*`, `media-use`;
-  - `keyfizar-haftalik` reçetesi.
-  
-  Oturumda yoksa `add_repo` (read) ile eklenip salt okunur klonlanır; dosyalar bu depoya kopyalanmaz, lisans/KAYNAK notları geçerli. Tek istisna `tools/xtts/ses_duzen.py`: Actions özel depoya erişemez.
-- **OmniFacts tarafı:** `omnifacts-episodes` (kaynak doğrulama yöntemi), `src/omnifacts` (Chatterbox, müzik/SFX, Shorts hattı, upload-file), Lemo-Opuscar (4b).
-- **Kanala özgü kalanlar (paylaşılmaz):**
-  - dil (OmniFacts İngilizce, KeyfiZar Türkçe);
-  - ses (OmniFacts Chatterbox anlatıcısı, KeyfiZar XTTS + BelgeselSesi.wav);
-  - marka katmanları ve kanal adı yazımı;
-  - yükleme hattı ve depo;
-  - KeyfiZar'ın numaralı stil seçme kuralı (`stiller.md`).
-- Ücretli araç onayı, kalite tabanı ve "depoya kopyalama yok" lisans kuralları iki kanalda da aynen geçerli.
+## 4c. Ortak yetenekler: bütün kanallar ve yeni açılacaklar (Alpay, 04.12.2026 ve 01.01.2027)
+Bütün kanalların şablon, beceri ve betikleri burada da **ayrıca onay sormadan** kullanılır; bu depoda kazanılan yetenek de ötekilere açılır.
+- **Liste:** özel `keyfizar-cell/icerik-uretim` deposunda `YETENEKLER.md` (oturumda yoksa `add_repo` read ile eklenip geçici klasöre klonlanır). Yeni içerikte önce Bölüm 1'e bakılır; dış araç işaretleri aynı depoda `arac_kutuphanesi.md` Bölüm 0.
+- **Yeni yetenek** kazanıldığı gün: klasörüne `README.md` ve içine `**Ne için:** …` satırı (betikte ilk açıklama satırı). Liste her sabah kendiliğinden yenilenir.
+- **Yöntem ortak, görünüm kanala uyarlanır:** başka kanalın şablonu alınırsa çizim, renk ve yazı baştan yapılır; aynı nesne ve aynı hafta aynı stil iki kanalda kullanılmaz. `**Kanal:** yalnız …` yazan görünüm o kanalda kalır.
+- **Kanala özgü kalanlar:** dil, ses, marka, yükleme hattı. Ses burada Chatterbox anlatıcısıdır. Dosya kopyalanmaz (tek istisna `tools/xtts/ses_duzen.py`: Actions özel depoya erişemez); ücretli araç onayı ve kalite tabanı aynıdır.
 
 ## 4e. Araç işaret listesi (Alpay kararı 26.12.2026, bütün sohbetlerde ve yeni başlıklarda geçerli)
 Bakılan bütün araçlar tek yerde işaretlidir: özel `keyfizar-cell/icerik-uretim` deposunda `arac_kutuphanesi.md` Bölüm 0 (oturumda yoksa `add_repo` read ile eklenir). ✅ kullanılıyor · 🟢 içeriğe uyunca **ayrıca sorulmadan** denenip kullanılır (ücretsiz, anahtarsız, lisansı uygun; kodu önce okunur) · 💰 "onaylıyorum" bekler · ❌ yeniden önerilmez. Yeni bakılan araç aynı gün oraya işaretlenir.
@@ -91,6 +81,7 @@ Bu kanala en uygun 🟢'ler: `petergpt/cpp-3d-styles` (film gibi 3B ışık, MIT
 
 ## 4d. Görsel çeşitlilik (24.12.2026)
 Her yeni short'tan önce `research/gorsel-cesitlilik-2026-12-24.md` okunur: kadraj ≤3 sn'de bir değişir (yazı değişimi sayılmaz), ilk 1,5 sn'de olay görünür. Çok çekimli görüntü motoru `tools/sahne/` (`README.md`); yayından önce `python3 tools/sahne/kadraj_say.py video.mp4`.
+Tek nesneyi gösteren konularda (icat, araç, eşya) dönen 3B piksel nesne: `icerik-uretim/sablonlar/piksel-nesne` (saydam katman da verir).
 Olay ve nesne içeren konularda (tuhaf yasa, "gerçekten oldu mu?", icat) hareketli grafik şablonu `tools/hareket/` (Alpay onayı 25.12.2026; partide en çok 2, deneme planı README'de).
 
 ## 5. Disk ve artıklar

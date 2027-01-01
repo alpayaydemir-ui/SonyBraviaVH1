@@ -1,8 +1,11 @@
 # Manim (OmniFacts kodla film motoru, 17.12.2026)
 
+**Ne için:** bilim, karşılaştırma (X vs Y), ölçek, sayaç ve basit veri animasyonu.
+**Kanal:** yöntem hepsi, bu görünüm OmniFacts'in
+
 [ManimCE](https://github.com/ManimCommunity/manim) 0.22 (MIT). Bilim, karşılaştırma ("X vs Y"), ölçek, sayaç ve
-basit veri short'ları için. Lemo-Opuscar'ın yanında OmniFacts'e özgü ikinci görünüm; KeyfiZar kullanmaz
-(kanal ayrımı: `CLAUDE.md` 4b).
+basit veri short'ları için. Lemo-Opuscar'ın yanında OmniFacts'in ikinci görünümü; başka kanalda renk ve düzen
+baştan yapılır (`CLAUDE.md` 4b).
 
 ## Kurulum (oturumda bir kez; pyproject'e eklenmez)
 ```bash

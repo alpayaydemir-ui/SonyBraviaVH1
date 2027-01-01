@@ -3,6 +3,8 @@ name: omnifacts-episodes
 description: Write a batch of OmniFacts "Top 10 / Did you know?" episodes (episodes/epNNN/episode.json) with web-verified sources, pass `python -m omnifacts check`, then commit and push so the cloud workflow renders them. Use when asked to write, plan or refill the weekly OmniFacts episode batch, or "N new episodes".
 ---
 
+**Kanal:** yalnız OmniFacts; kaynak doğrulama yöntemi (`references/sources.md`) hepsine açık
+
 # OmniFacts episode batch
 
 Goal: write N new episodes (default **2 = one week**: long videos go out Wed/Sun,

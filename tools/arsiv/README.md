@@ -1,5 +1,7 @@
 # Arşiv filmi — Internet Archive'dan gerçek dönem görüntüsü (ücretsiz, anahtarsız)
 
+**Ne için:** stok klip yerine gerçek dönem filmi bulma (1920–70: eğitim filmi, reklam, haber, NASA; Internet Archive).
+
 Stok klip yerine 1920–70'lerin gerçek filmi: eğitim filmi, reklam, haber filmi, NASA kaydı. `stock-clips.yml` iş akışının üçüncü kaynağıdır
 (`provider=archive`); GitHub'da çalışır, `episodes/` klasörüne dosya eklemek gerekmez. Fikir: `edigeh/broll-mcp` (MIT); kod buraya özeldir.
 

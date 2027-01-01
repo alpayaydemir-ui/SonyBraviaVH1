@@ -1,5 +1,7 @@
 # Araç radarı
 
+**Ne için:** GitHub ve Hugging Face'te yeni ücretsiz araç adaylarını haftada bir listeler.
+
 GitHub ve Hugging Face'te iki kanalın videolarına yarayabilecek ücretsiz araçları haftada bir tarar (Alpay isteği 25.12.2026).
 
 - **Çalışma:** `.github/workflows/depo-radari.yml`, Çarşamba 21:41 UTC. Çıktı `research/depo_radari.json`; Perşembe "Haftalık araç taraması" görevi `hafta` listesini değerlendirir, en iyi 1–3 adayı önerir.

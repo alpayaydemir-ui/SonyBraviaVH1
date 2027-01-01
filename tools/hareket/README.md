@@ -1,7 +1,10 @@
 # Hareketli grafik short'u (HyperFrames, ücretsiz, CPU, 25.12.2026)
 
+**Ne için:** hikâyeyi olayla anlatan hareketli grafik short'u: bıçak keser, damga vurur, uçak sahneyi siler.
+**Kanal:** yöntem hepsi, bu görünüm OmniFacts'in
+
 Hikâyeyi yazıyla değil **olayla** anlatan çizim short'u: bıçak keser, damga vurur, uçak sahneyi siler, makine dilimi fırlatır.
-Görünüm OmniFacts'indir (KeyfiZar'da kullanılmaz, `CLAUDE.md` 4b/4c). Örnek: `filmler/ekmek.py` + `ekmek.js`.
+Görünüm OmniFacts'indir; başka kanalda renk, çizim ve yazı baştan yapılır (`CLAUDE.md` 4b/4c). Örnek: `filmler/ekmek.py` + `ekmek.js`.
 
 Aynı metin ve sesle ölçüm (`tools/sahne/kadraj_say.py`, 25.12): Lemo 39 kartları en uzun sabit 8,8 sn / 8 kadraj (ZAYIF) → bu şablon 3,2 sn / 12 kadraj (iyi).
 **İzlenmeyi artırdığı henüz kanıtlanmadı**; plan aşağıda.

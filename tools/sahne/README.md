@@ -1,5 +1,7 @@
 # Sahne motoru — çok çekimli short görüntüsü (ücretsiz, CPU, 24.12.2026)
 
+**Ne için:** kamera açısı değişen çok çekimli görüntü: 3B karakter sahnesi, derinlikli fotoğraf, harita, yüzde/sayı sahnesi.
+
 Neden var: 24.12.2026'da iki kanaldan 15 short ölçüldü (`kadraj_say.py`). Çoğunda **aynı kadraj 15–37 saniye** duruyor,
 yalnız yazı değişiyor. Bu klasör, tek JSON'la **kamera açısı değişen** görüntü üretir. İki kanal da kullanabilir;
 renk, konu ve yazı tipi kanala göre ayrılır (aynı görünüm iki kanalda kullanılmaz).

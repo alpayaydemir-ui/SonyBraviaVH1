@@ -1752,6 +1752,18 @@
       "added_at": "2026-12-31T09:44:19Z",
       "uploaded_at": "2026-12-31T09:44:19Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep171",
+      "status": "scheduled",
+      "publish_at": "2027-01-02T14:00:00Z",
+      "video_id": "ilBT01vTPXE",
+      "notes": "2027-01-01 playlist: eklendi | 2027-01-01 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Most Expensive Cars Ever Sold at Auction #Shorts",
+      "added_at": "2027-01-01T09:42:06Z",
+      "uploaded_at": "2027-01-01T09:42:06Z",
+      "attempts": 0
     }
   ]
 }

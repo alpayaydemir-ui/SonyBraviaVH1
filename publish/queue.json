@@ -1776,6 +1776,18 @@
       "added_at": "2027-01-01T09:42:51Z",
       "uploaded_at": "2027-01-01T09:42:51Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep172",
+      "status": "scheduled",
+      "publish_at": "2027-01-03T14:00:00Z",
+      "video_id": "8eg4bcHxD-w",
+      "notes": "2027-01-01 playlist: eklendi | 2027-01-01 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "The Best-Selling Albums in US History #Shorts",
+      "added_at": "2027-01-01T09:43:44Z",
+      "uploaded_at": "2027-01-01T09:43:44Z",
+      "attempts": 0
     }
   ]
 }

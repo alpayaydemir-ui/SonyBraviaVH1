@@ -1788,6 +1788,18 @@
       "added_at": "2027-01-01T09:43:44Z",
       "uploaded_at": "2027-01-01T09:43:44Z",
       "attempts": 0
+    },
+    {
+      "channel": "omnifacts",
+      "episode": "ep154",
+      "status": "scheduled",
+      "publish_at": "2027-01-04T01:00:00Z",
+      "video_id": "n8Dm4DJgSL0",
+      "notes": "2027-01-02 playlist: eklendi | 2027-01-02 dosyadan yüklendi (upload-file) (caption: skipped: dosya yok)",
+      "title": "Nobody Mentions the Elephant on the Sofa 🐘 #Shorts",
+      "added_at": "2027-01-02T09:42:09Z",
+      "uploaded_at": "2027-01-02T09:42:09Z",
+      "attempts": 0
     }
   ]
 }
